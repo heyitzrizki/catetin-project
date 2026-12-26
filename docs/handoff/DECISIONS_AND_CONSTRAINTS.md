@@ -12,17 +12,20 @@
 
 ## Transcription and Quota Direction
 
-- Planned provider: Deepgram Nova-3 Multilingual.
-- Speaker diarization is optional per job.
-- Standard transcription consumes 1 quota minute per audio minute.
-- Speaker detection consumes 1.5 quota minutes per audio minute.
-- The UI must explain the multiplier before processing, never deduct it silently.
-- Example: 300 quota minutes support either 300 standard minutes, 200 diarized minutes, or a combination.
+Updated 2026-12-26. Full record: `docs/product/cloud-transcription-provider-decision.md`.
+
+- Planned providers: ElevenLabs Scribe (paid primary) and AssemblyAI Universal-2 (one-time trial and automatic fallback), behind one internal provider interface.
+- Deepgram Nova-3 Multilingual is no longer the planned provider, based on Indonesian and Indonesian/English code-switching accuracy.
+- Providers are not run in parallel on every file; parallel execution is limited to a short shadow evaluation on real beta recordings with consent.
+- Speaker diarization is included in the headline minute price. There is no diarization quota multiplier.
+- One quota minute equals one audio minute, reserved atomically before provider submission and settled against actual duration.
+- Provider keys stay server-side in Worker secrets; the browser never receives provider credentials.
 
 ## Commercial Direction
 
 - No permanent free cloud tier is planned.
-- Low-friction first purchase direction: Rp10.000 for 30 minutes.
+- Low-friction first purchase direction: around Rp10.000 as a pay-as-you-go top-up (competitive scenario: Rp99/minute; Pro Rp59.000/month for 10 hours; Plus Rp119.000/month for 25 hours). The Rp39.000/month pricing page predates cloud ASR costs and must be revised before Pro opens.
+- One-time trial direction: 10 minutes on AssemblyAI, one file, diarization included, TXT export, one concurrent job, lower queue priority. No permanent free cloud tier.
 - Plan names under consideration: Coba, Plus, Pro, Team, plus top-ups.
 - Plus/Pro/Team prices and storage entitlements are still product configuration, not schema constants, and must be revalidated before launch.
 - Referral direction: reward after a qualifying paid transaction, not a free abuse-prone signup reward.

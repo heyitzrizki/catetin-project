@@ -58,6 +58,6 @@ Continue from branch `travel/r3b-a-spike` on the travel laptop:
 - Do not deploy the spike as production.
 - Do not modify production `wrangler.jsonc` for the spike.
 - Do not create migration `0005` before the interoperability gate passes.
-- Do not start Deepgram integration yet.
+- Cloud transcription provider decision updated 2026-12-26: ElevenLabs Scribe (paid primary) + AssemblyAI Universal-2 (trial/fallback); see `docs/product/cloud-transcription-provider-decision.md`. Do not start provider integration before the Indonesian recording validation gate in that document.
 - Do not implement Midtrans yet.
 - Do not claim Catetin is ready for public paid launch.
