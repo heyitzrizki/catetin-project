@@ -58,8 +58,8 @@ Critical security requirement: preview locking must be enforced server-side. The
 
 - Coba top-up: Rp10.000.
 - Pay-as-you-go direction: Rp99/minute, so Rp10.000 buys about 100 minutes.
-- Pro direction: Rp59.000/month for 10 hours.
-- Plus direction: Rp119.000/month for 25 hours.
+- Plus direction (Updated 2026-12-28 per Rizki decision: Plus below Pro): Rp59.000/month for 10 hours.
+- Pro direction (Updated 2026-12-28 per Rizki decision: Plus below Pro): Rp119.000/month for 25 hours.
 - Diarization is included in the headline minute price.
 - Do not restore the old 1.5x diarization quota multiplier.
 - The existing Rp39.000/month and Rp349.000/year pricing page predates cloud ASR costs and must be revised before Pro opens.

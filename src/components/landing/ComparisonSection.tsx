@@ -44,6 +44,6 @@ export function ComparisonSection() {
         </tr>)}</tbody>
       </table>
     </div>
-    <p className="lp-fine">{t('Fitur dan kebijakan setiap layanan cloud dapat berbeda. Periksa ketentuan penyedia sebelum menggunakannya.')}</p>
+    <p className="lp-fine">{t('Mode lokal di perangkat aktif sekarang tanpa akun. Untuk mode cloud yang sedang disiapkan, audio diproses melalui ElevenLabs dan/atau AssemblyAI dengan retensi bawaan 30 hari dan kontrol hapus pengguna.')}</p>
   </section>;
 }

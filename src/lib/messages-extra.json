@@ -569,5 +569,153 @@
   "Rekaman dan naskah tetap tersimpan di browser perangkat ini, bukan di akun Catetin atau cloud.": {
     "id": "Rekaman dan naskah tetap tersimpan di browser perangkat ini, bukan di akun Catetin atau cloud.",
     "en": "Recordings and transcripts stay in this device's browser, not in your Catetin account or the cloud."
+  },
+  "Bagian pratinjau terkunci. Buka transkrip penuh dan ekspor dengan top-up Coba Rp10.000.": {
+    "id": "Bagian pratinjau terkunci. Buka transkrip penuh dan ekspor dengan top-up Coba Rp10.000.",
+    "en": "This preview section is locked. Unlock the full transcript and export with the Rp10.000 Coba top-up."
+  },
+  "Buka transkrip penuh": {
+    "id": "Buka transkrip penuh",
+    "en": "Unlock full transcript"
+  },
+  "Ekspor terkunci pada pratinjau gratis. Buka transkrip penuh dengan top-up Coba Rp10.000.": {
+    "id": "Ekspor terkunci pada pratinjau gratis. Buka transkrip penuh dengan top-up Coba Rp10.000.",
+    "en": "Export is locked on the free preview. Unlock the full transcript with the Rp10.000 Coba top-up."
+  },
+  "Pilih mode lokal gratis atau transkripsi cloud.": {
+    "id": "Pilih mode lokal gratis atau transkripsi cloud.",
+    "en": "Choose free local mode or cloud transcription."
+  },
+  "Mode lokal tetap gratis di perangkat Anda tanpa akun. Untuk audio panjang dengan pemisahan pembicara otomatis, berikut arah harga cloud saat dibuka.": {
+    "id": "Mode lokal tetap gratis di perangkat Anda tanpa akun. Untuk audio panjang dengan pemisahan pembicara otomatis, berikut arah harga cloud saat dibuka.",
+    "en": "Local mode stays free on your device without an account. For long audio with automatic speaker separation, here is the planned cloud pricing when opened."
+  },
+  "PRATINJAU CLOUD GRATIS": {
+    "id": "PRATINJAU CLOUD GRATIS",
+    "en": "FREE CLOUD PREVIEW"
+  },
+  "1x pratinjau 3 menit pertama per akun": {
+    "id": "1x pratinjau 3 menit pertama per akun",
+    "en": "1x first 3-minute preview per account"
+  },
+  "Label pembicara langsung terlihat di pratinjau. Hanya menit pertama yang ditampilkan dalam teks penuh; menit 2 dan 3 serta fitur ekspor terkunci di server sampai Anda membuka dengan top-up Coba Rp10.000.": {
+    "id": "Label pembicara langsung terlihat di pratinjau. Hanya menit pertama yang ditampilkan dalam teks penuh; menit 2 dan 3 serta fitur ekspor terkunci di server sampai Anda membuka dengan top-up Coba Rp10.000.",
+    "en": "Speaker labels appear immediately in the preview. Only the first minute is sent as readable text; minutes 2 and 3 plus export stay locked server-side until unlocked with the Rp10.000 Coba top-up."
+  },
+  "Tidak ada paket cloud gratis permanen dan tidak ada uji coba penuh. Pemrosesan pratinjau menggunakan AssemblyAI ({minutes} menit pertama).": {
+    "id": "Tidak ada paket cloud gratis permanen dan tidak ada uji coba penuh. Pemrosesan pratinjau menggunakan AssemblyAI ({minutes} menit pertama).",
+    "en": "There is no permanent free cloud tier and no full free trial. Preview processing uses AssemblyAI (first {minutes} minutes)."
+  },
+  "Buka Studio Lokal": {
+    "id": "Buka Studio Lokal",
+    "en": "Open Local Studio"
+  },
+  "AKTIF SEKARANG": {
+    "id": "AKTIF SEKARANG",
+    "en": "AVAILABLE NOW"
+  },
+  "Gratis Lokal": {
+    "id": "Gratis Lokal",
+    "en": "Free Local"
+  },
+  "Lokal di perangkat": {
+    "id": "Lokal di perangkat",
+    "en": "Local on device"
+  },
+  "Termasuk dalam Gratis Lokal:": {
+    "id": "Termasuk dalam Gratis Lokal:",
+    "en": "Included in Free Local:"
+  },
+  "PEMBELIAN PERTAMA": {
+    "id": "PEMBELIAN PERTAMA",
+    "en": "FIRST PURCHASE"
+  },
+  "Segera dibuka": {
+    "id": "Segera dibuka",
+    "en": "Opening soon"
+  },
+  "Coba Top-up": {
+    "id": "Coba Top-up",
+    "en": "Coba Top-up"
+  },
+  "sekali top-up": {
+    "id": "sekali top-up",
+    "en": "one-time top-up"
+  },
+  "Rp99/menit, sekitar 100 menit audio termasuk pemisahan pembicara.": {
+    "id": "Rp99/menit, sekitar 100 menit audio termasuk pemisahan pembicara.",
+    "en": "Rp99/minute, about 100 minutes of audio including speaker separation."
+  },
+  "Arah pembayaran QRIS dan e-wallet, tanpa kartu kredit.": {
+    "id": "Arah pembayaran QRIS dan e-wallet, tanpa kartu kredit.",
+    "en": "Planned payment via QRIS and e-wallets, no credit card required."
+  },
+  "Yang terbuka dengan Coba:": {
+    "id": "Yang terbuka dengan Coba:",
+    "en": "Unlocked with Coba:"
+  },
+  "Pembayaran belum dibuka": {
+    "id": "Pembayaran belum dibuka",
+    "en": "Payments not open yet"
+  },
+  "Paket Bulanan Cloud (Arah Harga)": {
+    "id": "Paket Bulanan Cloud (Arah Harga)",
+    "en": "Monthly Cloud Plans (Planned Pricing)"
+  },
+  "Tidak ada kuota tak terbatas. Pemisahan pembicara sudah termasuk dalam seluruh hitungan menit tanpa pengali 1,5x.": {
+    "id": "Tidak ada kuota tak terbatas. Pemisahan pembicara sudah termasuk dalam seluruh hitungan menit tanpa pengali 1,5x.",
+    "en": "No unlimited quotas. Speaker separation is included in every minute count with no 1.5x multiplier."
+  },
+  "INDIVIDU RUTIN": {
+    "id": "INDIVIDU RUTIN",
+    "en": "REGULAR USE"
+  },
+  "TIM & VOLUME TINGGI": {
+    "id": "TIM & VOLUME TINGGI",
+    "en": "HIGH VOLUME"
+  },
+  "Belum dibuka": {
+    "id": "Belum dibuka",
+    "en": "Not open yet"
+  },
+  "Plus belum dibuka": {
+    "id": "Plus belum dibuka",
+    "en": "Plus not open yet"
+  },
+  "Pro belum dibuka": {
+    "id": "Pro belum dibuka",
+    "en": "Pro not open yet"
+  },
+  "10 jam / bulan (600 menit)": {
+    "id": "10 jam / bulan (600 menit)",
+    "en": "10 hours / month (600 minutes)"
+  },
+  "25 jam / bulan (1.500 menit)": {
+    "id": "25 jam / bulan (1.500 menit)",
+    "en": "25 hours / month (1,500 minutes)"
+  },
+  "Privasi, Penyedia Cloud, dan Retensi Data": {
+    "id": "Privasi, Penyedia Cloud, dan Retensi Data",
+    "en": "Privacy, Cloud Processors, and Data Retention"
+  },
+  "Mode lokal di browser tetap bekerja tanpa akun dan tanpa mengunggah audio ke server. Saat Anda memilih transkripsi cloud, audio diproses oleh penyedia pihak ketiga yaitu ElevenLabs dan/atau AssemblyAI.": {
+    "id": "Mode lokal di browser tetap bekerja tanpa akun dan tanpa mengunggah audio ke server. Saat Anda memilih transkripsi cloud, audio diproses oleh penyedia pihak ketiga yaitu ElevenLabs dan/atau AssemblyAI.",
+    "en": "Browser local mode keeps working without an account and without uploading audio. When you choose cloud transcription, audio is processed by third-party providers ElevenLabs and/or AssemblyAI."
+  },
+  "Retensi audio cloud bawaan adalah {days} hari dan dapat dihapus pengguna kapan saja. Retensi lebih panjang mengikuti paket berbayar dengan masa tenggang {grace} hari setelah paket berakhir.": {
+    "id": "Retensi audio cloud bawaan adalah {days} hari dan dapat dihapus pengguna kapan saja. Retensi lebih panjang mengikuti paket berbayar dengan masa tenggang {grace} hari setelah paket berakhir.",
+    "en": "Default cloud audio retention is {days} days and can be deleted anytime. Extended retention depends on a paid plan and includes a {grace}-day grace period after plan expiration."
+  },
+  "Catetin Plus": {
+    "id": "Catetin Plus",
+    "en": "Catetin Plus"
+  },
+  "Lihat halaman harga": {
+    "id": "Lihat halaman harga",
+    "en": "View pricing page"
+  },
+  "Mode lokal di perangkat aktif sekarang tanpa akun. Untuk mode cloud yang sedang disiapkan, audio diproses melalui ElevenLabs dan/atau AssemblyAI dengan retensi bawaan 30 hari dan kontrol hapus pengguna.": {
+    "id": "Mode lokal di perangkat aktif sekarang tanpa akun. Untuk mode cloud yang sedang disiapkan, audio diproses melalui ElevenLabs dan/atau AssemblyAI dengan retensi bawaan 30 hari dan kontrol hapus pengguna.",
+    "en": "On-device local mode is active now without an account. For the upcoming cloud mode, audio is processed by ElevenLabs and/or AssemblyAI with 30-day default retention and user deletion controls."
   }
 }

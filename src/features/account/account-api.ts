@@ -61,7 +61,7 @@ export type AccountSessionsResult =
   | { status: 'unauthorized' }
   | { status: 'error'; message: string };
 
-export type PlanTier = 'free' | 'pro';
+export type PlanTier = 'free' | 'coba' | 'plus' | 'pro';
 export type EntitlementStatus = 'active' | 'grace' | 'expired' | 'revoked' | 'none' | 'pending';
 export type EntitlementSource = 'promotion' | 'admin' | 'midtrans';
 
@@ -93,8 +93,9 @@ export function parseAccountEntitlement(
 
   const obj = raw as Record<string, unknown>;
 
-  // plan: 'free' | 'pro'
-  if (obj.plan !== 'free' && obj.plan !== 'pro') {
+  // plan: 'free' | 'coba' | 'plus' | 'pro'
+  const validPlans: PlanTier[] = ['free', 'coba', 'plus', 'pro'];
+  if (typeof obj.plan !== 'string' || !validPlans.includes(obj.plan as PlanTier)) {
     return { ok: false, error: 'Nilai plan tidak valid' };
   }
 
@@ -145,7 +146,7 @@ export function parseAccountEntitlement(
   return {
     ok: true,
     value: {
-      plan: obj.plan,
+      plan: obj.plan as PlanTier,
       status: obj.status as EntitlementStatus,
       startsAt: obj.startsAt as string | null,
       endsAt: obj.endsAt as string | null,

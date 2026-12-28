@@ -168,7 +168,9 @@ test('parseAccountEntitlement: memvalidasi enum, tanggal, dan feature keys allow
     assert.equal(parsedValid.value.status, 'active');
   }
 
-  // 1. Malformed enum plan
+  // 1. Valid coba & plus plans, malformed enum rejected
+  assert.equal(parseAccountEntitlement({ ...validPayload, plan: 'coba' }).ok, true);
+  assert.equal(parseAccountEntitlement({ ...validPayload, plan: 'plus' }).ok, true);
   assert.equal(parseAccountEntitlement({ ...validPayload, plan: 'ultra' }).ok, false);
 
   // 2. Malformed status

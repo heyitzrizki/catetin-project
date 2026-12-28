@@ -11,9 +11,9 @@ import { useLandingMotion } from '@/hooks/use-scroll-reveal';
 
 interface LandingPageProps { onOpenStudio: (sampleId?: string) => void; onOpenRecording: () => void; }
 export const questions = [
- ['Apakah Catetin sudah bisa mentranskrip otomatis?', 'Ya. Catetin menjalankan Whisper langsung di perangkatmu. Model perlu diunduh saat pertama kali digunakan, tetapi audio tidak dikirim ke layanan transkripsi.'],
- ['Apakah rekaman saya dikirim ke server?', 'Tidak. Audio diputar dan diproses langsung di browser. Koneksi internet hanya diperlukan untuk membuka aplikasi dan mengunduh model pertama kali.'],
- ['Apakah naskah saya akan tersimpan?', 'Ya. Rekaman, naskah, dan nama pembicara disimpan di penyimpanan browser pada perangkatmu. Data dapat hilang jika penyimpanan situs dibersihkan, jadi tetap ekspor hasil penting.'],
+ ['Apakah Catetin sudah bisa mentranskrip otomatis?', 'Ya. Saat ini Catetin menjalankan Whisper langsung di perangkatmu tanpa akun. Jalur transkripsi cloud dengan pemisahan pembicara otomatis (melalui ElevenLabs dan AssemblyAI) sedang disiapkan.'],
+ ['Apakah rekaman saya dikirim ke server?', 'Pada mode lokal saat ini, tidak. Audio diputar dan diproses langsung di browser. Saat fitur cloud dibuka nanti, hanya berkas yang kamu kirim secara eksplisit ke transkripsi cloud yang diproses oleh ElevenLabs dan/atau AssemblyAI dengan retensi bawaan 30 hari.'],
+ ['Apakah naskah saya akan tersimpan?', 'Ya. Pada mode lokal, rekaman, naskah, dan nama pembicara disimpan di penyimpanan browser pada perangkatmu. Data dapat hilang jika penyimpanan situs dibersihkan, jadi tetap ekspor hasil penting.'],
  ['Format apa yang bisa saya ekspor?', 'Teks polos (.txt), subtitle bertimestamp (.srt), dan dokumen kompatibel Word (.doc). Format .doc ini bukan berkas .docx.'],
  ['Apa yang terjadi saat saya membuka rekaman sendiri?', 'Rekaman dibuka di pemutar lokal. Kamu dapat menjalankan transkripsi Whisper dari menu Model & perangkat, atau menulis naskah secara manual.'],
 ];

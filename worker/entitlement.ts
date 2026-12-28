@@ -3,7 +3,7 @@
 // Note: Catetin follows the local-first zero-cloud rule.
 // Workspace contents are never stored in or checked against the cloud.
 
-export type PlanTier = 'free' | 'pro';
+export type PlanTier = 'free' | 'coba' | 'plus' | 'pro';
 export type EntitlementStatus = 'active' | 'grace' | 'expired' | 'revoked' | 'none' | 'pending';
 export type EntitlementSource = 'promotion' | 'admin' | 'midtrans';
 
@@ -42,6 +42,7 @@ export const PRO_FEATURE_KEYS = [
   'local_backup',
 ] as const;
 
+const ALLOWED_PAID_PLANS: readonly PlanTier[] = ['coba', 'plus', 'pro'];
 const ALLOWED_SOURCES: readonly EntitlementSource[] = ['promotion', 'admin', 'midtrans'];
 const ALLOWED_RAW_STATUSES = ['active', 'grace', 'expired', 'revoked'] as const;
 
@@ -80,12 +81,14 @@ export function resolveEffectiveEntitlement(
   // Fail-safe validation for malformed rows
   if (
     typeof row !== 'object' ||
-    row.plan !== 'pro' ||
+    typeof row.plan !== 'string' ||
+    !ALLOWED_PAID_PLANS.includes(row.plan as PlanTier) ||
     typeof row.status !== 'string' ||
     typeof row.startsAt !== 'string'
   ) {
     return createFailSafeFree(serverNow);
   }
+  const paidPlan = row.plan as PlanTier;
 
   // Validate startsAt timestamp
   const startsMs = new Date(row.startsAt).getTime();
@@ -182,7 +185,7 @@ export function resolveEffectiveEntitlement(
       };
     }
     return {
-      plan: 'pro',
+      plan: paidPlan,
       status: 'grace',
       startsAt: row.startsAt,
       endsAt,
@@ -192,14 +195,14 @@ export function resolveEffectiveEntitlement(
     };
   }
 
-  // Rule 5: Active Pro status
-  // - active with endsAt null is Pro without end date.
-  // - active with future endsAt is Pro.
+  // Rule 5: Active paid status
+  // - active with endsAt null is paid plan without end date.
+  // - active with future endsAt is paid plan.
   // - active with past endsAt is Free with expired status.
   if (rawStatus === 'active') {
     if (endsAt === null || endsMs === null) {
       return {
-        plan: 'pro',
+        plan: paidPlan,
         status: 'active',
         startsAt: row.startsAt,
         endsAt: null,
@@ -210,7 +213,7 @@ export function resolveEffectiveEntitlement(
     }
     if (endsMs > nowMs) {
       return {
-        plan: 'pro',
+        plan: paidPlan,
         status: 'active',
         startsAt: row.startsAt,
         endsAt,

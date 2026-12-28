@@ -55,7 +55,7 @@ The current editor segment schema (`seconds`, `speaker`, `text`) must be extende
 - Free preview: first 3 minutes of one file on AssemblyAI, diarization visible, export locked, text beyond the first minute blurred. Preview cost is about Rp157 per user. One preview per account, one concurrent job, lower queue priority.
 - Paid-first unlock: Rp10.000 "Coba" top-up (about 100 minutes at Rp99/minute) unlocks the full transcript and export. Payment is the qualification filter; every real user is a paying user.
 - Diarization is included in the headline minute price; do not carry over the old 1.5x diarization quota multiplier, because both selected providers bundle diarization into the quoted per-hour cost used in the model.
-- Competitive pricing scenario to validate: pay-as-you-go Rp99/minute with Rp10.000 minimum top-up; Pro Rp59.000/month for 10 hours; Plus Rp119.000/month for 25 hours. The existing Rp39.000/month pricing page predates cloud ASR costs and must be revised before Pro opens.
+- Competitive pricing scenario to validate (Updated 2026-12-28 per Rizki decision: Plus below Pro): pay-as-you-go Rp99/minute with Rp10.000 minimum top-up; Plus Rp59.000/month for 10 hours; Pro Rp119.000/month for 25 hours. The existing Rp39.000/month pricing page predates cloud ASR costs and must be revised before Pro opens.
 - First-purchase direction remains low-friction (around Rp10.000), now as a top-up rather than a fixed 30-minute pack.
 
 ## Abuse and cost controls (launch blockers)

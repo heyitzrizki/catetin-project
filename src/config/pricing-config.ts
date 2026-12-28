@@ -1,0 +1,169 @@
+import type { CloudTranscriptionProviderId } from '../lib/cloud-transcript.ts';
+
+export type PlanTier = 'free' | 'coba' | 'plus' | 'pro';
+
+export interface PreviewPolicy {
+  maxPreviewsPerAccount: number;
+  transcribeSeconds: number;
+  readableSeconds: number;
+  exportLocked: boolean;
+  providerId: CloudTranscriptionProviderId;
+  estimatedCostIdrPerPreview: number;
+  maxConcurrentJobs: number;
+}
+
+export const PREVIEW_POLICY: PreviewPolicy = {
+  maxPreviewsPerAccount: 1,
+  transcribeSeconds: 180,
+  readableSeconds: 60,
+  exportLocked: true,
+  providerId: 'assemblyai-universal-2',
+  estimatedCostIdrPerPreview: 157,
+  maxConcurrentJobs: 1,
+};
+
+export interface PlanPricingEntry {
+  id: PlanTier;
+  name: string;
+  priceIdr: number;
+  billingLabel: string;
+  quotaLabel: string;
+  includedMinutes: number;
+  payAsYouGoRateIdrPerMinute?: number;
+  diarizationIncluded: boolean;
+  retentionSummary: string;
+  availability: 'active' | 'not_yet_open';
+  ctaLabel: string;
+  description: string;
+  highlights: string[];
+}
+
+export const PLAN_CATALOG: readonly PlanPricingEntry[] = [
+  {
+    id: 'free',
+    name: 'Gratis Lokal',
+    priceIdr: 0,
+    billingLabel: '/ selamanya',
+    quotaLabel: 'Lokal di perangkat',
+    includedMinutes: 0,
+    diarizationIncluded: false,
+    retentionSummary: 'Tersimpan di browser perangkat Anda tanpa akun.',
+    availability: 'active',
+    ctaLabel: 'Buka Studio Lokal',
+    description: 'Transkripsi lokal tanpa kuota cloud, mengikuti batas pengaman format dan perangkat.',
+    highlights: [
+      'Ruang kerja lokal di browser tanpa wajib login',
+      'Transkripsi Whisper di perangkat (WebGPU atau WASM)',
+      'Ekspor TXT, SRT, dokumen Word (.doc), dan arsip .catetin',
+      'Pratinjau cloud gratis 1x: 3 menit pertama (menit 1 terbaca)',
+    ],
+  },
+  {
+    id: 'coba',
+    name: 'Coba Top-up',
+    priceIdr: 10000,
+    billingLabel: 'sekali top-up',
+    quotaLabel: 'Sekitar 100 menit (Rp99/menit)',
+    includedMinutes: 100,
+    payAsYouGoRateIdrPerMinute: 99,
+    diarizationIncluded: true,
+    retentionSummary: 'Retensi audio cloud 30 hari bawaan, dapat dihapus kapan saja.',
+    availability: 'not_yet_open',
+    ctaLabel: 'Pembayaran belum dibuka',
+    description: 'Bayar sesuai pakai untuk membuka transkrip penuh dan ekspor dari pratinjau gratis.',
+    highlights: [
+      'Tarif Rp99/menit, tanpa pengali tambahan untuk pemisahan pembicara',
+      'Membuka teks menit 2 dan 3 serta fitur ekspor pratinjau',
+      'Arah pembayaran QRIS dan e-wallet tanpa kartu kredit',
+      'Cocok untuk menguji rekaman asli sebelum berlangganan',
+    ],
+  },
+  {
+    id: 'plus',
+    name: 'Catetin Plus',
+    priceIdr: 59000,
+    billingLabel: '/ bulan',
+    quotaLabel: '10 jam / bulan (600 menit)',
+    includedMinutes: 600,
+    diarizationIncluded: true,
+    retentionSummary: 'Retensi audio cloud 30 hari bawaan dengan kontrol hapus manual.',
+    availability: 'not_yet_open',
+    ctaLabel: 'Plus belum dibuka',
+    description: 'Untuk wawancara rutin, catatan kuliah, tugas skripsi, dan diskusi kelompok.',
+    highlights: [
+      '600 menit transkripsi cloud per bulan',
+      'Pemisahan pembicara termasuk dalam kuota menit',
+      'Antrean prioritas berbayar di atas antrean pratinjau',
+      'Penyimpanan audio cloud privat selama 30 hari',
+    ],
+  },
+  {
+    id: 'pro',
+    name: 'Catetin Pro',
+    priceIdr: 119000,
+    billingLabel: '/ bulan',
+    quotaLabel: '25 jam / bulan (1.500 menit)',
+    includedMinutes: 1500,
+    diarizationIncluded: true,
+    retentionSummary: 'Retensi cloud lebih panjang dengan masa tenggang 30 hari setelah paket berakhir.',
+    availability: 'not_yet_open',
+    ctaLabel: 'Pro belum dibuka',
+    description: 'Untuk peneliti, jurnalis, dan tim kecil yang memproses banyak rekaman panjang.',
+    highlights: [
+      '1.500 menit transkripsi cloud per bulan',
+      'Pemisahan pembicara termasuk tanpa pengali kuota',
+      'Antrean prioritas berbayar dan dukungan berkas hingga 2 GiB / 4 jam',
+      'Retensi audio cloud diperpanjang plus masa tenggang 30 hari',
+    ],
+  },
+] as const;
+
+export const ACCEPTED_CLOUD_MIME_TYPES = [
+  'audio/wav',
+  'audio/mpeg',
+  'audio/mp4',
+  'audio/webm',
+] as const;
+
+export type AcceptedCloudMimeType = (typeof ACCEPTED_CLOUD_MIME_TYPES)[number];
+
+export interface MediaCapPolicy {
+  maxFileBytes: number;
+  maxDurationSeconds: number;
+}
+
+export const PLAN_MEDIA_CAPS: Record<PlanTier | 'preview', MediaCapPolicy> = {
+  preview: {
+    maxFileBytes: 100 * 1024 * 1024, // 100 MiB upload limit; server transcribes first 180s only
+    maxDurationSeconds: 4 * 3600,
+  },
+  free: {
+    maxFileBytes: 40 * 1024 * 1024,
+    maxDurationSeconds: 20 * 60,
+  },
+  coba: {
+    maxFileBytes: 500 * 1024 * 1024,
+    maxDurationSeconds: 2 * 3600,
+  },
+  plus: {
+    maxFileBytes: 1024 * 1024 * 1024,
+    maxDurationSeconds: 3 * 3600,
+  },
+  pro: {
+    maxFileBytes: 2 * 1024 * 1024 * 1024,
+    maxDurationSeconds: 4 * 3600,
+  },
+};
+
+export const CLOUD_PRIVACY_POLICY = {
+  defaultRetentionDays: 30,
+  paidGracePeriodDays: 30,
+  processors: ['ElevenLabs', 'AssemblyAI'] as const,
+  localModeRequiresAccount: false,
+  providerDeletionNote:
+    'Permintaan hapus menghapus salinan di server Catetin dan meminta penghapusan pada AssemblyAI jika tersedia. Endpoint sinkron ElevenLabs memproses inferensi tanpa penyimpanan transkrip yang dapat dihapus terpisah.',
+} as const;
+
+export function getPlanConfig(tier: PlanTier): PlanPricingEntry {
+  return PLAN_CATALOG.find(entry => entry.id === tier) ?? PLAN_CATALOG[0];
+}

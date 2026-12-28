@@ -419,14 +419,20 @@ export function AccountCenterView({
                 </button>
               )}
             </div>
-          ) : entitlement?.plan === 'pro' ? (
+          ) : entitlement?.plan === 'coba' || entitlement?.plan === 'plus' || entitlement?.plan === 'pro' ? (
             <div className="rounded-xl border border-stone-200 bg-stone-50/60 p-4">
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-2">
                   <span className="flex size-7 items-center justify-center rounded-lg bg-[#172f49] text-white">
                     <Sparkles className="size-4 text-amber-400" aria-hidden="true" />
                   </span>
-                  <span className="text-sm font-semibold text-stone-900">{t('Catetin Pro')}</span>
+                  <span className="text-sm font-semibold text-stone-900">
+                    {entitlement.plan === 'coba'
+                      ? t('Coba Top-up')
+                      : entitlement.plan === 'plus'
+                        ? t('Catetin Plus')
+                        : t('Catetin Pro')}
+                  </span>
                 </div>
                 <span className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${
                   entitlement.status === 'grace'
@@ -437,7 +443,11 @@ export function AccountCenterView({
                 </span>
               </div>
               <p className="text-xs text-stone-600 leading-relaxed">
-                {t('Akses fitur profesional aktif untuk akun ini. Seluruh fitur lokal dan naskah Anda tetap tersimpan privat di perangkat.')}
+                {entitlement.plan === 'coba'
+                  ? t('Saldo top-up Coba aktif. Transkripsi cloud diproses melalui ElevenLabs dan/atau AssemblyAI dengan retensi bawaan 30 hari.')
+                  : entitlement.plan === 'plus'
+                    ? t('Paket Plus aktif (10 jam/bulan). Pemisahan pembicara termasuk dengan retensi audio cloud bawaan 30 hari.')
+                    : t('Paket Pro aktif (25 jam/bulan). Pemisahan pembicara termasuk dengan retensi cloud diperpanjang dan masa tenggang 30 hari.')}
               </p>
               {entitlement.endsAt && (
                 <p className="text-[11px] text-stone-500 mt-2">
@@ -761,7 +771,7 @@ export function AccountCenterView({
               <h2 className="text-base font-semibold text-rose-900">{t('Hapus Akun Cloud')}</h2>
               <p className="text-xs text-stone-600 mt-1 max-w-xl leading-relaxed">
                 {t(
-                  'Menghapus akun cloud akan menghapus data profil, sesi aktif, dan riwayat hitungan cloud Anda secara permanen. Rekaman audio, transkrip, dan proyek lokal di perangkat ini TIDAK akan dihapus dan tetap aman tersimpan di peramban Anda.'
+                  'Menghapus akun cloud akan menghapus data profil, sesi aktif, riwayat hitungan, serta data transkripsi cloud (termasuk permintaan hapus ke AssemblyAI jika tersedia; retensi bawaan 30 hari dengan masa tenggang 30 hari setelah paket berakhir). Rekaman audio, transkrip, dan proyek lokal di perangkat ini TIDAK akan dihapus dan tetap aman tersimpan di peramban Anda.'
                 )}
               </p>
             </div>

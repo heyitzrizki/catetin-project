@@ -7,6 +7,10 @@ export const FEATURE_KEYS = [
   'local_transcription',
   'standard_exports',
   'local_backup',
+  'cloud_preview_3min',
+  'cloud_transcription_diarization',
+  'cloud_audio_retention_30d',
+  'cloud_extended_retention',
   'transcript_templates',
   'advanced_export_profiles',
   'priority_support',
@@ -18,9 +22,9 @@ export const FEATURE_KEYS = [
 
 export type FeatureKey = (typeof FEATURE_KEYS)[number];
 
-export type FeatureCategory = 'core' | 'pro';
+export type FeatureCategory = 'core' | 'cloud' | 'pro';
 export type FeatureAvailability = 'available' | 'planned';
-export type FeatureTier = 'free' | 'pro';
+export type FeatureTier = 'free' | 'coba' | 'plus' | 'pro';
 
 export interface FeatureDefinition {
   id: FeatureKey;
@@ -63,6 +67,38 @@ export const FEATURE_CATALOG: Record<FeatureKey, FeatureDefinition> = {
     category: 'core',
     availability: 'available',
     tier: 'free',
+  },
+  cloud_preview_3min: {
+    id: 'cloud_preview_3min',
+    name: 'Pratinjau Cloud 3 Menit',
+    description: 'Satu pratinjau per akun via AssemblyAI dengan label pembicara; menit pertama dapat dibaca dan ekspor terkunci sampai Coba.',
+    category: 'cloud',
+    availability: 'planned',
+    tier: 'coba',
+  },
+  cloud_transcription_diarization: {
+    id: 'cloud_transcription_diarization',
+    name: 'Transkripsi Cloud + Pembicara',
+    description: 'Pemrosesan cloud dengan ElevenLabs Scribe dan cadangan AssemblyAI, pemisahan pembicara sudah termasuk.',
+    category: 'cloud',
+    availability: 'planned',
+    tier: 'coba',
+  },
+  cloud_audio_retention_30d: {
+    id: 'cloud_audio_retention_30d',
+    name: 'Retensi Audio Cloud 30 Hari',
+    description: 'Audio privat tersimpan selama 30 hari bawaan dan dapat dihapus pengguna kapan saja.',
+    category: 'cloud',
+    availability: 'planned',
+    tier: 'plus',
+  },
+  cloud_extended_retention: {
+    id: 'cloud_extended_retention',
+    name: 'Retensi Audio Diperpanjang',
+    description: 'Penyimpanan cloud lebih panjang selama paket aktif, dengan masa tenggang 30 hari setelah berakhir.',
+    category: 'cloud',
+    availability: 'planned',
+    tier: 'pro',
   },
   transcript_templates: {
     id: 'transcript_templates',

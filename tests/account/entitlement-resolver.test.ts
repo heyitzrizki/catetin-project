@@ -249,6 +249,51 @@ test('11. Resolver: baris malformed gagal aman ke plan Free', () => {
   assert.equal(resolveEffectiveEntitlement(12345 as any, serverNow).plan, 'free');
 });
 
+test('12. Resolver: coba dan plus diterima jika valid, namun tetap fail-closed untuk tier tidak dikenal', () => {
+  const serverNow = new Date('2026-10-28T12:00:00Z');
+  const cobaRes = resolveEffectiveEntitlement(
+    {
+      userId: 'u_coba',
+      plan: 'coba',
+      status: 'active',
+      source: 'admin',
+      startsAt: '2026-10-01T00:00:00Z',
+      endsAt: null,
+    },
+    serverNow
+  );
+  assert.equal(cobaRes.plan, 'coba');
+  assert.equal(cobaRes.status, 'active');
+
+  const plusRes = resolveEffectiveEntitlement(
+    {
+      userId: 'u_plus',
+      plan: 'plus',
+      status: 'grace',
+      source: 'midtrans',
+      startsAt: '2026-10-01T00:00:00Z',
+      endsAt: '2026-11-28T00:00:00Z',
+    },
+    serverNow
+  );
+  assert.equal(plusRes.plan, 'plus');
+  assert.equal(plusRes.status, 'grace');
+
+  const badTier = resolveEffectiveEntitlement(
+    {
+      userId: 'u_bad',
+      plan: 'unlimited',
+      status: 'active',
+      source: 'admin',
+      startsAt: '2026-10-01T00:00:00Z',
+      endsAt: null,
+    },
+    serverNow
+  );
+  assert.equal(badTier.plan, 'free');
+  assert.equal(badTier.status, 'none');
+});
+
 test('12. Resolver: invalid now menghasilkan fail-safe Free', () => {
   const invalidNow = new Date('invalid-date');
   const result = resolveEffectiveEntitlement(null, invalidNow);

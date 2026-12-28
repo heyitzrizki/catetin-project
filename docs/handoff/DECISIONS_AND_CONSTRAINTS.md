@@ -24,7 +24,7 @@ Updated 2026-12-26. Full record: `docs/product/cloud-transcription-provider-deci
 ## Commercial Direction
 
 - No permanent free cloud tier is planned.
-- Low-friction first purchase direction: around Rp10.000 as a pay-as-you-go top-up (competitive scenario: Rp99/minute; Pro Rp59.000/month for 10 hours; Plus Rp119.000/month for 25 hours). The Rp39.000/month pricing page predates cloud ASR costs and must be revised before Pro opens.
+- Low-friction first purchase direction: around Rp10.000 as a pay-as-you-go top-up (Updated 2026-12-28 per Rizki decision, Plus below Pro: competitive scenario Rp99/minute; Plus Rp59.000/month for 10 hours; Pro Rp119.000/month for 25 hours). The Rp39.000/month pricing page predates cloud ASR costs and must be revised before Pro opens.
 - Free preview direction: first 3 minutes of one file on AssemblyAI, diarization visible, export locked, text beyond the first minute blurred; unlock with the Rp10.000 Coba top-up. No permanent free cloud tier and no full free trial.
 - Plan names under consideration: Coba, Plus, Pro, Team, plus top-ups.
 - Plus/Pro/Team prices and storage entitlements are still product configuration, not schema constants, and must be revalidated before launch.
