@@ -26,5 +26,12 @@ export interface Env {
   GOOGLE_CLIENT_ID?: string;
   GOOGLE_CLIENT_SECRET?: string;
   APP_ORIGIN?: string;
+  ELEVENLABS_API_KEY?: string;
+  ASSEMBLYAI_API_KEY?: string;
+  TURNSTILE_SECRET_KEY?: string;
+  CLOUD_TRANSCRIPTION_ENABLED?: string;
+  PREVIEW_KILL_SWITCH?: string;
+  PREVIEW_DAILY_BUDGET_IDR?: string;
+  PAID_DAILY_SPEND_CAP_USD?: string;
 }
 

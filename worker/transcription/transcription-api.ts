@@ -1,0 +1,562 @@
+import type { Env } from '../env.ts';
+import { createAuth } from '../auth.ts';
+import { jsonResponse, normalizeOrigin, isOriginAllowed } from '../http.ts';
+import type { CloudTranscript, CloudTranscriptionProviderId } from '../../src/lib/cloud-transcript.ts';
+import {
+  cloudTranscriptToDialogSegments,
+  formatSrtTranscript,
+  formatWordHtmlTranscript,
+  transcriptText,
+} from '../../src/lib/transcript.ts';
+import {
+  AbuseControlError,
+  assertNoUrlImport,
+  createHttpTurnstileVerifier,
+  enforceTurnstileCheck,
+  isDisposableEmail,
+  MemoryVelocityLimiter,
+  type TurnstileVerifier,
+  type VelocityLimiter,
+} from './abuse-controls.ts';
+import {
+  AnalyticsValidationError,
+  parseFunnelEventPayload,
+  recordFunnelEvent,
+} from './analytics.ts';
+import { AssemblyAIAdapter } from './assemblyai-adapter.ts';
+import { deleteTranscriptionJob } from './deletion-service.ts';
+import { ElevenLabsScribeAdapter } from './elevenlabs-scribe-adapter.ts';
+import { MediaProbeError, probeAudioPayload } from './media-probe.ts';
+import {
+  assertExportAllowed,
+  PreviewLockError,
+  projectTranscriptForClient,
+} from './preview-redactor.ts';
+import {
+  DEFAULT_PREVIEW_DAILY_BUDGET_IDR,
+  ensureQuotaAccount,
+  getQuotaSummary,
+  refundJobQuotaAtomically,
+  reserveJobQuotaAtomically,
+  settleJobQuotaAtomically,
+  TranscriptionQuotaError,
+  transitionJobStatus,
+  type TranscriptionJobRow,
+} from './quota-ledger.ts';
+import { routeCloudTranscription } from './router.ts';
+import {
+  TranscriptionProviderError,
+  type CloudTranscriptionProvider,
+  type ZeroContentProviderLog,
+} from './types.ts';
+
+export interface TranscriptionApiDependencies {
+  providers?: Record<CloudTranscriptionProviderId, CloudTranscriptionProvider>;
+  turnstileVerifier?: TurnstileVerifier;
+  velocityLimiter?: VelocityLimiter;
+  now?: () => number;
+  onLog?: (entry: ZeroContentProviderLog) => void;
+}
+
+const defaultVelocityLimiter = new MemoryVelocityLimiter();
+
+function apiJson(data: unknown, status = 200): Response {
+  return jsonResponse(data, status, {
+    'Cache-Control': 'no-store',
+    Vary: 'Cookie, Origin',
+  });
+}
+
+function decodeBase64ToBytes(base64: string): Uint8Array | null {
+  try {
+    const clean = base64.replace(/^data:[^;]+;base64,/, '').trim();
+    const binary = atob(clean);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) {
+      bytes[i] = binary.charCodeAt(i);
+    }
+    return bytes;
+  } catch {
+    return null;
+  }
+}
+
+async function sha256Hex(text: string): Promise<string> {
+  const bytes = new TextEncoder().encode(text);
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  return Array.from(new Uint8Array(digest))
+    .map(b => b.toString(16).padStart(2, '0'))
+    .join('');
+}
+
+function buildDefaultProviders(
+  env: Env
+): Record<CloudTranscriptionProviderId, CloudTranscriptionProvider> {
+  return {
+    'elevenlabs-scribe': new ElevenLabsScribeAdapter({
+      apiKey: env.ELEVENLABS_API_KEY ?? '',
+    }),
+    'assemblyai-universal-2': new AssemblyAIAdapter({
+      apiKey: env.ASSEMBLYAI_API_KEY ?? '',
+    }),
+  };
+}
+
+function parseJobResponse(job: TranscriptionJobRow) {
+  let transcript: ReturnType<typeof projectTranscriptForClient> | null = null;
+  if (job.status === 'ready' && job.full_transcript_json) {
+    try {
+      const parsed = JSON.parse(job.full_transcript_json) as CloudTranscript;
+      transcript = projectTranscriptForClient(parsed, {
+        mode: job.mode,
+        isUnlocked: job.preview_unlocked === 1,
+      });
+    } catch {
+      transcript = null;
+    }
+  }
+
+  return {
+    id: job.id,
+    mode: job.mode,
+    status: job.status,
+    provider: job.provider,
+    fallbackUsed: job.fallback_used === 1,
+    mimeType: job.mime_type,
+    sizeBytes: job.size_bytes,
+    probedDurationSeconds: job.probed_duration_seconds,
+    reservedSeconds: job.reserved_seconds,
+    settledSeconds: job.settled_seconds,
+    previewUnlocked: job.preview_unlocked === 1,
+    errorCode: job.error_code,
+    retentionExpiresAt: job.retention_expires_at,
+    providerDeletedAt: job.provider_deleted_at,
+    providerDeletionNote: job.provider_deletion_note,
+    createdAt: job.created_at,
+    completedAt: job.completed_at,
+    transcript,
+  };
+}
+
+function mapErrorResponse(err: unknown): Response {
+  if (err instanceof AbuseControlError) {
+    return apiJson({ error: err.code, message: err.message }, err.httpStatus);
+  }
+  if (err instanceof MediaProbeError) {
+    return apiJson({ error: err.code, message: err.message }, err.httpStatus);
+  }
+  if (err instanceof TranscriptionQuotaError) {
+    return apiJson({ error: err.code, message: err.message }, err.httpStatus);
+  }
+  if (err instanceof PreviewLockError) {
+    return apiJson({ error: err.code, message: err.message }, err.httpStatus);
+  }
+  if (err instanceof AnalyticsValidationError) {
+    return apiJson({ error: err.code, message: err.message }, err.httpStatus);
+  }
+  if (err instanceof TranscriptionProviderError) {
+    const status = err.code === 'PROVIDER_RATE_LIMITED' ? 429 : err.code === 'PROVIDER_TIMEOUT' ? 504 : 502;
+    return apiJson({ error: err.code, message: 'Layanan transkripsi sementara tidak tersedia.' }, status);
+  }
+  return apiJson({ error: 'internal_error', message: 'Terjadi kesalahan internal.' }, 500);
+}
+
+export async function handleTranscriptionRequest(
+  request: Request,
+  env: Env,
+  deps?: TranscriptionApiDependencies
+): Promise<Response> {
+  const url = new URL(request.url);
+  const pathname = url.pathname;
+  const nowMs = deps?.now ? deps.now() : Date.now();
+  const canonical = normalizeOrigin(env.APP_ORIGIN || 'http://localhost:3000');
+
+  if (request.method === 'POST' || request.method === 'DELETE') {
+    const origin = request.headers.get('Origin');
+    if (!origin || !isOriginAllowed(origin, canonical)) {
+      return apiJson({ error: 'untrusted_origin' }, 403);
+    }
+  }
+
+  let sessionResult;
+  try {
+    const auth = createAuth(env);
+    sessionResult = await auth.api.getSession({ headers: request.headers });
+  } catch {
+    return apiJson({ error: 'auth_error' }, 500);
+  }
+
+  if (!sessionResult?.user?.id) {
+    return apiJson({ error: 'unauthorized' }, 401);
+  }
+
+  const userId = sessionResult.user.id;
+  const userEmail = sessionResult.user.email ?? '';
+  const limiter = deps?.velocityLimiter ?? defaultVelocityLimiter;
+
+  try {
+    // GET /api/transcription/quota
+    if (pathname === '/api/transcription/quota') {
+      if (request.method !== 'GET') return apiJson({ error: 'method_not_allowed' }, 405);
+      const quota = await getQuotaSummary(env.DB, userId, nowMs);
+      return apiJson({ quota });
+    }
+
+    // POST /api/transcription/analytics
+    if (pathname === '/api/transcription/analytics') {
+      if (request.method !== 'POST') return apiJson({ error: 'method_not_allowed' }, 405);
+      let body: unknown;
+      try {
+        body = await request.json();
+      } catch {
+        return apiJson({ error: 'invalid_json' }, 400);
+      }
+      const parsed = parseFunnelEventPayload(body);
+      await recordFunnelEvent(env.DB, {
+        userId,
+        eventName: parsed.eventName,
+        planTier: parsed.planTier,
+        provider: parsed.provider,
+        nowMs,
+      });
+      return apiJson({ ok: true, eventName: parsed.eventName }, 201);
+    }
+
+    // POST /api/transcription/jobs
+    if (pathname === '/api/transcription/jobs') {
+      if (request.method !== 'POST') return apiJson({ error: 'method_not_allowed' }, 405);
+
+      const contentType = (request.headers.get('content-type') || '').toLowerCase();
+      let modeRaw: unknown;
+      let mimeTypeRaw = '';
+      let durationRaw: number | undefined;
+      let languageRaw: string | undefined;
+      let idempotencyKeyRaw = '';
+      let turnstileToken: string | null = request.headers.get('x-turnstile-token');
+      let deviceId: string | null = request.headers.get('x-device-id');
+      let workspaceId: string | null = null;
+      let recordingId: string | null = null;
+      let audioBytes: Uint8Array | null = null;
+
+      if (contentType.includes('multipart/form-data')) {
+        const form = await request.formData();
+        const rawEntries: Record<string, unknown> = {};
+        for (const [key, val] of form.entries()) {
+          if (typeof val === 'string') rawEntries[key] = val;
+        }
+        assertNoUrlImport(rawEntries);
+        modeRaw = form.get('mode');
+        languageRaw = typeof form.get('language') === 'string' ? String(form.get('language')) : undefined;
+        idempotencyKeyRaw = typeof form.get('idempotencyKey') === 'string' ? String(form.get('idempotencyKey')).trim() : '';
+        if (!turnstileToken && typeof form.get('turnstileToken') === 'string') {
+          turnstileToken = String(form.get('turnstileToken'));
+        }
+        if (!deviceId && typeof form.get('deviceId') === 'string') {
+          deviceId = String(form.get('deviceId'));
+        }
+        if (typeof form.get('workspaceId') === 'string') workspaceId = String(form.get('workspaceId'));
+        if (typeof form.get('recordingId') === 'string') recordingId = String(form.get('recordingId'));
+        const durStr = form.get('durationSeconds');
+        if (typeof durStr === 'string' && durStr.trim()) {
+          durationRaw = Number(durStr);
+        }
+        const fileEntry = form.get('file');
+        if (fileEntry && typeof fileEntry !== 'string') {
+          mimeTypeRaw = fileEntry.type || String(form.get('mimeType') || '');
+          audioBytes = new Uint8Array(await fileEntry.arrayBuffer());
+        }
+      } else {
+        let jsonBody: unknown;
+        try {
+          jsonBody = await request.json();
+        } catch {
+          return apiJson({ error: 'invalid_json' }, 400);
+        }
+        if (!jsonBody || typeof jsonBody !== 'object' || Array.isArray(jsonBody)) {
+          return apiJson({ error: 'invalid_payload' }, 400);
+        }
+        const body = jsonBody as Record<string, unknown>;
+        assertNoUrlImport(body);
+        modeRaw = body.mode;
+        mimeTypeRaw = typeof body.mimeType === 'string' ? body.mimeType : '';
+        durationRaw =
+          typeof body.durationSeconds === 'number' ? body.durationSeconds : undefined;
+        languageRaw = typeof body.language === 'string' ? body.language : undefined;
+        idempotencyKeyRaw =
+          typeof body.idempotencyKey === 'string' ? body.idempotencyKey.trim() : '';
+        if (!turnstileToken && typeof body.turnstileToken === 'string') {
+          turnstileToken = body.turnstileToken;
+        }
+        if (!deviceId && typeof body.deviceId === 'string') {
+          deviceId = body.deviceId;
+        }
+        if (typeof body.workspaceId === 'string') workspaceId = body.workspaceId;
+        if (typeof body.recordingId === 'string') recordingId = body.recordingId;
+        if (typeof body.audioBase64 === 'string') {
+          audioBytes = decodeBase64ToBytes(body.audioBase64);
+        }
+      }
+
+      const mode: 'preview' | 'paid' = modeRaw === 'paid' ? 'paid' : modeRaw === 'preview' ? 'preview' : (() => {
+        throw new MediaProbeError('UNSUPPORTED_FORMAT', 'Mode transkripsi harus preview atau paid.');
+      })();
+
+      if (!idempotencyKeyRaw || idempotencyKeyRaw.length > 128) {
+        return apiJson({ error: 'invalid_idempotency_key', message: 'idempotencyKey wajib diisi.' }, 400);
+      }
+      if (!audioBytes) {
+        throw new MediaProbeError('EMPTY_AUDIO', 'Berkas audio wajib dikirim.');
+      }
+
+      // 1. Account suspension check
+      const acct = await ensureQuotaAccount(env.DB, userId, nowMs);
+      if (acct.is_suspended === 1) {
+        throw new AbuseControlError('ACCOUNT_SUSPENDED', 'Akun ditangguhkan sementara.', 403);
+      }
+
+      // 2. Disposable email check for free preview
+      if (mode === 'preview' && isDisposableEmail(userEmail)) {
+        throw new AbuseControlError(
+          'DISPOSABLE_EMAIL_BLOCKED',
+          'Email sementara tidak diizinkan untuk pratinjau gratis.',
+          403
+        );
+      }
+
+      // 3. Turnstile check (fail closed when configured or verifier injected for preview)
+      const turnstileRequired =
+        mode === 'preview' && Boolean(env.TURNSTILE_SECRET_KEY || deps?.turnstileVerifier);
+      const turnstileVerifier =
+        deps?.turnstileVerifier ??
+        (env.TURNSTILE_SECRET_KEY ? createHttpTurnstileVerifier(env.TURNSTILE_SECRET_KEY) : undefined);
+      const remoteIp = request.headers.get('cf-connecting-ip') || null;
+      await enforceTurnstileCheck({
+        token: turnstileToken,
+        verifier: turnstileVerifier,
+        required: turnstileRequired,
+        remoteIp,
+      });
+
+      // 4. Shared-NAT-aware velocity limits
+      const ipKey = remoteIp ? await sha256Hex(`ip:${remoteIp}`) : null;
+      const vel = limiter.checkAndConsume({ userId, deviceId, ipKey, mode, nowMs });
+      if (!vel.allowed) {
+        throw new AbuseControlError(
+          'RATE_LIMITED',
+          'Terlalu banyak permintaan dalam waktu singkat. Coba lagi nanti.',
+          429
+        );
+      }
+
+      // 5. Server feature gate before reserving quota or calling external providers
+      const cloudEnabled = Boolean(deps?.providers) || env.CLOUD_TRANSCRIPTION_ENABLED === 'true';
+      if (!cloudEnabled) {
+        return apiJson(
+          { error: 'CLOUD_TRANSCRIPTION_DISABLED', message: 'Transkripsi cloud belum diaktifkan.' },
+          503
+        );
+      }
+
+      // 6. Server-side media probing & duplicate SHA-256
+      const probed = await probeAudioPayload({
+        bytes: audioBytes,
+        declaredMimeType: mimeTypeRaw,
+        declaredDurationSeconds: durationRaw,
+        planTier: acct.plan_tier,
+        mode,
+      });
+
+      const requestHash = await sha256Hex(
+        JSON.stringify({ mode, mimeType: probed.mimeType, sha: probed.fileSha256, lang: languageRaw ?? 'id' })
+      );
+
+      // 7. Atomic quota reservation (with idempotency, dedup, kill switch, and concurrency check)
+      const envBudget = env.PREVIEW_DAILY_BUDGET_IDR ? Number(env.PREVIEW_DAILY_BUDGET_IDR) : undefined;
+      const previewDailyBudgetLimitUnits =
+        envBudget !== undefined && Number.isFinite(envBudget) && envBudget >= 0
+          ? envBudget
+          : DEFAULT_PREVIEW_DAILY_BUDGET_IDR;
+      const previewKillSwitchOverride = env.PREVIEW_KILL_SWITCH === 'true';
+
+      const reserved = await reserveJobQuotaAtomically(env.DB, {
+        userId,
+        workspaceId,
+        recordingId,
+        idempotencyKey: idempotencyKeyRaw,
+        requestHash,
+        fileSha256: probed.fileSha256,
+        mode,
+        mimeType: probed.mimeType,
+        sizeBytes: probed.sizeBytes,
+        probedDurationSeconds: probed.probedDurationSeconds,
+        previewDailyBudgetLimitUnits,
+        previewKillSwitchOverride,
+        nowMs,
+      });
+
+      if (reserved.idempotentReplay || reserved.deduplicatedByHash) {
+        return apiJson({
+          job: parseJobResponse(reserved.job),
+          idempotentReplay: reserved.idempotentReplay,
+          deduplicatedByHash: reserved.deduplicatedByHash,
+        });
+      }
+
+      if (mode === 'preview') {
+        await recordFunnelEvent(env.DB, {
+          userId,
+          eventName: 'preview_started',
+          planTier: acct.plan_tier,
+          provider: 'assemblyai-universal-2',
+          nowMs,
+        });
+      }
+
+      const providers = deps?.providers ?? buildDefaultProviders(env);
+
+      try {
+        await transitionJobStatus(env.DB, reserved.job.id, userId, 'transcribing', nowMs);
+        const routed = await routeCloudTranscription(
+          {
+            requestId: reserved.job.id,
+            mode,
+            audioBytes,
+            mimeType: probed.mimeType,
+            language: languageRaw ?? 'id',
+            maxDurationSeconds: mode === 'preview' ? 180 : undefined,
+          },
+          { providers, onLog: deps?.onLog }
+        );
+
+        const settled = await settleJobQuotaAtomically(env.DB, {
+          jobId: reserved.job.id,
+          userId,
+          actualDurationSeconds: routed.metrics.durationSeconds || probed.probedDurationSeconds,
+          provider: routed.transcript.provider,
+          fallbackUsed: routed.fallbackUsed,
+          externalJobId: routed.externalJobId,
+          transcriptJson: JSON.stringify(routed.transcript),
+          nowMs,
+        });
+
+        if (mode === 'preview') {
+          await recordFunnelEvent(env.DB, {
+            userId,
+            eventName: 'preview_completed',
+            planTier: acct.plan_tier,
+            provider: routed.transcript.provider,
+            nowMs,
+          });
+        }
+
+        return apiJson({
+          job: parseJobResponse(settled.job),
+          idempotentReplay: false,
+          deduplicatedByHash: false,
+        }, 201);
+      } catch (providerErr) {
+        const errorCode =
+          providerErr instanceof TranscriptionProviderError ? providerErr.code : 'PROVIDER_NETWORK_ERROR';
+        await refundJobQuotaAtomically(env.DB, {
+          jobId: reserved.job.id,
+          userId,
+          errorCode,
+          nowMs,
+        });
+        if (mode === 'preview') {
+          await recordFunnelEvent(env.DB, {
+            userId,
+            eventName: 'preview_failed',
+            planTier: acct.plan_tier,
+            provider: 'assemblyai-universal-2',
+            nowMs,
+          });
+        }
+        throw providerErr;
+      }
+    }
+
+    // Export route: GET /api/transcription/jobs/:jobId/export?format=txt|srt|doc
+    const exportMatch = pathname.match(/^\/api\/transcription\/jobs\/([^/]+)\/export$/);
+    if (exportMatch) {
+      if (request.method !== 'GET') return apiJson({ error: 'method_not_allowed' }, 405);
+      const jobId = decodeURIComponent(exportMatch[1]);
+      const res = await env.DB.prepare(`SELECT * FROM transcription_job WHERE id = ? AND user_id = ?`)
+        .bind(jobId, userId)
+        .all<TranscriptionJobRow>();
+      const job = res.results[0];
+      if (!job) return apiJson({ error: 'JOB_NOT_FOUND' }, 404);
+
+      assertExportAllowed(job);
+
+      if (job.status !== 'ready' || !job.full_transcript_json) {
+        return apiJson({ error: 'TRANSCRIPT_NOT_READY' }, 409);
+      }
+
+      const formatParam = (url.searchParams.get('format') || 'txt').toLowerCase();
+      if (formatParam !== 'txt' && formatParam !== 'srt' && formatParam !== 'doc') {
+        return apiJson({ error: 'INVALID_EXPORT_FORMAT' }, 400);
+      }
+
+      const parsed = JSON.parse(job.full_transcript_json) as CloudTranscript;
+      const segments = cloudTranscriptToDialogSegments(parsed);
+      let bodyText = transcriptText(segments, {});
+      let contentType = 'text/plain; charset=utf-8';
+      if (formatParam === 'srt') {
+        bodyText = formatSrtTranscript({ durationSec: parsed.durationSeconds }, segments, {});
+        contentType = 'text/plain; charset=utf-8';
+      } else if (formatParam === 'doc') {
+        bodyText = formatWordHtmlTranscript({ title: 'Transkrip' }, segments, {});
+        contentType = 'application/msword; charset=utf-8';
+      }
+
+      const acct = await ensureQuotaAccount(env.DB, userId, nowMs);
+      await recordFunnelEvent(env.DB, {
+        userId,
+        eventName: 'transcript_exported',
+        planTier: acct.plan_tier,
+        provider: job.provider ?? undefined,
+        nowMs,
+      });
+
+      return new Response(bodyText, {
+        status: 200,
+        headers: {
+          'Content-Type': contentType,
+          'Content-Disposition': `attachment; filename="transcript.${formatParam}"`,
+          'Cache-Control': 'no-store',
+          Vary: 'Cookie, Origin',
+        },
+      });
+    }
+
+    // Single job routes: GET or DELETE /api/transcription/jobs/:jobId
+    const jobMatch = pathname.match(/^\/api\/transcription\/jobs\/([^/]+)$/);
+    if (jobMatch) {
+      const jobId = decodeURIComponent(jobMatch[1]);
+      if (request.method === 'GET') {
+        const res = await env.DB.prepare(`SELECT * FROM transcription_job WHERE id = ? AND user_id = ?`)
+          .bind(jobId, userId)
+          .all<TranscriptionJobRow>();
+        const job = res.results[0];
+        if (!job) return apiJson({ error: 'JOB_NOT_FOUND' }, 404);
+        return apiJson({ job: parseJobResponse(job) });
+      }
+      if (request.method === 'DELETE') {
+        const providers = deps?.providers ?? buildDefaultProviders(env);
+        const outcome = await deleteTranscriptionJob(env.DB, {
+          jobId,
+          userId,
+          providers,
+          nowMs,
+        });
+        return apiJson({ deleted: true, outcome });
+      }
+      return apiJson({ error: 'method_not_allowed' }, 405);
+    }
+
+    return apiJson({ error: 'not_found' }, 404);
+  } catch (err) {
+    return mapErrorResponse(err);
+  }
+}
