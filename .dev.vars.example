@@ -1,0 +1,34 @@
+# Salin berkas ini menjadi .dev.vars untuk pengembangan lokal.
+# JANGAN commit .dev.vars atau menaruh kunci asli di repositori.
+
+# Auth & Origin
+BETTER_AUTH_SECRET=replace-with-at-least-32-random-characters
+GOOGLE_CLIENT_ID=your-google-oauth-client-id.apps.googleusercontent.com
+GOOGLE_CLIENT_SECRET=your-google-oauth-client-secret
+APP_ORIGIN=http://localhost:3000
+
+# Feature flags (fail closed secara bawaan)
+CLOUD_TRANSCRIPTION_ENABLED=false
+PREVIEW_KILL_SWITCH=false
+PREVIEW_DAILY_BUDGET_IDR=157000
+PAID_DAILY_SPEND_CAP_USD=25
+PAYMENT_ENABLED=false
+
+# Server pemrosesan audio cloud (server-side only, tidak pernah tampil di UI)
+ELEVENLABS_API_KEY=your-elevenlabs-api-key
+ASSEMBLYAI_API_KEY=your-assemblyai-api-key
+
+# Cloudflare Turnstile (opsional di lokal; wajib di produksi untuk pratinjau gratis)
+TURNSTILE_SITE_KEY=your-turnstile-site-key
+TURNSTILE_SECRET_KEY=your-turnstile-secret-key
+
+# Cloudflare R2 S3-Compatible API Credentials (untuk presigned direct multipart upload)
+R2_ACCOUNT_ID=your-cloudflare-account-id
+R2_BUCKET_NAME=workspace-audio-prod
+R2_ACCESS_KEY_ID=your-r2-s3-access-key-id
+R2_SECRET_ACCESS_KEY=your-r2-s3-secret-access-key
+
+# Midtrans Snap (Sandbox / Production)
+MIDTRANS_SERVER_KEY=SB-Mid-server-replace-me
+MIDTRANS_CLIENT_KEY=SB-Mid-client-replace-me
+MIDTRANS_IS_PRODUCTION=false
