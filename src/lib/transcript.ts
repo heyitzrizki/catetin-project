@@ -1,9 +1,26 @@
+import type {
+  CloudTranscript,
+  TranscriptMetadata,
+  TranscriptSourceProvider,
+  TranscriptWord,
+} from './cloud-transcript';
+import {
+  isAllowedTranscriptProvider,
+  normalizeSpeakerLabel,
+  sanitizeTranscriptWords,
+} from './cloud-transcript';
+
 export interface DialogSegment {
   id: number;
   time: string;
   seconds: number;
   speaker: string;
   text: string;
+  endSeconds?: number;
+  confidence?: number;
+  words?: TranscriptWord[];
+  provider?: TranscriptSourceProvider;
+  locked?: boolean;
 }
 
 export interface Recording {
@@ -18,6 +35,7 @@ export interface Recording {
   tags?: string[];
   createdAt?: number;
   updatedAt?: number;
+  transcriptMeta?: TranscriptMetadata;
 }
 
 // Written examples, not transcripts or testimonials from real people.
@@ -58,32 +76,175 @@ export function formatSeconds(value: number) {
   return `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`;
 }
 
+export function getSegmentEndSeconds(
+  segments: DialogSegment[],
+  index: number,
+  recordingDurationSec?: number
+): number {
+  const current = segments[index];
+  if (!current) return 0;
+  if (
+    typeof current.endSeconds === 'number' &&
+    Number.isFinite(current.endSeconds) &&
+    current.endSeconds >= current.seconds
+  ) {
+    return current.endSeconds;
+  }
+  const nextStart = segments[index + 1]?.seconds;
+  if (typeof nextStart === 'number' && Number.isFinite(nextStart) && nextStart > current.seconds) {
+    return nextStart;
+  }
+  return Math.max(current.seconds + 1, recordingDurationSec ?? 0);
+}
+
+export function isTranscriptPreviewLocked(
+  segments: DialogSegment[],
+  transcriptMeta?: TranscriptMetadata
+): boolean {
+  if (transcriptMeta?.previewState === 'preview_locked') return true;
+  return segments.some(segment => segment.locked === true);
+}
+
+export function normalizeDialogSegment(raw: unknown, fallbackId: number): DialogSegment | null {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const obj = raw as Record<string, unknown>;
+  const rawSeconds = typeof obj.seconds === 'number' && Number.isFinite(obj.seconds) && obj.seconds >= 0
+    ? obj.seconds
+    : typeof obj.startSeconds === 'number' && Number.isFinite(obj.startSeconds) && obj.startSeconds >= 0
+      ? obj.startSeconds
+      : 0;
+  const rawId = typeof obj.id === 'number' && Number.isFinite(obj.id) ? obj.id : fallbackId;
+  const speaker = typeof obj.speaker === 'string' && obj.speaker.trim() ? obj.speaker.trim() : 'Pembicara 1';
+  const time = typeof obj.time === 'string' && obj.time.trim() ? obj.time.trim() : formatSeconds(rawSeconds);
+  const text = typeof obj.text === 'string' ? obj.text : '';
+
+  const segment: DialogSegment = {
+    id: rawId,
+    time,
+    seconds: rawSeconds,
+    speaker,
+    text,
+  };
+
+  if (
+    typeof obj.endSeconds === 'number' &&
+    Number.isFinite(obj.endSeconds) &&
+    obj.endSeconds >= rawSeconds
+  ) {
+    segment.endSeconds = obj.endSeconds;
+  }
+
+  if (
+    typeof obj.confidence === 'number' &&
+    Number.isFinite(obj.confidence) &&
+    obj.confidence >= 0 &&
+    obj.confidence <= 1
+  ) {
+    segment.confidence = obj.confidence;
+  }
+
+  if (isAllowedTranscriptProvider(obj.provider)) {
+    segment.provider = obj.provider;
+  }
+
+  const words = sanitizeTranscriptWords(obj.words);
+  if (words) {
+    segment.words = words;
+  }
+
+  if (obj.locked === true) {
+    segment.locked = true;
+    segment.text = '';
+    delete segment.words;
+  }
+
+  return segment;
+}
+
+export function cloudTranscriptToDialogSegments(transcript: CloudTranscript): DialogSegment[] {
+  const speakerMap = new Map<string, string>();
+  return transcript.segments.map((seg, index) => {
+    const start = Math.max(0, Number.isFinite(seg.startSeconds) ? seg.startSeconds : 0);
+    const end = Math.max(start, Number.isFinite(seg.endSeconds) ? seg.endSeconds : start);
+    const dialog: DialogSegment = {
+      id: index + 1,
+      time: formatSeconds(start),
+      seconds: start,
+      endSeconds: end,
+      speaker: normalizeSpeakerLabel(seg.speaker, speakerMap),
+      text: seg.text,
+      provider: transcript.provider,
+    };
+    const words = sanitizeTranscriptWords(seg.words);
+    if (words) {
+      dialog.words = words;
+    }
+    if (
+      typeof seg.confidence === 'number' &&
+      Number.isFinite(seg.confidence) &&
+      seg.confidence >= 0 &&
+      seg.confidence <= 1
+    ) {
+      dialog.confidence = seg.confidence;
+    } else if (words?.length) {
+      const scored = words.filter(w => typeof w.confidence === 'number' && Number.isFinite(w.confidence));
+      if (scored.length > 0) {
+        const avg = scored.reduce((sum, w) => sum + (w.confidence ?? 0), 0) / scored.length;
+        dialog.confidence = Math.max(0, Math.min(1, avg));
+      }
+    }
+    return dialog;
+  });
+}
+
 export function transcriptText(segments: DialogSegment[], names: Record<string, string>) {
   return segments.map(s => `[${s.time}] ${names[s.speaker] || s.speaker}\n${s.text}`).join('\n\n');
 }
 
-function srtTime(seconds: number) {
-  const value = Math.max(0, Math.floor(seconds));
-  return `${String(Math.floor(value / 3600)).padStart(2, '0')}:${String(Math.floor(value / 60) % 60).padStart(2, '0')}:${String(value % 60).padStart(2, '0')},000`;
+export function srtTime(seconds: number) {
+  const totalMs = Math.round(Math.max(0, Number.isFinite(seconds) ? seconds : 0) * 1000);
+  const ms = totalMs % 1000;
+  const totalSeconds = Math.floor(totalMs / 1000);
+  return `${String(Math.floor(totalSeconds / 3600)).padStart(2, '0')}:${String(Math.floor(totalSeconds / 60) % 60).padStart(2, '0')}:${String(totalSeconds % 60).padStart(2, '0')},${String(ms).padStart(3, '0')}`;
 }
 
 function escapeHtml(text: string) {
   return text.replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]!);
 }
 
+export function formatSrtTranscript(
+  recording: Pick<Recording, 'durationSec'>,
+  segments: DialogSegment[],
+  names: Record<string, string>
+): string {
+  return segments.map((s, index) => {
+    const computedEnd = getSegmentEndSeconds(segments, index, recording.durationSec);
+    const end = computedEnd > s.seconds ? computedEnd : s.seconds + 1;
+    return `${index + 1}\n${srtTime(s.seconds)} --> ${srtTime(end)}\n${names[s.speaker] || s.speaker}: ${s.text}\n`;
+  }).join('\n');
+}
+
+export function formatWordHtmlTranscript(
+  recording: Pick<Recording, 'title'>,
+  segments: DialogSegment[],
+  names: Record<string, string>
+): string {
+  return `<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>${escapeHtml(recording.title)}</title></head><body><h1>${escapeHtml(recording.title)}</h1>${segments.map(s => `<p><strong>${escapeHtml(names[s.speaker] || s.speaker)}</strong> <small>${s.time}</small></p><p>${escapeHtml(s.text).replace(/\n/g, '<br>')}</p>`).join('')}</body></html>`;
+}
+
 export function downloadTranscript(format: 'txt' | 'srt' | 'doc', recording: Recording, segments: DialogSegment[], names: Record<string, string>) {
+  if (isTranscriptPreviewLocked(segments, recording.transcriptMeta)) {
+    throw new Error('Ekspor terkunci pada pratinjau gratis. Buka transkrip penuh dengan top-up Coba Rp10.000.');
+  }
   let content = transcriptText(segments, names);
   let type = 'text/plain;charset=utf-8';
   if (format === 'srt') {
-    content = segments.map((s, index) => {
-      const end = segments[index + 1]?.seconds ?? Math.max(s.seconds + 1, recording.durationSec);
-      return `${index + 1}\n${srtTime(s.seconds)} --> ${srtTime(end)}\n${names[s.speaker] || s.speaker}: ${s.text}\n`;
-    }).join('\n');
+    content = formatSrtTranscript(recording, segments, names);
   }
   if (format === 'doc') {
     // Word-compatible HTML is exported as .doc, never mislabeled as OOXML .docx.
     type = 'application/msword;charset=utf-8';
-    content = `<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>${escapeHtml(recording.title)}</title></head><body><h1>${escapeHtml(recording.title)}</h1>${segments.map(s => `<p><strong>${escapeHtml(names[s.speaker] || s.speaker)}</strong> <small>${s.time}</small></p><p>${escapeHtml(s.text).replace(/\n/g, '<br>')}</p>`).join('')}</body></html>`;
+    content = formatWordHtmlTranscript(recording, segments, names);
   }
   const url = URL.createObjectURL(new Blob(['\uFEFF', content], { type }));
   const link = document.createElement('a');

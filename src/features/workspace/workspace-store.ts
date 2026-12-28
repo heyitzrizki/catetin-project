@@ -1,4 +1,5 @@
-import type { DialogSegment, Recording } from '../../lib/transcript';
+import { normalizeDialogSegment, type DialogSegment, type Recording } from '../../lib/transcript';
+import type { TranscriptMetadata } from '../../lib/cloud-transcript';
 
 export const WORKSPACE_DATABASE = 'catetin-local';
 export const WORKSPACE_DB_VERSION = 2;
@@ -70,6 +71,7 @@ export interface TranscriptRecord {
   segments: DialogSegment[];
   speakerNames: Record<string, string>;
   updatedAt: number;
+  metadata?: TranscriptMetadata;
 }
 
 export interface ProjectSummary {
@@ -241,11 +243,15 @@ async function applySnapshot(tx: IDBTransaction, ws: SavedWorkspace, now: number
     const segments = ws.drafts?.[recording.id] ?? recording.segments;
     const speakerNames = ws.speakerNames?.[recording.id] ?? {};
     const previousTranscript = previousTranscripts.get(recording.id);
+    const metadata = recording.transcriptMeta ?? previousTranscript?.metadata;
     const transcriptChanged = !previousTranscript
       || !sameJson(previousTranscript.segments, segments)
-      || !sameJson(previousTranscript.speakerNames, speakerNames);
+      || !sameJson(previousTranscript.speakerNames, speakerNames)
+      || !sameJson(previousTranscript.metadata, metadata);
     if (transcriptChanged) {
-      transcripts.put({ recordingId: recording.id, segments, speakerNames, updatedAt: now } satisfies TranscriptRecord);
+      const nextTranscript: TranscriptRecord = { recordingId: recording.id, segments, speakerNames, updatedAt: now };
+      if (metadata) nextTranscript.metadata = metadata;
+      transcripts.put(nextTranscript);
     }
 
     const next: RecordingRecord = {
@@ -831,7 +837,9 @@ export async function loadWorkspace(): Promise<SavedWorkspace | null> {
       };
       for (const record of [...userRecords].sort((a, b) => a.sortIndex - b.sortIndex)) {
         const transcript = transcripts.get(record.id);
-        const segments = transcript?.segments ?? [];
+        const segments = (transcript?.segments ?? [])
+          .map((seg, idx) => normalizeDialogSegment(seg, idx + 1))
+          .filter((seg): seg is NonNullable<typeof seg> => seg !== null);
         result.recordings.push({
           id: record.id,
           title: record.title,
@@ -844,6 +852,7 @@ export async function loadWorkspace(): Promise<SavedWorkspace | null> {
           tags: record.tags ?? [],
           createdAt: record.createdAt,
           updatedAt: record.updatedAt,
+          ...(transcript?.metadata ? { transcriptMeta: transcript.metadata } : {}),
         });
         if (transcript) {
           result.drafts[record.id] = segments;

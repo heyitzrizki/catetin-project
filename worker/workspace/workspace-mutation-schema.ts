@@ -1,4 +1,6 @@
 import type { DialogSegmentDTO, SyncEntityType } from '../types/cloud-model.ts';
+import type { TranscriptMetadata, TranscriptWord } from '../../src/lib/cloud-transcript.ts';
+import { isAllowedTranscriptProvider } from '../../src/lib/cloud-transcript.ts';
 import {
   isTranscriptPayloadWithinLimit,
   normalizeTagName,
@@ -921,6 +923,60 @@ const MAX_TRANSCRIPT_SEGMENTS = 5000;
 const MAX_SEGMENT_LABEL_CHARS = 128;
 const MAX_SEGMENT_TIME_CHARS = 32;
 const MAX_SEGMENT_TEXT_CHARS = 10000;
+const MAX_WORDS_PER_SEGMENT = 500;
+
+function validateOptionalTranscriptMetadata(rawMeta: unknown): TranscriptMetadata | undefined {
+  if (rawMeta === undefined) return undefined;
+  if (!rawMeta || typeof rawMeta !== 'object' || Array.isArray(rawMeta)) {
+    throw new WorkspaceDomainError(
+      'INVALID_MUTATION_PLAN',
+      400,
+      'Field metadata pada documentJson wajib berupa JSON object'
+    );
+  }
+  const obj = rawMeta as Record<string, unknown>;
+  assertOnlyAllowedFields(obj, ['provider', 'language', 'durationSeconds'], 'documentJson.metadata');
+  const meta: TranscriptMetadata = {};
+
+  if (obj.provider !== undefined) {
+    if (!isAllowedTranscriptProvider(obj.provider)) {
+      throw new WorkspaceDomainError(
+        'INVALID_MUTATION_PLAN',
+        400,
+        'Field metadata.provider tidak valid'
+      );
+    }
+    meta.provider = obj.provider;
+  }
+
+  if (obj.language !== undefined) {
+    if (typeof obj.language !== 'string' || !obj.language.trim() || obj.language.length > 32) {
+      throw new WorkspaceDomainError(
+        'INVALID_MUTATION_PLAN',
+        400,
+        'Field metadata.language tidak valid'
+      );
+    }
+    meta.language = obj.language.trim();
+  }
+
+  if (obj.durationSeconds !== undefined) {
+    if (
+      typeof obj.durationSeconds !== 'number' ||
+      !Number.isFinite(obj.durationSeconds) ||
+      obj.durationSeconds < 0
+    ) {
+      throw new WorkspaceDomainError(
+        'INVALID_MUTATION_PLAN',
+        400,
+        'Field metadata.durationSeconds harus berupa angka finite non-negatif'
+      );
+    }
+    meta.durationSeconds = obj.durationSeconds;
+  }
+
+  return Object.keys(meta).length > 0 ? meta : undefined;
+}
 
 /**
  * Validator ketat sisi mutasi untuk dokumen transkrip publik.
@@ -930,6 +986,7 @@ const MAX_SEGMENT_TEXT_CHARS = 10000;
  */
 export function validateMutationTranscriptDocument(rawDoc: unknown): {
   segments: DialogSegmentDTO[];
+  metadata?: TranscriptMetadata;
   canonicalDocJson: string;
 } {
   if (!rawDoc || typeof rawDoc !== 'object' || Array.isArray(rawDoc)) {
@@ -941,7 +998,9 @@ export function validateMutationTranscriptDocument(rawDoc: unknown): {
   }
 
   const docObj = rawDoc as Record<string, unknown>;
-  assertOnlyAllowedFields(docObj, ['segments'], 'documentJson');
+  assertOnlyAllowedFields(docObj, ['segments', 'metadata'], 'documentJson');
+
+  const metadata = validateOptionalTranscriptMetadata(docObj.metadata);
 
   if (!Array.isArray(docObj.segments)) {
     throw new WorkspaceDomainError(
@@ -1042,17 +1101,143 @@ export function validateMutationTranscriptDocument(rawDoc: unknown): {
       );
     }
 
-    // Seluruh field wajib valid: proyeksikan hanya field skema publik dan buang field internal provider
-    validatedSegments.push({
+    // 6. Optional cloud transcript fields (strict validation)
+    const projected: DialogSegmentDTO = {
       id: seg.id,
       speaker: seg.speaker,
       seconds: seg.seconds,
       time: seg.time,
       text: seg.text,
-    });
+    };
+
+    if (seg.endSeconds !== undefined) {
+      if (
+        typeof seg.endSeconds !== 'number' ||
+        !Number.isFinite(seg.endSeconds) ||
+        seg.endSeconds < seg.seconds
+      ) {
+        throw new WorkspaceDomainError(
+          'INVALID_MUTATION_PLAN',
+          400,
+          `Field endSeconds pada segmen indeks ${i} harus berupa angka finite >= seconds`
+        );
+      }
+      projected.endSeconds = seg.endSeconds;
+    }
+
+    if (seg.confidence !== undefined) {
+      if (
+        typeof seg.confidence !== 'number' ||
+        !Number.isFinite(seg.confidence) ||
+        seg.confidence < 0 ||
+        seg.confidence > 1
+      ) {
+        throw new WorkspaceDomainError(
+          'INVALID_MUTATION_PLAN',
+          400,
+          `Field confidence pada segmen indeks ${i} harus berupa angka antara 0 dan 1`
+        );
+      }
+      projected.confidence = seg.confidence;
+    }
+
+    if (seg.provider !== undefined) {
+      if (!isAllowedTranscriptProvider(seg.provider)) {
+        throw new WorkspaceDomainError(
+          'INVALID_MUTATION_PLAN',
+          400,
+          `Field provider pada segmen indeks ${i} tidak valid`
+        );
+      }
+      projected.provider = seg.provider;
+    }
+
+    if (seg.words !== undefined) {
+      if (!Array.isArray(seg.words) || seg.words.length > MAX_WORDS_PER_SEGMENT) {
+        throw new WorkspaceDomainError(
+          'INVALID_MUTATION_PLAN',
+          400,
+          `Field words pada segmen indeks ${i} wajib berupa array maks ${MAX_WORDS_PER_SEGMENT} kata`
+        );
+      }
+      const validatedWords: TranscriptWord[] = [];
+      for (let w = 0; w < seg.words.length; w++) {
+        const rawWord = seg.words[w];
+        if (!rawWord || typeof rawWord !== 'object' || Array.isArray(rawWord)) {
+          throw new WorkspaceDomainError(
+            'INVALID_MUTATION_PLAN',
+            400,
+            `Kata indeks ${w} pada segmen ${i} harus berupa JSON object`
+          );
+        }
+        const wordObj = rawWord as Record<string, unknown>;
+        if (typeof wordObj.text !== 'string' || !wordObj.text.length || wordObj.text.length > 128) {
+          throw new WorkspaceDomainError(
+            'INVALID_MUTATION_PLAN',
+            400,
+            `Field words[${w}].text pada segmen ${i} tidak valid`
+          );
+        }
+        if (
+          typeof wordObj.startSeconds !== 'number' ||
+          !Number.isFinite(wordObj.startSeconds) ||
+          wordObj.startSeconds < 0
+        ) {
+          throw new WorkspaceDomainError(
+            'INVALID_MUTATION_PLAN',
+            400,
+            `Field words[${w}].startSeconds pada segmen ${i} tidak valid`
+          );
+        }
+        if (
+          typeof wordObj.endSeconds !== 'number' ||
+          !Number.isFinite(wordObj.endSeconds) ||
+          wordObj.endSeconds < wordObj.startSeconds
+        ) {
+          throw new WorkspaceDomainError(
+            'INVALID_MUTATION_PLAN',
+            400,
+            `Field words[${w}].endSeconds pada segmen ${i} tidak valid`
+          );
+        }
+        const validatedWord: TranscriptWord = {
+          text: wordObj.text,
+          startSeconds: wordObj.startSeconds,
+          endSeconds: wordObj.endSeconds,
+        };
+        if (wordObj.confidence !== undefined) {
+          if (
+            typeof wordObj.confidence !== 'number' ||
+            !Number.isFinite(wordObj.confidence) ||
+            wordObj.confidence < 0 ||
+            wordObj.confidence > 1
+          ) {
+            throw new WorkspaceDomainError(
+              'INVALID_MUTATION_PLAN',
+              400,
+              `Field words[${w}].confidence pada segmen ${i} tidak valid`
+            );
+          }
+          validatedWord.confidence = wordObj.confidence;
+        }
+        validatedWords.push(validatedWord);
+      }
+      if (validatedWords.length > 0) {
+        projected.words = validatedWords;
+      }
+    }
+
+    // Seluruh field valid: proyeksikan hanya field skema publik dan buang field internal asing
+    validatedSegments.push(projected);
   }
 
-  const canonicalDocJson = JSON.stringify({ segments: validatedSegments });
+  const canonicalObj: { segments: DialogSegmentDTO[]; metadata?: TranscriptMetadata } = {
+    segments: validatedSegments,
+  };
+  if (metadata) {
+    canonicalObj.metadata = metadata;
+  }
+  const canonicalDocJson = JSON.stringify(canonicalObj);
 
   if (!isTranscriptPayloadWithinLimit(canonicalDocJson)) {
     throw new WorkspaceDomainError(
@@ -1064,6 +1249,7 @@ export function validateMutationTranscriptDocument(rawDoc: unknown): {
 
   return {
     segments: validatedSegments,
+    ...(metadata ? { metadata } : {}),
     canonicalDocJson,
   };
 }
@@ -1100,7 +1286,7 @@ export async function mapTranscriptPayload(
       );
     }
 
-    const { segments: validatedSegments, canonicalDocJson } =
+    const { segments: validatedSegments, metadata, canonicalDocJson } =
       validateMutationTranscriptDocument(payload.documentJson);
 
     const checksum = await hashCanonicalPayload(canonicalDocJson);
@@ -1141,7 +1327,9 @@ export async function mapTranscriptPayload(
       },
       canonicalPublicPayload: {
         recordingId: payload.recordingId,
-        documentJson: { segments: validatedSegments },
+        documentJson: metadata
+          ? { segments: validatedSegments, metadata }
+          : { segments: validatedSegments },
         summaryText,
       },
     };
@@ -1166,7 +1354,7 @@ export async function mapTranscriptPayload(
   const responseData: Record<string, unknown> = { id: entityId };
 
   if (hasDoc) {
-    const { segments: validatedSegments, canonicalDocJson } =
+    const { segments: validatedSegments, metadata, canonicalDocJson } =
       validateMutationTranscriptDocument(payload.documentJson);
 
     const checksum = await hashCanonicalPayload(canonicalDocJson);
@@ -1178,7 +1366,9 @@ export async function mapTranscriptPayload(
     attrs.segment_count = segmentCount;
     attrs.word_count = wordCount;
 
-    canonicalPayload.documentJson = { segments: validatedSegments };
+    canonicalPayload.documentJson = metadata
+      ? { segments: validatedSegments, metadata }
+      : { segments: validatedSegments };
     responseData.checksum = checksum;
     responseData.segmentCount = segmentCount;
     responseData.wordCount = wordCount;

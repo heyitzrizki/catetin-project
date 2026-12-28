@@ -3,7 +3,7 @@ import { useState, useRef, useEffect } from 'react';
 import { Check, PencilLine, Plus, RotateCcw, Search, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import type { DialogSegment } from '@/lib/transcript';
+import { formatSeconds, type DialogSegment } from '@/lib/transcript';
 
 interface Props {
   segments: DialogSegment[];
@@ -18,6 +18,8 @@ interface Props {
   onClearFilters: () => void;
   onAddSegment: () => void;
   isCustom: boolean;
+  isPreviewLocked?: boolean;
+  onUnlockPreview?: () => void;
 }
 
 function EditableSegment({ segment, name, onUpdate, contentLanguage }: { segment: DialogSegment; name: string; contentLanguage?: string; onUpdate: Props['onUpdateText'] }) {
@@ -43,11 +45,26 @@ function EditableSegment({ segment, name, onUpdate, contentLanguage }: { segment
   }} />;
 }
 
-export function ContinuousTranscriptEditor({ segments, speakerNames, currentTime, onSeek, onRenameSpeaker, onUpdateText, searchQuery, activeSpeakerFilter, viewMode, onClearFilters, onAddSegment, isCustom }: Props) {
+export function ContinuousTranscriptEditor({
+  segments,
+  speakerNames,
+  currentTime,
+  onSeek,
+  onRenameSpeaker,
+  onUpdateText,
+  searchQuery,
+  activeSpeakerFilter,
+  viewMode,
+  onClearFilters,
+  onAddSegment,
+  isCustom,
+  isPreviewLocked = false,
+  onUnlockPreview,
+}: Props) {
   const [editing, setEditing] = useState<number | null>(null);
   const [draftName, setDraftName] = useState('');
   const query = searchQuery.toLocaleLowerCase('id').trim();
-  const visible = segments.filter(s => (!activeSpeakerFilter || activeSpeakerFilter === s.speaker) && (!query || `${s.text} ${speakerNames[s.speaker] || s.speaker}`.toLocaleLowerCase('id').includes(query)));
+  const visible = segments.filter(s => (!activeSpeakerFilter || activeSpeakerFilter === s.speaker) && (!query || (!s.locked && `${s.text} ${speakerNames[s.speaker] || s.speaker}`.toLocaleLowerCase('id').includes(query))));
   const finishRename = (speaker: string, save: boolean) => {
     const segmentId = editing;
     if (save && draftName.trim()) onRenameSpeaker(speaker, draftName.trim());
@@ -61,23 +78,37 @@ export function ContinuousTranscriptEditor({ segments, speakerNames, currentTime
       <div className="transcript-segments">
         {visible.map(segment => {
           const index = segments.findIndex(item => item.id === segment.id);
-          const active = currentTime >= segment.seconds && currentTime < (segments[index + 1]?.seconds ?? Infinity);
+          const hasValidEnd = typeof segment.endSeconds === 'number' && Number.isFinite(segment.endSeconds) && segment.endSeconds > segment.seconds;
+          const activeEnd = hasValidEnd ? segment.endSeconds! : (segments[index + 1]?.seconds ?? Infinity);
+          const active = currentTime >= segment.seconds && currentTime < activeEnd;
           const name = speakerNames[segment.speaker] || (segment.speaker === 'Pembicara' ? t('Pembicara') : segment.speaker);
-          return <section className={`transcript-segment ${active ? 'segment-active' : ''}`} key={segment.id} aria-label={t("Segment number", {number:index+1})}>
+          const timeRange = hasValidEnd ? `${segment.time} - ${formatSeconds(segment.endSeconds!)}` : segment.time;
+          return <section className={`transcript-segment ${active ? 'segment-active' : ''} ${segment.locked ? 'segment-locked' : ''}`} key={segment.id} aria-label={t("Segment number", {number:index+1})}>
             <div className="segment-heading">
               {editing === segment.id ? <form className="rename-form" onSubmit={event => { event.preventDefault(); finishRename(segment.speaker, true); }}>
                 <Input autoFocus aria-label={t("Nama pembicara")} maxLength={80} value={draftName} onChange={event => setDraftName(event.target.value)} onKeyDown={event => { if (event.key === 'Escape') { event.preventDefault(); finishRename(segment.speaker, false); } }} />
                 <Button variant="ghost" size="icon" type="submit" aria-label={t("Simpan nama")}><Check /></Button><Button variant="ghost" size="icon" type="button" aria-label={t("Batal ubah nama")} onClick={() => finishRename(segment.speaker, false)}><X /></Button>
               </form> : <button id={`speaker-edit-${segment.id}`} className="speaker-edit" aria-label={t("Rename speaker", {name})} onClick={() => { setEditing(segment.id); setDraftName(name); }}><span>{name}</span><PencilLine aria-hidden="true" className="size-3.5" /></button>}
-              <button className="segment-time" onClick={() => onSeek(segment.seconds)} aria-label={t("Go to timestamp", {time:segment.time})}><span className="sr-only">{t("Waktu")} </span>{segment.time}</button>
+              <button className="segment-time" onClick={() => onSeek(segment.seconds)} aria-label={t("Go to timestamp", {time:segment.time})}><span className="sr-only">{t("Waktu")} </span>{viewMode === 'waktu' && hasValidEnd ? timeRange : segment.time}</button>
             </div>
-            <EditableSegment segment={segment} name={name} onUpdate={onUpdateText} contentLanguage={isCustom ? undefined : "id"} />
-            {viewMode === 'waktu' && <p className="segment-detail">{t("Segment number", {number:String(index+1).padStart(2,"0")})}<span>{t("Starts at", {time:segment.time})}</span></p>}
+            {segment.locked ? (
+              <div className="rounded-xl border border-stone-200 bg-stone-100/80 px-4 py-3 text-sm text-stone-700" role="note">
+                <p>{t("Bagian pratinjau terkunci. Buka transkrip penuh dan ekspor dengan top-up Coba Rp10.000.")}</p>
+                {onUnlockPreview && (
+                  <Button type="button" size="sm" variant="outline" className="mt-2 min-h-[44px]" onClick={onUnlockPreview}>
+                    {t("Buka transkrip penuh")}
+                  </Button>
+                )}
+              </div>
+            ) : (
+              <EditableSegment segment={segment} name={name} onUpdate={onUpdateText} contentLanguage={isCustom ? undefined : "id"} />
+            )}
+            {viewMode === 'waktu' && <p className="segment-detail">{t("Segment number", {number:String(index+1).padStart(2,"0")})}<span>{hasValidEnd ? timeRange : t("Starts at", {time:segment.time})}</span></p>}
           </section>;
         })}
       </div>
       {visible.length === 0 && <div className="document-empty" role="status"><Search className="size-6" aria-hidden="true" /><h2>{t("Tidak ada bagian yang cocok.")}</h2><p>{t("Coba kata lain atau tampilkan kembali semua pembicara.")}</p><Button variant="outline" onClick={onClearFilters}><RotateCcw aria-hidden="true" />{t("Hapus filter")}</Button></div>}
-      {isCustom && !query && !activeSpeakerFilter && <Button variant="ghost" className="add-segment" onClick={onAddSegment}><Plus aria-hidden="true" />{t("Tambah segmen pada waktu ini")}</Button>}
+      {isCustom && !isPreviewLocked && !query && !activeSpeakerFilter && <Button variant="ghost" className="add-segment" onClick={onAddSegment}><Plus aria-hidden="true" />{t("Tambah segmen pada waktu ini")}</Button>}
     </>}
     <div className="document-end"><span />{segments.length ? t("Akhir catatan") : t("Satu cerita dimulai di sini")}<span /></div>
   </article>;

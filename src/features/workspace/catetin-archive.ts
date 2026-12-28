@@ -10,6 +10,7 @@ import {
   type TranscriptRecord,
 } from './workspace-store';
 import { formatBytes } from './storage-adapter';
+import { normalizeDialogSegment } from '../../lib/transcript';
 
 export const CATETIN_ARCHIVE_FORMAT = 'catetin-archive';
 export const CURRENT_ARCHIVE_VERSION = 1;
@@ -837,15 +838,23 @@ export async function importArchive(
     // 4. Transcripts
     const importedTranscripts: TranscriptRecord[] = [];
     if (data.transcripts && Array.isArray(data.transcripts)) {
-      for (const t of data.transcripts) {
-        const newRecId = recordingIdMap.get(t.recordingId);
+      for (const tr of data.transcripts) {
+        const newRecId = recordingIdMap.get(tr.recordingId);
         if (newRecId) {
-          importedTranscripts.push({
+          const record: TranscriptRecord = {
             recordingId: newRecId,
-            segments: t.segments || [],
-            speakerNames: t.speakerNames || {},
+            segments: Array.isArray(tr.segments)
+              ? tr.segments
+                  .map((seg, idx) => normalizeDialogSegment(seg, idx + 1))
+                  .filter((seg): seg is NonNullable<typeof seg> => seg !== null)
+              : [],
+            speakerNames: tr.speakerNames || {},
             updatedAt: now,
-          });
+          };
+          if (tr.metadata && typeof tr.metadata === 'object') {
+            record.metadata = tr.metadata;
+          }
+          importedTranscripts.push(record);
         }
       }
     }

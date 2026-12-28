@@ -23,6 +23,11 @@ import type {
   RecordingTagDTO,
   AudioRetentionTier,
 } from '../types/cloud-model.ts';
+import type { TranscriptMetadata } from '../../src/lib/cloud-transcript.ts';
+import {
+  isAllowedTranscriptProvider,
+  sanitizeTranscriptWords,
+} from '../../src/lib/cloud-transcript.ts';
 
 export interface WorkspaceSnapshotEntities {
   projects: ProjectDTO[];
@@ -118,17 +123,80 @@ export function sanitizeDialogSegments(rawDocumentJson: string): DialogSegmentDT
     }
     const text = obj.text.slice(0, MAX_SEGMENT_TEXT_CHARS);
 
-    // Proyeksi runtime: hanya 5 properti ini yang dibangun
-    result.push({
+    // Proyeksi runtime: hanya field publik tervalidasi yang dibangun
+    const projected: DialogSegmentDTO = {
       id,
       speaker,
       seconds,
       time,
       text,
-    });
+    };
+
+    if (
+      typeof obj.endSeconds === 'number' &&
+      Number.isFinite(obj.endSeconds) &&
+      obj.endSeconds >= seconds
+    ) {
+      projected.endSeconds = obj.endSeconds;
+    }
+
+    if (
+      typeof obj.confidence === 'number' &&
+      Number.isFinite(obj.confidence) &&
+      obj.confidence >= 0 &&
+      obj.confidence <= 1
+    ) {
+      projected.confidence = obj.confidence;
+    }
+
+    if (isAllowedTranscriptProvider(obj.provider)) {
+      projected.provider = obj.provider;
+    }
+
+    const words = sanitizeTranscriptWords(obj.words, 500);
+    if (words) {
+      projected.words = words;
+    }
+
+    result.push(projected);
   }
 
   return result;
+}
+
+export function sanitizeTranscriptMetadata(rawDocumentJson: string): TranscriptMetadata | undefined {
+  if (typeof rawDocumentJson !== 'string' || !rawDocumentJson.trim()) {
+    return undefined;
+  }
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(rawDocumentJson);
+  } catch {
+    return undefined;
+  }
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    return undefined;
+  }
+  const rawMeta = (parsed as Record<string, unknown>).metadata;
+  if (!rawMeta || typeof rawMeta !== 'object' || Array.isArray(rawMeta)) {
+    return undefined;
+  }
+  const obj = rawMeta as Record<string, unknown>;
+  const meta: TranscriptMetadata = {};
+  if (isAllowedTranscriptProvider(obj.provider)) {
+    meta.provider = obj.provider;
+  }
+  if (typeof obj.language === 'string' && obj.language.trim()) {
+    meta.language = obj.language.trim().slice(0, 32);
+  }
+  if (
+    typeof obj.durationSeconds === 'number' &&
+    Number.isFinite(obj.durationSeconds) &&
+    obj.durationSeconds >= 0
+  ) {
+    meta.durationSeconds = obj.durationSeconds;
+  }
+  return Object.keys(meta).length > 0 ? meta : undefined;
 }
 
 /**
@@ -1102,6 +1170,7 @@ async function handleGetSnapshot(
   // 8. Transcript DTO (menggunakan proyeksi dan validasi segmen yang aman)
   const transcripts: TranscriptDTO[] = (txnRes?.results ?? []).map((r: any) => {
     const segments = sanitizeDialogSegments(r.raw_document_json);
+    const metadata = sanitizeTranscriptMetadata(r.raw_document_json);
     return {
       id: String(r.id),
       recordingId: String(r.recording_id),
@@ -1112,6 +1181,7 @@ async function handleGetSnapshot(
       wordCount: Number(r.word_count ?? 0),
       checksum: String(r.checksum),
       segments,
+      ...(metadata ? { metadata } : {}),
       updatedAt: Number(r.updated_at),
     };
   });

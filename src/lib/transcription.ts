@@ -32,9 +32,23 @@ export async function decodeAudio(file: Blob) {
 
 export function toSegments(output: { text: string; chunks?: Array<{ text: string; timestamp: [number | null, number | null] }> }): DialogSegment[] {
   const chunks = output.chunks?.filter(chunk => chunk.text.trim()) ?? [];
-  if (!chunks.length && output.text.trim()) return [{ id: 1, seconds: 0, time: '00:00', speaker: 'Pembicara 1', text: output.text.trim() }];
+  if (!chunks.length && output.text.trim()) {
+    return [{ id: 1, seconds: 0, time: '00:00', speaker: 'Pembicara 1', text: output.text.trim(), provider: 'local-whisper' }];
+  }
   return chunks.map((chunk, index) => {
     const seconds = Math.max(0, Math.floor(chunk.timestamp?.[0] ?? 0));
-    return { id: index + 1, seconds, time: formatSeconds(seconds), speaker: 'Pembicara 1', text: chunk.text.trim() };
+    const rawEnd = chunk.timestamp?.[1];
+    const segment: DialogSegment = {
+      id: index + 1,
+      seconds,
+      time: formatSeconds(seconds),
+      speaker: 'Pembicara 1',
+      text: chunk.text.trim(),
+      provider: 'local-whisper',
+    };
+    if (typeof rawEnd === 'number' && Number.isFinite(rawEnd) && rawEnd >= seconds) {
+      segment.endSeconds = rawEnd;
+    }
+    return segment;
   });
 }

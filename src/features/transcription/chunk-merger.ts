@@ -60,8 +60,10 @@ export function toDialogSegments(segments: TranscriptSegment[]): DialogSegment[]
   return segments.map((segment, index) => ({
     id: index + 1,
     seconds: segment.start,
+    endSeconds: Math.max(segment.start, segment.end),
     time: formatSeconds(segment.start),
     speaker: 'Pembicara 1',
     text: segment.text.trim(),
+    provider: 'local-whisper',
   }));
 }

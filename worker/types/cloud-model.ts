@@ -5,6 +5,12 @@
  * konkurensi optimistik, dan outbox penghapusan akun berdaya tahan tinggi.
  */
 
+import type {
+  TranscriptMetadata,
+  TranscriptSourceProvider,
+  TranscriptWord,
+} from '../../src/lib/cloud-transcript.ts';
+
 export type ID = string;
 export type UnixMs = number;
 
@@ -398,6 +404,22 @@ export interface DialogSegmentDTO {
   seconds: number;
   time: string;
   text: string;
+  endSeconds?: number;
+  confidence?: number;
+  provider?: TranscriptSourceProvider;
+  words?: TranscriptWord[];
+}
+
+export function stripWordsIfOversized(
+  segments: DialogSegmentDTO[],
+  maxBytes: number = PRODUCT_SAFETY_LIMITS.MAX_TRANSCRIPT_PAYLOAD_BYTES
+): { segments: DialogSegmentDTO[]; wordsStripped: boolean } {
+  const fullJson = JSON.stringify({ segments });
+  if (getUtf8ByteLength(fullJson) <= maxBytes) {
+    return { segments, wordsStripped: false };
+  }
+  const stripped = segments.map(({ words: _words, ...rest }) => rest);
+  return { segments: stripped, wordsStripped: true };
 }
 
 export interface TranscriptDTO {
@@ -410,6 +432,7 @@ export interface TranscriptDTO {
   wordCount: number;
   checksum: string;
   segments: DialogSegmentDTO[];
+  metadata?: TranscriptMetadata;
   updatedAt: UnixMs;
 }
 

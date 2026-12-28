@@ -20,6 +20,7 @@ interface WorkspaceHeaderProps extends ExportActions {
   tags?: string[];
   onOpenFolderModal?: () => void;
   onOpenTagsModal?: () => void;
+  exportLocked?: boolean;
 }
 
 export function WorkspaceHeader({
@@ -36,6 +37,7 @@ export function WorkspaceHeader({
   tags = [],
   onOpenFolderModal,
   onOpenTagsModal,
+  exportLocked = false,
   ...exports
 }: WorkspaceHeaderProps) {
   return (
@@ -99,7 +101,7 @@ export function WorkspaceHeader({
         </div>
         <div className="file-actions">
           <Button className="toolbar-upload-btn" onClick={onUploadClick}><Upload aria-hidden="true" /><span>{t('Pilih audio')}</span></Button>
-          <ExportMenu {...exports} disabled={!canExport} />
+          <ExportMenu {...exports} disabled={!canExport || exportLocked} />
         </div>
       </div>
       <div className="workspace-command-row">

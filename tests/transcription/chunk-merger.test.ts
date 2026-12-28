@@ -55,7 +55,7 @@ test('converts merged segments to the existing editor contract', () => {
     { text: 'Dunia', start: 61.2, end: 62, language: 'id', chunkId: 'chunk-1' },
   ]);
   assert.deepEqual(result, [
-    { id: 1, seconds: 12.8, time: '00:12', speaker: 'Pembicara 1', text: 'Halo' },
-    { id: 2, seconds: 61.2, time: '01:01', speaker: 'Pembicara 1', text: 'Dunia' },
+    { id: 1, seconds: 12.8, endSeconds: 15.1, time: '00:12', speaker: 'Pembicara 1', text: 'Halo', provider: 'local-whisper' },
+    { id: 2, seconds: 61.2, endSeconds: 62, time: '01:01', speaker: 'Pembicara 1', text: 'Dunia', provider: 'local-whisper' },
   ]);
 });
