@@ -74,7 +74,7 @@ export function ContinuousTranscriptEditor({
 
   return <article className="transcript-document" aria-label={t("Editor transkrip")}>
     <div className="document-intro"><span className="eyebrow">{t("Naskah")}</span><span><PencilLine className="size-3.5" aria-hidden="true" /> {t("Klik teks untuk menyunting")}</span></div>
-    {segments.length === 0 ? <div className="document-empty"><PencilLine className="size-7" aria-hidden="true" /><h2>{t("Mulai dari kalimat pertama.")}</h2><p>{t("Dengarkan rekaman Anda, lalu tambahkan bagian percakapan. Transkripsi otomatis belum tersedia.")}</p><Button onClick={onAddSegment}><Plus aria-hidden="true" />{t("Tambah segmen")}</Button></div> : <>
+    {segments.length === 0 ? <div className="document-empty"><PencilLine className="size-7" aria-hidden="true" /><h2>{t("Mulai dari kalimat pertama.")}</h2><p>{t("Dengarkan rekaman Anda, lalu tambahkan bagian percakapan. Transkripsi cloud otomatis segera dibuka.")}</p><Button onClick={onAddSegment}><Plus aria-hidden="true" />{t("Tambah segmen")}</Button></div> : <>
       <div className="transcript-segments">
         {visible.map(segment => {
           const index = segments.findIndex(item => item.id === segment.id);

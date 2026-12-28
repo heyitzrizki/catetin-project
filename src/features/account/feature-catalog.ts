@@ -38,16 +38,16 @@ export interface FeatureDefinition {
 export const FEATURE_CATALOG: Record<FeatureKey, FeatureDefinition> = {
   local_workspace: {
     id: 'local_workspace',
-    name: 'Ruang Kerja Lokal',
-    description: 'Penyimpanan rekaman, naskah, project, folder, dan tag langsung di peramban perangkat.',
+    name: 'Editor & Ruang Kerja Studio',
+    description: 'Sunting naskah, atur project, folder, tag, dan kelola draf percakapan di Studio Catetin.',
     category: 'core',
     availability: 'available',
     tier: 'free',
   },
   local_transcription: {
     id: 'local_transcription',
-    name: 'Transkripsi Whisper di Perangkat',
-    description: 'Model Whisper berjalan lokal via WebGPU atau WASM tanpa mengirim audio ke server.',
+    name: 'Pemutar Audio & Penanda Waktu',
+    description: 'Putar rekaman dengan kontrol kecepatan, lompat ke stempel waktu, dan sunting segmen langsung.',
     category: 'core',
     availability: 'available',
     tier: 'free',
@@ -55,7 +55,7 @@ export const FEATURE_CATALOG: Record<FeatureKey, FeatureDefinition> = {
   standard_exports: {
     id: 'standard_exports',
     name: 'Ekspor Standar',
-    description: 'Ekspor naskah transkrip ke format teks TXT, subtitle SRT, dan dokumen Word.',
+    description: 'Ekspor naskah transkrip ke format teks TXT, subtitle SRT, dan dokumen Word (.doc).',
     category: 'core',
     availability: 'available',
     tier: 'free',
@@ -63,7 +63,7 @@ export const FEATURE_CATALOG: Record<FeatureKey, FeatureDefinition> = {
   local_backup: {
     id: 'local_backup',
     name: 'Cadangan Arsip .catetin',
-    description: 'Ekspor dan impor cadangan arsip utuh tanpa ketergantungan cloud.',
+    description: 'Ekspor dan impor cadangan arsip ruang kerja utuh kapan saja untuk keamanan data pribadi.',
     category: 'core',
     availability: 'available',
     tier: 'free',
@@ -71,7 +71,7 @@ export const FEATURE_CATALOG: Record<FeatureKey, FeatureDefinition> = {
   cloud_preview_3min: {
     id: 'cloud_preview_3min',
     name: 'Pratinjau Cloud 3 Menit',
-    description: 'Satu pratinjau per akun via AssemblyAI dengan label pembicara; menit pertama dapat dibaca dan ekspor terkunci sampai Coba.',
+    description: 'Satu pratinjau per akun di server pemrosesan audio terenkripsi dengan label pembicara; menit pertama terbaca penuh dan ekspor terbuka setelah Coba.',
     category: 'cloud',
     availability: 'planned',
     tier: 'coba',
@@ -79,7 +79,7 @@ export const FEATURE_CATALOG: Record<FeatureKey, FeatureDefinition> = {
   cloud_transcription_diarization: {
     id: 'cloud_transcription_diarization',
     name: 'Transkripsi Cloud + Pembicara',
-    description: 'Pemrosesan cloud dengan ElevenLabs Scribe dan cadangan AssemblyAI, pemisahan pembicara sudah termasuk.',
+    description: 'Pemrosesan cepat di server pemrosesan audio terenkripsi dengan pemisahan pembicara otomatis tanpa pengali kuota.',
     category: 'cloud',
     availability: 'planned',
     tier: 'coba',
@@ -127,7 +127,7 @@ export const FEATURE_CATALOG: Record<FeatureKey, FeatureDefinition> = {
   batch_transcription: {
     id: 'batch_transcription',
     name: 'Transkripsi Batch',
-    description: 'Antrean proses beberapa berkas audio sekaligus secara berurutan di perangkat.',
+    description: 'Antrean proses beberapa berkas audio sekaligus secara otomatis di cloud.',
     category: 'pro',
     availability: 'planned',
     tier: 'pro',

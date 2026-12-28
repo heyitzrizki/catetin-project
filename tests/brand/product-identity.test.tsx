@@ -161,7 +161,7 @@ test('2. CatetinBrand & BrandLockup merender nama dan aset dari konfigurasi terp
 test('3. formatDocumentTitle memformat title halaman dengan nama produk atau studio secara konsisten', () => {
   assert.equal(
     formatDocumentTitle(),
-    `${PRODUCT_IDENTITY.productName} · Transkripsi lokal untuk rekaman Anda`
+    `${PRODUCT_IDENTITY.productName} · Transkripsi cloud privat untuk rekaman Anda`
   );
   assert.equal(
     formatDocumentTitle('Pusat Akun'),

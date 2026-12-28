@@ -37,7 +37,7 @@ export function NewProjectDialog({ open, onOpenChange, onCreateProject }: NewPro
         <DialogHeader>
           <DialogTitle>{t('Buat project baru')}</DialogTitle>
           <DialogDescription>
-            {t('Kelompokkan beberapa rekaman dan naskah percakapan dalam satu project lokal.')}
+            {t('Kelompokkan beberapa rekaman dan naskah percakapan dalam satu project.')}
           </DialogDescription>
         </DialogHeader>
 

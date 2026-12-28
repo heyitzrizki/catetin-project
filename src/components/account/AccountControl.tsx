@@ -80,9 +80,9 @@ export function AccountControlView({
   if (status === 'unavailable') {
     return (
       <div className="account-control account-unavailable" role="status">
-        <span className="account-unavailable-badge" title={t('Layanan akun offline (Studio lokal tetap aktif)')}>
+        <span className="account-unavailable-badge" title={t('Layanan akun offline (Editor Studio tetap aktif)')}>
           <AlertCircle className="size-3.5" aria-hidden="true" />
-          <span className="account-unavailable-text">{t('Layanan akun offline (Studio lokal tetap aktif)')}</span>
+          <span className="account-unavailable-text">{t('Layanan akun offline (Editor Studio tetap aktif)')}</span>
         </span>
         {onRetry && (
           <button

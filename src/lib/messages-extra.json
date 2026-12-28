@@ -1133,5 +1133,617 @@
   "Arah harga cloud: Coba Rp10.000 (sekitar 100 menit, Rp99/menit), Plus Rp59.000/bulan (10 jam), dan Pro Rp119.000/bulan (25 jam). Pembelian belum dibuka; mode lokal tetap gratis.": {
     "id": "Arah harga cloud: Coba Rp10.000 (sekitar 100 menit, Rp99/menit), Plus Rp59.000/bulan (10 jam), dan Pro Rp119.000/bulan (25 jam). Pembelian belum dibuka; mode lokal tetap gratis.",
     "en": "Planned cloud pricing: Coba Rp10,000 (~100 minutes, Rp99/minute), Plus Rp59,000/month (10 hours), and Pro Rp119,000/month (25 hours). Purchases are not open yet; local mode remains free."
+  },
+  "Berkas melewati batas pengaman pemutar browser ({maxMb} MB atau {maxMin} menit untuk format ini).": {
+    "id": "Berkas melewati batas pengaman pemutar browser ({maxMb} MB atau {maxMin} menit untuk format ini).",
+    "en": "This file exceeds the browser player safety limit ({maxMb} MB or {maxMin} minutes for this format)."
+  },
+  "Format berkas belum didukung oleh pemutar audio ini.": {
+    "id": "Format berkas belum didukung oleh pemutar audio ini.",
+    "en": "This file format is not supported by this audio player."
+  },
+  "Mode contoh: Naskah contoh ini hanya untuk dicoba dan tidak disimpan ke ruang kerjamu.": {
+    "id": "Mode contoh: Naskah contoh ini hanya untuk dicoba dan tidak disimpan ke ruang kerjamu.",
+    "en": "Sample mode: This sample transcript is for preview only and is not saved to your workspace."
+  },
+  "DAFTAR NASKAH": {
+    "id": "DAFTAR NASKAH",
+    "en": "TRANSCRIPTS"
+  },
+  "Draf tersimpan otomatis di browser ini.": {
+    "id": "Draf tersimpan otomatis di browser ini.",
+    "en": "Drafts are saved automatically in this browser."
+  },
+  "Buka berkas audio untuk diputar, disunting secara manual, dan disiapkan di Studio Catetin.": {
+    "id": "Buka berkas audio untuk diputar, disunting secara manual, dan disiapkan di Studio Catetin.",
+    "en": "Open an audio file to play, edit manually, and prepare inside Catetin Studio."
+  },
+  "Transkripsi cloud otomatis dengan pemisahan pembicara segera dibuka. Saat ini Anda sudah dapat memutar audio, mencatat segmen, dan mengekspor naskah di Studio.": {
+    "id": "Transkripsi cloud otomatis dengan pemisahan pembicara segera dibuka. Saat ini Anda sudah dapat memutar audio, mencatat segmen, dan mengekspor naskah di Studio.",
+    "en": "Automatic cloud transcription with speaker diarization is opening soon. Today you can play audio, add segments, and export transcripts in Studio."
+  },
+  "WAV (PCM 16-bit), MP3, M4A, atau WebM": {
+    "id": "WAV (PCM 16-bit), MP3, M4A, atau WebM",
+    "en": "WAV (16-bit PCM), MP3, M4A, or WebM"
+  },
+  "Berkas saat ini hanya dibuka di pemutar browser untuk penyuntingan manual. Saat transkripsi cloud dibuka, audio hanya dikirim ke server pemrosesan audio terenkripsi atas perintah Anda.": {
+    "id": "Berkas saat ini hanya dibuka di pemutar browser untuk penyuntingan manual. Saat transkripsi cloud dibuka, audio hanya dikirim ke server pemrosesan audio terenkripsi atas perintah Anda.",
+    "en": "Files currently open in the browser player for manual editing. Once cloud transcription opens, audio is sent to encrypted cloud audio processing servers only when you request it."
+  },
+  "Catetin adalah ruang kerja transkripsi cloud privat untuk mengolah, menyunting, dan mengekspor naskah percakapan.": {
+    "id": "Catetin adalah ruang kerja transkripsi cloud privat untuk mengolah, menyunting, dan mengekspor naskah percakapan.",
+    "en": "Catetin is a private cloud transcription workspace for preparing, editing, and exporting conversation transcripts."
+  },
+  "Mulai dari pratinjau gratis 3 menit, lanjut ke top-up Coba atau paket bulanan saat jalur cloud dibuka.": {
+    "id": "Mulai dari pratinjau gratis 3 menit, lanjut ke top-up Coba atau paket bulanan saat jalur cloud dibuka.",
+    "en": "Start with a free 3-minute preview, then continue with a Coba top-up or monthly plan once cloud transcription opens."
+  },
+  "Catetin dirancang untuk transkripsi cloud dengan pemisahan pembicara otomatis tanpa membaca, menjual, atau melatih AI Catetin dari rekaman Anda.": {
+    "id": "Catetin dirancang untuk transkripsi cloud dengan pemisahan pembicara otomatis tanpa membaca, menjual, atau melatih AI Catetin dari rekaman Anda.",
+    "en": "Catetin is designed for cloud transcription with automatic speaker diarization without reading, selling, or training Catetin AI on your recordings."
+  },
+  "Naskah dapat disunting langsung di Studio dan diekspor kapan saja sebagai TXT, SRT, dokumen kompatibel Word (.doc), atau arsip .catetin.": {
+    "id": "Naskah dapat disunting langsung di Studio dan diekspor kapan saja sebagai TXT, SRT, dokumen kompatibel Word (.doc), atau arsip .catetin.",
+    "en": "Transcripts can be edited directly in Studio and exported anytime as TXT, SRT, Word-compatible documents (.doc), or .catetin archives."
+  },
+  "Arah harga cloud: Pratinjau Gratis 3 menit (1x/akun), Coba Rp10.000 (sekitar 100 menit, Rp99/menit), Plus Rp59.000/bulan (10 jam), dan Pro Rp119.000/bulan (25 jam). Pembelian belum dibuka pada tahap ini.": {
+    "id": "Arah harga cloud: Pratinjau Gratis 3 menit (1x/akun), Coba Rp10.000 (sekitar 100 menit, Rp99/menit), Plus Rp59.000/bulan (10 jam), dan Pro Rp119.000/bulan (25 jam). Pembelian belum dibuka pada tahap ini.",
+    "en": "Planned cloud pricing: Free 3-minute preview (1x/account), Coba Rp10,000 (~100 minutes, Rp99/minute), Plus Rp59,000/month (10 hours), and Pro Rp119,000/month (25 hours). Purchases are not open yet."
+  },
+  "Transkripsi cloud dengan pemisahan pembicara otomatis, dirancang tanpa membaca, menjual, atau mengambil data rekamanmu. Jalur unggah cloud segera dibuka; coba editor dan contoh naskah di Studio sekarang.": {
+    "id": "Transkripsi cloud dengan pemisahan pembicara otomatis, dirancang tanpa membaca, menjual, atau mengambil data rekamanmu. Jalur unggah cloud segera dibuka; coba editor dan contoh naskah di Studio sekarang.",
+    "en": "Cloud transcription with automatic speaker diarization, built without reading, selling, or harvesting your recordings. Cloud upload is opening soon; try the editor and sample transcripts in Studio today."
+  },
+  "JAMINAN PRIVASI CATETIN": {
+    "id": "JAMINAN PRIVASI CATETIN",
+    "en": "CATETIN PRIVACY GUARANTEE"
+  },
+  "Diproses di cloud,": {
+    "id": "Diproses di cloud,",
+    "en": "Processed in the cloud,"
+  },
+  "datamu tetap milikmu.": {
+    "id": "datamu tetap milikmu.",
+    "en": "your data stays yours."
+  },
+  "Kami membangun Catetin agar kamu mendapat kecepatan dan akurasi cloud tanpa harus merelakan privasi rekamanmu.": {
+    "id": "Kami membangun Catetin agar kamu mendapat kecepatan dan akurasi cloud tanpa harus merelakan privasi rekamanmu.",
+    "en": "We built Catetin so you get cloud speed and accuracy without giving up the privacy of your recordings."
+  },
+  "Tidak diambil, dijual, atau melatih AI Catetin": {
+    "id": "Tidak diambil, dijual, atau melatih AI Catetin",
+    "en": "Never harvested, sold, or used to train Catetin AI"
+  },
+  "Audio diproses secara otomatis di server pemrosesan audio terenkripsi khusus untuk menghasilkan transkripmu. Catetin tidak membaca isi percakapanmu, tidak menjual datamu, dan tidak melatih model AI Catetin dari rekamanmu.": {
+    "id": "Audio diproses secara otomatis di server pemrosesan audio terenkripsi khusus untuk menghasilkan transkripmu. Catetin tidak membaca isi percakapanmu, tidak menjual datamu, dan tidak melatih model AI Catetin dari rekamanmu.",
+    "en": "Audio is processed automatically on encrypted cloud audio processing servers solely to produce your transcript. Catetin does not read your conversations, sell your data, or train Catetin AI models on your recordings."
+  },
+  "Log & analitik tanpa isi percakapan": {
+    "id": "Log & analitik tanpa isi percakapan",
+    "en": "Content-free logs & analytics"
+  },
+  "Sistem Catetin secara teknis tidak mencatat teks transkrip, judul rekaman, nama berkas, nama pembicara, maupun kata kunci pencarian ke dalam log server ataupun analitik.": {
+    "id": "Sistem Catetin secara teknis tidak mencatat teks transkrip, judul rekaman, nama berkas, nama pembicara, maupun kata kunci pencarian ke dalam log server ataupun analitik.",
+    "en": "Catetin systems are designed not to record transcript text, recording titles, filenames, speaker names, or search queries in server logs or analytics."
+  },
+  "Kedaluwarsa otomatis & hapus permanen": {
+    "id": "Kedaluwarsa otomatis & hapus permanen",
+    "en": "Automatic expiry & permanent deletion"
+  },
+  "Audio cloud hanya disimpan sementara sesuai masa retensi (30 hari bawaan, 90 hari untuk Pro) agar kamu sempat menyunting, dan bisa kamu hapus permanen kapan saja dengan satu klik.": {
+    "id": "Audio cloud hanya disimpan sementara sesuai masa retensi (30 hari bawaan, 90 hari untuk Pro) agar kamu sempat menyunting, dan bisa kamu hapus permanen kapan saja dengan satu klik.",
+    "en": "Cloud audio is kept only during the retention window (30 days default, 90 days for Pro) so you can review and edit, and you can delete it permanently anytime with one click."
+  },
+  "Kami tidak mengklaim sertifikasi keamanan yang belum kami miliki. Setiap batas privasi dan retensi di atas ditulis transparan agar kamu tahu persis bagaimana datamu ditangani.": {
+    "id": "Kami tidak mengklaim sertifikasi keamanan yang belum kami miliki. Setiap batas privasi dan retensi di atas ditulis transparan agar kamu tahu persis bagaimana datamu ditangani.",
+    "en": "We do not claim security certifications we do not hold. Every privacy and retention limit above is stated transparently so you know exactly how your data is handled."
+  },
+  "KENAPA CATETIN CLOUD": {
+    "id": "KENAPA CATETIN CLOUD",
+    "en": "WHY CATETIN CLOUD"
+  },
+  "Cepat di cloud,": {
+    "id": "Cepat di cloud,",
+    "en": "Fast in the cloud,"
+  },
+  "tetap menjaga privasimu.": {
+    "id": "tetap menjaga privasimu.",
+    "en": "built around your privacy."
+  },
+  "Lihat perbedaan nyata antara standar penanganan data di Catetin Cloud dengan layanan transkripsi cloud pada umumnya.": {
+    "id": "Lihat perbedaan nyata antara standar penanganan data di Catetin Cloud dengan layanan transkripsi cloud pada umumnya.",
+    "en": "See the concrete differences between Catetin Cloud data handling and typical cloud transcription services."
+  },
+  "Perbandingan standar privasi dan fitur Catetin Cloud dengan layanan transkripsi cloud pada umumnya.": {
+    "id": "Perbandingan standar privasi dan fitur Catetin Cloud dengan layanan transkripsi cloud pada umumnya.",
+    "en": "Comparison of privacy standards and features between Catetin Cloud and typical cloud transcription services."
+  },
+  "PRIVASI TERKENDALI": {
+    "id": "PRIVASI TERKENDALI",
+    "en": "PRIVACY FIRST"
+  },
+  "Pratinjau 3 menit · Mulai Rp10.000": {
+    "id": "Pratinjau 3 menit · Mulai Rp10.000",
+    "en": "3-min preview · From Rp10,000"
+  },
+  "STANDAR UMUM": {
+    "id": "STANDAR UMUM",
+    "en": "TYPICAL STANDARD"
+  },
+  "Layanan Cloud Umum": {
+    "id": "Layanan Cloud Umum",
+    "en": "Typical Cloud Services"
+  },
+  "Kebijakan berbeda tiap layanan": {
+    "id": "Kebijakan berbeda tiap layanan",
+    "en": "Policies vary by service"
+  },
+  "Catatan: Ringkasan kolom kanan menggambarkan pola umum industri transkripsi dan dapat berbeda di setiap layanan. Jalur transkripsi cloud Catetin sedang disiapkan untuk dibuka secara bertahap.": {
+    "id": "Catatan: Ringkasan kolom kanan menggambarkan pola umum industri transkripsi dan dapat berbeda di setiap layanan. Jalur transkripsi cloud Catetin sedang disiapkan untuk dibuka secara bertahap.",
+    "en": "Note: The right column reflects common industry patterns and may vary by service. Catetin cloud transcription is being prepared for a phased rollout."
+  },
+  "Harga transparan untuk transkripsi cloud privat.": {
+    "id": "Harga transparan untuk transkripsi cloud privat.",
+    "en": "Transparent pricing for private cloud transcription."
+  },
+  "Mulai dari pratinjau gratis 3 menit, lanjut ke top-up Coba Rp10.000 tanpa langganan, atau pilih paket bulanan saat jalur cloud dibuka.": {
+    "id": "Mulai dari pratinjau gratis 3 menit, lanjut ke top-up Coba Rp10.000 tanpa langganan, atau pilih paket bulanan saat jalur cloud dibuka.",
+    "en": "Start with a free 3-minute preview, continue with a Coba Rp10,000 top-up with no subscription, or choose a monthly plan when cloud transcription opens."
+  },
+  "UJI COBA AKURASI": {
+    "id": "UJI COBA AKURASI",
+    "en": "ACCURACY PREVIEW"
+  },
+  "Tanpa kartu kredit. Berlaku 1x per akun untuk {minutes} menit pertama dengan batas wajar per perangkat dan jaringan. Tidak ada paket cloud gratis permanen.": {
+    "id": "Tanpa kartu kredit. Berlaku 1x per akun untuk {minutes} menit pertama dengan batas wajar per perangkat dan jaringan. Tidak ada paket cloud gratis permanen.",
+    "en": "No credit card required. Valid once per account for the first {minutes} minutes with fair per-device and per-network limits. There is no permanent free cloud tier."
+  },
+  "Yang termasuk di Pratinjau Gratis:": {
+    "id": "Yang termasuk di Pratinjau Gratis:",
+    "en": "Included in Free Preview:"
+  },
+  "Jaminan Privasi & Retensi Data Cloud": {
+    "id": "Jaminan Privasi & Retensi Data Cloud",
+    "en": "Cloud Privacy Guarantee & Data Retention"
+  },
+  "Audio dikirim melalui koneksi terenkripsi dan diproses secara otomatis di server pemrosesan audio terenkripsi khusus untuk menghasilkan transkripmu. Catetin tidak membaca, menjual, membagikan untuk iklan, atau melatih AI Catetin dari rekamanmu.": {
+    "id": "Audio dikirim melalui koneksi terenkripsi dan diproses secara otomatis di server pemrosesan audio terenkripsi khusus untuk menghasilkan transkripmu. Catetin tidak membaca, menjual, membagikan untuk iklan, atau melatih AI Catetin dari rekamanmu.",
+    "en": "Audio is transmitted over an encrypted connection and processed automatically on encrypted cloud audio processing servers solely to produce your transcript. Catetin does not read, sell, share for ads, or train Catetin AI on your recordings."
+  },
+  "Log server dan analitik Catetin tidak mencatat teks transkrip, judul rekaman, nama berkas, pembicara, maupun pencarianmu.": {
+    "id": "Log server dan analitik Catetin tidak mencatat teks transkrip, judul rekaman, nama berkas, pembicara, maupun pencarianmu.",
+    "en": "Catetin server logs and analytics never record transcript text, recording titles, filenames, speaker names, or search queries."
+  },
+  "Retensi audio cloud bawaan adalah {days} hari ({proDays} hari untuk Pro) dan dapat dihapus permanen kapan saja, dengan masa tenggang {grace} hari setelah paket berakhir.": {
+    "id": "Retensi audio cloud bawaan adalah {days} hari ({proDays} hari untuk Pro) dan dapat dihapus permanen kapan saja, dengan masa tenggang {grace} hari setelah paket berakhir.",
+    "en": "Default cloud audio retention is {days} days ({proDays} days for Pro) and can be permanently deleted anytime, with a {grace}-day grace period after plan expiration."
+  },
+  "Layanan akun offline (Editor Studio tetap aktif)": {
+    "id": "Layanan akun offline (Editor Studio tetap aktif)",
+    "en": "Account service offline (Studio editor stays active)"
+  },
+  "Koneksi ke layanan akun cloud sedang tidak tersedia. Draf naskah di editor browser ini tetap aman dan dapat disunting tanpa gangguan.": {
+    "id": "Koneksi ke layanan akun cloud sedang tidak tersedia. Draf naskah di editor browser ini tetap aman dan dapat disunting tanpa gangguan.",
+    "en": "The cloud account service is currently unavailable. Your draft transcripts in this browser editor remain safe and ready to edit."
+  },
+  "Masuk dengan akun Google untuk mengelola sesi, melihat ringkasan aktivitas, dan menyiapkan akses transkripsi cloud privat saat dibuka. Draf sementara di browser ini tetap tersimpan aman di perangkatmu.": {
+    "id": "Masuk dengan akun Google untuk mengelola sesi, melihat ringkasan aktivitas, dan menyiapkan akses transkripsi cloud privat saat dibuka. Draf sementara di browser ini tetap tersimpan aman di perangkatmu.",
+    "en": "Sign in with Google to manage sessions, view activity counts, and prepare access for private cloud transcription when it opens. Temporary browser drafts remain safe on this device."
+  },
+  "Akun dan sesi Anda tersimpan di cloud. Audio transkripsi cloud diproses secara privat di server pemrosesan audio terenkripsi, tidak dibaca atau dipakai melatih AI Catetin, dan draf sementara di browser ini tetap terpisah di perangkat Anda.": {
+    "id": "Akun dan sesi Anda tersimpan di cloud. Audio transkripsi cloud diproses secara privat di server pemrosesan audio terenkripsi, tidak dibaca atau dipakai melatih AI Catetin, dan draf sementara di browser ini tetap terpisah di perangkat Anda.",
+    "en": "Your account and sessions are stored in the cloud. Cloud transcription audio is processed privately on encrypted cloud audio processing servers, never read or used to train Catetin AI, and temporary browser drafts remain separate on your device."
+  },
+  "Saldo top-up Coba aktif. Transkripsi cloud diproses di server pemrosesan audio terenkripsi dengan pemisahan pembicara otomatis dan retensi bawaan 30 hari.": {
+    "id": "Saldo top-up Coba aktif. Transkripsi cloud diproses di server pemrosesan audio terenkripsi dengan pemisahan pembicara otomatis dan retensi bawaan 30 hari.",
+    "en": "Coba top-up balance is active. Cloud transcription runs on encrypted cloud audio processing servers with automatic speaker diarization and 30-day default retention."
+  },
+  "Akun gratis": {
+    "id": "Akun gratis",
+    "en": "Free account"
+  },
+  "Akun gratis aktif. Termasuk akses editor Studio serta jatah 1x pratinjau cloud 3 menit saat jalur transkripsi cloud dibuka.": {
+    "id": "Akun gratis aktif. Termasuk akses editor Studio serta jatah 1x pratinjau cloud 3 menit saat jalur transkripsi cloud dibuka.",
+    "en": "Free account active. Includes access to the Studio editor and 1x 3-minute cloud preview once cloud transcription opens."
+  },
+  "Butuh kuota transkripsi cloud dan pemisahan pembicara penuh?": {
+    "id": "Butuh kuota transkripsi cloud dan pemisahan pembicara penuh?",
+    "en": "Need full cloud transcription quota and speaker diarization?"
+  },
+  "Di perangkat ini (draf browser sementara)": {
+    "id": "Di perangkat ini (draf browser sementara)",
+    "en": "On this device (temporary browser drafts)"
+  },
+  "Statistik draf browser ini tidak diunggah ke cloud dan hanya dihitung dari penyimpanan peramban Anda saat ini.": {
+    "id": "Statistik draf browser ini tidak diunggah ke cloud dan hanya dihitung dari penyimpanan peramban Anda saat ini.",
+    "en": "These browser draft counts are never uploaded to the cloud and are computed only from your current browser storage."
+  },
+  "Menghapus akun cloud akan menghapus data profil, sesi aktif, riwayat hitungan, serta data transkripsi cloud secara permanen (termasuk permintaan pembersihan artefak di server pemrosesan audio terenkripsi; retensi bawaan 30 hari dengan masa tenggang 30 hari setelah paket berakhir). Draf dan rekaman yang tersimpan di peramban perangkat ini TIDAK akan dihapus dan tetap aman tersimpan di peramban Anda.": {
+    "id": "Menghapus akun cloud akan menghapus data profil, sesi aktif, riwayat hitungan, serta data transkripsi cloud secara permanen (termasuk permintaan pembersihan artefak di server pemrosesan audio terenkripsi; retensi bawaan 30 hari dengan masa tenggang 30 hari setelah paket berakhir). Draf dan rekaman yang tersimpan di peramban perangkat ini TIDAK akan dihapus dan tetap aman tersimpan di peramban Anda.",
+    "en": "Deleting your cloud account permanently removes your profile, active sessions, usage totals, and cloud transcription data (including artifact cleanup requests on encrypted cloud audio processing servers; 30-day default retention with a 30-day grace period after plan expiration). Drafts and recordings stored in this browser will NOT be deleted and remain safe in your browser."
+  },
+  "Draf di perangkat aman:": {
+    "id": "Draf di perangkat aman:",
+    "en": "Device drafts are safe:"
+  },
+  "Seluruh rekaman suara, transkrip, draf, dan proyek yang tersimpan di peramban perangkat ini TIDAK akan dihapus.": {
+    "id": "Seluruh rekaman suara, transkrip, draf, dan proyek yang tersimpan di peramban perangkat ini TIDAK akan dihapus.",
+    "en": "All voice recordings, transcripts, drafts, and projects stored in this browser will NOT be deleted."
+  },
+  "Transkripsi cloud": {
+    "id": "Transkripsi cloud",
+    "en": "Cloud transcription"
+  },
+  "Transkripsi otomatis di server pemrosesan audio terenkripsi dengan pemisahan pembicara sedang disiapkan. Saat ini Anda dapat memutar rekaman, menambah segmen, menyunting naskah, dan mengekspor hasilnya.": {
+    "id": "Transkripsi otomatis di server pemrosesan audio terenkripsi dengan pemisahan pembicara sedang disiapkan. Saat ini Anda dapat memutar rekaman, menambah segmen, menyunting naskah, dan mengekspor hasilnya.",
+    "en": "Automatic transcription on encrypted cloud audio processing servers with speaker diarization is being prepared. Today you can play recordings, add segments, edit transcripts, and export your work."
+  },
+  "Lihat paket & privasi": {
+    "id": "Lihat paket & privasi",
+    "en": "View plans & privacy"
+  },
+  "Dengarkan rekaman Anda, lalu tambahkan bagian percakapan. Transkripsi cloud otomatis segera dibuka.": {
+    "id": "Dengarkan rekaman Anda, lalu tambahkan bagian percakapan. Transkripsi cloud otomatis segera dibuka.",
+    "en": "Listen to your recording, then add conversation segments. Automatic cloud transcription is opening soon."
+  },
+  "Memuat workspace...": {
+    "id": "Memuat workspace...",
+    "en": "Loading workspace..."
+  },
+  "Kelola project, rekaman, dan draf transkrip Anda di Studio Catetin.": {
+    "id": "Kelola project, rekaman, dan draf transkrip Anda di Studio Catetin.",
+    "en": "Manage your projects, recordings, and draft transcripts in Catetin Studio."
+  },
+  "Buat project, buka rekaman, atau coba contoh naskah. Draf kerja saat ini disimpan sementara di browser ini sebelum sinkronisasi cloud aktif.": {
+    "id": "Buat project, buka rekaman, atau coba contoh naskah. Draf kerja saat ini disimpan sementara di browser ini sebelum sinkronisasi cloud aktif.",
+    "en": "Create a project, open a recording, or try a sample transcript. Working drafts are currently stored temporarily in this browser before cloud sync launches."
+  },
+  "Aksi": {
+    "id": "Aksi",
+    "en": "Actions"
+  },
+  "Cari project...": {
+    "id": "Cari project...",
+    "en": "Search projects..."
+  },
+  "Penyimpanan browser": {
+    "id": "Penyimpanan browser",
+    "en": "Browser storage"
+  },
+  "Arsip .catetin": {
+    "id": "Arsip .catetin",
+    "en": ".catetin archive"
+  },
+  "Sebelum sinkronisasi cloud aktif, draf rekaman dan naskah Studio disimpan sementara di browser perangkat ini.": {
+    "id": "Sebelum sinkronisasi cloud aktif, draf rekaman dan naskah Studio disimpan sementara di browser perangkat ini.",
+    "en": "Before cloud sync launches, Studio draft recordings and transcripts are stored temporarily in this device's browser."
+  },
+  "Lindungi penyimpanan browser": {
+    "id": "Lindungi penyimpanan browser",
+    "en": "Protect browser storage"
+  },
+  "Apakah Catetin mengambil, membaca, atau melatih AI dari rekaman saya?": {
+    "id": "Apakah Catetin mengambil, membaca, atau melatih AI dari rekaman saya?",
+    "en": "Does Catetin harvest, read, or train AI on my recordings?"
+  },
+  "Tidak. Audio hanya dikirim ke server pemrosesan audio terenkripsi untuk menghasilkan transkripmu. Catetin tidak membaca isi percakapan, tidak menjual data, tidak membagikannya untuk iklan, dan tidak melatih model AI kami dari rekaman atau naskahmu.": {
+    "id": "Tidak. Audio hanya dikirim ke server pemrosesan audio terenkripsi untuk menghasilkan transkripmu. Catetin tidak membaca isi percakapan, tidak menjual data, tidak membagikannya untuk iklan, dan tidak melatih model AI kami dari rekaman atau naskahmu.",
+    "en": "No. Audio is sent only to encrypted cloud audio processing servers to generate your transcript. Catetin does not read your conversations, sell your data, share it for ads, or train our AI models on your recordings or transcripts."
+  },
+  "Bagaimana Catetin menjaga privasi data saya di cloud?": {
+    "id": "Bagaimana Catetin menjaga privasi data saya di cloud?",
+    "en": "How does Catetin protect my data in the cloud?"
+  },
+  "Sistem Catetin dirancang dengan log dan analitik bebas konten: isi transkrip, judul rekaman, nama berkas, pembicara, dan kata kunci pencarian tidak pernah dicatat. Audio hanya disimpan sementara selama masa retensi (30 hari bawaan, 90 hari untuk Pro) agar kamu bisa memutar ulang dan menyunting naskah.": {
+    "id": "Sistem Catetin dirancang dengan log dan analitik bebas konten: isi transkrip, judul rekaman, nama berkas, pembicara, dan kata kunci pencarian tidak pernah dicatat. Audio hanya disimpan sementara selama masa retensi (30 hari bawaan, 90 hari untuk Pro) agar kamu bisa memutar ulang dan menyunting naskah.",
+    "en": "Catetin systems are built with content-free logs and analytics: transcript text, recording titles, filenames, speaker names, and search queries are never recorded. Audio is retained only temporarily (30 days default, 90 days for Pro) so you can play back and edit your transcript."
+  },
+  "Bisakah saya menghapus rekaman dan transkrip cloud saya kapan saja?": {
+    "id": "Bisakah saya menghapus rekaman dan transkrip cloud saya kapan saja?",
+    "en": "Can I delete my cloud recordings and transcripts anytime?"
+  },
+  "Ya. Permintaan hapus akan menghapus audio dan transkrip dari server Catetin secara permanen serta meminta pembersihan artefak pada server pemrosesan audio terenkripsi. Jika tidak dihapus manual, data cloud otomatis kedaluwarsa setelah 30 hari (90 hari untuk Pro).": {
+    "id": "Ya. Permintaan hapus akan menghapus audio dan transkrip dari server Catetin secara permanen serta meminta pembersihan artefak pada server pemrosesan audio terenkripsi. Jika tidak dihapus manual, data cloud otomatis kedaluwarsa setelah 30 hari (90 hari untuk Pro).",
+    "en": "Yes. A deletion request permanently removes audio and transcripts from Catetin servers and requests artifact cleanup on the encrypted cloud audio processing servers. If not deleted manually, cloud data expires automatically after 30 days (90 days for Pro)."
+  },
+  "Apakah transkripsi cloud otomatis sudah dibuka sekarang?": {
+    "id": "Apakah transkripsi cloud otomatis sudah dibuka sekarang?",
+    "en": "Is automatic cloud transcription open right now?"
+  },
+  "Jalur unggah dan transkripsi cloud dengan pemisahan pembicara otomatis sedang dalam tahap penyelesaian akhir. Hari ini kamu sudah bisa mencoba editor naskah, penyuntingan pembicara, dan ekspor di Studio menggunakan contoh interaktif maupun rekaman yang kamu buka sendiri.": {
+    "id": "Jalur unggah dan transkripsi cloud dengan pemisahan pembicara otomatis sedang dalam tahap penyelesaian akhir. Hari ini kamu sudah bisa mencoba editor naskah, penyuntingan pembicara, dan ekspor di Studio menggunakan contoh interaktif maupun rekaman yang kamu buka sendiri.",
+    "en": "Cloud upload and automatic transcription with speaker diarization are in final preparation. Today you can already try the transcript editor, speaker editing, and exports in Studio using interactive samples or your own recording."
+  },
+  "Bagaimana aturan Pratinjau Gratis 3 Menit?": {
+    "id": "Bagaimana aturan Pratinjau Gratis 3 Menit?",
+    "en": "How does the Free 3-Minute Preview work?"
+  },
+  "Saat jalur cloud dibuka, setiap akun mendapat 1x pratinjau gratis untuk 3 menit pertama dari satu rekaman (dengan batas wajar per perangkat dan jaringan). Label pembicara langsung terlihat dan menit pertama terbaca penuh, sedangkan menit 2 dan 3 serta fitur ekspor terbuka setelah top-up Coba Rp10.000.": {
+    "id": "Saat jalur cloud dibuka, setiap akun mendapat 1x pratinjau gratis untuk 3 menit pertama dari satu rekaman (dengan batas wajar per perangkat dan jaringan). Label pembicara langsung terlihat dan menit pertama terbaca penuh, sedangkan menit 2 dan 3 serta fitur ekspor terbuka setelah top-up Coba Rp10.000.",
+    "en": "Once cloud transcription opens, each account receives 1 free preview of the first 3 minutes of one recording (with fair per-device and per-network limits). Speaker labels are visible immediately and minute 1 is readable in full, while minutes 2 and 3 plus exports unlock after a Coba Rp10,000 top-up."
+  },
+  "Format apa saja yang bisa saya ekspor?": {
+    "id": "Format apa saja yang bisa saya ekspor?",
+    "en": "Which formats can I export?"
+  },
+  "Buka rekaman, cari bagian yang ingin didengar, lalu atur kecepatan pemutaran. Setiap kalimat terhubung langsung ke stempel waktu audionya.": {
+    "id": "Buka rekaman, cari bagian yang ingin didengar, lalu atur kecepatan pemutaran. Setiap kalimat terhubung langsung ke stempel waktu audionya.",
+    "en": "Open a recording, jump to the passage you need, and adjust playback speed. Every line connects directly to its audio timestamp."
+  },
+  "Sunting kalimat langsung di editor, ubah nama pembicara sekaligus di seluruh naskah, dan temukan bagian tertentu dengan pencarian cepat.": {
+    "id": "Sunting kalimat langsung di editor, ubah nama pembicara sekaligus di seluruh naskah, dan temukan bagian tertentu dengan pencarian cepat.",
+    "en": "Edit sentences directly in the editor, rename speakers across the entire transcript, and find specific passages with fast search."
+  },
+  "Salin naskah atau unduh sebagai TXT, SRT bertimestamp, dokumen Word (.doc), atau arsip .catetin. Kamu memegang penuh kendali atas hasil akhirmu.": {
+    "id": "Salin naskah atau unduh sebagai TXT, SRT bertimestamp, dokumen Word (.doc), atau arsip .catetin. Kamu memegang penuh kendali atas hasil akhirmu.",
+    "en": "Copy the transcript or download it as TXT, timestamped SRT, a Word document (.doc), or a .catetin archive. You stay in full control of your final output."
+  },
+  "Berkas & isi percakapan": {
+    "id": "Berkas & isi percakapan",
+    "en": "Files & conversation content"
+  },
+  "Diproses di server pemrosesan audio terenkripsi; tidak dibaca tim, tidak dijual, dan tidak dipakai melatih AI Catetin": {
+    "id": "Diproses di server pemrosesan audio terenkripsi; tidak dibaca tim, tidak dijual, dan tidak dipakai melatih AI Catetin",
+    "en": "Processed on encrypted cloud audio processing servers; not read by our team, never sold, and never used to train Catetin AI"
+  },
+  "Banyak layanan mewajibkan opt-out manual agar audio tidak dipakai untuk peningkatan model": {
+    "id": "Banyak layanan mewajibkan opt-out manual agar audio tidak dipakai untuk peningkatan model",
+    "en": "Many services require manual opt-out to prevent audio from being used to improve models"
+  },
+  "Log & analitik": {
+    "id": "Log & analitik",
+    "en": "Logs & analytics"
+  },
+  "Bebas isi percakapan: teks transkrip, judul, nama berkas, dan pembicara tidak dicatat ke log atau analitik": {
+    "id": "Bebas isi percakapan: teks transkrip, judul, nama berkas, dan pembicara tidak dicatat ke log atau analitik",
+    "en": "Content-free: transcript text, titles, filenames, and speakers are never written to logs or analytics"
+  },
+  "Kerap menyimpan metadata berkas atau log telemetri secara luas": {
+    "id": "Kerap menyimpan metadata berkas atau log telemetri secara luas",
+    "en": "Often store broad file metadata or telemetry logs"
+  },
+  "Pemisahan pembicara": {
+    "id": "Pemisahan pembicara",
+    "en": "Speaker diarization"
+  },
+  "Sudah termasuk dalam kuota menit tanpa pengali 1,5x atau biaya tambahan": {
+    "id": "Sudah termasuk dalam kuota menit tanpa pengali 1,5x atau biaya tambahan",
+    "en": "Included in the minute quota with no 1.5x multiplier or extra fee"
+  },
+  "Sering dihitung terpisah atau menambah pengali biaya per menit": {
+    "id": "Sering dihitung terpisah atau menambah pengali biaya per menit",
+    "en": "Often billed separately or adds a per-minute multiplier"
+  },
+  "Retensi & hapus data": {
+    "id": "Retensi & hapus data",
+    "en": "Retention & deletion"
+  },
+  "Otomatis kedaluwarsa 30 hari (90 hari untuk Pro) dengan tombol hapus permanen kapan saja": {
+    "id": "Otomatis kedaluwarsa 30 hari (90 hari untuk Pro) dengan tombol hapus permanen kapan saja",
+    "en": "Auto-expires in 30 days (90 days for Pro) with permanent deletion anytime"
+  },
+  "Masa simpan sering tidak jelas atau menunggu permintaan dukungan manual": {
+    "id": "Masa simpan sering tidak jelas atau menunggu permintaan dukungan manual",
+    "en": "Retention windows are often unclear or require manual support requests"
+  },
+  "Struktur biaya": {
+    "id": "Struktur biaya",
+    "en": "Pricing structure"
+  },
+  "Transparan mulai Coba Rp10.000 (Rp99/menit), Plus Rp59.000/10 jam, Pro Rp119.000/25 jam": {
+    "id": "Transparan mulai Coba Rp10.000 (Rp99/menit), Plus Rp59.000/10 jam, Pro Rp119.000/25 jam",
+    "en": "Transparent from Coba Rp10,000 (Rp99/min), Plus Rp59,000/10h, Pro Rp119,000/25h"
+  },
+  "Umumnya menuntut langganan bulanan sejak awal atau kartu kredit internasional": {
+    "id": "Umumnya menuntut langganan bulanan sejak awal atau kartu kredit internasional",
+    "en": "Typically require an upfront monthly subscription or international credit card"
+  },
+  "Kepemilikan hasil": {
+    "id": "Kepemilikan hasil",
+    "en": "Output ownership"
+  },
+  "Ekspor penuh ke TXT, SRT bertimestamp, Word (.doc), dan arsip cadangan .catetin": {
+    "id": "Ekspor penuh ke TXT, SRT bertimestamp, Word (.doc), dan arsip cadangan .catetin",
+    "en": "Full export to TXT, timestamped SRT, Word (.doc), and .catetin backup archives"
+  },
+  "Sebagian layanan membatasi format ekspor pada paket tertentu": {
+    "id": "Sebagian layanan membatasi format ekspor pada paket tertentu",
+    "en": "Some services lock export formats behind higher plans"
+  },
+  "Pratinjau Gratis": {
+    "id": "Pratinjau Gratis",
+    "en": "Free Preview"
+  },
+  "/ akun (1x coba)": {
+    "id": "/ akun (1x coba)",
+    "en": "/ account (1x try)"
+  },
+  "3 menit pertama (menit 1 terbaca)": {
+    "id": "3 menit pertama (menit 1 terbaca)",
+    "en": "First 3 minutes (minute 1 readable)"
+  },
+  "Diproses di server pemrosesan audio terenkripsi dengan retensi otomatis 30 hari dan dapat dihapus kapan saja.": {
+    "id": "Diproses di server pemrosesan audio terenkripsi dengan retensi otomatis 30 hari dan dapat dihapus kapan saja.",
+    "en": "Processed on encrypted cloud audio processing servers with 30-day automatic retention and deletion anytime."
+  },
+  "Coba Editor Studio": {
+    "id": "Coba Editor Studio",
+    "en": "Try Studio Editor"
+  },
+  "Uji akurasi transkripsi cloud dan pemisahan pembicara pada 3 menit pertama dari satu rekamanmu sebelum top-up.": {
+    "id": "Uji akurasi transkripsi cloud dan pemisahan pembicara pada 3 menit pertama dari satu rekamanmu sebelum top-up.",
+    "en": "Test cloud transcription accuracy and speaker diarization on the first 3 minutes of one recording before topping up."
+  },
+  "1x pratinjau cloud untuk 3 menit pertama per akun": {
+    "id": "1x pratinjau cloud untuk 3 menit pertama per akun",
+    "en": "1x cloud preview for the first 3 minutes per account"
+  },
+  "Label pemisahan pembicara langsung terlihat": {
+    "id": "Label pemisahan pembicara langsung terlihat",
+    "en": "Speaker diarization labels visible right away"
+  },
+  "Menit pertama terbaca penuh; menit 2 dan 3 terbuka setelah top-up Coba": {
+    "id": "Menit pertama terbaca penuh; menit 2 dan 3 terbuka setelah top-up Coba",
+    "en": "Minute 1 readable in full; minutes 2 and 3 unlock after a Coba top-up"
+  },
+  "Akses penuh editor naskah dan contoh interaktif di Studio sekarang": {
+    "id": "Akses penuh editor naskah dan contoh interaktif di Studio sekarang",
+    "en": "Full access to the transcript editor and interactive samples in Studio today"
+  },
+  "Sekitar 100 menit (Rp99/menit)": {
+    "id": "Sekitar 100 menit (Rp99/menit)",
+    "en": "About 100 minutes (Rp99/minute)"
+  },
+  "Retensi audio cloud otomatis 30 hari, dapat dihapus permanen kapan saja.": {
+    "id": "Retensi audio cloud otomatis 30 hari, dapat dihapus permanen kapan saja.",
+    "en": "30-day automatic cloud audio retention, permanently deletable anytime."
+  },
+  "Bayar sesuai pakai untuk membuka transkrip penuh dan ekspor dari pratinjau gratis tanpa langganan.": {
+    "id": "Bayar sesuai pakai untuk membuka transkrip penuh dan ekspor dari pratinjau gratis tanpa langganan.",
+    "en": "Pay as you go to unlock the full transcript and exports from your free preview with no subscription."
+  },
+  "Tarif Rp99/menit, tanpa pengali tambahan untuk pemisahan pembicara": {
+    "id": "Tarif Rp99/menit, tanpa pengali tambahan untuk pemisahan pembicara",
+    "en": "Rp99/minute rate with no extra multiplier for speaker diarization"
+  },
+  "Membuka teks menit 2 dan 3 serta fitur ekspor pratinjau": {
+    "id": "Membuka teks menit 2 dan 3 serta fitur ekspor pratinjau",
+    "en": "Unlocks minutes 2 and 3 plus export features on your preview"
+  },
+  "Arah pembayaran QRIS dan e-wallet tanpa kartu kredit": {
+    "id": "Arah pembayaran QRIS dan e-wallet tanpa kartu kredit",
+    "en": "Planned QRIS and e-wallet payments with no credit card"
+  },
+  "Audio otomatis kedaluwarsa 30 hari atau hapus permanen kapan saja": {
+    "id": "Audio otomatis kedaluwarsa 30 hari atau hapus permanen kapan saja",
+    "en": "Audio expires automatically in 30 days or delete permanently anytime"
+  },
+  "Retensi audio cloud otomatis 30 hari dengan hapus permanen kapan saja.": {
+    "id": "Retensi audio cloud otomatis 30 hari dengan hapus permanen kapan saja.",
+    "en": "30-day automatic cloud audio retention with permanent deletion anytime."
+  },
+  "Untuk wawancara rutin, catatan kuliah, tugas skripsi, dan diskusi kelompok.": {
+    "id": "Untuk wawancara rutin, catatan kuliah, tugas skripsi, dan diskusi kelompok.",
+    "en": "For regular interviews, lecture notes, thesis work, and group discussions."
+  },
+  "600 menit transkripsi cloud per bulan": {
+    "id": "600 menit transkripsi cloud per bulan",
+    "en": "600 minutes of cloud transcription per month"
+  },
+  "Pemisahan pembicara termasuk dalam kuota menit": {
+    "id": "Pemisahan pembicara termasuk dalam kuota menit",
+    "en": "Speaker diarization included in the minute quota"
+  },
+  "Antrean prioritas berbayar di atas antrean pratinjau": {
+    "id": "Antrean prioritas berbayar di atas antrean pratinjau",
+    "en": "Paid priority queue ahead of the preview queue"
+  },
+  "Penyimpanan audio cloud privat 30 hari dengan kontrol hapus permanen": {
+    "id": "Penyimpanan audio cloud privat 30 hari dengan kontrol hapus permanen",
+    "en": "30-day private cloud audio storage with permanent deletion controls"
+  },
+  "Untuk peneliti, jurnalis, dan tim kecil yang memproses banyak rekaman panjang.": {
+    "id": "Untuk peneliti, jurnalis, dan tim kecil yang memproses banyak rekaman panjang.",
+    "en": "For researchers, journalists, and small teams processing many long recordings."
+  },
+  "1.500 menit transkripsi cloud per bulan": {
+    "id": "1.500 menit transkripsi cloud per bulan",
+    "en": "1,500 minutes of cloud transcription per month"
+  },
+  "Pemisahan pembicara termasuk tanpa pengali kuota": {
+    "id": "Pemisahan pembicara termasuk tanpa pengali kuota",
+    "en": "Speaker diarization included with no quota multiplier"
+  },
+  "Antrean prioritas berbayar dan dukungan berkas hingga 2 GiB / 4 jam": {
+    "id": "Antrean prioritas berbayar dan dukungan berkas hingga 2 GiB / 4 jam",
+    "en": "Paid priority queue and file support up to 2 GiB / 4 hours"
+  },
+  "Retensi audio cloud 90 hari plus masa tenggang 30 hari dan hapus permanen": {
+    "id": "Retensi audio cloud 90 hari plus masa tenggang 30 hari dan hapus permanen",
+    "en": "90-day cloud audio retention plus 30-day grace period and permanent deletion"
+  },
+  "Editor & Ruang Kerja Studio": {
+    "id": "Editor & Ruang Kerja Studio",
+    "en": "Studio Editor & Workspace"
+  },
+  "Sunting naskah, atur project, folder, tag, dan kelola draf percakapan di Studio Catetin.": {
+    "id": "Sunting naskah, atur project, folder, tag, dan kelola draf percakapan di Studio Catetin.",
+    "en": "Edit transcripts, organize projects, folders, and tags, and manage conversation drafts in Catetin Studio."
+  },
+  "Pemutar Audio & Penanda Waktu": {
+    "id": "Pemutar Audio & Penanda Waktu",
+    "en": "Audio Player & Timestamps"
+  },
+  "Putar rekaman dengan kontrol kecepatan, lompat ke stempel waktu, dan sunting segmen langsung.": {
+    "id": "Putar rekaman dengan kontrol kecepatan, lompat ke stempel waktu, dan sunting segmen langsung.",
+    "en": "Play recordings with speed controls, jump to timestamps, and edit segments directly."
+  },
+  "Ekspor naskah transkrip ke format teks TXT, subtitle SRT, dan dokumen Word (.doc).": {
+    "id": "Ekspor naskah transkrip ke format teks TXT, subtitle SRT, dan dokumen Word (.doc).",
+    "en": "Export transcripts to plain text TXT, SRT subtitles, and Word documents (.doc)."
+  },
+  "Ekspor dan impor cadangan arsip ruang kerja utuh kapan saja untuk keamanan data pribadi.": {
+    "id": "Ekspor dan impor cadangan arsip ruang kerja utuh kapan saja untuk keamanan data pribadi.",
+    "en": "Export and restore complete workspace archive backups anytime for personal safekeeping."
+  },
+  "Pratinjau Cloud 3 Menit": {
+    "id": "Pratinjau Cloud 3 Menit",
+    "en": "3-Minute Cloud Preview"
+  },
+  "Satu pratinjau per akun di server pemrosesan audio terenkripsi dengan label pembicara; menit pertama terbaca penuh dan ekspor terbuka setelah Coba.": {
+    "id": "Satu pratinjau per akun di server pemrosesan audio terenkripsi dengan label pembicara; menit pertama terbaca penuh dan ekspor terbuka setelah Coba.",
+    "en": "One preview per account on encrypted cloud audio processing servers with speaker labels; minute 1 readable in full and exports unlocked after Coba."
+  },
+  "Transkripsi Cloud + Pembicara": {
+    "id": "Transkripsi Cloud + Pembicara",
+    "en": "Cloud Transcription + Speakers"
+  },
+  "Pemrosesan cepat di server pemrosesan audio terenkripsi dengan pemisahan pembicara otomatis tanpa pengali kuota.": {
+    "id": "Pemrosesan cepat di server pemrosesan audio terenkripsi dengan pemisahan pembicara otomatis tanpa pengali kuota.",
+    "en": "Fast processing on encrypted cloud audio processing servers with automatic speaker diarization and no quota multiplier."
+  },
+  "Retensi Audio Cloud 30 Hari": {
+    "id": "Retensi Audio Cloud 30 Hari",
+    "en": "30-Day Cloud Audio Retention"
+  },
+  "Audio privat tersimpan selama 30 hari bawaan dan dapat dihapus pengguna kapan saja.": {
+    "id": "Audio privat tersimpan selama 30 hari bawaan dan dapat dihapus pengguna kapan saja.",
+    "en": "Private audio stored for 30 days by default and deletable by the user anytime."
+  },
+  "Retensi Audio Diperpanjang": {
+    "id": "Retensi Audio Diperpanjang",
+    "en": "Extended Audio Retention"
+  },
+  "Penyimpanan cloud lebih panjang selama paket aktif, dengan masa tenggang 30 hari setelah berakhir.": {
+    "id": "Penyimpanan cloud lebih panjang selama paket aktif, dengan masa tenggang 30 hari setelah berakhir.",
+    "en": "Longer cloud storage while your plan is active, with a 30-day grace period after expiration."
+  },
+  "Antrean proses beberapa berkas audio sekaligus secara otomatis di cloud.": {
+    "id": "Antrean proses beberapa berkas audio sekaligus secara otomatis di cloud.",
+    "en": "Queue and process multiple audio files automatically in the cloud."
+  },
+  "Permintaan hapus menghapus audio dan transkrip dari server Catetin secara permanen serta meminta pembersihan artefak pada server pemrosesan audio terenkripsi tempat berkas diproses.": {
+    "id": "Permintaan hapus menghapus audio dan transkrip dari server Catetin secara permanen serta meminta pembersihan artefak pada server pemrosesan audio terenkripsi tempat berkas diproses.",
+    "en": "Deletion requests permanently remove audio and transcripts from Catetin servers and request artifact cleanup on the encrypted cloud audio processing servers where files were processed."
+  },
+  "Semua rekaman dan naskah percakapan di workspace Anda.": {
+    "id": "Semua rekaman dan naskah percakapan di workspace Anda.",
+    "en": "All recordings and conversation transcripts in your workspace."
+  },
+  "Kelola seluruh project Anda.": {
+    "id": "Kelola seluruh project Anda.",
+    "en": "Manage all your projects."
+  },
+  "Belum ada project": {
+    "id": "Belum ada project",
+    "en": "No projects yet"
+  },
+  "Kelola penyimpanan browser dan buat cadangan data workspace Anda.": {
+    "id": "Kelola penyimpanan browser dan buat cadangan data workspace Anda.",
+    "en": "Manage browser storage and back up your workspace data."
+  },
+  "Kelompokkan beberapa rekaman dan naskah percakapan dalam satu project.": {
+    "id": "Kelompokkan beberapa rekaman dan naskah percakapan dalam satu project.",
+    "en": "Group multiple recordings and conversation transcripts into one project."
   }
 }

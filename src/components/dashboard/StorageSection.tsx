@@ -101,7 +101,7 @@ export const StorageSection: React.FC<StorageSectionProps> = ({
             {getPersistenceBadge()}
           </div>
           <p className="text-xs sm:text-sm text-[#526171] leading-relaxed">
-            {t('Di ruang kerja lokal, rekaman, audio, dan naskah disimpan langsung di browser perangkat Anda.')}
+            {t('Sebelum sinkronisasi cloud aktif, draf rekaman dan naskah Studio disimpan sementara di browser perangkat ini.')}
           </p>
         </div>
 
@@ -183,7 +183,7 @@ export const StorageSection: React.FC<StorageSectionProps> = ({
                 ) : (
                   <>
                     <ShieldCheck className="size-4 text-emerald-600" aria-hidden="true" />
-                    <span>{t('Lindungi penyimpanan lokal')}</span>
+                    <span>{t('Lindungi penyimpanan browser')}</span>
                   </>
                 )}
               </Button>

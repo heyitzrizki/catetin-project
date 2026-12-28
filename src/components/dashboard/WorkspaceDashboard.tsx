@@ -464,7 +464,7 @@ export function WorkspaceDashboard({
           </section>
         ) : loading ? (
           <div className="text-center py-20 text-base text-[var(--muted-foreground)]">
-            {t('Memuat workspace lokal...')}
+            {t('Memuat workspace...')}
           </div>
         ) : (
           /* MUTUALLY EXCLUSIVE VIEWS */
@@ -481,10 +481,10 @@ export function WorkspaceDashboard({
                       className="text-2xl sm:text-3xl lg:text-[36px] font-normal tracking-tight text-[#152B41] leading-tight"
                       style={{ fontFamily: 'var(--lp-serif)' }}
                     >
-                      {t('Workspace lokal')}
+                      {t('Workspace')}
                     </h1>
                     <p className="text-sm sm:text-base text-[#526171] mt-1.5 leading-relaxed">
-                      {t('Kelola pekerjaan transkrip Anda secara lokal di perangkat ini.')}
+                      {t('Kelola project, rekaman, dan draf transkrip Anda di Studio Catetin.')}
                     </p>
                   </div>
 
@@ -539,7 +539,7 @@ export function WorkspaceDashboard({
                     </h2>
                     <p className="text-sm sm:text-base text-[#526171] mt-2 max-w-2xl leading-relaxed">
                       {t(
-                        'Rekaman dan naskah tetap tersimpan di browser perangkat ini, bukan di akun Catetin atau cloud.'
+                        'Buat project, buka rekaman, atau coba contoh naskah. Draf kerja saat ini disimpan sementara di browser ini sebelum sinkronisasi cloud aktif.'
                       )}
                     </p>
 
@@ -798,7 +798,7 @@ export function WorkspaceDashboard({
                       {t('Projects')}
                     </h1>
                     <p className="text-sm sm:text-base text-[#526171] mt-1.5 leading-relaxed">
-                      {t('Kelola seluruh project lokal Anda.')}
+                      {t('Kelola seluruh project Anda.')}
                     </p>
                   </div>
                   <Button
@@ -828,7 +828,7 @@ export function WorkspaceDashboard({
                       <Folder className="size-7" aria-hidden="true" />
                     </div>
                     <h3 className="font-bold text-lg sm:text-xl text-[#152B41]">
-                      {t('Belum ada project lokal')}
+                      {t('Belum ada project')}
                     </h3>
                     <p className="text-sm sm:text-base text-[#526171] mt-2 mb-6 max-w-md leading-relaxed">
                       {t('Mulai dengan membuat project baru atau mencoba contoh naskah.')}
@@ -926,7 +926,7 @@ export function WorkspaceDashboard({
                       {t('Rekaman')}
                     </h1>
                     <p className="text-sm sm:text-base text-[#526171] mt-1.5 leading-relaxed">
-                      {t('Semua rekaman dan naskah percakapan di workspace lokal Anda.')}
+                      {t('Semua rekaman dan naskah percakapan di workspace Anda.')}
                     </p>
                   </div>
 
@@ -1314,7 +1314,7 @@ export function WorkspaceDashboard({
                     {t('Penyimpanan')}
                   </h1>
                   <p className="text-sm sm:text-base text-[#526171] mt-1.5 leading-relaxed">
-                    {t('Kelola penyimpanan peramban lokal dan buat cadangan data workspace Anda.')}
+                    {t('Kelola penyimpanan browser dan buat cadangan data workspace Anda.')}
                   </p>
                 </header>
 

@@ -2,19 +2,20 @@
 
 ## Locked Product Decisions
 
-- Web direction is cloud-first. Local-first remains available but is not the fundamental commercial workflow.
+- Web direction is 100% cloud-first (Updated 2026-12-28 per Rizki decision: removed "Gratis Lokal" / local Whisper pitch from all customer-facing web pages and replaced it with Pratinjau Gratis 3 Menit Rp0 plus an explicit privacy guarantee). Internal local Whisper modules remain temporarily on disk (decoupled from `src/App.tsx`) until R3B presigned uploads and live cloud transcription API keys are activated.
 - Cloud audio must be private, access-controlled, and deletable by the user.
 - Audio is not necessarily deleted immediately after transcription because users need later playback and transcript correction.
-- Default cloud retention direction is 30 days; longer `until_deleted` retention depends on paid storage entitlement and includes a 30-day grace period after entitlement loss.
+- Default cloud retention direction is 30 days (90 days for Pro); longer retention depends on paid storage entitlement and includes a 30-day grace period after entitlement loss.
 - Web and future Android clients should show the same cloud projects for the same account.
 - Android must eventually support recording and editing itself, not merely redirect editing to web.
 - Local Windows edition is a later product, likely sold through an annual license, and may require stronger hardware.
 
 ## Transcription and Quota Direction
 
-Updated 2026-12-26. Full record: `docs/product/cloud-transcription-provider-decision.md`.
+Updated 2026-12-28. Full record: `docs/product/cloud-transcription-provider-decision.md`.
 
-- Planned providers: ElevenLabs Scribe (paid primary) and AssemblyAI Universal-2 (free preview and automatic fallback), behind one internal provider interface.
+- Planned internal providers: ElevenLabs Scribe (paid primary) and AssemblyAI Universal-2 (free preview and automatic fallback), behind one internal provider interface.
+- Customer-facing UI positioning (Updated 2026-12-28 per Rizki decision): vendor-neutral across all web pages (do not display ElevenLabs, AssemblyAI, Scribe, or Whisper names in Landing, Pricing, Account Center, Studio UI, or metadata). Refer to processing strictly as encrypted cloud audio processing servers (`server pemrosesan audio terenkripsi`) paired with Catetin's verifiable privacy guarantee (no reading, selling, ad-sharing, or training Catetin AI on user data; content-free logs/analytics; automatic expiry + 1-click permanent deletion; no unverified SOC 2 / ISO 27001 / Enterprise Zero-Retention claims).
 - Deepgram Nova-3 Multilingual is no longer the planned provider, based on Indonesian and Indonesian/English code-switching accuracy.
 - Providers are not run in parallel on every file; parallel execution is limited to a short shadow evaluation on real beta recordings with consent.
 - Speaker diarization is included in the headline minute price. There is no diarization quota multiplier.

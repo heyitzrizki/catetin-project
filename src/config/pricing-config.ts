@@ -49,21 +49,21 @@ export interface PlanPricingEntry {
 export const PLAN_CATALOG: readonly PlanPricingEntry[] = [
   {
     id: 'free',
-    name: 'Gratis Lokal',
+    name: 'Pratinjau Gratis',
     priceIdr: 0,
-    billingLabel: '/ selamanya',
-    quotaLabel: 'Lokal di perangkat',
+    billingLabel: '/ akun (1x coba)',
+    quotaLabel: '3 menit pertama (menit 1 terbaca)',
     includedMinutes: 0,
-    diarizationIncluded: false,
-    retentionSummary: 'Tersimpan di browser perangkat Anda tanpa akun.',
+    diarizationIncluded: true,
+    retentionSummary: 'Diproses di server pemrosesan audio terenkripsi dengan retensi otomatis 30 hari dan dapat dihapus kapan saja.',
     availability: 'active',
-    ctaLabel: 'Buka Studio Lokal',
-    description: 'Transkripsi lokal tanpa kuota cloud, mengikuti batas pengaman format dan perangkat.',
+    ctaLabel: 'Coba Editor Studio',
+    description: 'Uji akurasi transkripsi cloud dan pemisahan pembicara pada 3 menit pertama dari satu rekamanmu sebelum top-up.',
     highlights: [
-      'Ruang kerja lokal di browser tanpa wajib login',
-      'Transkripsi Whisper di perangkat (WebGPU atau WASM)',
-      'Ekspor TXT, SRT, dokumen Word (.doc), dan arsip .catetin',
-      'Pratinjau cloud gratis 1x: 3 menit pertama (menit 1 terbaca)',
+      '1x pratinjau cloud untuk 3 menit pertama per akun',
+      'Label pemisahan pembicara langsung terlihat',
+      'Menit pertama terbaca penuh; menit 2 dan 3 terbuka setelah top-up Coba',
+      'Akses penuh editor naskah dan contoh interaktif di Studio sekarang',
     ],
   },
   {
@@ -75,15 +75,15 @@ export const PLAN_CATALOG: readonly PlanPricingEntry[] = [
     includedMinutes: 100,
     payAsYouGoRateIdrPerMinute: 99,
     diarizationIncluded: true,
-    retentionSummary: 'Retensi audio cloud 30 hari bawaan, dapat dihapus kapan saja.',
+    retentionSummary: 'Retensi audio cloud otomatis 30 hari, dapat dihapus permanen kapan saja.',
     availability: 'not_yet_open',
     ctaLabel: 'Pembayaran belum dibuka',
-    description: 'Bayar sesuai pakai untuk membuka transkrip penuh dan ekspor dari pratinjau gratis.',
+    description: 'Bayar sesuai pakai untuk membuka transkrip penuh dan ekspor dari pratinjau gratis tanpa langganan.',
     highlights: [
       'Tarif Rp99/menit, tanpa pengali tambahan untuk pemisahan pembicara',
       'Membuka teks menit 2 dan 3 serta fitur ekspor pratinjau',
       'Arah pembayaran QRIS dan e-wallet tanpa kartu kredit',
-      'Cocok untuk menguji rekaman asli sebelum berlangganan',
+      'Audio otomatis kedaluwarsa 30 hari atau hapus permanen kapan saja',
     ],
   },
   {
@@ -94,7 +94,7 @@ export const PLAN_CATALOG: readonly PlanPricingEntry[] = [
     quotaLabel: '10 jam / bulan (600 menit)',
     includedMinutes: 600,
     diarizationIncluded: true,
-    retentionSummary: 'Retensi audio cloud 30 hari bawaan dengan kontrol hapus manual.',
+    retentionSummary: 'Retensi audio cloud otomatis 30 hari dengan hapus permanen kapan saja.',
     availability: 'not_yet_open',
     ctaLabel: 'Plus belum dibuka',
     description: 'Untuk wawancara rutin, catatan kuliah, tugas skripsi, dan diskusi kelompok.',
@@ -102,7 +102,7 @@ export const PLAN_CATALOG: readonly PlanPricingEntry[] = [
       '600 menit transkripsi cloud per bulan',
       'Pemisahan pembicara termasuk dalam kuota menit',
       'Antrean prioritas berbayar di atas antrean pratinjau',
-      'Penyimpanan audio cloud privat selama 30 hari',
+      'Penyimpanan audio cloud privat 30 hari dengan kontrol hapus permanen',
     ],
   },
   {
@@ -121,7 +121,7 @@ export const PLAN_CATALOG: readonly PlanPricingEntry[] = [
       '1.500 menit transkripsi cloud per bulan',
       'Pemisahan pembicara termasuk tanpa pengali kuota',
       'Antrean prioritas berbayar dan dukungan berkas hingga 2 GiB / 4 jam',
-      'Retensi audio cloud 90 hari plus masa tenggang 30 hari',
+      'Retensi audio cloud 90 hari plus masa tenggang 30 hari dan hapus permanen',
     ],
   },
 ] as const;
@@ -167,10 +167,10 @@ export const CLOUD_PRIVACY_POLICY = {
   defaultRetentionDays: 30,
   proRetentionDays: 90,
   paidGracePeriodDays: 30,
-  processors: ['ElevenLabs', 'AssemblyAI'] as const,
-  localModeRequiresAccount: false,
+  noDataHarvesting: true,
+  contentFreeLogsAndAnalytics: true,
   providerDeletionNote:
-    'Permintaan hapus menghapus salinan di server Catetin dan meminta penghapusan pada AssemblyAI jika tersedia. Endpoint sinkron ElevenLabs memproses inferensi tanpa penyimpanan transkrip yang dapat dihapus terpisah.',
+    'Permintaan hapus menghapus audio dan transkrip dari server Catetin secara permanen serta meminta pembersihan artefak pada server pemrosesan audio terenkripsi tempat berkas diproses.',
 } as const;
 
 export function getRetentionDaysForPlan(planTier: PlanTier): number {

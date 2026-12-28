@@ -226,7 +226,7 @@ test('Task 1: WorkspaceSidebar merender 6 navigasi lengkap, reversed brand locku
   assert.equal(accountOpened, true, 'Klik tombol Account harus memanggil callback onOpenAccount');
 
   // Storage & backup status in footer
-  assert.ok(sidebar.textContent?.includes('Penyimpanan lokal'), 'Sidebar harus menampilkan status Penyimpanan lokal');
+  assert.ok(sidebar.textContent?.includes('Penyimpanan browser'), 'Sidebar harus menampilkan status Penyimpanan browser');
   assert.ok(sidebar.textContent?.includes('Backup siap'), 'Sidebar harus menampilkan status Backup siap');
 
   // Verify Export and Import buttons have been removed from sidebar
@@ -548,8 +548,8 @@ test('Task 4: Empty workspace onboarding (4 tindakan), sinkronisasi window.locat
   assert.ok(win.document.body.textContent?.includes('Mulai workspace pertama Anda'), 'Judul onboarding empty state harus tampil');
   assert.ok(!win.document.body.textContent?.includes('Review roadmap produk'), 'Tidak boleh ada data palsu saat kosong');
   assert.ok(
-    win.document.body.textContent?.includes('Rekaman dan naskah tetap tersimpan di browser perangkat ini, bukan di akun Catetin atau cloud.'),
-    'Deskripsi kejujuran local-first harus tampil di empty state Workspace'
+    win.document.body.textContent?.includes('Buat project, buka rekaman, atau coba contoh naskah. Draf kerja saat ini disimpan sementara di browser ini sebelum sinkronisasi cloud aktif.'),
+    'Deskripsi onboarding cloud-first harus tampil di empty state Workspace'
   );
 
   const emptyCard = win.document.querySelector('.dashboard-empty-state') as HTMLElement | null;
@@ -661,7 +661,7 @@ test('Task 4: Empty workspace onboarding (4 tindakan), sinkronisasi window.locat
   });
   await flushAsync();
 
-  assert.ok(win.document.body.textContent?.includes('Local workspace'), 'Judul EN Local workspace harus tampil');
+  assert.ok(win.document.body.textContent?.includes('Workspace'), 'Judul EN Workspace harus tampil');
   assert.ok(win.document.body.textContent?.includes('Record meeting'), 'Tombol EN Record meeting harus tampil');
   assert.ok(win.document.body.textContent?.includes('Continue work'), 'Card EN Continue work harus tampil');
   assert.ok(win.document.body.textContent?.includes('Recent in workspace'), 'Section EN Recent in workspace harus tampil');
@@ -692,8 +692,8 @@ test('Task 4: Empty workspace onboarding (4 tindakan), sinkronisasi window.locat
   });
   await flushAsync();
   assert.ok(
-    win.document.body.textContent?.includes("Recordings and transcripts stay in this device's browser, not in your Catetin account or the cloud."),
-    'Deskripsi EN Workspace empty state harus sesuai terjemahan yang ditentukan'
+    win.document.body.textContent?.includes('Create a project, open a recording, or try a sample transcript. Working drafts are currently stored temporarily in this browser before cloud sync launches.'),
+    'Deskripsi EN Workspace empty state harus sesuai terjemahan cloud-first'
   );
 
   // Verify EN Storage Note callout

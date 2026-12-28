@@ -4,46 +4,52 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { LandingPage } from '../../src/components/LandingPage';
 import { setLanguage } from '../../src/lib/i18n.ts';
 
-test('landing page uses aligned local-free and upcoming cloud Indonesian copy', () => {
+test('landing page uses 100% cloud-first privacy guarantee Indonesian copy without vendor names', () => {
   setLanguage('id');
   const html = renderToStaticMarkup(<LandingPage onOpenStudio={() => {}} onOpenRecording={() => {}} />);
 
   for (const copy of [
     'Dengarkan tanpa kehilangan konteks.',
-    'Mode lokal tanpa unggah',
-    'Mode cloud hanya atas pilihanmu',
-    'Retensi jelas &amp; kontrol hapus',
-    'LOKAL ATAU CLOUD',
-    'Catetin Lokal',
+    'JAMINAN PRIVASI CATETIN',
+    'Diproses di cloud,',
+    'datamu tetap milikmu.',
+    'Tidak diambil, dijual, atau melatih AI Catetin',
+    'Log &amp; analitik tanpa isi percakapan',
+    'Kedaluwarsa otomatis &amp; hapus permanen',
+    'KENAPA CATETIN CLOUD',
     'Catetin Cloud',
-    'DI SERVER CLOUD',
-    'Bagaimana aturan pratinjau cloud gratis?',
-    'Bisakah saya menghapus data cloud saya?',
+    'Layanan Cloud Umum',
+    'Apakah Catetin mengambil, membaca, atau melatih AI dari rekaman saya?',
+    'Bisakah saya menghapus rekaman dan transkrip cloud saya kapan saja?',
+    'Bagaimana aturan Pratinjau Gratis 3 Menit?',
     'Coba dengan berbagai',
     'jenis percakapan.',
     'Jawaban singkat tentang fitur, privasi, dan penyimpanan.',
   ]) assert.match(html, new RegExp(copy.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
 
-  assert.equal(html.includes('—'), false, 'Landing page copy must not contain em dashes');
-  assert.doesNotMatch(html, /Audio tidak diunggah|Layanan cloud|Tergantung penyedia|Audio tanpa upload|DI INFRASTRUKTUR PENYEDIA|Beri setiap suara tempatnya/);
+  assert.equal(html.includes('\u2014'), false, 'Landing page copy must not contain em dashes');
+  assert.doesNotMatch(html, /ElevenLabs|AssemblyAI|Scribe|Whisper|Mode lokal|Gratis Lokal|Catetin Lokal/i);
 });
 
-test('landing page renders aligned English copy when language is set to en', () => {
+test('landing page renders aligned English cloud-first privacy copy when language is set to en', () => {
   setLanguage('en');
   try {
     const html = renderToStaticMarkup(<LandingPage onOpenStudio={() => {}} onOpenRecording={() => {}} />);
     for (const copy of [
-      'Local mode runs free in your browser with no account required.',
-      'Local mode with zero uploads',
-      'Cloud mode only when you choose',
-      'Clear retention &amp; deletion controls',
-      'Catetin Local',
+      'CATETIN PRIVACY GUARANTEE',
+      'Processed in the cloud,',
+      'your data stays yours.',
+      'Never harvested, sold, or used to train Catetin AI',
+      'Content-free logs &amp; analytics',
+      'Automatic expiry &amp; permanent deletion',
       'Catetin Cloud',
-      'How does the free cloud preview work?',
-      'Can I delete my cloud data?',
+      'Typical Cloud Services',
+      'Does Catetin harvest, read, or train AI on my recordings?',
+      'How does the Free 3-Minute Preview work?',
       'View plans &amp; pricing',
     ]) assert.ok(html.includes(copy), `Missing EN phrase: ${copy}`);
-    assert.equal(html.includes('—'), false, 'EN landing page copy must not contain em dashes');
+    assert.equal(html.includes('\u2014'), false, 'EN landing page copy must not contain em dashes');
+    assert.doesNotMatch(html, /ElevenLabs|AssemblyAI|Scribe|Whisper|Local mode|Catetin Local/i);
   } finally {
     setLanguage('id');
   }

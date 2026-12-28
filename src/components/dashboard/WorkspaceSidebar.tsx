@@ -267,7 +267,7 @@ export const WorkspaceSidebar: React.FC<WorkspaceSidebarProps> = ({
             className={`w-full text-left rounded-xl p-3 bg-[#12263C] hover:bg-[#1D3652] border border-[#274666] transition-colors min-h-[44px] focus-visible:outline-2 focus-visible:outline-[#CFE2F1] ${
               isCompact ? 'flex items-center justify-center' : 'block'
             }`}
-            title={t('Penyimpanan lokal')}
+            title={t('Penyimpanan browser')}
           >
             {isCompact ? (
               <HardDrive className="size-[18px] text-[#CFE2F1]" aria-hidden="true" />
@@ -277,7 +277,7 @@ export const WorkspaceSidebar: React.FC<WorkspaceSidebarProps> = ({
                   <HardDrive className="size-[18px] text-[#CFE2F1] shrink-0 mt-0.5" aria-hidden="true" />
                   <div className="min-w-0 flex-1">
                     <span className="block text-[13px] font-semibold text-[#F5F2EA] truncate">
-                      {t('Penyimpanan lokal')}
+                      {t('Penyimpanan browser')}
                     </span>
                     <span className="block text-[12px] text-[#B7C9DC] truncate mt-0.5">
                       {usageSubtext}
@@ -316,7 +316,7 @@ export const WorkspaceSidebar: React.FC<WorkspaceSidebarProps> = ({
                     {t('Backup siap')}
                   </span>
                   <span className="block text-[12px] text-[#B7C9DC] truncate">
-                    {t('Tersimpan lokal')}
+                    {t('Arsip .catetin')}
                   </span>
                 </div>
               )}

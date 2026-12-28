@@ -48,7 +48,7 @@ export function WorkspaceHeader({
           <div className="file-heading-copy min-w-0">
             <div className="file-title-group">
               <h1 title={activeSample.filename}>{t(activeSample.title)}</h1>
-              <span className="document-badge">{isCustom ? t('Rekaman lokal') : t('Contoh naskah')}</span>
+              <span className="document-badge">{isCustom ? t('Rekaman saya') : t('Contoh naskah')}</span>
             </div>
             {isCustom && (
               <div className="flex items-center gap-1.5 flex-wrap mt-1">

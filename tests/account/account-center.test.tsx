@@ -118,6 +118,7 @@ test('AccountCenterView menampilkan profil pengguna, tanggal akun, dan jaminan l
   assert.ok(html.includes('anwar@example.com'));
   assert.ok(html.includes('Pusat Akun'));
   assert.ok(html.includes('perangkat lokal') || html.includes('di perangkat'));
+  assert.doesNotMatch(html, /ElevenLabs|AssemblyAI|Scribe|Whisper/i);
 });
 
 test('AccountCenterView menampilkan ringkasan penggunaan cloud tanpa klaim kuota palsu dan empty state jujur', () => {

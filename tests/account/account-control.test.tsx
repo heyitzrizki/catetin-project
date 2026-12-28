@@ -66,7 +66,7 @@ test('AccountControlView pada state unavailable menginformasikan bahwa Studio lo
     />
   );
 
-  assert.ok(html.includes('Studio lokal tetap aktif') || html.includes('Local Studio stays active'));
+  assert.ok(html.includes('Editor Studio tetap aktif') || html.includes('Studio editor stays active'));
   assert.ok(html.includes('Coba lagi') || html.includes('Retry'));
 });
 

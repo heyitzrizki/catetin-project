@@ -2,7 +2,6 @@ import { Check, Clock, HardDrive, ShieldCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { t } from '@/lib/i18n';
 import { CLOUD_PRIVACY_POLICY, PLAN_CATALOG, PREVIEW_POLICY } from '@/config/pricing-config';
-import { FEATURE_CATALOG } from '@/features/account/feature-catalog';
 
 export interface PricingPageProps {
   onOpenStudio: () => void;
@@ -29,53 +28,21 @@ export function PricingPage({ onOpenStudio }: PricingPageProps) {
             {t('PILIHAN PAKET')}
           </p>
           <h1 className="text-3xl sm:text-4xl font-serif text-stone-900 tracking-tight mb-3">
-            {t('Pilih mode lokal gratis atau transkripsi cloud.')}
+            {t('Harga transparan untuk transkripsi cloud privat.')}
           </h1>
           <p className="text-base text-stone-700 leading-relaxed">
-            {t('Mode lokal tetap gratis di perangkat Anda tanpa akun. Untuk audio panjang dengan pemisahan pembicara otomatis, berikut arah harga cloud saat dibuka.')}
+            {t('Mulai dari pratinjau gratis 3 menit, lanjut ke top-up Coba Rp10.000 tanpa langganan, atau pilih paket bulanan saat jalur cloud dibuka.')}
           </p>
         </div>
 
-        {/* Honest 3-minute free preview explanation */}
-        <section
-          aria-labelledby="preview-policy-heading"
-          className="mb-10 rounded-2xl border border-[#172f49]/20 bg-[#f1f5f9] p-6 sm:p-7"
-        >
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-            <div className="space-y-1.5 max-w-3xl">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#172f49]">
-                {t('PRATINJAU CLOUD GRATIS')}
-              </p>
-              <h2 id="preview-policy-heading" className="text-xl font-serif text-stone-900">
-                {t('1x pratinjau 3 menit pertama per akun')}
-              </h2>
-              <p className="text-sm text-stone-700 leading-relaxed">
-                {t('Label pembicara langsung terlihat di pratinjau. Hanya menit pertama yang ditampilkan dalam teks penuh; menit 2 dan 3 serta fitur ekspor terkunci di server sampai Anda membuka dengan top-up Coba Rp10.000.')}
-              </p>
-              <p className="text-xs text-stone-600">
-                {t('Tidak ada paket cloud gratis permanen dan tidak ada uji coba penuh. Pemrosesan pratinjau menggunakan AssemblyAI ({minutes} menit pertama) dengan batas wajar per perangkat dan jaringan.', { minutes: PREVIEW_POLICY.transcribeSeconds / 60 })}
-              </p>
-            </div>
-            <div className="shrink-0">
-              <Button
-                size="lg"
-                onClick={onOpenStudio}
-                className="min-h-[44px] w-full md:w-auto bg-[#172f49] hover:bg-[#102236] text-white font-medium rounded-xl px-5"
-              >
-                {t('Buka Studio Lokal')}
-              </Button>
-            </div>
-          </div>
-        </section>
-
-        {/* Primary row: Local Free + Coba Top-up */}
+        {/* Primary row: Pratinjau Gratis + Coba Top-up */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch mb-8">
-          {/* Free local card */}
+          {/* Free 3-minute preview card */}
           <section className="pricing-card rounded-2xl border border-stone-200 bg-white p-6 sm:p-8 flex flex-col justify-between shadow-sm">
             <div>
               <div className="flex items-center justify-between gap-3 mb-4">
                 <span className="text-xs font-semibold uppercase tracking-wider text-stone-600">
-                  {t('AKTIF SEKARANG')}
+                  {t('UJI COBA AKURASI')}
                 </span>
                 <span className="text-xs font-medium text-stone-700 bg-stone-100 px-2.5 py-1 rounded">
                   {t(freePlan.quotaLabel)}
@@ -91,32 +58,22 @@ export function PricingPage({ onOpenStudio }: PricingPageProps) {
                   <span className="text-3xl sm:text-4xl font-bold text-stone-900">{formatRupiah(freePlan.priceIdr)}</span>
                   <span className="text-sm text-stone-600">{t(freePlan.billingLabel)}</span>
                 </div>
-                <p className="text-xs text-stone-600 mt-1">
-                  {t('Tidak memerlukan kartu kredit atau akun cloud untuk mulai.')}
+                <p className="text-xs text-stone-600 mt-1 leading-relaxed">
+                  {t('Tanpa kartu kredit. Berlaku 1x per akun untuk {minutes} menit pertama dengan batas wajar per perangkat dan jaringan. Tidak ada paket cloud gratis permanen.', { minutes: PREVIEW_POLICY.transcribeSeconds / 60 })}
                 </p>
               </div>
 
               <div className="space-y-3 mb-8">
                 <p className="text-xs font-semibold text-stone-800 uppercase tracking-wider">
-                  {t('Termasuk dalam Gratis Lokal:')}
+                  {t('Yang termasuk di Pratinjau Gratis:')}
                 </p>
                 <ul className="space-y-2.5 text-sm text-stone-700">
-                  <li className="flex items-start gap-2.5">
-                    <Check className="size-4 shrink-0 text-emerald-700 mt-0.5" aria-hidden="true" />
-                    <span>{t(FEATURE_CATALOG.local_workspace.name)}</span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <Check className="size-4 shrink-0 text-emerald-700 mt-0.5" aria-hidden="true" />
-                    <span>{t(FEATURE_CATALOG.local_transcription.name)}</span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <Check className="size-4 shrink-0 text-emerald-700 mt-0.5" aria-hidden="true" />
-                    <span>{t(FEATURE_CATALOG.standard_exports.name)}</span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <Check className="size-4 shrink-0 text-emerald-700 mt-0.5" aria-hidden="true" />
-                    <span>{t(FEATURE_CATALOG.local_backup.name)}</span>
-                  </li>
+                  {freePlan.highlights.map(item => (
+                    <li key={item} className="flex items-start gap-2.5">
+                      <Check className="size-4 shrink-0 text-emerald-700 mt-0.5" aria-hidden="true" />
+                      <span>{t(item)}</span>
+                    </li>
+                  ))}
                 </ul>
               </div>
             </div>
@@ -126,7 +83,7 @@ export function PricingPage({ onOpenStudio }: PricingPageProps) {
               onClick={onOpenStudio}
               className="w-full min-h-[44px] bg-stone-900 hover:bg-stone-800 text-white font-medium py-3 rounded-xl"
             >
-              {t('Buka Studio Lokal')}
+              {t(freePlan.ctaLabel)}
             </Button>
           </section>
 
@@ -269,13 +226,16 @@ export function PricingPage({ onOpenStudio }: PricingPageProps) {
             </span>
             <div className="space-y-3 text-sm text-stone-700 leading-relaxed">
               <h2 id="cloud-privacy-heading" className="text-base font-semibold text-stone-900">
-                {t('Privasi, Penyedia Cloud, dan Retensi Data')}
+                {t('Jaminan Privasi & Retensi Data Cloud')}
               </h2>
               <p>
-                {t('Mode lokal di browser tetap bekerja tanpa akun dan tanpa mengunggah audio ke server. Saat Anda memilih transkripsi cloud, audio diproses oleh penyedia pihak ketiga yaitu ElevenLabs dan/atau AssemblyAI.')}
+                {t('Audio dikirim melalui koneksi terenkripsi dan diproses secara otomatis di server pemrosesan audio terenkripsi khusus untuk menghasilkan transkripmu. Catetin tidak membaca, menjual, membagikan untuk iklan, atau melatih AI Catetin dari rekamanmu.')}
               </p>
               <p>
-                {t('Retensi audio cloud bawaan adalah {days} hari ({proDays} hari untuk Pro) dan dapat dihapus pengguna kapan saja, dengan masa tenggang {grace} hari setelah paket berakhir.', {
+                {t('Log server dan analitik Catetin tidak mencatat teks transkrip, judul rekaman, nama berkas, pembicara, maupun pencarianmu.')}
+              </p>
+              <p>
+                {t('Retensi audio cloud bawaan adalah {days} hari ({proDays} hari untuk Pro) dan dapat dihapus permanen kapan saja, dengan masa tenggang {grace} hari setelah paket berakhir.', {
                   days: CLOUD_PRIVACY_POLICY.defaultRetentionDays,
                   proDays: CLOUD_PRIVACY_POLICY.proRetentionDays,
                   grace: CLOUD_PRIVACY_POLICY.paidGracePeriodDays,

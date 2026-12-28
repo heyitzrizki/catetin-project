@@ -12,7 +12,6 @@ import { WorkspaceHeader } from '@/components/workspace/WorkspaceHeader';
 import { ContinuousTranscriptEditor } from '@/components/workspace/ContinuousTranscriptEditor';
 import { ContextualUtilityPanel } from '@/components/workspace/ContextualUtilityPanel';
 import { AudioDock } from '@/components/workspace/AudioDock';
-import { WhisperDrawer } from '@/components/workspace/WhisperDrawer';
 import { WorkspaceDashboard } from '@/components/dashboard/WorkspaceDashboard';
 import { NewProjectDialog } from '@/components/dashboard/NewProjectDialog';
 import { FolderDialog } from '@/components/dashboard/FolderDialog';
@@ -51,9 +50,7 @@ import {
   type RecentRecording,
   type WorkspaceStats,
 } from '@/features/workspace/workspace-store';
-import { decodeAudio } from '@/lib/transcription';
 import { inspectAudioFile } from '@/features/transcription/audio-preparation';
-import { TranscriptionJobController, createIdleSnapshot, type TranscriptionUiSnapshot } from '@/features/transcription/job-controller';
 
 type InfoPage = 'about' | 'faq' | 'pricing' | null;
 
@@ -115,10 +112,6 @@ export default function App() {
   const [pendingFile, setPendingFile] = useState<File | null>(null);
   const [uploadError, setUploadError] = useState('');
   const [toolsOpen, setToolsOpen] = useState(false);
-  const [modelOpen, setModelOpen] = useState(false);
-  const [overwriteConfirm, setOverwriteConfirm] = useState<{ resume: boolean } | null>(null);
-  const [transcription, setTranscription] = useState<TranscriptionUiSnapshot>(createIdleSnapshot);
-  const [resumableChunks, setResumableChunks] = useState(0);
   const [workspaceReady, setWorkspaceReady] = useState(false);
   const [infoPage, setInfoPage] = useState<InfoPage>(null);
   const [toast, setToast] = useState('');
@@ -126,9 +119,6 @@ export default function App() {
   const toastTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const objectUrls = useRef<string[]>([]);
   const audioFiles = useRef<Record<string, Blob>>({});
-  const jobControllerRef = useRef<TranscriptionJobController | null>(null);
-  const activeIdRef = useRef(activeId);
-  activeIdRef.current = activeId;
   const sessionRef = useRef(session);
   sessionRef.current = session;
 
@@ -182,7 +172,6 @@ export default function App() {
 
   useEffect(() => () => {
     objectUrls.current.forEach(url => URL.revokeObjectURL(url));
-    jobControllerRef.current?.dispose();
     clearTimeout(toastTimer.current);
   }, []);
 
@@ -296,43 +285,6 @@ export default function App() {
     setToast(message);
     toastTimer.current = setTimeout(() => setToast(''), 6000);
   };
-
-  if (!jobControllerRef.current) {
-    jobControllerRef.current = new TranscriptionJobController({
-      decodeWholeFile: decodeAudio,
-      onStatusChange: setTranscription,
-      onComplete: (nextSegments, meta) => {
-        const targetId = meta.recordingId ?? activeIdRef.current;
-        setDrafts(previous => ({ ...previous, [targetId]: nextSegments }));
-        if (meta.durationSec > 0) {
-          setAvailableRecordings(previous => previous.map(item => item.id === targetId && !item.durationSec ? { ...item, durationSec: meta.durationSec } : item));
-        }
-        setResumableChunks(0);
-        notify(t('Transkripsi lokal selesai. Periksa hasilnya sebelum mengekspor.'));
-        void recordUsageEvent('local_transcription_completed', sessionRef.current.status === 'authenticated');
-        void refreshDashboardData();
-      },
-    });
-  }
-
-  useEffect(() => {
-    let cancelled = false;
-    const file = audioFiles.current[effectiveId];
-    const running = ['validating', 'preparing-model', 'preparing-audio', 'transcribing', 'assembling-result'].includes(transcription.status);
-    if (!file || running || !jobControllerRef.current) {
-      setResumableChunks(0);
-      return;
-    }
-    jobControllerRef.current.findCompatibleCheckpoint({
-      file: file as Blob & { name?: string; type?: string },
-      language,
-    }).then(checkpoint => {
-      if (!cancelled) setResumableChunks(checkpoint?.chunks.length ?? 0);
-    }).catch(() => {
-      if (!cancelled) setResumableChunks(0);
-    });
-    return () => { cancelled = true; };
-  }, [effectiveId, language, transcription.status, audioSources]);
 
   const loadRecording = (id: string) => {
     if (id === activeId) return;
@@ -560,7 +512,7 @@ export default function App() {
       if (inspection.errorCode === 'exceeds-safe-limit') {
         const maxMb = Math.round(inspection.maxAllowedBytes / (1024 * 1024));
         const maxMin = Math.round(inspection.maxAllowedDurationSeconds / 60);
-        setUploadError(t("Berkas melewati batas pengaman mode lokal ({maxMb} MB atau {maxMin} menit untuk format ini).", { maxMb, maxMin }));
+        setUploadError(t("Berkas melewati batas pengaman pemutar browser ({maxMb} MB atau {maxMin} menit untuk format ini).", { maxMb, maxMin }));
         return;
       }
       if (inspection.errorCode === 'unverified-duration') {
@@ -571,7 +523,7 @@ export default function App() {
         setUploadError(t("Berkas WAV ini bukan PCM 16-bit standar atau headernya rusak."));
         return;
       }
-      setUploadError(t("Format berkas belum didukung untuk transkripsi lokal."));
+      setUploadError(t("Format berkas belum didukung oleh pemutar audio ini."));
       return;
     }
     setPendingFile(file);
@@ -596,7 +548,7 @@ export default function App() {
       id,
       title: pendingFile.name.replace(/\.[^.]+$/, ''),
       filename: pendingFile.name,
-      category: t("Rekaman lokal"),
+      category: t("Rekaman saya"),
       durationSec: 0,
       segments: [],
       projectId: chosenProjectId,
@@ -619,72 +571,9 @@ export default function App() {
     setSpeakerFilter(null);
     setUploadOpen(false);
     setPendingFile(null);
-    setTranscription(createIdleSnapshot());
     setStudioView('editor');
     void refreshDashboardData();
   };
-
-  const cancelTranscription = () => {
-    jobControllerRef.current?.cancelActiveJob();
-  };
-
-  const executeActiveTranscription = async (resume = true) => {
-    const audioFile = audioFiles.current[effectiveId];
-    const running = ['validating', 'preparing-model', 'preparing-audio', 'transcribing', 'assembling-result'].includes(transcription.status);
-    if (!audioFile || running) return;
-    setOverwriteConfirm(null);
-    if (!resume) {
-      await jobControllerRef.current?.discardCheckpoint({
-        file: audioFile as Blob & { name?: string; type?: string },
-        language,
-      });
-      setResumableChunks(0);
-    }
-    await jobControllerRef.current?.runJob({
-      file: audioFile as Blob & { name?: string; type?: string },
-      language,
-      recordingId: effectiveId,
-      knownDurationSeconds: active.durationSec > 0 ? active.durationSec : undefined,
-      resume,
-    });
-  };
-
-  const runActiveTranscription = async (resume = true) => {
-    const audioFile = audioFiles.current[effectiveId];
-    const running = ['validating', 'preparing-model', 'preparing-audio', 'transcribing', 'assembling-result'].includes(transcription.status);
-    if (!audioFile || running) return;
-    const hasExistingOrEditedTranscript = segments.length > 0
-      || (drafts[effectiveId]?.length ?? 0) > 0
-      || Object.keys(speakerNames).length > 0;
-    if (hasExistingOrEditedTranscript) {
-      setOverwriteConfirm({ resume });
-      return;
-    }
-    await executeActiveTranscription(resume);
-  };
-
-  const discardActiveCheckpoint = async () => {
-    const audioFile = audioFiles.current[effectiveId];
-    if (!audioFile) return;
-    const deleted = await jobControllerRef.current?.discardCheckpoint({
-      file: audioFile as Blob & { name?: string; type?: string },
-      language,
-    });
-    if (deleted) {
-      setResumableChunks(0);
-      notify(t("Kemajuan transkripsi yang tersimpan telah dihapus."));
-    }
-  };
-
-  const isTranscriptionRunning = ['validating', 'preparing-model', 'preparing-audio', 'transcribing', 'assembling-result'].includes(transcription.status);
-  const isBackgroundJob = isTranscriptionRunning && Boolean(transcription.recordingId && transcription.recordingId !== effectiveId);
-  const jobRecordingTitle = transcription.recordingId
-    ? availableRecordings.find(item => item.id === transcription.recordingId)?.title
-    : undefined;
-  const activeSnapshot = !transcription.recordingId || transcription.recordingId === effectiveId || isBackgroundJob
-    ? transcription
-    : createIdleSnapshot();
-  const canTranscribeActive = Boolean(audioFiles.current[effectiveId]);
 
   const activePreviewLocked = isTranscriptPreviewLocked(segments, active?.transcriptMeta);
   const exportActions = { onExportWord: () => exportAs('doc'), onExportTxt: () => exportAs('txt'), onExportSrt: () => exportAs('srt'), onCopyAll: copyAll };
@@ -696,18 +585,7 @@ export default function App() {
     speakerNames,
     activeSpeakerFilter: speakerFilter,
     onSelectSpeakerFilter: setSpeakerFilter,
-    selectedModel: 'tiny' as const,
-    onOpenWhisperDrawer: () => setModelOpen(true),
-    canTranscribe: canTranscribeActive,
-    snapshot: activeSnapshot,
-    isBackgroundJob,
-    jobRecordingTitle,
-    resumableChunks,
-    onTranscribe: () => { void runActiveTranscription(true); },
-    onResume: () => { void runActiveTranscription(true); },
-    onStartFresh: () => { void runActiveTranscription(false); },
-    onDiscardCheckpoint: () => { void discardActiveCheckpoint(); },
-    onCancel: cancelTranscription,
+    onOpenPricing: openPricing,
     exportLocked: activePreviewLocked,
   };
 
@@ -848,7 +726,7 @@ export default function App() {
             {activeProjectId === 'demo' && (
               <div className="demo-notice bg-[var(--accent)] text-[var(--primary)] text-xs p-3 rounded-md mb-4 border border-[var(--border)]">
                 <span className="font-semibold block mb-1">{t("Mode contoh")}</span>
-                <span className="text-[11px] leading-relaxed block">{t("Mode contoh: Rekaman ini tidak disimpan ke workspace lokal.")}</span>
+                <span className="text-[11px] leading-relaxed block">{t("Mode contoh: Naskah contoh ini hanya untuk dicoba dan tidak disimpan ke ruang kerjamu.")}</span>
               </div>
             )}
 
@@ -921,7 +799,7 @@ export default function App() {
               </div>
             )}
 
-            <p className="sidebar-label">{t("NASKAH TERSIMPAN LOKAL")}</p>
+            <p className="sidebar-label">{t("DAFTAR NASKAH")}</p>
             <div className="recording-list">
               {displayedProjectRecordings.map(item => {
                 const folder = item.folderId ? folders.find(f => f.id === item.folderId) : undefined;
@@ -970,7 +848,7 @@ export default function App() {
             </div>
             <div className="sidebar-local">
               <Info aria-hidden="true" />
-              <p>{t("Audio dan draf tersimpan lokal.")}<br/>{t("Ekspor hasil penting sebagai cadangan.")}</p>
+              <p>{t("Draf tersimpan otomatis di browser ini.")}<br/>{t("Ekspor hasil penting sebagai cadangan.")}</p>
             </div>
           </aside>
 
@@ -1028,9 +906,9 @@ export default function App() {
       <DialogContent>
         <DialogHeader>
           <DialogTitle>{t("Buka rekaman Anda")}</DialogTitle>
-          <DialogDescription>{t("Putar, transkripsikan, dan rapikan rekaman langsung di perangkat Anda.")}</DialogDescription>
+          <DialogDescription>{t("Buka berkas audio untuk diputar, disunting secara manual, dan disiapkan di Studio Catetin.")}</DialogDescription>
         </DialogHeader>
-        <div className="info-notice"><Info aria-hidden="true" /><p>{t("Setelah rekaman dibuka, jalankan Whisper dari menu Model & perangkat untuk membuat transkripsi lokal.")}</p></div>
+        <div className="info-notice"><Info aria-hidden="true" /><p>{t("Transkripsi cloud otomatis dengan pemisahan pembicara segera dibuka. Saat ini Anda sudah dapat memutar audio, mencatat segmen, dan mengekspor naskah di Studio.")}</p></div>
 
         <div className="project-binding-section flex flex-col gap-1.5 my-2">
           <label htmlFor="upload-target-project" className="text-xs font-semibold text-[var(--foreground)]">
@@ -1059,7 +937,7 @@ export default function App() {
           )}
         </div>
 
-        <label className={`file-picker ${pendingFile ? 'file-picked' : ''}`}><FileAudio aria-hidden="true" /><strong>{pendingFile ? pendingFile.name : t("Pilih berkas audio atau video")}</strong><span>{pendingFile ? `${(pendingFile.size / 1024 / 1024).toFixed(1)} MB · ${t('Replace file')}` : t("WAV (PCM 16-bit), MP3, M4A, atau WebM (batas pengaman mode lokal berlaku)")}</span><input type="file" aria-label={t("Pilih berkas rekaman")} accept=".wav,.mp3,.m4a,.webm,audio/wav,audio/mpeg,audio/mp4,audio/x-m4a,audio/webm,video/webm" onChange={event => { void chooseFile(event.target.files?.[0]); }} /></label>{uploadError && <p className="form-error" role="alert">{t(uploadError)}</p>}<p className="text-sm text-muted-foreground leading-relaxed">{t("Pada mode lokal ini, aplikasi tidak mengunggah rekaman. Berkas dan draf disimpan di browser pada perangkat ini.")}</p><Button disabled={!pendingFile} onClick={importAudio}><Upload aria-hidden="true" />{t("Buka rekaman")}</Button>
+        <label className={`file-picker ${pendingFile ? 'file-picked' : ''}`}><FileAudio aria-hidden="true" /><strong>{pendingFile ? pendingFile.name : t("Pilih berkas audio atau video")}</strong><span>{pendingFile ? `${(pendingFile.size / 1024 / 1024).toFixed(1)} MB · ${t('Replace file')}` : t("WAV (PCM 16-bit), MP3, M4A, atau WebM")}</span><input type="file" aria-label={t("Pilih berkas rekaman")} accept=".wav,.mp3,.m4a,.webm,audio/wav,audio/mpeg,audio/mp4,audio/x-m4a,audio/webm,video/webm" onChange={event => { void chooseFile(event.target.files?.[0]); }} /></label>{uploadError && <p className="form-error" role="alert">{t(uploadError)}</p>}<p className="text-sm text-muted-foreground leading-relaxed">{t("Berkas saat ini hanya dibuka di pemutar browser untuk penyuntingan manual. Saat transkripsi cloud dibuka, audio hanya dikirim ke server pemrosesan audio terenkripsi atas perintah Anda.")}</p><Button disabled={!pendingFile} onClick={importAudio}><Upload aria-hidden="true" />{t("Buka rekaman")}</Button>
       </DialogContent>
     </Dialog>
 
@@ -1163,35 +1041,8 @@ export default function App() {
     />
 
     <Dialog open={toolsOpen} onOpenChange={setToolsOpen}><DialogContent className="tools-dialog"><DialogHeader><DialogTitle>{t("Alat naskah")}</DialogTitle><DialogDescription>{t("Atur tampilan, pilih pembicara, dan ekspor naskah.")}</DialogDescription></DialogHeader><ContextualUtilityPanel {...utilityProps} /></DialogContent></Dialog>
-    <WhisperDrawer
-      isOpen={modelOpen}
-      onClose={() => setModelOpen(false)}
-      canTranscribe={canTranscribeActive}
-      snapshot={activeSnapshot}
-      isBackgroundJob={isBackgroundJob}
-      jobRecordingTitle={jobRecordingTitle}
-      resumableChunks={resumableChunks}
-      onTranscribe={() => { void runActiveTranscription(true); }}
-      onResume={() => { void runActiveTranscription(true); }}
-      onStartFresh={() => { void runActiveTranscription(false); }}
-      onDiscardCheckpoint={() => { void discardActiveCheckpoint(); }}
-      onCancel={cancelTranscription}
-    />
 
-    <Dialog open={overwriteConfirm !== null} onOpenChange={open => { if (!open) setOverwriteConfirm(null); }}>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>{t("Timpa naskah yang ada?")}</DialogTitle>
-          <DialogDescription>{t("Rekaman ini sudah memiliki isi atau suntingan naskah. Menjalankan transkripsi baru akan menggantikan naskah saat ini.")}</DialogDescription>
-        </DialogHeader>
-        <div className="transcription-actions flex-wrap gap-2">
-          <Button variant="outline" onClick={() => setOverwriteConfirm(null)}>{t("Batalkan")}</Button>
-          <Button onClick={() => { if (overwriteConfirm) void executeActiveTranscription(overwriteConfirm.resume); }}>{t("Timpa dan transkripsikan")}</Button>
-        </div>
-      </DialogContent>
-    </Dialog>
-
-    <Dialog open={infoPage !== null} onOpenChange={open => { if (!open) setInfoPage(null); }}><DialogContent><DialogHeader><DialogTitle>{infoPage === 'about' ? t("Setiap cerita layak dicatat.") : infoPage === 'pricing' ? t("Harga & lisensi") : t("Pertanyaan tentang Catetin")}</DialogTitle><DialogDescription>{infoPage === 'about' ? t("Catetin adalah ruang kerja untuk mentranskripsikan, menyunting, dan menyiapkan naskah percakapan.") : infoPage === 'pricing' ? t("Mode lokal dapat digunakan tanpa akun atau pembayaran. Paket cloud segera dibuka.") : t("Yang perlu diketahui sebelum mulai.")}</DialogDescription></DialogHeader>{infoPage === 'about' ? <div className="about-copy"><p>{t("Mode lokal Catetin menjalankan Whisper langsung di perangkat Anda tanpa mengirim audio ke server. Jalur cloud dengan pemisahan pembicara (ElevenLabs dan AssemblyAI) sedang disiapkan secara terpisah.")}</p><p>{t("Draf lokal disimpan di browser dan dapat diekspor sebagai TXT, SRT, atau dokumen kompatibel Word.")}</p><Button onClick={() => { setInfoPage(null); openStudio(); }}>{t("Coba Studio")} <ArrowRight aria-hidden="true" /></Button></div> : infoPage === 'pricing' ? <div className="about-copy"><p>{t("Arah harga cloud: Coba Rp10.000 (sekitar 100 menit, Rp99/menit), Plus Rp59.000/bulan (10 jam), dan Pro Rp119.000/bulan (25 jam). Pembelian belum dibuka; mode lokal tetap gratis.")}</p><div className="flex flex-wrap gap-2"><Button onClick={() => { setInfoPage(null); location.hash = '#pricing'; }}>{t("Lihat halaman harga")}</Button><Button variant="outline" onClick={() => { setInfoPage(null); openStudio(); }}>{t("Buka Studio")} <ArrowRight aria-hidden="true" /></Button></div></div> : <Accordion type="single" collapsible>{questions.map(([question, answer], index) => <AccordionItem key={t(question)} value={String(index)}><AccordionTrigger>{t(question)}</AccordionTrigger><AccordionContent>{t(answer)}</AccordionContent></AccordionItem>)}</Accordion>}</DialogContent></Dialog>
+    <Dialog open={infoPage !== null} onOpenChange={open => { if (!open) setInfoPage(null); }}><DialogContent><DialogHeader><DialogTitle>{infoPage === 'about' ? t("Setiap cerita layak dicatat.") : infoPage === 'pricing' ? t("Harga & lisensi") : t("Pertanyaan tentang Catetin")}</DialogTitle><DialogDescription>{infoPage === 'about' ? t("Catetin adalah ruang kerja transkripsi cloud privat untuk mengolah, menyunting, dan mengekspor naskah percakapan.") : infoPage === 'pricing' ? t("Mulai dari pratinjau gratis 3 menit, lanjut ke top-up Coba atau paket bulanan saat jalur cloud dibuka.") : t("Yang perlu diketahui sebelum mulai.")}</DialogDescription></DialogHeader>{infoPage === 'about' ? <div className="about-copy"><p>{t("Catetin dirancang untuk transkripsi cloud dengan pemisahan pembicara otomatis tanpa membaca, menjual, atau melatih AI Catetin dari rekaman Anda.")}</p><p>{t("Naskah dapat disunting langsung di Studio dan diekspor kapan saja sebagai TXT, SRT, dokumen kompatibel Word (.doc), atau arsip .catetin.")}</p><Button onClick={() => { setInfoPage(null); openStudio(); }}>{t("Coba Studio")} <ArrowRight aria-hidden="true" /></Button></div> : infoPage === 'pricing' ? <div className="about-copy"><p>{t("Arah harga cloud: Pratinjau Gratis 3 menit (1x/akun), Coba Rp10.000 (sekitar 100 menit, Rp99/menit), Plus Rp59.000/bulan (10 jam), dan Pro Rp119.000/bulan (25 jam). Pembelian belum dibuka pada tahap ini.")}</p><div className="flex flex-wrap gap-2"><Button onClick={() => { setInfoPage(null); location.hash = '#pricing'; }}>{t("Lihat halaman harga")}</Button><Button variant="outline" onClick={() => { setInfoPage(null); openStudio(); }}>{t("Buka Studio")} <ArrowRight aria-hidden="true" /></Button></div></div> : <Accordion type="single" collapsible>{questions.map(([question, answer], index) => <AccordionItem key={t(question)} value={String(index)}><AccordionTrigger>{t(question)}</AccordionTrigger><AccordionContent>{t(answer)}</AccordionContent></AccordionItem>)}</Accordion>}</DialogContent></Dialog>
 
     <audio ref={audioRef} src={audioSrc} preload="metadata" onLoadedMetadata={event => { const duration = event.currentTarget.duration; if (Number.isFinite(duration)) setAvailableRecordings(previous => previous.map(item => item.id === effectiveId ? { ...item, durationSec: duration } : item)); setAudioLoading(false); }} onCanPlay={() => setAudioLoading(false)} onTimeUpdate={event => { if (audioSrc) setCurrentTime(event.currentTarget.currentTime); }} onPlay={() => setIsPlaying(true)} onPause={() => setIsPlaying(false)} onEnded={() => setIsPlaying(false)} onError={() => { if (audioSrc) { setAudioLoading(false); setIsPlaying(false); setAudioError(t("Format rekaman ini tidak dapat dibaca oleh peramban.")); } }} />
     <div className="toast-region" role="status" aria-live="polite" aria-atomic="true">{toast && <div className="app-toast"><Check className="size-4" aria-hidden="true" /><p>{t(toast)}</p><button onClick={() => setToast('')} aria-label={t("Tutup pemberitahuan")}><X className="size-4" aria-hidden="true" /></button></div>}</div>

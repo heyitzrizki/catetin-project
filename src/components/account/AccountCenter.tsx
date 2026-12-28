@@ -203,10 +203,10 @@ export function AccountCenterView({
             <AlertCircle className="size-6 text-amber-600 shrink-0 mt-0.5" aria-hidden="true" />
             <div>
               <h2 className="text-base font-semibold text-stone-900">
-                {t('Layanan akun offline (Studio lokal tetap aktif)')}
+                {t('Layanan akun offline (Editor Studio tetap aktif)')}
               </h2>
               <p className="text-sm text-stone-600 mt-1">
-                {t('Koneksi ke backend akun cloud sedang tidak tersedia. Rekaman dan Studio lokal Anda di browser ini tetap dapat digunakan dengan aman tanpa gangguan.')}
+                {t('Koneksi ke layanan akun cloud sedang tidak tersedia. Draf naskah di editor browser ini tetap aman dan dapat disunting tanpa gangguan.')}
               </p>
               <button
                 type="button"
@@ -245,7 +245,7 @@ export function AccountCenterView({
           </div>
           <h2 className="text-xl font-serif text-stone-900 mb-2">{t('Pusat Akun Catetin')}</h2>
           <p className="text-sm text-stone-600 mb-6 leading-relaxed">
-            {t('Masuk dengan akun Google untuk mengelola sesi, melihat ringkasan aktivitas, dan menyiapkan akses transkripsi cloud saat dibuka. Ruang kerja lokal tetap tersimpan di perangkat ini.')}
+            {t('Masuk dengan akun Google untuk mengelola sesi, melihat ringkasan aktivitas, dan menyiapkan akses transkripsi cloud privat saat dibuka. Draf sementara di browser ini tetap tersimpan aman di perangkatmu.')}
           </p>
           <button
             type="button"
@@ -318,7 +318,7 @@ export function AccountCenterView({
         <ShieldCheck className="size-5 text-emerald-600 shrink-0 mt-0.5" aria-hidden="true" />
         <p className="text-xs text-stone-600 leading-relaxed">
           {t(
-            'Akun dan sesi Anda tersimpan di cloud. Rekaman, transkrip, dan proyek lokal tetap berada di perangkat lokal ini; audio hanya dikirim ke ElevenLabs atau AssemblyAI jika Anda memilih transkripsi cloud.'
+            'Akun dan sesi Anda tersimpan di cloud. Audio transkripsi cloud diproses secara privat di server pemrosesan audio terenkripsi, tidak dibaca atau dipakai melatih AI Catetin, dan draf sementara di browser ini tetap terpisah di perangkat Anda.'
           )}
         </p>
       </section>
@@ -443,7 +443,7 @@ export function AccountCenterView({
               </div>
               <p className="text-xs text-stone-600 leading-relaxed">
                 {entitlement.plan === 'coba'
-                  ? t('Saldo top-up Coba aktif. Transkripsi cloud diproses melalui ElevenLabs dan/atau AssemblyAI dengan retensi bawaan 30 hari.')
+                  ? t('Saldo top-up Coba aktif. Transkripsi cloud diproses di server pemrosesan audio terenkripsi dengan pemisahan pembicara otomatis dan retensi bawaan 30 hari.')
                   : entitlement.plan === 'plus'
                     ? t('Paket Plus aktif (10 jam/bulan). Pemisahan pembicara termasuk dengan retensi audio cloud bawaan 30 hari.')
                     : t('Paket Pro aktif (25 jam/bulan). Pemisahan pembicara termasuk dengan retensi audio cloud 90 hari dan masa tenggang 30 hari.')}
@@ -472,13 +472,13 @@ export function AccountCenterView({
                     ? 'bg-amber-100 text-amber-800'
                     : 'text-stone-600 bg-stone-200/80'
                 }`}>
-                  {entitlement?.status === 'pending' ? t('Segera aktif') : t('Aktif selamanya')}
+                  {entitlement?.status === 'pending' ? t('Segera aktif') : t('Akun gratis')}
                 </span>
               </div>
               <p className="text-xs text-stone-600 leading-relaxed">
                 {entitlement?.status === 'pending'
                   ? t('Paket berbayar dijadwalkan aktif pada masa mendatang. Saat ini Anda menggunakan paket Free.')
-                  : t('Paket Free aktif. Transkripsi lokal tanpa kuota cloud, mengikuti batas pengaman format dan perangkat.')}
+                  : t('Akun gratis aktif. Termasuk akses editor Studio serta jatah 1x pratinjau cloud 3 menit saat jalur transkripsi cloud dibuka.')}
               </p>
               {entitlement?.status === 'pending' && entitlement.startsAt && (
                 <p className="text-[11px] text-stone-500 mt-2">
@@ -491,7 +491,7 @@ export function AccountCenterView({
               )}
               <div className="mt-3 pt-3 border-t border-stone-200/60 flex items-center justify-between">
                 <span className="text-[11px] text-stone-500">
-                  {t('Butuh transkripsi cloud dan pemisahan pembicara?')}
+                  {t('Butuh kuota transkripsi cloud dan pemisahan pembicara penuh?')}
                 </span>
                 {onOpenPricing ? (
                   <button
@@ -596,7 +596,7 @@ export function AccountCenterView({
                   <ul className="divide-y divide-stone-100 border border-stone-100 rounded-xl overflow-hidden text-xs">
                     {summary?.usage?.recentDaily.map((item, idx) => {
                       const labelMap: Record<string, string> = {
-                        local_transcription_completed: t('Transkripsi lokal selesai'),
+                        local_transcription_completed: t('Transkripsi selesai'),
                         transcript_export_completed: t('Ekspor naskah selesai'),
                         catetin_backup_completed: t('Backup arsip selesai'),
                       };
@@ -627,7 +627,7 @@ export function AccountCenterView({
                 <div className="p-4 rounded-xl bg-stone-50/70 border border-stone-200/80">
                   <div className="flex items-center gap-2 mb-2 text-stone-800 text-xs font-medium">
                     <HardDrive className="size-4 text-stone-500" aria-hidden="true" />
-                    <span>{t('Di perangkat ini (hanya di peramban ini)')}</span>
+                    <span>{t('Di perangkat ini (draf browser sementara)')}</span>
                   </div>
                   <div className="grid grid-cols-3 gap-2 text-xs">
                     <div>
@@ -646,7 +646,7 @@ export function AccountCenterView({
                     </div>
                   </div>
                   <p className="text-2xs text-stone-400 mt-2">
-                    {t('Statistik lokal ini tidak diunggah ke cloud dan hanya dihitung dari IndexedDB peramban Anda saat ini.')}
+                    {t('Statistik draf browser ini tidak diunggah ke cloud dan hanya dihitung dari penyimpanan peramban Anda saat ini.')}
                   </p>
                 </div>
               )}
@@ -770,7 +770,7 @@ export function AccountCenterView({
               <h2 className="text-base font-semibold text-rose-900">{t('Hapus Akun Cloud')}</h2>
               <p className="text-xs text-stone-600 mt-1 max-w-xl leading-relaxed">
                 {t(
-                  'Menghapus akun cloud akan menghapus data profil, sesi aktif, riwayat hitungan, serta data transkripsi cloud (termasuk permintaan hapus ke AssemblyAI jika tersedia; retensi bawaan 30 hari dengan masa tenggang 30 hari setelah paket berakhir). Rekaman audio, transkrip, dan proyek lokal di perangkat ini TIDAK akan dihapus dan tetap aman tersimpan di peramban Anda.'
+                  'Menghapus akun cloud akan menghapus data profil, sesi aktif, riwayat hitungan, serta data transkripsi cloud secara permanen (termasuk permintaan pembersihan artefak di server pemrosesan audio terenkripsi; retensi bawaan 30 hari dengan masa tenggang 30 hari setelah paket berakhir). Draf dan rekaman yang tersimpan di peramban perangkat ini TIDAK akan dihapus dan tetap aman tersimpan di peramban Anda.'
                 )}
               </p>
             </div>
@@ -825,8 +825,8 @@ export function AccountCenterView({
           </DialogHeader>
 
           <div className="p-3 my-2 bg-emerald-50 rounded-xl border border-emerald-200 text-xs text-emerald-800">
-            <strong>{t('Data lokal aman:')}</strong>{' '}
-            {t('Seluruh rekaman suara, transkrip, draf, dan proyek di perangkat ini TIDAK akan dihapus.')}
+            <strong>{t('Draf di perangkat aman:')}</strong>{' '}
+            {t('Seluruh rekaman suara, transkrip, draf, dan proyek yang tersimpan di peramban perangkat ini TIDAK akan dihapus.')}
           </div>
 
           <div className="flex items-center justify-end gap-3 mt-4">

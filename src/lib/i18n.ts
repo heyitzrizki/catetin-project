@@ -27,7 +27,7 @@ export function useLanguage() {
  useEffect(() => {
   document.documentElement.lang = current;
   const description = document.querySelector('meta[name="description"]');
-  description?.setAttribute('content', current === 'en' ? 'Transcribe, edit, and export conversations. Free on-device local mode works without an account; cloud transcription with speaker diarization is coming soon.' : 'Transkripsikan, sunting, dan ekspor naskah percakapan. Mode lokal gratis bekerja di browser tanpa akun; transkripsi cloud dengan pemisahan pembicara segera hadir.');
+  description?.setAttribute('content', current === 'en' ? 'Transcribe recordings privately in the cloud with automatic speaker diarization, edit transcripts, and export to TXT, SRT, or Word. Audio is never read, sold, or used to train Catetin AI.' : 'Transkripsikan rekaman secara privat di cloud dengan pemisahan pembicara otomatis, sunting naskah, lalu ekspor ke TXT, SRT, atau Word. Audio tidak dibaca, dijual, atau dipakai melatih AI Catetin.');
  }, [current]);
  return current;
 }

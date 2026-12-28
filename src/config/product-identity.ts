@@ -70,8 +70,8 @@ export const PRODUCT_IDENTITY: ProductIdentity = {
   shortName: 'Catetin',
   studioName: 'Catetin Studio',
   productDescription: {
-    id: 'Transkripsikan, sunting, dan kelola rekaman percakapan langsung di perangkat dan cloud.',
-    en: 'Transcribe, edit, and organize conversation recordings directly on device and in the cloud.',
+    id: 'Transkripsikan rekaman secara privat di cloud, sunting naskah, lalu ekspor ke TXT, SRT, atau Word.',
+    en: 'Transcribe recordings privately in the cloud, edit transcripts, and export to TXT, SRT, or Word.',
   },
   workingDomain: 'catetin.com',
   productionOrigin: 'https://catetin-project.anwars-rizki.workers.dev',
@@ -91,7 +91,7 @@ export const PRODUCT_IDENTITY: ProductIdentity = {
     ogImage: '/brand/catetin-og-1200x630.png',
     width: 1200,
     height: 630,
-    alt: 'Catetin logo dan transkripsi lokal',
+    alt: 'Catetin logo dan transkripsi cloud privat',
   },
 };
 
@@ -100,7 +100,7 @@ export const PRODUCT_IDENTITY: ProductIdentity = {
  * Examples:
  *   formatDocumentTitle("Pusat Akun") -> "Pusat Akun · Catetin"
  *   formatDocumentTitle("Dashboard", { isStudio: true }) -> "Dashboard · Catetin Studio"
- *   formatDocumentTitle() -> "Catetin · Transkripsi lokal untuk rekaman Anda"
+ *   formatDocumentTitle() -> "Catetin · Transkripsi cloud privat untuk rekaman Anda"
  */
 export function formatDocumentTitle(
   subTitle?: string,
@@ -108,7 +108,7 @@ export function formatDocumentTitle(
 ): string {
   const brand = options?.isStudio ? PRODUCT_IDENTITY.studioName : PRODUCT_IDENTITY.productName;
   if (!subTitle || !subTitle.trim()) {
-    const tagline = options?.defaultTagline || 'Transkripsi lokal untuk rekaman Anda';
+    const tagline = options?.defaultTagline || 'Transkripsi cloud privat untuk rekaman Anda';
     return `${PRODUCT_IDENTITY.productName} · ${tagline}`;
   }
   return `${subTitle.trim()} · ${brand}`;
