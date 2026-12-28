@@ -29,7 +29,15 @@ import {
   RotateCw,
   HardDrive,
   Info,
+  Cloud,
 } from 'lucide-react';
+import {
+  deleteCloudTranscriptionJob,
+  fetchCloudQuota,
+  listCloudJobs,
+  type CloudJobDto,
+  type CloudQuotaSummary,
+} from '@/features/transcription/cloud-transcription-api';
 import { createGuardedAction } from './AccountControl';
 import { SignOutConfirmDialog } from './SignOutConfirmDialog';
 import {
@@ -53,6 +61,12 @@ export interface AccountCenterViewProps {
   sessionsStatus?: 'loading' | 'success' | 'error';
   sessions: AccountSessionItem[];
   sessionsError?: string | null;
+  cloudQuotaStatus?: 'idle' | 'loading' | 'success' | 'error';
+  cloudQuota?: CloudQuotaSummary | null;
+  cloudQuotaError?: string | null;
+  cloudJobsStatus?: 'idle' | 'loading' | 'success' | 'error';
+  cloudJobs?: CloudJobDto[];
+  cloudJobsError?: string | null;
   localStats?: {
     projectCount: number;
     recordingCount: number;
@@ -64,10 +78,12 @@ export interface AccountCenterViewProps {
   onRevokeOtherSessions: () => Promise<void>;
   onRevokeSession: (token: string) => Promise<void>;
   onDeleteAccount: () => Promise<void>;
+  onDeleteCloudJob?: (jobId: string) => Promise<void>;
   onRetry: () => void;
   onRetrySummary?: () => void;
   onRetrySessions?: () => void;
   onRetryEntitlement?: () => void;
+  onRetryCloudData?: () => void;
   onOpenPricing?: () => void;
   onSignIn: () => void | Promise<void>;
 }
@@ -85,6 +101,12 @@ export function AccountCenterView({
   sessionsStatus = 'success',
   sessions,
   sessionsError,
+  cloudQuotaStatus = 'idle',
+  cloudQuota = null,
+  cloudQuotaError = null,
+  cloudJobsStatus = 'idle',
+  cloudJobs = [],
+  cloudJobsError = null,
   localStats,
   actionBusy = false,
   onBack,
@@ -92,10 +114,12 @@ export function AccountCenterView({
   onRevokeOtherSessions,
   onRevokeSession,
   onDeleteAccount,
+  onDeleteCloudJob,
   onRetry,
   onRetrySummary,
   onRetrySessions,
   onRetryEntitlement,
+  onRetryCloudData,
   onOpenPricing,
   onSignIn,
 }: AccountCenterViewProps) {
@@ -105,9 +129,11 @@ export function AccountCenterView({
   const signOutTriggerRef = useRef<HTMLButtonElement | null>(null);
   const [actionMessage, setActionMessage] = useState<{ text: string; type: 'success' | 'error' } | null>(null);
 
-  // Requirement 7: Concurrency guard for revoking session tokens
+  // Requirement 7: Concurrency guard for revoking session tokens and cloud jobs
   const inFlightTokensRef = useRef<Set<string>>(new Set());
   const [inFlightTokens, setInFlightTokens] = useState<Set<string>>(new Set());
+  const inFlightJobIdsRef = useRef<Set<string>>(new Set());
+  const [inFlightJobIds, setInFlightJobIds] = useState<Set<string>>(new Set());
 
   // Requirement 6: Ref for initial focus on cancel button inside Radix dialog
   const cancelButtonRef = useRef<HTMLButtonElement | null>(null);
@@ -154,6 +180,27 @@ export function AccountCenterView({
       }
     },
     [onRevokeSession]
+  );
+
+  const handleDeleteJob = useCallback(
+    async (jobId: string) => {
+      if (!onDeleteCloudJob || !jobId || inFlightJobIdsRef.current.has(jobId)) return;
+
+      inFlightJobIdsRef.current.add(jobId);
+      setInFlightJobIds(new Set(inFlightJobIdsRef.current));
+      setActionMessage(null);
+
+      try {
+        await onDeleteCloudJob(jobId);
+        setActionMessage({ text: t('Transkripsi cloud dihapus permanen.'), type: 'success' });
+      } catch {
+        setActionMessage({ text: t('Gagal menghapus transkripsi cloud.'), type: 'error' });
+      } finally {
+        inFlightJobIdsRef.current.delete(jobId);
+        setInFlightJobIds(new Set(inFlightJobIdsRef.current));
+      }
+    },
+    [onDeleteCloudJob]
   );
 
   const handleConfirmDelete = useMemo(
@@ -513,6 +560,141 @@ export function AccountCenterView({
             </div>
           )}
         </section>
+
+        {/* Section: Kuota & Transkripsi Cloud */}
+        {(cloudQuotaStatus !== 'idle' || cloudJobsStatus !== 'idle') && (
+          <section className="account-section bg-white p-6 rounded-2xl border border-stone-200 shadow-xs">
+            <div className="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h2 className="text-base font-semibold text-stone-900 flex items-center gap-2">
+                  <Cloud className="size-4 text-[#172f49]" aria-hidden="true" />
+                  <span>{t('Kuota & Transkripsi Cloud')}</span>
+                </h2>
+                <p className="text-xs text-stone-500 mt-0.5">
+                  {t('Sisa menit transkripsi cloud dan riwayat tugas yang dapat Anda hapus permanen kapan saja.')}
+                </p>
+              </div>
+              {onRetryCloudData && (cloudQuotaStatus === 'error' || cloudJobsStatus === 'error') && (
+                <button
+                  type="button"
+                  onClick={onRetryCloudData}
+                  className="account-btn min-h-[44px] px-3 py-1.5 rounded-lg border border-stone-200 text-xs font-medium text-stone-700 hover:bg-stone-50"
+                >
+                  {t('Coba lagi')}
+                </button>
+              )}
+            </div>
+
+            {cloudQuotaStatus === 'loading' ? (
+              <div className="py-4 text-center text-stone-400" aria-busy="true">
+                <Loader2 className="size-5 animate-spin mx-auto mb-2" aria-hidden="true" />
+                <span className="text-xs">{t('Memuat kuota cloud...')}</span>
+              </div>
+            ) : cloudQuotaStatus === 'error' ? (
+              <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-800 flex items-center gap-2 mb-4">
+                <AlertCircle className="size-4 shrink-0 text-amber-600" aria-hidden="true" />
+                <span>{cloudQuotaError || t('Gagal memuat kuota cloud.')}</span>
+              </div>
+            ) : cloudQuota ? (
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
+                <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-100">
+                  <span className="block text-[11px] text-stone-500">{t('Sisa kuota')}</span>
+                  <span className="block text-lg font-semibold font-mono text-stone-900 mt-0.5">
+                    {`${Math.floor(cloudQuota.remainingSpendableSeconds / 60)} ${t('menit')}`}
+                  </span>
+                </div>
+                <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-100">
+                  <span className="block text-[11px] text-stone-500">{t('Pratinjau 3 menit')}</span>
+                  <span className="block text-sm font-semibold text-stone-900 mt-1">
+                    {cloudQuota.previewUsed ? t('Sudah digunakan') : t('Tersedia (1x)')}
+                  </span>
+                </div>
+                <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-100">
+                  <span className="block text-[11px] text-stone-500">{t('Retensi cloud')}</span>
+                  <span className="block text-sm font-semibold text-stone-900 mt-1">
+                    {cloudQuota.planTier === 'pro' ? t('90 hari') : t('30 hari')}
+                  </span>
+                </div>
+              </div>
+            ) : null}
+
+            {cloudJobsStatus === 'loading' ? (
+              <div className="py-4 text-center text-stone-400" aria-busy="true">
+                <Loader2 className="size-5 animate-spin mx-auto mb-2" aria-hidden="true" />
+                <span className="text-xs">{t('Memuat riwayat transkripsi cloud...')}</span>
+              </div>
+            ) : cloudJobsStatus === 'error' ? (
+              <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-800 flex items-center gap-2">
+                <AlertCircle className="size-4 shrink-0 text-amber-600" aria-hidden="true" />
+                <span>{cloudJobsError || t('Gagal memuat riwayat transkripsi cloud.')}</span>
+              </div>
+            ) : cloudJobs.length === 0 ? (
+              <div className="p-4 rounded-xl bg-stone-50 text-center text-xs text-stone-500">
+                {t('Belum ada tugas transkripsi cloud yang tersimpan.')}
+              </div>
+            ) : (
+              <ul className="divide-y divide-stone-100 border border-stone-100 rounded-xl overflow-hidden text-xs">
+                {cloudJobs.map(job => {
+                  const isDeleting = inFlightJobIds.has(job.id);
+                  const durationMin = Math.max(1, Math.round(job.probedDurationSeconds / 60));
+                  const statusLabel =
+                    job.status === 'ready'
+                      ? t('Selesai')
+                      : job.status === 'transcribing'
+                        ? t('Diproses')
+                        : job.status === 'failed'
+                          ? t('Gagal')
+                          : job.status === 'expired'
+                            ? t('Kedaluwarsa')
+                            : job.status;
+                  return (
+                    <li
+                      key={job.id}
+                      className="p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white hover:bg-stone-50"
+                    >
+                      <div className="space-y-0.5">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <span className="font-medium text-stone-800">
+                            {job.mode === 'preview' ? t('Pratinjau 3 menit') : t('Transkripsi berbayar')}
+                          </span>
+                          <span className="text-[11px] px-2 py-0.5 rounded bg-stone-100 text-stone-700 font-medium">
+                            {statusLabel}
+                          </span>
+                          <span className="font-mono text-stone-500">
+                            {`${durationMin} ${t('menit')}`}
+                          </span>
+                        </div>
+                        <span className="block text-[11px] text-stone-500 font-mono">
+                          {new Date(job.createdAt).toLocaleDateString('id-ID', {
+                            day: 'numeric',
+                            month: 'short',
+                            year: 'numeric',
+                          })}
+                        </span>
+                      </div>
+                      {onDeleteCloudJob && (
+                        <button
+                          type="button"
+                          onClick={() => void handleDeleteJob(job.id)}
+                          disabled={busy || isDeleting}
+                          className="account-btn min-h-[44px] px-3 py-1.5 rounded-lg border border-rose-200 text-rose-700 hover:bg-rose-50 inline-flex items-center justify-center gap-1.5 text-xs font-medium transition-colors"
+                          aria-label={t('Hapus permanen')}
+                        >
+                          {isDeleting ? (
+                            <Loader2 className="size-3.5 animate-spin" aria-hidden="true" />
+                          ) : (
+                            <Trash2 className="size-3.5" aria-hidden="true" />
+                          )}
+                          <span>{t('Hapus permanen')}</span>
+                        </button>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </section>
+        )}
 
         {/* Section 2: Ringkasan Penggunaan Cloud (Requirement 5: Separate error from empty) */}
         <section className="account-section bg-white p-6 rounded-2xl border border-stone-200 shadow-xs">
@@ -879,11 +1061,20 @@ export function AccountCenter({ session, onBack, onOpenPricing, localStats }: Ac
   const [entitlementStatus, setEntitlementStatus] = useState<'loading' | 'success' | 'error'>('loading');
   const [entitlementError, setEntitlementError] = useState<string | null>(null);
 
+  const [cloudQuota, setCloudQuota] = useState<CloudQuotaSummary | null>(null);
+  const [cloudQuotaStatus, setCloudQuotaStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const [cloudQuotaError, setCloudQuotaError] = useState<string | null>(null);
+
+  const [cloudJobs, setCloudJobs] = useState<CloudJobDto[]>([]);
+  const [cloudJobsStatus, setCloudJobsStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const [cloudJobsError, setCloudJobsError] = useState<string | null>(null);
+
   // Request generation tokens & session tracking to prevent deferred stale responses
   const sessionEpochRef = useRef(0);
   const summaryReqRef = useRef(0);
   const sessionsReqRef = useRef(0);
   const entitlementReqRef = useRef(0);
+  const cloudReqRef = useRef(0);
   const unmountedRef = useRef(false);
   const sessionRef = useRef(session);
   sessionRef.current = session;
@@ -904,6 +1095,12 @@ export function AccountCenter({ session, onBack, onOpenPricing, localStats }: Ac
       setEntitlement(null);
       setEntitlementStatus(session.status === 'loading' ? 'loading' : 'success');
       setEntitlementError(null);
+      setCloudQuota(null);
+      setCloudQuotaStatus('idle');
+      setCloudQuotaError(null);
+      setCloudJobs([]);
+      setCloudJobsStatus('idle');
+      setCloudJobsError(null);
     }
   }, [session.status, currentUserId]);
 
@@ -1015,9 +1212,64 @@ export function AccountCenter({ session, onBack, onOpenPricing, localStats }: Ac
     }
   }, [session.status, session.user?.id, session.sessionId]);
 
+  const loadCloudData = useCallback(async () => {
+    if (session.status !== 'authenticated' || !session.user?.id) return;
+    const reqEpoch = sessionEpochRef.current;
+    const reqToken = ++cloudReqRef.current;
+    const reqUserId = session.user.id;
+    const reqSessionId = session.sessionId;
+
+    const [quotaRes, jobsRes] = await Promise.all([fetchCloudQuota(), listCloudJobs()]);
+
+    if (
+      unmountedRef.current ||
+      sessionEpochRef.current !== reqEpoch ||
+      cloudReqRef.current !== reqToken ||
+      sessionRef.current.status !== 'authenticated' ||
+      sessionRef.current.user?.id !== reqUserId ||
+      sessionRef.current.sessionId !== reqSessionId
+    ) {
+      return;
+    }
+
+    if (quotaRes.status === 'success') {
+      setCloudQuota(quotaRes.data);
+      setCloudQuotaStatus('success');
+      setCloudQuotaError(null);
+    } else if (
+      quotaRes.code === 'invalid_quota_payload' ||
+      quotaRes.code === 'network_error' ||
+      quotaRes.httpStatus === 404
+    ) {
+      setCloudQuota(null);
+      setCloudQuotaStatus('idle');
+    } else {
+      setCloudQuota(null);
+      setCloudQuotaError(quotaRes.message);
+      setCloudQuotaStatus('error');
+    }
+
+    if (jobsRes.status === 'success') {
+      setCloudJobs(jobsRes.data);
+      setCloudJobsStatus('success');
+      setCloudJobsError(null);
+    } else if (
+      jobsRes.code === 'invalid_jobs_payload' ||
+      jobsRes.code === 'network_error' ||
+      jobsRes.httpStatus === 404
+    ) {
+      setCloudJobs([]);
+      setCloudJobsStatus('idle');
+    } else {
+      setCloudJobs([]);
+      setCloudJobsError(jobsRes.message);
+      setCloudJobsStatus('error');
+    }
+  }, [session.status, session.user?.id, session.sessionId]);
+
   const loadAll = useCallback(async () => {
-    await Promise.all([loadSummary(), loadSessions(), loadEntitlement()]);
-  }, [loadSummary, loadSessions, loadEntitlement]);
+    await Promise.all([loadSummary(), loadSessions(), loadEntitlement(), loadCloudData()]);
+  }, [loadSummary, loadSessions, loadEntitlement, loadCloudData]);
 
   useEffect(() => {
     unmountedRef.current = false;
@@ -1058,6 +1310,15 @@ export function AccountCenter({ session, onBack, onOpenPricing, localStats }: Ac
     }
   };
 
+  const handleDeleteCloudJob = async (jobId: string) => {
+    const res = await deleteCloudTranscriptionJob(jobId);
+    if (res.status === 'success') {
+      setCloudJobs(prev => prev.filter(job => job.id !== jobId));
+    } else {
+      throw new Error(res.code);
+    }
+  };
+
   return (
     <AccountCenterView
       status={session.status}
@@ -1072,16 +1333,24 @@ export function AccountCenter({ session, onBack, onOpenPricing, localStats }: Ac
       sessionsStatus={sessionsStatus}
       sessions={sessions}
       sessionsError={sessionsError}
+      cloudQuotaStatus={cloudQuotaStatus}
+      cloudQuota={cloudQuota}
+      cloudQuotaError={cloudQuotaError}
+      cloudJobsStatus={cloudJobsStatus}
+      cloudJobs={cloudJobs}
+      cloudJobsError={cloudJobsError}
       localStats={localStats}
       onBack={onBack}
       onSignOut={session.signOut}
       onRevokeOtherSessions={handleRevokeOtherSessions}
       onRevokeSession={handleRevokeSession}
       onDeleteAccount={handleDeleteAccount}
+      onDeleteCloudJob={handleDeleteCloudJob}
       onRetry={session.refresh}
       onRetrySummary={loadSummary}
       onRetrySessions={loadSessions}
       onRetryEntitlement={loadEntitlement}
+      onRetryCloudData={loadCloudData}
       onOpenPricing={onOpenPricing}
       onSignIn={session.signInWithGoogle}
     />

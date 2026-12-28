@@ -8,9 +8,10 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, FileAudio, Folder, Info, Plus, Tag, Upload, X } from 'lucide-react';
 import { LandingPage, questions } from '@/components/LandingPage';
 import { PricingPage } from '@/components/pricing/PricingPage';
+import { PrivacyPolicyPage, TermsOfServicePage } from '@/components/legal/LegalPages';
 import { WorkspaceHeader } from '@/components/workspace/WorkspaceHeader';
 import { ContinuousTranscriptEditor } from '@/components/workspace/ContinuousTranscriptEditor';
-import { ContextualUtilityPanel } from '@/components/workspace/ContextualUtilityPanel';
+import { ContextualUtilityPanel, type CloudPanelState } from '@/components/workspace/ContextualUtilityPanel';
 import { AudioDock } from '@/components/workspace/AudioDock';
 import { WorkspaceDashboard } from '@/components/dashboard/WorkspaceDashboard';
 import { NewProjectDialog } from '@/components/dashboard/NewProjectDialog';
@@ -29,7 +30,16 @@ import { formatDocumentTitle, PRODUCT_IDENTITY } from '@/config/product-identity
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@/components/ui/accordion';
-import { downloadTranscript, formatSeconds, isTranscriptPreviewLocked, recordings, transcriptText, type DialogSegment, type Recording } from '@/lib/transcript';
+import {
+  cloudTranscriptToDialogSegments,
+  downloadTranscript,
+  formatSeconds,
+  isTranscriptPreviewLocked,
+  recordings,
+  transcriptText,
+  type DialogSegment,
+  type Recording,
+} from '@/lib/transcript';
 import {
   createFolder,
   createProject,
@@ -51,16 +61,28 @@ import {
   type WorkspaceStats,
 } from '@/features/workspace/workspace-store';
 import { inspectAudioFile } from '@/features/transcription/audio-preparation';
+import {
+  deleteCloudTranscriptionJob,
+  fetchCloudConfig,
+  fetchCloudQuota,
+  getCloudTranscriptionJob,
+  submitCloudTranscriptionJob,
+  type CloudQuotaSummary,
+  type CloudRuntimeConfig,
+} from '@/features/transcription/cloud-transcription-api';
+import { uploadFileToR2Multipart } from '@/features/transcription/r2-multipart-uploader';
 
 type InfoPage = 'about' | 'faq' | 'pricing' | null;
 
 export default function App() {
   const language = useLanguage();
   const session = useAccountSession();
-  const [page, setPage] = useState<'landing' | 'studio' | 'account' | 'pricing'>(() => {
+  const [page, setPage] = useState<'landing' | 'studio' | 'account' | 'pricing' | 'privacy' | 'terms'>(() => {
     if (location.hash === '#account') return 'account';
     if (location.hash === '#studio' || location.hash.startsWith('#studio/')) return 'studio';
     if (location.hash === '#pricing') return 'pricing';
+    if (location.hash === '#privacy') return 'privacy';
+    if (location.hash === '#terms') return 'terms';
     return 'landing';
   });
   const [studioView, setStudioView] = useState<'dashboard' | 'editor'>('dashboard');
@@ -115,6 +137,11 @@ export default function App() {
   const [workspaceReady, setWorkspaceReady] = useState(false);
   const [infoPage, setInfoPage] = useState<InfoPage>(null);
   const [toast, setToast] = useState('');
+  const [cloudConfig, setCloudConfig] = useState<CloudRuntimeConfig | null>(null);
+  const [cloudQuota, setCloudQuota] = useState<CloudQuotaSummary | null>(null);
+  const [cloudState, setCloudState] = useState<CloudPanelState>({ status: 'idle' });
+  const [cloudJobIdsByRecording, setCloudJobIdsByRecording] = useState<Record<string, string>>({});
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const objectUrls = useRef<string[]>([]);
@@ -229,6 +256,10 @@ export default function App() {
         setPage('studio');
       } else if (location.hash === '#pricing') {
         setPage('pricing');
+      } else if (location.hash === '#privacy') {
+        setPage('privacy');
+      } else if (location.hash === '#terms') {
+        setPage('terms');
       } else {
         setPage('landing');
       }
@@ -238,10 +269,39 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    let active = true;
+    void fetchCloudConfig().then(cfg => {
+      if (active) setCloudConfig(cfg);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (session.status !== 'authenticated' || !cloudConfig?.cloudEnabled) {
+      setCloudQuota(null);
+      return;
+    }
+    let active = true;
+    void fetchCloudQuota().then(res => {
+      if (!active) return;
+      if (res.status === 'success') setCloudQuota(res.data);
+    });
+    return () => {
+      active = false;
+    };
+  }, [session.status, session.user?.id, cloudConfig?.cloudEnabled]);
+
+  useEffect(() => {
     document.title = page === 'account'
       ? formatDocumentTitle(t('Pusat Akun'))
       : page === 'pricing'
       ? formatDocumentTitle(t('Pilihan Paket & Harga'))
+      : page === 'privacy'
+      ? formatDocumentTitle(t('Kebijakan Privasi Catetin'))
+      : page === 'terms'
+      ? formatDocumentTitle(t('Syarat & Ketentuan Catetin'))
       : page === 'studio'
       ? (studioView === 'dashboard'
           ? formatDocumentTitle('Dashboard', { isStudio: true })
@@ -256,6 +316,10 @@ export default function App() {
       ? formatDocumentTitle(t('Pusat Akun'))
       : page === 'pricing'
       ? formatDocumentTitle(t('Pilihan Paket & Harga'))
+      : page === 'privacy'
+      ? formatDocumentTitle(t('Kebijakan Privasi Catetin'))
+      : page === 'terms'
+      ? formatDocumentTitle(t('Syarat & Ketentuan Catetin'))
       : page === 'studio'
       ? (studioView === 'dashboard'
           ? formatDocumentTitle('Dashboard', { isStudio: true })
@@ -575,6 +639,141 @@ export default function App() {
     void refreshDashboardData();
   };
 
+  const refreshCloudQuota = async () => {
+    if (sessionRef.current.status !== 'authenticated' || !cloudConfig?.cloudEnabled) return;
+    const res = await fetchCloudQuota();
+    if (res.status === 'success') setCloudQuota(res.data);
+  };
+
+  const handleStartCloudTranscription = async (mode: 'preview' | 'paid') => {
+    const fileBlob = audioFiles.current[effectiveId];
+    if (!fileBlob || !active) {
+      setCloudState({
+        status: 'error',
+        message: t('Pilih atau buka berkas rekaman audio terlebih dahulu untuk mulai transkripsi cloud.'),
+      });
+      return;
+    }
+
+    const targetRecordingId = effectiveId;
+    const idempotencyKey = `job_${targetRecordingId}_${Date.now()}`;
+    setCloudState({ status: 'uploading', progressPercent: 0 });
+
+    try {
+      let submitRes;
+      if (cloudConfig?.r2UploadEnabled) {
+        const uploadSession = await uploadFileToR2Multipart({
+          file: fileBlob,
+          mimeType: fileBlob.type || 'audio/mpeg',
+          durationSeconds: Math.max(1, active.durationSec || 60),
+          mode,
+          onProgress: p => {
+            setCloudState({ status: 'uploading', progressPercent: p.percent });
+          },
+        });
+        setCloudState({ status: 'transcribing' });
+        submitRes = await submitCloudTranscriptionJob({
+          mode,
+          idempotencyKey,
+          uploadSessionId: uploadSession.id,
+          language: 'id',
+          turnstileToken,
+          async: true,
+        });
+      } else {
+        setCloudState({ status: 'transcribing' });
+        submitRes = await submitCloudTranscriptionJob({
+          mode,
+          idempotencyKey,
+          file: fileBlob,
+          filename: active.filename || 'recording.mp3',
+          mimeType: fileBlob.type || 'audio/mpeg',
+          durationSeconds: Math.max(1, active.durationSec || 60),
+          language: 'id',
+          turnstileToken,
+        });
+      }
+
+      if (submitRes.status === 'error') {
+        setCloudState({ status: 'error', message: submitRes.message });
+        return;
+      }
+
+      let job = submitRes.data.job;
+      if (submitRes.data.async && job.status === 'transcribing') {
+        for (let attempt = 0; attempt < 60; attempt++) {
+          await new Promise(resolve => setTimeout(resolve, 2500));
+          const poll = await getCloudTranscriptionJob(job.id);
+          if (poll.status === 'error') {
+            setCloudState({ status: 'error', message: poll.message });
+            return;
+          }
+          job = poll.data;
+          if (job.status !== 'transcribing') break;
+        }
+      }
+
+      if (job.status === 'ready' && job.transcript) {
+        const mappedSegments = cloudTranscriptToDialogSegments(job.transcript);
+        setDrafts(previous => ({ ...previous, [targetRecordingId]: mappedSegments }));
+        setAvailableRecordings(previous =>
+          previous.map(rec =>
+            rec.id === targetRecordingId
+              ? {
+                  ...rec,
+                  segments: mappedSegments,
+                  durationSec: rec.durationSec || job.probedDurationSeconds,
+                  transcriptMeta: {
+                    provider: job.transcript!.provider,
+                    language: job.transcript!.language,
+                    durationSeconds: job.transcript!.durationSeconds,
+                    previewState: job.mode === 'preview' && !job.previewUnlocked ? 'preview_locked' : 'full',
+                  },
+                }
+              : rec
+          )
+        );
+        setCloudJobIdsByRecording(prev => ({ ...prev, [targetRecordingId]: job.id }));
+        setCloudState({ status: 'completed' });
+        setTurnstileToken(null);
+        await refreshCloudQuota();
+        notify(t('Transkripsi cloud selesai dan siap disunting.'));
+      } else if (job.status === 'failed') {
+        setCloudState({
+          status: 'error',
+          message: t('Transkripsi cloud gagal. Kuota Anda telah dikembalikan otomatis.'),
+        });
+        await refreshCloudQuota();
+      } else {
+        setCloudState({
+          status: 'error',
+          message: t('Transkripsi masih diproses di server. Periksa kembali riwayat di Pusat Akun.'),
+        });
+      }
+    } catch {
+      setCloudState({
+        status: 'error',
+        message: t('Gagal mengunggah audio ke server pemrosesan audio terenkripsi.'),
+      });
+    }
+  };
+
+  const handleDeleteCloudJob = async (jobId: string) => {
+    const res = await deleteCloudTranscriptionJob(jobId);
+    if (res.status === 'success') {
+      setCloudJobIdsByRecording(prev => {
+        const next = { ...prev };
+        for (const [recId, id] of Object.entries(next)) {
+          if (id === jobId) delete next[recId];
+        }
+        return next;
+      });
+      notify(t('Transkripsi cloud dihapus permanen.'));
+    } else {
+      notify(res.message);
+    }
+  };
+
   const activePreviewLocked = isTranscriptPreviewLocked(segments, active?.transcriptMeta);
   const exportActions = { onExportWord: () => exportAs('doc'), onExportTxt: () => exportAs('txt'), onExportSrt: () => exportAs('srt'), onCopyAll: copyAll };
   const utilityProps = {
@@ -587,9 +786,26 @@ export default function App() {
     onSelectSpeakerFilter: setSpeakerFilter,
     onOpenPricing: openPricing,
     exportLocked: activePreviewLocked,
+    cloudConfig,
+    cloudQuota,
+    cloudState,
+    activeCloudJobId: cloudJobIdsByRecording[effectiveId] ?? null,
+    canStartCloud: Boolean(audioFiles.current[effectiveId]),
+    isAuthenticated: session.status === 'authenticated',
+    turnstileToken,
+    onTurnstileToken: setTurnstileToken,
+    onStartCloudTranscription: (mode: 'preview' | 'paid') => {
+      void handleStartCloudTranscription(mode);
+    },
+    onDeleteCloudJob: (jobId: string) => {
+      void handleDeleteCloudJob(jobId);
+    },
+    onSignIn: () => {
+      void session.signInWithGoogle();
+    },
   };
 
-  return <div className={`app-shell ${page === 'studio' ? 'studio-shell' : page === 'account' ? 'account-shell' : page === 'pricing' ? 'pricing-shell' : 'landing-shell'}`}>
+  return <div className={`app-shell ${page === 'studio' ? 'studio-shell' : page === 'account' ? 'account-shell' : page === 'pricing' || page === 'privacy' || page === 'terms' ? 'pricing-shell' : 'landing-shell'}`}>
     <a className="skip-link" href="#main-content">{t("Langsung ke konten")}</a>
     <header className={`site-header ${page === 'landing' ? 'site-header-landing' : ''}`}><div className="page-container header-inner"><button className="brand" aria-label={t("Catetin, beranda")} onClick={goHome}><CatetinBrand hasAccessibleParent reversed={page === 'landing'} /></button>
       {page === 'landing' ? (
@@ -614,7 +830,7 @@ export default function App() {
             {t("Beranda")}
           </Button>
         </div>
-      ) : page === 'pricing' ? (
+      ) : page === 'pricing' || page === 'privacy' || page === 'terms' ? (
         <div className="studio-nav">
           <Button variant="ghost" onClick={goHome}>
             <ArrowLeft className="size-4" aria-hidden="true" />
@@ -659,7 +875,18 @@ export default function App() {
         session={session}
       />
     ) : page === 'pricing' ? (
-      <PricingPage onOpenStudio={openStudio} onGoHome={goHome} />
+      <PricingPage
+        onOpenStudio={openStudio}
+        onGoHome={goHome}
+        isAuthenticated={session.status === 'authenticated'}
+        onSignIn={() => {
+          void session.signInWithGoogle();
+        }}
+      />
+    ) : page === 'privacy' ? (
+      <PrivacyPolicyPage onBack={goHome} onOpenPricing={openPricing} />
+    ) : page === 'terms' ? (
+      <TermsOfServicePage onBack={goHome} onOpenPricing={openPricing} />
     ) : page === 'landing' ? (
       <LandingPage onOpenStudio={openStudio} onOpenRecording={() => handleOpenUpload()} />
     ) : studioView === 'dashboard' ? (
@@ -900,7 +1127,7 @@ export default function App() {
       </main>
     )}
 
-    {page === 'landing' && <footer className="site-footer page-container"><div><span className="footer-brand inline-flex items-center"><CatetinBrand height={24} /></span><p>{t("Ruang untuk setiap cerita.")}</p></div><nav aria-label={t("Navigasi footer")}><button onClick={() => setInfoPage('about')}>{t("Tentang")}</button><a href="#pertanyaan">{t("Pertanyaan")}</a><a href="#pricing">{t("Harga & lisensi")}</a></nav><span>© {new Date().getFullYear()} Catetin</span></footer>}
+    {page === 'landing' && <footer className="site-footer page-container"><div><span className="footer-brand inline-flex items-center"><CatetinBrand height={24} /></span><p>{t("Ruang untuk setiap cerita.")}</p></div><nav aria-label={t("Navigasi footer")}><button onClick={() => setInfoPage('about')}>{t("Tentang")}</button><a href="#pertanyaan">{t("Pertanyaan")}</a><a href="#pricing">{t("Harga & lisensi")}</a><a href="#privacy">{t("Kebijakan Privasi")}</a><a href="#terms">{t("Syarat & Ketentuan")}</a></nav><span>© {new Date().getFullYear()} Catetin</span></footer>}
 
     <Dialog open={uploadOpen} onOpenChange={setUploadOpen}>
       <DialogContent>

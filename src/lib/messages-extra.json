@@ -1745,5 +1745,365 @@
   "Kelompokkan beberapa rekaman dan naskah percakapan dalam satu project.": {
     "id": "Kelompokkan beberapa rekaman dan naskah percakapan dalam satu project.",
     "en": "Group multiple recordings and conversation transcripts into one project."
+  },
+  "Cloud aktif": {
+    "id": "Cloud aktif",
+    "en": "Cloud active"
+  },
+  "{minutes} mnt tersisa": {
+    "id": "{minutes} mnt tersisa",
+    "en": "{minutes} min left"
+  },
+  "1x pratinjau 3 mnt": {
+    "id": "1x pratinjau 3 mnt",
+    "en": "1x 3-min preview"
+  },
+  "Kuota habis": {
+    "id": "Kuota habis",
+    "en": "Quota exhausted"
+  },
+  "Masuk dengan Google untuk menjalankan pratinjau cloud gratis 3 menit atau memakai kuota paket Anda.": {
+    "id": "Masuk dengan Google untuk menjalankan pratinjau cloud gratis 3 menit atau memakai kuota paket Anda.",
+    "en": "Sign in with Google to run your free 3-minute cloud preview or use your plan quota."
+  },
+  "Mengunggah audio terenkripsi ({percent}%)…": {
+    "id": "Mengunggah audio terenkripsi ({percent}%)…",
+    "en": "Uploading encrypted audio ({percent}%)…"
+  },
+  "Memproses transkrip di server pemrosesan audio terenkripsi…": {
+    "id": "Memproses transkrip di server pemrosesan audio terenkripsi…",
+    "en": "Processing transcript on encrypted cloud audio processing servers…"
+  },
+  "Transkripsikan di Cloud": {
+    "id": "Transkripsikan di Cloud",
+    "en": "Transcribe in Cloud"
+  },
+  "Jalankan Pratinjau 3 Menit": {
+    "id": "Jalankan Pratinjau 3 Menit",
+    "en": "Run 3-Minute Preview"
+  },
+  "Pilih atau buka berkas rekaman audio terlebih dahulu untuk mulai transkripsi cloud.": {
+    "id": "Pilih atau buka berkas rekaman audio terlebih dahulu untuk mulai transkripsi cloud.",
+    "en": "Select or open an audio recording first to start cloud transcription."
+  },
+  "Hapus dari Cloud": {
+    "id": "Hapus dari Cloud",
+    "en": "Delete from Cloud"
+  },
+  "Transkripsi cloud selesai dan siap disunting.": {
+    "id": "Transkripsi cloud selesai dan siap disunting.",
+    "en": "Cloud transcription complete and ready to edit."
+  },
+  "Transkripsi cloud gagal. Kuota Anda telah dikembalikan otomatis.": {
+    "id": "Transkripsi cloud gagal. Kuota Anda telah dikembalikan otomatis.",
+    "en": "Cloud transcription failed. Your quota has been refunded automatically."
+  },
+  "Transkripsi masih diproses di server. Periksa kembali riwayat di Pusat Akun.": {
+    "id": "Transkripsi masih diproses di server. Periksa kembali riwayat di Pusat Akun.",
+    "en": "Transcription is still processing on the server. Check your history in Account Center."
+  },
+  "Gagal mengunggah audio ke server pemrosesan audio terenkripsi.": {
+    "id": "Gagal mengunggah audio ke server pemrosesan audio terenkripsi.",
+    "en": "Failed to upload audio to encrypted cloud audio processing servers."
+  },
+  "Transkripsi cloud dihapus permanen.": {
+    "id": "Transkripsi cloud dihapus permanen.",
+    "en": "Cloud transcription permanently deleted."
+  },
+  "Gagal menghapus transkripsi cloud.": {
+    "id": "Gagal menghapus transkripsi cloud.",
+    "en": "Failed to delete cloud transcription."
+  },
+  "Kuota & Transkripsi Cloud": {
+    "id": "Kuota & Transkripsi Cloud",
+    "en": "Cloud Quota & Transcriptions"
+  },
+  "Sisa menit transkripsi cloud dan riwayat tugas yang dapat Anda hapus permanen kapan saja.": {
+    "id": "Sisa menit transkripsi cloud dan riwayat tugas yang dapat Anda hapus permanen kapan saja.",
+    "en": "Remaining cloud transcription minutes and job history you can permanently delete anytime."
+  },
+  "Memuat kuota cloud...": {
+    "id": "Memuat kuota cloud...",
+    "en": "Loading cloud quota..."
+  },
+  "Gagal memuat kuota cloud.": {
+    "id": "Gagal memuat kuota cloud.",
+    "en": "Failed to load cloud quota."
+  },
+  "Sisa kuota": {
+    "id": "Sisa kuota",
+    "en": "Remaining quota"
+  },
+  "Pratinjau 3 menit": {
+    "id": "Pratinjau 3 menit",
+    "en": "3-minute preview"
+  },
+  "Sudah digunakan": {
+    "id": "Sudah digunakan",
+    "en": "Already used"
+  },
+  "Tersedia (1x)": {
+    "id": "Tersedia (1x)",
+    "en": "Available (1x)"
+  },
+  "Retensi cloud": {
+    "id": "Retensi cloud",
+    "en": "Cloud retention"
+  },
+  "90 hari": {
+    "id": "90 hari",
+    "en": "90 days"
+  },
+  "30 hari": {
+    "id": "30 hari",
+    "en": "30 days"
+  },
+  "Memuat riwayat transkripsi cloud...": {
+    "id": "Memuat riwayat transkripsi cloud...",
+    "en": "Loading cloud transcription history..."
+  },
+  "Gagal memuat riwayat transkripsi cloud.": {
+    "id": "Gagal memuat riwayat transkripsi cloud.",
+    "en": "Failed to load cloud transcription history."
+  },
+  "Belum ada tugas transkripsi cloud yang tersimpan.": {
+    "id": "Belum ada tugas transkripsi cloud yang tersimpan.",
+    "en": "No saved cloud transcription jobs yet."
+  },
+  "Selesai": {
+    "id": "Selesai",
+    "en": "Completed"
+  },
+  "Diproses": {
+    "id": "Diproses",
+    "en": "Processing"
+  },
+  "Gagal": {
+    "id": "Gagal",
+    "en": "Failed"
+  },
+  "Kedaluwarsa": {
+    "id": "Kedaluwarsa",
+    "en": "Expired"
+  },
+  "Transkripsi berbayar": {
+    "id": "Transkripsi berbayar",
+    "en": "Paid transcription"
+  },
+  "Hapus permanen": {
+    "id": "Hapus permanen",
+    "en": "Delete permanently"
+  },
+  "Tersedia": {
+    "id": "Tersedia",
+    "en": "Available"
+  },
+  "Pilih metode pembayaran Coba": {
+    "id": "Pilih metode pembayaran Coba",
+    "en": "Choose payment method for Coba"
+  },
+  "Beli Coba Rp10.000": {
+    "id": "Beli Coba Rp10.000",
+    "en": "Buy Coba Rp10,000"
+  },
+  "Masuk untuk beli Coba": {
+    "id": "Masuk untuk beli Coba",
+    "en": "Sign in to buy Coba"
+  },
+  "Pilih metode pembayaran {plan}": {
+    "id": "Pilih metode pembayaran {plan}",
+    "en": "Choose payment method for {plan}"
+  },
+  "Pilih {plan}": {
+    "id": "Pilih {plan}",
+    "en": "Choose {plan}"
+  },
+  "Masuk untuk pilih {plan}": {
+    "id": "Masuk untuk pilih {plan}",
+    "en": "Sign in to choose {plan}"
+  },
+  "Kebijakan Privasi": {
+    "id": "Kebijakan Privasi",
+    "en": "Privacy Policy"
+  },
+  "Syarat & Ketentuan": {
+    "id": "Syarat & Ketentuan",
+    "en": "Terms & Conditions"
+  },
+  "PRIVASI & PERLINDUNGAN DATA": {
+    "id": "PRIVASI & PERLINDUNGAN DATA",
+    "en": "PRIVACY & DATA PROTECTION"
+  },
+  "Kebijakan Privasi Catetin": {
+    "id": "Kebijakan Privasi Catetin",
+    "en": "Catetin Privacy Policy"
+  },
+  "Diperbarui: 28 Desember 2026. Mengacu pada prinsip transparansi dan Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP) di Indonesia.": {
+    "id": "Diperbarui: 28 Desember 2026. Mengacu pada prinsip transparansi dan Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP) di Indonesia.",
+    "en": "Updated: December 28, 2026. Aligned with transparency principles and Indonesia's Personal Data Protection Law (Law No. 27 of 2022, UU PDP)."
+  },
+  "1. Jaminan Privasi Catetin": {
+    "id": "1. Jaminan Privasi Catetin",
+    "en": "1. Catetin Privacy Guarantee"
+  },
+  "Catetin dirancang agar rekaman suara dan transkrip Anda tetap menjadi milik Anda. Kami tidak membaca, menjual, membagikan untuk iklan, atau melatih model AI Catetin dari rekaman maupun naskah Anda.": {
+    "id": "Catetin dirancang agar rekaman suara dan transkrip Anda tetap menjadi milik Anda. Kami tidak membaca, menjual, membagikan untuk iklan, atau melatih model AI Catetin dari rekaman maupun naskah Anda.",
+    "en": "Catetin is built so your voice recordings and transcripts remain yours. We do not read, sell, share for advertising, or train Catetin AI models on your recordings or transcripts."
+  },
+  "Audio dikirim melalui koneksi terenkripsi dan diproses secara otomatis di server pemrosesan audio terenkripsi khusus untuk menghasilkan transkrip beserta pemisahan pembicara.": {
+    "id": "Audio dikirim melalui koneksi terenkripsi dan diproses secara otomatis di server pemrosesan audio terenkripsi khusus untuk menghasilkan transkrip beserta pemisahan pembicara.",
+    "en": "Audio is sent over an encrypted connection and processed automatically on encrypted cloud audio processing servers solely to produce your transcript with speaker diarization."
+  },
+  "2. Data yang Kami Kumpulkan dan Tujuannya": {
+    "id": "2. Data yang Kami Kumpulkan dan Tujuannya",
+    "en": "2. Data We Collect and Why"
+  },
+  "Data akun (nama, alamat email, foto profil dari Google Sign-In) untuk autentikasi, manajemen sesi aktif, dan penautan kuota paket.": {
+    "id": "Data akun (nama, alamat email, foto profil dari Google Sign-In) untuk autentikasi, manajemen sesi aktif, dan penautan kuota paket.",
+    "en": "Account data (name, email address, profile photo from Google Sign-In) for authentication, active session management, and linking plan quota."
+  },
+  "Data audio dan hasil transkrip cloud yang Anda unggah secara sadar untuk diproses menjadi naskah terpisah per pembicara dan dapat Anda ekspor.": {
+    "id": "Data audio dan hasil transkrip cloud yang Anda unggah secara sadar untuk diproses menjadi naskah terpisah per pembicara dan dapat Anda ekspor.",
+    "en": "Audio files and cloud transcripts you intentionally upload to be processed into speaker-separated transcripts you can export."
+  },
+  "Metadata teknis minimal (format berkas, ukuran byte, durasi, hash pencegahan duplikasi, status transaksi pembayaran, dan jumlah menit kuota).": {
+    "id": "Metadata teknis minimal (format berkas, ukuran byte, durasi, hash pencegahan duplikasi, status transaksi pembayaran, dan jumlah menit kuota).",
+    "en": "Minimal technical metadata (file format, byte size, duration, deduplication hash, payment transaction status, and quota minutes)."
+  },
+  "Perlindungan penyalahgunaan pratinjau gratis menggunakan nilai hash satu arah (bukan alamat IP mentah) dan kuki perangkat bertanda tangan kriptografis.": {
+    "id": "Perlindungan penyalahgunaan pratinjau gratis menggunakan nilai hash satu arah (bukan alamat IP mentah) dan kuki perangkat bertanda tangan kriptografis.",
+    "en": "Free preview abuse protection uses one-way hashed values (not raw IP addresses) and a cryptographically signed device cookie."
+  },
+  "3. Log & Analitik Tanpa Isi Konten": {
+    "id": "3. Log & Analitik Tanpa Isi Konten",
+    "en": "3. Content-Free Logs & Analytics"
+  },
+  "Log server dan analitik Catetin tidak mencatat teks transkrip, judul rekaman, nama berkas, nama pembicara, maupun kata kunci pencarian Anda. Kami hanya mencatat peristiwa operasional seperti pratinjau dimulai, selesai, gagal, ekspor dilakukan, atau pembayaran berhasil.": {
+    "id": "Log server dan analitik Catetin tidak mencatat teks transkrip, judul rekaman, nama berkas, nama pembicara, maupun kata kunci pencarian Anda. Kami hanya mencatat peristiwa operasional seperti pratinjau dimulai, selesai, gagal, ekspor dilakukan, atau pembayaran berhasil.",
+    "en": "Catetin server logs and analytics never record transcript text, recording titles, filenames, speaker names, or search queries. We only record operational events such as preview started, completed, failed, export completed, or payment completed."
+  },
+  "4. Retensi Data & Pembersihan Otomatis": {
+    "id": "4. Retensi Data & Pembersihan Otomatis",
+    "en": "4. Data Retention & Automatic Cleanup"
+  },
+  "Retensi audio dan transkrip cloud bawaan adalah {days} hari untuk Pratinjau, Coba Top-up, dan Plus.": {
+    "id": "Retensi audio dan transkrip cloud bawaan adalah {days} hari untuk Pratinjau, Coba Top-up, dan Plus.",
+    "en": "Default cloud audio and transcript retention is {days} days for Preview, Coba Top-up, and Plus."
+  },
+  "Retensi audio dan transkrip cloud untuk paket Pro adalah {proDays} hari.": {
+    "id": "Retensi audio dan transkrip cloud untuk paket Pro adalah {proDays} hari.",
+    "en": "Cloud audio and transcript retention for Pro is {proDays} days."
+  },
+  "Setelah paket berbayar berakhir, Anda memperoleh masa tenggang {grace} hari sebelum berkas kedaluwarsa dibersihkan secara otomatis.": {
+    "id": "Setelah paket berbayar berakhir, Anda memperoleh masa tenggang {grace} hari sebelum berkas kedaluwarsa dibersihkan secara otomatis.",
+    "en": "After a paid plan ends, you receive a {grace}-day grace period before expired files are cleaned up automatically."
+  },
+  "Sesi unggahan yang tidak diselesaikan dibatalkan otomatis dalam 24 jam dan objek yatim dibersihkan melalui antrean pembersihan terjadwal.": {
+    "id": "Sesi unggahan yang tidak diselesaikan dibatalkan otomatis dalam 24 jam dan objek yatim dibersihkan melalui antrean pembersihan terjadwal.",
+    "en": "Incomplete upload sessions are automatically aborted after 24 hours and orphaned objects are cleared via a scheduled cleanup queue."
+  },
+  "5. Hak Anda atas Data (UU PDP)": {
+    "id": "5. Hak Anda atas Data (UU PDP)",
+    "en": "5. Your Data Rights (UU PDP)"
+  },
+  "Sesuai hak subjek data pribadi pada UU PDP, Anda dapat mengakses, memperbarui, mengekspor, serta meminta penghapusan data pribadi Anda kapan saja.": {
+    "id": "Sesuai hak subjek data pribadi pada UU PDP, Anda dapat mengakses, memperbarui, mengekspor, serta meminta penghapusan data pribadi Anda kapan saja.",
+    "en": "Under UU PDP data subject rights, you can access, update, export, and request deletion of your personal data anytime."
+  },
+  "Penghapusan akun melalui Pusat Akun akan menghapus profil akun, seluruh sesi aktif, riwayat hitungan, serta data transkripsi cloud Anda secara permanen. Draf sementara yang tersimpan di peramban perangkat Anda tetap terpisah di perangkat Anda.": {
+    "id": "Penghapusan akun melalui Pusat Akun akan menghapus profil akun, seluruh sesi aktif, riwayat hitungan, serta data transkripsi cloud Anda secara permanen. Draf sementara yang tersimpan di peramban perangkat Anda tetap terpisah di perangkat Anda.",
+    "en": "Deleting your account from Account Center permanently removes your profile, active sessions, usage counters, and cloud transcription data. Temporary drafts stored in your browser stay separate on your device."
+  },
+  "6. Keamanan Teknis & Kejujuran Cakupan": {
+    "id": "6. Keamanan Teknis & Kejujuran Cakupan",
+    "en": "6. Technical Security & Honest Scope"
+  },
+  "Seluruh lalu lintas menggunakan HTTPS terenkripsi, penyimpanan objek bersifat privat dengan kunci acak tanpa nama berkas atau identitas pribadi, dan setiap permintaan hapus serta pembayaran diverifikasi menggunakan tanda tangan kriptografis.": {
+    "id": "Seluruh lalu lintas menggunakan HTTPS terenkripsi, penyimpanan objek bersifat privat dengan kunci acak tanpa nama berkas atau identitas pribadi, dan setiap permintaan hapus serta pembayaran diverifikasi menggunakan tanda tangan kriptografis.",
+    "en": "All traffic uses encrypted HTTPS, object storage is private with opaque random keys containing no filenames or personal identifiers, and deletion and payment requests are verified cryptographically."
+  },
+  "Catatan jujur: Catetin tidak mengklaim sertifikasi keamanan pihak ketiga yang belum kami peroleh secara resmi. Apabila di kemudian hari kebijakan ini berubah, tanggal pembaruan di atas akan disesuaikan.": {
+    "id": "Catatan jujur: Catetin tidak mengklaim sertifikasi keamanan pihak ketiga yang belum kami peroleh secara resmi. Apabila di kemudian hari kebijakan ini berubah, tanggal pembaruan di atas akan disesuaikan.",
+    "en": "Honest note: Catetin does not claim third-party security certifications we have not formally obtained. If this policy changes, the update date above will be revised."
+  },
+  "Baca Syarat & Ketentuan": {
+    "id": "Baca Syarat & Ketentuan",
+    "en": "Read Terms & Conditions"
+  },
+  "KETENTUAN LAYANAN": {
+    "id": "KETENTUAN LAYANAN",
+    "en": "TERMS OF SERVICE"
+  },
+  "Syarat & Ketentuan Catetin": {
+    "id": "Syarat & Ketentuan Catetin",
+    "en": "Catetin Terms & Conditions"
+  },
+  "Diperbarui: 28 Desember 2026. Berlaku bagi seluruh pengguna situs dan Studio Catetin.": {
+    "id": "Diperbarui: 28 Desember 2026. Berlaku bagi seluruh pengguna situs dan Studio Catetin.",
+    "en": "Updated: December 28, 2026. Applies to all users of the Catetin website and Studio."
+  },
+  "1. Ruang Lingkup Layanan": {
+    "id": "1. Ruang Lingkup Layanan",
+    "en": "1. Scope of Service"
+  },
+  "Catetin menyediakan editor naskah percakapan di peramban serta layanan transkripsi cloud privat dengan pemisahan pembicara otomatis saat jalur cloud diaktifkan.": {
+    "id": "Catetin menyediakan editor naskah percakapan di peramban serta layanan transkripsi cloud privat dengan pemisahan pembicara otomatis saat jalur cloud diaktifkan.",
+    "en": "Catetin provides a browser transcript editor and private cloud transcription with automatic speaker diarization when cloud processing is enabled."
+  },
+  "Seluruh paket berbayar memiliki kuota menit terukur tanpa klaim kuota tak terbatas. Pemisahan pembicara sudah termasuk dalam seluruh hitungan menit.": {
+    "id": "Seluruh paket berbayar memiliki kuota menit terukur tanpa klaim kuota tak terbatas. Pemisahan pembicara sudah termasuk dalam seluruh hitungan menit.",
+    "en": "All paid plans use metered minute quotas with no unlimited claims. Speaker diarization is included in all minute counts."
+  },
+  "2. Pratinjau Gratis & Batas Penggunaan Wajar": {
+    "id": "2. Pratinjau Gratis & Batas Penggunaan Wajar",
+    "en": "2. Free Preview & Fair Use Limits"
+  },
+  "Pratinjau Gratis berlaku 1x per akun untuk 3 menit pertama dari satu rekaman (menit pertama terbaca penuh; menit kedua dan ketiga serta ekspor terbuka setelah top-up Coba).": {
+    "id": "Pratinjau Gratis berlaku 1x per akun untuk 3 menit pertama dari satu rekaman (menit pertama terbaca penuh; menit kedua dan ketiga serta ekspor terbuka setelah top-up Coba).",
+    "en": "Free Preview applies once per account for the first 3 minutes of one recording (minute 1 is fully readable; minutes 2 and 3 plus exports unlock after a Coba top-up)."
+  },
+  "Untuk menjaga keberlanjutan layanan, pratinjau gratis dibatasi per perangkat dan per jaringan serta tidak tersedia untuk alamat email sementara.": {
+    "id": "Untuk menjaga keberlanjutan layanan, pratinjau gratis dibatasi per perangkat dan per jaringan serta tidak tersedia untuk alamat email sementara.",
+    "en": "To keep the service sustainable, free previews are limited per device and per network and unavailable for disposable email addresses."
+  },
+  "Tidak ada paket cloud gratis permanen. Pemrosesan berdurasi penuh memerlukan kuota Coba Top-up, Plus, atau Pro.": {
+    "id": "Tidak ada paket cloud gratis permanen. Pemrosesan berdurasi penuh memerlukan kuota Coba Top-up, Plus, atau Pro.",
+    "en": "There is no permanent free cloud plan. Full-length processing requires Coba Top-up, Plus, or Pro quota."
+  },
+  "3. Pembayaran, Kuota & Pengembalian Kredit Otomatis": {
+    "id": "3. Pembayaran, Kuota & Pengembalian Kredit Otomatis",
+    "en": "3. Payments, Quota & Automatic Credit Refunds"
+  },
+  "Paket Coba Top-up (Rp10.000) menggunakan pembayaran QRIS atau e-wallet tanpa kartu kredit. Paket Plus (Rp59.000/bulan, 10 jam) dan Pro (Rp119.000/bulan, 25 jam) mendukung QRIS, e-wallet, dan transfer Virtual Account saat pembayaran dibuka.": {
+    "id": "Paket Coba Top-up (Rp10.000) menggunakan pembayaran QRIS atau e-wallet tanpa kartu kredit. Paket Plus (Rp59.000/bulan, 10 jam) dan Pro (Rp119.000/bulan, 25 jam) mendukung QRIS, e-wallet, dan transfer Virtual Account saat pembayaran dibuka.",
+    "en": "Coba Top-up (Rp10,000) uses QRIS or e-wallet without a credit card. Plus (Rp59,000/month, 10 hours) and Pro (Rp119,000/month, 25 hours) support QRIS, e-wallet, and Virtual Account transfer when payments open."
+  },
+  "Kredit dihitung berdasarkan durasi audio yang berhasil diproses. Apabila tugas transkripsi gagal karena kesalahan sistem atau server pemrosesan, kuota yang dicadangkan akan dikembalikan otomatis ke saldo akun Anda.": {
+    "id": "Kredit dihitung berdasarkan durasi audio yang berhasil diproses. Apabila tugas transkripsi gagal karena kesalahan sistem atau server pemrosesan, kuota yang dicadangkan akan dikembalikan otomatis ke saldo akun Anda.",
+    "en": "Credits are billed based on successfully processed audio duration. If a transcription job fails due to a system or processing server error, reserved quota is refunded automatically."
+  },
+  "Hasil transkripsi otomatis dapat dipengaruhi kualitas audio, kebisingan latar, atau aksen. Anda bertanggung jawab meninjau naskah sebelum dipublikasikan atau dijadikan dokumen resmi.": {
+    "id": "Hasil transkripsi otomatis dapat dipengaruhi kualitas audio, kebisingan latar, atau aksen. Anda bertanggung jawab meninjau naskah sebelum dipublikasikan atau dijadikan dokumen resmi.",
+    "en": "Automatic transcription results can be affected by audio quality, background noise, or accents. You are responsible for reviewing transcripts before publishing or official use."
+  },
+  "4. Konten Pengguna & Penggunaan yang Dilarang": {
+    "id": "4. Konten Pengguna & Penggunaan yang Dilarang",
+    "en": "4. User Content & Prohibited Use"
+  },
+  "Anda menyatakan memiliki izin atau dasar hukum atas setiap rekaman suara yang diunggah ke Catetin. Dilarang menggunakan layanan untuk melanggar hukum, merekam tanpa izin di wilayah yang melarangnya, atau mencoba melewati pembatasan kuota dan keamanan sistem.": {
+    "id": "Anda menyatakan memiliki izin atau dasar hukum atas setiap rekaman suara yang diunggah ke Catetin. Dilarang menggunakan layanan untuk melanggar hukum, merekam tanpa izin di wilayah yang melarangnya, atau mencoba melewati pembatasan kuota dan keamanan sistem.",
+    "en": "You confirm you have permission or a legal basis for every recording uploaded to Catetin. Illegal use, unauthorized recording where prohibited, or attempting to bypass quota and security controls is forbidden."
+  },
+  "5. Penghapusan & Ketersediaan Layanan": {
+    "id": "5. Penghapusan & Ketersediaan Layanan",
+    "en": "5. Deletion & Service Availability"
+  },
+  "Anda dapat menghapus transkripsi cloud maupun seluruh akun cloud kapan saja melalui Studio atau Pusat Akun. Kami dapat menangguhkan sementara jalur pratinjau gratis apabila terjadi penyalahgunaan ekstrem atau lonjakan biaya tidak wajar, tanpa memengaruhi kuota berbayar yang sudah Anda miliki.": {
+    "id": "Anda dapat menghapus transkripsi cloud maupun seluruh akun cloud kapan saja melalui Studio atau Pusat Akun. Kami dapat menangguhkan sementara jalur pratinjau gratis apabila terjadi penyalahgunaan ekstrem atau lonjakan biaya tidak wajar, tanpa memengaruhi kuota berbayar yang sudah Anda miliki.",
+    "en": "You can delete cloud transcriptions or your entire cloud account anytime from Studio or Account Center. We may temporarily pause the free preview tier during extreme abuse or abnormal cost spikes without affecting paid quota you already own."
+  },
+  "Baca Kebijakan Privasi": {
+    "id": "Baca Kebijakan Privasi",
+    "en": "Read Privacy Policy"
   }
 }

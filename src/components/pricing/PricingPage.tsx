@@ -1,23 +1,107 @@
-import { Check, Clock, HardDrive, ShieldCheck } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Check, Clock, HardDrive, Loader2, ShieldCheck, AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { t } from '@/lib/i18n';
-import { CLOUD_PRIVACY_POLICY, PLAN_CATALOG, PREVIEW_POLICY } from '@/config/pricing-config';
+import {
+  CLOUD_PRIVACY_POLICY,
+  PLAN_CATALOG,
+  PREVIEW_POLICY,
+  type PlanTier,
+} from '@/config/pricing-config';
+import {
+  createBillingCheckout,
+  fetchBillingStatus,
+  type BillingStatusResponse,
+} from '@/features/transcription/cloud-transcription-api';
+import type { PaymentMethod } from '../../../worker/transcription/payment-boundary.ts';
 
 export interface PricingPageProps {
   onOpenStudio: () => void;
   onGoHome: () => void;
+  isAuthenticated?: boolean;
+  onSignIn?: () => void;
+  initialBillingStatus?: BillingStatusResponse | null;
 }
+
+const DISABLED_BILLING_STATUS: BillingStatusResponse = {
+  enabled: false,
+  clientKey: null,
+  isProduction: false,
+  methodsByTier: {
+    coba: ['qris', 'ewallet'],
+    plus: ['qris', 'ewallet', 'virtual_account'],
+    pro: ['qris', 'ewallet', 'virtual_account'],
+  },
+};
 
 function formatRupiah(amount: number): string {
   return `Rp${amount.toLocaleString('id-ID')}`;
 }
 
-export function PricingPage({ onOpenStudio }: PricingPageProps) {
+function paymentMethodLabel(method: PaymentMethod): string {
+  if (method === 'qris') return 'QRIS';
+  if (method === 'ewallet') return 'E-wallet';
+  return 'Virtual Account';
+}
+
+export function PricingPage({
+  onOpenStudio,
+  isAuthenticated = false,
+  onSignIn,
+  initialBillingStatus = null,
+}: PricingPageProps) {
+  const [billingStatus, setBillingStatus] = useState<BillingStatusResponse>(
+    initialBillingStatus ?? DISABLED_BILLING_STATUS
+  );
+  const [selectedMethods, setSelectedMethods] = useState<Record<Exclude<PlanTier, 'free'>, PaymentMethod>>({
+    coba: 'qris',
+    plus: 'qris',
+    pro: 'qris',
+  });
+  const [busyTier, setBusyTier] = useState<Exclude<PlanTier, 'free'> | null>(null);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (initialBillingStatus) return;
+    let active = true;
+    void fetchBillingStatus().then(status => {
+      if (active) setBillingStatus(status);
+    });
+    return () => {
+      active = false;
+    };
+  }, [initialBillingStatus]);
+
   const freePlan = PLAN_CATALOG.find(plan => plan.id === 'free')!;
   const cobaPlan = PLAN_CATALOG.find(plan => plan.id === 'coba')!;
   const plusPlan = PLAN_CATALOG.find(plan => plan.id === 'plus')!;
   const proPlan = PLAN_CATALOG.find(plan => plan.id === 'pro')!;
   const cloudPaidPlans = [plusPlan, proPlan];
+  const billingEnabled = billingStatus.enabled;
+
+  const handlePurchase = async (tier: Exclude<PlanTier, 'free'>) => {
+    if (!billingEnabled || busyTier) return;
+    if (!isAuthenticated) {
+      onSignIn?.();
+      return;
+    }
+    setBusyTier(tier);
+    setErrorMessage(null);
+    const idempotencyKey = `buy_${tier}_${crypto.randomUUID()}`;
+    const result = await createBillingCheckout({
+      planTier: tier,
+      paymentMethod: selectedMethods[tier],
+      idempotencyKey,
+    });
+    setBusyTier(null);
+    if (result.status === 'error') {
+      setErrorMessage(result.message);
+      return;
+    }
+    if (result.data.redirectUrl && typeof window !== 'undefined') {
+      window.location.assign(result.data.redirectUrl);
+    }
+  };
 
   return (
     <div className="pricing-page min-h-screen bg-[#fcfbf7] text-stone-900">
@@ -34,6 +118,16 @@ export function PricingPage({ onOpenStudio }: PricingPageProps) {
             {t('Mulai dari pratinjau gratis 3 menit, lanjut ke top-up Coba Rp10.000 tanpa langganan, atau pilih paket bulanan saat jalur cloud dibuka.')}
           </p>
         </div>
+
+        {errorMessage && billingEnabled && (
+          <div
+            role="alert"
+            className="mb-6 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800 flex items-center gap-2.5 max-w-3xl mx-auto"
+          >
+            <AlertCircle className="size-4 shrink-0" aria-hidden="true" />
+            <span>{errorMessage}</span>
+          </div>
+        )}
 
         {/* Primary row: Pratinjau Gratis + Coba Top-up */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch mb-8">
@@ -94,8 +188,12 @@ export function PricingPage({ onOpenStudio }: PricingPageProps) {
                 <span className="text-xs font-semibold uppercase tracking-wider text-[#172f49]">
                   {t('PEMBELIAN PERTAMA')}
                 </span>
-                <span className="text-xs font-semibold text-amber-900 bg-amber-100 px-2.5 py-1 rounded">
-                  {t('Segera dibuka')}
+                <span className={`text-xs font-semibold px-2.5 py-1 rounded ${
+                  billingEnabled
+                    ? 'text-emerald-900 bg-emerald-100'
+                    : 'text-amber-900 bg-amber-100'
+                }`}>
+                  {billingEnabled ? t('Tersedia') : t('Segera dibuka')}
                 </span>
               </div>
               <h2 className="text-2xl font-serif text-stone-900 mb-1">{t(cobaPlan.name)}</h2>
@@ -131,19 +229,50 @@ export function PricingPage({ onOpenStudio }: PricingPageProps) {
               </div>
             </div>
 
-            <div>
-              <Button
-                size="lg"
-                disabled
-                aria-disabled="true"
-                className="w-full min-h-[44px] bg-stone-200 text-stone-600 font-medium py-3 rounded-xl cursor-not-allowed border border-stone-300"
-              >
-                {t(cobaPlan.ctaLabel)}
-              </Button>
-              <p className="text-xs text-stone-600 text-center mt-2 leading-relaxed">
-                {t('Pembelian cloud belum dibuka pada tahap ini. Anda belum perlu membayar atau memasukkan data pembayaran.')}
-              </p>
-            </div>
+            {billingEnabled ? (
+              <div className="space-y-3">
+                <fieldset className="flex flex-wrap gap-2" aria-label={t('Pilih metode pembayaran Coba')}>
+                  {billingStatus.methodsByTier.coba.map(method => (
+                    <button
+                      key={method}
+                      type="button"
+                      aria-pressed={selectedMethods.coba === method}
+                      onClick={() => setSelectedMethods(prev => ({ ...prev, coba: method }))}
+                      className={`min-h-[44px] px-3 rounded-lg text-xs font-medium border transition-colors ${
+                        selectedMethods.coba === method
+                          ? 'bg-[#172f49] text-white border-[#172f49]'
+                          : 'bg-white text-stone-700 border-stone-300 hover:bg-stone-50'
+                      }`}
+                    >
+                      {paymentMethodLabel(method)}
+                    </button>
+                  ))}
+                </fieldset>
+                <Button
+                  size="lg"
+                  disabled={busyTier !== null}
+                  onClick={() => void handlePurchase('coba')}
+                  className="w-full min-h-[44px] bg-[#172f49] hover:bg-[#102236] text-white font-medium py-3 rounded-xl"
+                >
+                  {busyTier === 'coba' && <Loader2 className="size-4 animate-spin mr-2" aria-hidden="true" />}
+                  {isAuthenticated ? t('Beli Coba Rp10.000') : t('Masuk untuk beli Coba')}
+                </Button>
+              </div>
+            ) : (
+              <div>
+                <Button
+                  size="lg"
+                  disabled
+                  aria-disabled="true"
+                  className="w-full min-h-[44px] bg-stone-200 text-stone-600 font-medium py-3 rounded-xl cursor-not-allowed border border-stone-300"
+                >
+                  {t(cobaPlan.ctaLabel)}
+                </Button>
+                <p className="text-xs text-stone-600 text-center mt-2 leading-relaxed">
+                  {t('Pembelian cloud belum dibuka pada tahap ini. Anda belum perlu membayar atau memasukkan data pembayaran.')}
+                </p>
+              </div>
+            )}
           </section>
         </div>
 
@@ -160,7 +289,9 @@ export function PricingPage({ onOpenStudio }: PricingPageProps) {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
             {cloudPaidPlans.map(plan => {
-              const isPro = plan.id === 'pro';
+              const tier = plan.id as 'plus' | 'pro';
+              const isPro = tier === 'pro';
+              const methods = billingStatus.methodsByTier[tier];
               return (
                 <article
                   key={plan.id}
@@ -173,9 +304,13 @@ export function PricingPage({ onOpenStudio }: PricingPageProps) {
                       <span className="text-xs font-semibold uppercase tracking-wider text-stone-600">
                         {isPro ? t('TIM & VOLUME TINGGI') : t('INDIVIDU RUTIN')}
                       </span>
-                      <span className="inline-flex items-center gap-1 text-xs font-medium text-amber-900 bg-amber-100 px-2 py-0.5 rounded">
-                        <Clock className="size-3" aria-hidden="true" />
-                        {t('Belum dibuka')}
+                      <span className={`inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded ${
+                        billingEnabled
+                          ? 'text-emerald-900 bg-emerald-100'
+                          : 'text-amber-900 bg-amber-100'
+                      }`}>
+                        {!billingEnabled && <Clock className="size-3" aria-hidden="true" />}
+                        {billingEnabled ? t('Tersedia') : t('Belum dibuka')}
                       </span>
                     </div>
 
@@ -201,14 +336,47 @@ export function PricingPage({ onOpenStudio }: PricingPageProps) {
                     </ul>
                   </div>
 
-                  <Button
-                    size="lg"
-                    disabled
-                    aria-disabled="true"
-                    className="w-full min-h-[44px] bg-stone-200 text-stone-600 font-medium py-3 rounded-xl cursor-not-allowed border border-stone-300"
-                  >
-                    {t(plan.ctaLabel)}
-                  </Button>
+                  {billingEnabled ? (
+                    <div className="space-y-3">
+                      <fieldset className="flex flex-wrap gap-2" aria-label={t('Pilih metode pembayaran {plan}', { plan: plan.name })}>
+                        {methods.map(method => (
+                          <button
+                            key={method}
+                            type="button"
+                            aria-pressed={selectedMethods[tier] === method}
+                            onClick={() => setSelectedMethods(prev => ({ ...prev, [tier]: method }))}
+                            className={`min-h-[44px] px-3 rounded-lg text-xs font-medium border transition-colors ${
+                              selectedMethods[tier] === method
+                                ? 'bg-[#172f49] text-white border-[#172f49]'
+                                : 'bg-white text-stone-700 border-stone-300 hover:bg-stone-50'
+                            }`}
+                          >
+                            {paymentMethodLabel(method)}
+                          </button>
+                        ))}
+                      </fieldset>
+                      <Button
+                        size="lg"
+                        disabled={busyTier !== null}
+                        onClick={() => void handlePurchase(tier)}
+                        className="w-full min-h-[44px] bg-[#172f49] hover:bg-[#102236] text-white font-medium py-3 rounded-xl"
+                      >
+                        {busyTier === tier && <Loader2 className="size-4 animate-spin mr-2" aria-hidden="true" />}
+                        {isAuthenticated
+                          ? t('Pilih {plan}', { plan: plan.name })
+                          : t('Masuk untuk pilih {plan}', { plan: plan.name })}
+                      </Button>
+                    </div>
+                  ) : (
+                    <Button
+                      size="lg"
+                      disabled
+                      aria-disabled="true"
+                      className="w-full min-h-[44px] bg-stone-200 text-stone-600 font-medium py-3 rounded-xl cursor-not-allowed border border-stone-300"
+                    >
+                      {t(plan.ctaLabel)}
+                    </Button>
+                  )}
                 </article>
               );
             })}
