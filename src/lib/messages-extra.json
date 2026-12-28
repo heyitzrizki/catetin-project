@@ -717,5 +717,21 @@
   "Mode lokal di perangkat aktif sekarang tanpa akun. Untuk mode cloud yang sedang disiapkan, audio diproses melalui ElevenLabs dan/atau AssemblyAI dengan retensi bawaan 30 hari dan kontrol hapus pengguna.": {
     "id": "Mode lokal di perangkat aktif sekarang tanpa akun. Untuk mode cloud yang sedang disiapkan, audio diproses melalui ElevenLabs dan/atau AssemblyAI dengan retensi bawaan 30 hari dan kontrol hapus pengguna.",
     "en": "On-device local mode is active now without an account. For the upcoming cloud mode, audio is processed by ElevenLabs and/or AssemblyAI with 30-day default retention and user deletion controls."
+  },
+  "Retensi audio cloud 90 hari dengan masa tenggang 30 hari setelah paket berakhir.": {
+    "id": "Retensi audio cloud 90 hari dengan masa tenggang 30 hari setelah paket berakhir.",
+    "en": "90-day cloud audio retention with a 30-day grace period after plan expiration."
+  },
+  "Retensi audio cloud 90 hari plus masa tenggang 30 hari": {
+    "id": "Retensi audio cloud 90 hari plus masa tenggang 30 hari",
+    "en": "90-day cloud audio retention plus 30-day grace period"
+  },
+  "Retensi audio cloud bawaan adalah {days} hari ({proDays} hari untuk Pro) dan dapat dihapus pengguna kapan saja, dengan masa tenggang {grace} hari setelah paket berakhir.": {
+    "id": "Retensi audio cloud bawaan adalah {days} hari ({proDays} hari untuk Pro) dan dapat dihapus pengguna kapan saja, dengan masa tenggang {grace} hari setelah paket berakhir.",
+    "en": "Default cloud audio retention is {days} days ({proDays} days for Pro) and can be deleted by the user anytime, with a {grace}-day grace period after plan expiration."
+  },
+  "Paket Pro aktif (25 jam/bulan). Pemisahan pembicara termasuk dengan retensi audio cloud 90 hari dan masa tenggang 30 hari.": {
+    "id": "Paket Pro aktif (25 jam/bulan). Pemisahan pembicara termasuk dengan retensi audio cloud 90 hari dan masa tenggang 30 hari.",
+    "en": "Pro plan active (25 hours/month). Speaker diarization included with 90-day cloud audio retention and a 30-day grace period."
   }
 }

@@ -447,7 +447,7 @@ export function AccountCenterView({
                   ? t('Saldo top-up Coba aktif. Transkripsi cloud diproses melalui ElevenLabs dan/atau AssemblyAI dengan retensi bawaan 30 hari.')
                   : entitlement.plan === 'plus'
                     ? t('Paket Plus aktif (10 jam/bulan). Pemisahan pembicara termasuk dengan retensi audio cloud bawaan 30 hari.')
-                    : t('Paket Pro aktif (25 jam/bulan). Pemisahan pembicara termasuk dengan retensi cloud diperpanjang dan masa tenggang 30 hari.')}
+                    : t('Paket Pro aktif (25 jam/bulan). Pemisahan pembicara termasuk dengan retensi audio cloud 90 hari dan masa tenggang 30 hari.')}
               </p>
               {entitlement.endsAt && (
                 <p className="text-[11px] text-stone-500 mt-2">

@@ -88,11 +88,12 @@ function isValidOrigin(originStr: string): boolean {
 }
 
 export function jsonResponse(data: unknown, status = 200, headers?: HeadersInit): Response {
+  const merged = new Headers(headers);
+  if (!merged.has('Content-Type')) {
+    merged.set('Content-Type', 'application/json');
+  }
   return new Response(JSON.stringify(data), {
     status,
-    headers: {
-      'Content-Type': 'application/json',
-      ...headers,
-    },
+    headers: merged,
   });
 }

@@ -23,6 +23,12 @@ export function createAuth(env: Env) {
         enabled: true,
       },
     },
+    session: {
+      cookieCache: {
+        enabled: true,
+        maxAge: 5 * 60,
+      },
+    },
     socialProviders: {
       google: {
         clientId: env.GOOGLE_CLIENT_ID || '',

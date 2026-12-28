@@ -1,3 +1,5 @@
+import { PREVIEW_POLICY } from '../../src/config/pricing-config.ts';
+
 export class AbuseControlError extends Error {
   readonly code:
     | 'DISPOSABLE_EMAIL_BLOCKED'
@@ -235,4 +237,98 @@ export function evaluateSpendCap(
     alertTriggered: ratio >= alertThreshold,
     utilizationRatio: Math.round(ratio * 10000) / 10000,
   };
+}
+
+export const PREVIEW_DEVICE_COOKIE_NAME = 'catetin_preview_device';
+export const PREVIEW_IP_WINDOW_MS = PREVIEW_POLICY.ipWindowHours * 60 * 60 * 1000;
+export const PREVIEW_MAX_PER_IP_24H = PREVIEW_POLICY.maxPreviewsPerIp24h;
+export const PREVIEW_DEVICE_WINDOW_MS = PREVIEW_POLICY.deviceWindowDays * 24 * 60 * 60 * 1000;
+export const PREVIEW_MAX_PER_DEVICE_30D = PREVIEW_POLICY.maxPreviewsPerDevice30d;
+
+const DEVICE_TOKEN_PATTERN = /^[a-zA-Z0-9_-]{16,128}$/;
+
+function bytesToBase64Url(bytes: Uint8Array): string {
+  let binary = '';
+  for (let i = 0; i < bytes.byteLength; i++) {
+    binary += String.fromCharCode(bytes[i]);
+  }
+  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function base64UrlToBytes(input: string): Uint8Array | null {
+  if (!/^[a-zA-Z0-9_-]+$/.test(input)) return null;
+  const padded = input.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - (input.length % 4)) % 4);
+  try {
+    const binary = atob(padded);
+    const out = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) {
+      out[i] = binary.charCodeAt(i);
+    }
+    return out;
+  } catch {
+    return null;
+  }
+}
+
+async function importPreviewCookieKey(secret: string): Promise<CryptoKey> {
+  return crypto.subtle.importKey(
+    'raw',
+    new TextEncoder().encode(secret),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign', 'verify']
+  );
+}
+
+export function parseCookieHeader(cookieHeader: string | null): Map<string, string> {
+  const cookies = new Map<string, string>();
+  if (!cookieHeader) return cookies;
+  for (const part of cookieHeader.split(';')) {
+    const trimmed = part.trim();
+    if (!trimmed) continue;
+    const eqIdx = trimmed.indexOf('=');
+    if (eqIdx <= 0) continue;
+    const name = trimmed.slice(0, eqIdx).trim();
+    const value = trimmed.slice(eqIdx + 1).trim();
+    if (name && !cookies.has(name)) {
+      cookies.set(name, value);
+    }
+  }
+  return cookies;
+}
+
+export async function signPreviewDeviceToken(deviceToken: string, secret: string): Promise<string> {
+  const key = await importPreviewCookieKey(secret);
+  const payload = new TextEncoder().encode(`catetin-preview-device-v1:${deviceToken}`);
+  const sig = await crypto.subtle.sign('HMAC', key, payload);
+  return `${deviceToken}.${bytesToBase64Url(new Uint8Array(sig))}`;
+}
+
+export async function verifyPreviewDeviceToken(signedValue: string, secret: string): Promise<string | null> {
+  if (!secret || !signedValue) return null;
+  const dotIdx = signedValue.indexOf('.');
+  if (dotIdx <= 0 || dotIdx !== signedValue.lastIndexOf('.')) return null;
+  const deviceToken = signedValue.slice(0, dotIdx);
+  const sigB64Url = signedValue.slice(dotIdx + 1);
+  if (!DEVICE_TOKEN_PATTERN.test(deviceToken)) return null;
+  const sigBytes = base64UrlToBytes(sigB64Url);
+  if (!sigBytes || sigBytes.byteLength !== 32) return null;
+  try {
+    const key = await importPreviewCookieKey(secret);
+    const payload = new TextEncoder().encode(`catetin-preview-device-v1:${deviceToken}`);
+    const valid = await crypto.subtle.verify(
+      'HMAC',
+      key,
+      sigBytes.buffer.slice(sigBytes.byteOffset, sigBytes.byteOffset + sigBytes.byteLength) as ArrayBuffer,
+      payload
+    );
+    return valid ? deviceToken : null;
+  } catch {
+    return null;
+  }
+}
+
+export function buildPreviewDeviceSetCookieHeader(signedValue: string, isHttps: boolean): string {
+  const maxAgeSeconds = Math.floor(PREVIEW_DEVICE_WINDOW_MS / 1000);
+  return `${PREVIEW_DEVICE_COOKIE_NAME}=${signedValue}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAgeSeconds}${isHttps ? '; Secure' : ''}`;
 }

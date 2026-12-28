@@ -274,8 +274,9 @@ export function PricingPage({ onOpenStudio }: PricingPageProps) {
                 {t('Mode lokal di browser tetap bekerja tanpa akun dan tanpa mengunggah audio ke server. Saat Anda memilih transkripsi cloud, audio diproses oleh penyedia pihak ketiga yaitu ElevenLabs dan/atau AssemblyAI.')}
               </p>
               <p>
-                {t('Retensi audio cloud bawaan adalah {days} hari dan dapat dihapus pengguna kapan saja. Retensi lebih panjang mengikuti paket berbayar dengan masa tenggang {grace} hari setelah paket berakhir.', {
+                {t('Retensi audio cloud bawaan adalah {days} hari ({proDays} hari untuk Pro) dan dapat dihapus pengguna kapan saja, dengan masa tenggang {grace} hari setelah paket berakhir.', {
                   days: CLOUD_PRIVACY_POLICY.defaultRetentionDays,
+                  proDays: CLOUD_PRIVACY_POLICY.proRetentionDays,
                   grace: CLOUD_PRIVACY_POLICY.paidGracePeriodDays,
                 })}
               </p>

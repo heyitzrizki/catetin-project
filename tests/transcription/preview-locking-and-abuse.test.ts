@@ -445,3 +445,212 @@ test('abuse controls: disposable email, Turnstile, URL import, spoofed MIME, sus
     sqlite.close();
   }
 });
+
+function extractSetCookiePair(res: Response, name: string): { header: string; pair: string } | null {
+  const all = typeof (res.headers as any).getSetCookie === 'function'
+    ? (res.headers as any).getSetCookie() as string[]
+    : (res.headers.get('set-cookie') ? [res.headers.get('set-cookie')!] : []);
+  for (const header of all) {
+    if (header.startsWith(`${name}=`)) {
+      return { header, pair: header.split(';')[0] };
+    }
+  }
+  return null;
+}
+
+test('persistent D1 preview locks enforce 30-day device cookie, tamper rejection, 24h IP cap, and refund on provider failure', async () => {
+  const { sqlite, env } = setupEnv();
+  try {
+    const providers = makeMockProviders();
+    const baseMs = Date.UTC(2026, 11, 28, 8, 0, 0);
+    const wavB64 = toBase64(createWavBytes(2));
+    const DAY_MS = 24 * 60 * 60 * 1000;
+
+    // 1. First preview on Account 1 / IP-A mints signed HttpOnly catetin_preview_device cookie
+    const u1 = await createSession(sqlite, 'u_dev_1', 'dev1@campus.ac.id');
+    const r1 = await handleTranscriptionRequest(
+      new Request(`${APP_ORIGIN}/api/transcription/jobs`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Origin: APP_ORIGIN,
+          Cookie: u1,
+          'cf-connecting-ip': '203.0.113.10',
+        },
+        body: JSON.stringify({ mode: 'preview', mimeType: 'audio/wav', audioBase64: wavB64, idempotencyKey: 'ipd_1' }),
+      }),
+      env,
+      { providers, now: () => baseMs }
+    );
+    assert.equal(r1.status, 201);
+    const issued = extractSetCookiePair(r1, 'catetin_preview_device');
+    assert.ok(issued, 'First preview must set catetin_preview_device cookie');
+    assert.ok(issued.header.includes('HttpOnly'));
+    assert.ok(issued.header.includes('SameSite=Lax'));
+
+    // 2. Second brand-new account reusing same device cookie is blocked (429 PREVIEW_DEVICE_LIMIT)
+    const u2 = await createSession(sqlite, 'u_dev_2', 'dev2@campus.ac.id');
+    const r2Blocked = await handleTranscriptionRequest(
+      new Request(`${APP_ORIGIN}/api/transcription/jobs`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Origin: APP_ORIGIN,
+          Cookie: `${u2}; ${issued.pair}`,
+          'cf-connecting-ip': '203.0.113.20',
+        },
+        body: JSON.stringify({ mode: 'preview', mimeType: 'audio/wav', audioBase64: wavB64, idempotencyKey: 'ipd_2_blk' }),
+      }),
+      env,
+      { providers, now: () => baseMs + 1000 }
+    );
+    assert.equal(r2Blocked.status, 429);
+    assert.equal((await r2Blocked.json()).error, 'PREVIEW_DEVICE_LIMIT');
+
+    // 3. After 30 days + 1ms, same device cookie works on a fresh account
+    const r2After30d = await handleTranscriptionRequest(
+      new Request(`${APP_ORIGIN}/api/transcription/jobs`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Origin: APP_ORIGIN,
+          Cookie: `${u2}; ${issued.pair}`,
+          'cf-connecting-ip': '203.0.113.20',
+        },
+        body: JSON.stringify({ mode: 'preview', mimeType: 'audio/wav', audioBase64: wavB64, idempotencyKey: 'ipd_2_ok' }),
+      }),
+      env,
+      { providers, now: () => baseMs + 30 * DAY_MS + 1 }
+    );
+    assert.equal(r2After30d.status, 201);
+
+    // 4. Tampered cookie is ignored and replaced with a freshly signed cookie
+    const u3 = await createSession(sqlite, 'u_dev_3', 'dev3@campus.ac.id');
+    const r3Tampered = await handleTranscriptionRequest(
+      new Request(`${APP_ORIGIN}/api/transcription/jobs`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Origin: APP_ORIGIN,
+          Cookie: `${u3}; catetin_preview_device=forgedtokenvalue123456.bad_sig_not_valid`,
+          'cf-connecting-ip': '203.0.113.30',
+        },
+        body: JSON.stringify({ mode: 'preview', mimeType: 'audio/wav', audioBase64: wavB64, idempotencyKey: 'ipd_3_tamp' }),
+      }),
+      env,
+      { providers, now: () => baseMs + 2000 }
+    );
+    assert.equal(r3Tampered.status, 201);
+    const reissued = extractSetCookiePair(r3Tampered, 'catetin_preview_device');
+    assert.ok(reissued, 'Tampered cookie must trigger reissue of a new signed cookie');
+    assert.notEqual(reissued.pair, 'catetin_preview_device=forgedtokenvalue123456.bad_sig_not_valid');
+
+    // 5. Shared IP allows 3 distinct accounts/devices in 24h (u1 already used 1 on 203.0.113.10), blocks 4th, allows after 24h + 1ms
+    const sharedIp = '203.0.113.10';
+    for (const n of [4, 5]) {
+      const ck = await createSession(sqlite, `u_ip_${n}`, `ip${n}@campus.ac.id`);
+      const res = await handleTranscriptionRequest(
+        new Request(`${APP_ORIGIN}/api/transcription/jobs`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Origin: APP_ORIGIN,
+            Cookie: ck,
+            'cf-connecting-ip': sharedIp,
+          },
+          body: JSON.stringify({ mode: 'preview', mimeType: 'audio/wav', audioBase64: wavB64, idempotencyKey: `ip_ok_${n}` }),
+        }),
+        env,
+        { providers, now: () => baseMs + n * 1000 }
+      );
+      assert.equal(res.status, 201, `Account ${n} on shared IP should be allowed within 3/24h cap`);
+    }
+
+    const uIp6 = await createSession(sqlite, 'u_ip_6', 'ip6@campus.ac.id');
+    const rIpBlocked = await handleTranscriptionRequest(
+      new Request(`${APP_ORIGIN}/api/transcription/jobs`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Origin: APP_ORIGIN,
+          Cookie: uIp6,
+          'cf-connecting-ip': sharedIp,
+        },
+        body: JSON.stringify({ mode: 'preview', mimeType: 'audio/wav', audioBase64: wavB64, idempotencyKey: 'ip_blk_6' }),
+      }),
+      env,
+      { providers, now: () => baseMs + 6000 }
+    );
+    assert.equal(rIpBlocked.status, 429);
+    assert.equal((await rIpBlocked.json()).error, 'PREVIEW_IP_LIMIT');
+
+    // After 24h + 1ms past the latest grant on sharedIp (actually 24h + 1ms past u1 at baseMs is enough to free 1 slot!)
+    const rIpReset = await handleTranscriptionRequest(
+      new Request(`${APP_ORIGIN}/api/transcription/jobs`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Origin: APP_ORIGIN,
+          Cookie: uIp6,
+          'cf-connecting-ip': sharedIp,
+        },
+        body: JSON.stringify({ mode: 'preview', mimeType: 'audio/wav', audioBase64: wavB64, idempotencyKey: 'ip_reset_6' }),
+      }),
+      env,
+      { providers, now: () => baseMs + DAY_MS + 1 }
+    );
+    assert.equal(rIpReset.status, 201);
+
+    // 6. Provider failure refunds preview_abuse_grant so device & IP caps are NOT consumed
+    const failingProviders = {
+      ...providers,
+      'assemblyai-universal-2': {
+        ...providers['assemblyai-universal-2'],
+        transcribe: async () => {
+          throw new Error('simulated provider outage');
+        },
+      },
+    };
+    const uFail = await createSession(sqlite, 'u_ip_fail', 'fail@campus.ac.id');
+    const failIp = '203.0.113.99';
+    const rFail = await handleTranscriptionRequest(
+      new Request(`${APP_ORIGIN}/api/transcription/jobs`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Origin: APP_ORIGIN,
+          Cookie: `${uFail}; ${reissued.pair}`,
+          'cf-connecting-ip': failIp,
+        },
+        body: JSON.stringify({ mode: 'preview', mimeType: 'audio/wav', audioBase64: wavB64, idempotencyKey: 'fail_1' }),
+      }),
+      env,
+      { providers: failingProviders, now: () => baseMs + 31 * DAY_MS }
+    );
+    assert.equal(rFail.status, 502);
+
+    const grantRow = sqlite
+      .prepare('SELECT status FROM preview_abuse_grant WHERE user_id = ?')
+      .get('u_ip_fail') as { status: string } | undefined;
+    assert.equal(grantRow?.status, 'refunded');
+
+    // Retrying with same account + same device cookie + same IP succeeds once provider recovers
+    const rRetry = await handleTranscriptionRequest(
+      new Request(`${APP_ORIGIN}/api/transcription/jobs`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Origin: APP_ORIGIN,
+          Cookie: `${uFail}; ${reissued.pair}`,
+          'cf-connecting-ip': failIp,
+        },
+        body: JSON.stringify({ mode: 'preview', mimeType: 'audio/wav', audioBase64: wavB64, idempotencyKey: 'fail_retry_2' }),
+      }),
+      env,
+      { providers, now: () => baseMs + 31 * DAY_MS + 1000 }
+    );
+    assert.equal(rRetry.status, 201);
+  } finally {
+    sqlite.close();
+  }
+});

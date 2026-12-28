@@ -10,6 +10,10 @@ export interface PreviewPolicy {
   providerId: CloudTranscriptionProviderId;
   estimatedCostIdrPerPreview: number;
   maxConcurrentJobs: number;
+  maxPreviewsPerIp24h: number;
+  ipWindowHours: number;
+  maxPreviewsPerDevice30d: number;
+  deviceWindowDays: number;
 }
 
 export const PREVIEW_POLICY: PreviewPolicy = {
@@ -20,6 +24,10 @@ export const PREVIEW_POLICY: PreviewPolicy = {
   providerId: 'assemblyai-universal-2',
   estimatedCostIdrPerPreview: 157,
   maxConcurrentJobs: 1,
+  maxPreviewsPerIp24h: 3,
+  ipWindowHours: 24,
+  maxPreviewsPerDevice30d: 1,
+  deviceWindowDays: 30,
 };
 
 export interface PlanPricingEntry {
@@ -105,7 +113,7 @@ export const PLAN_CATALOG: readonly PlanPricingEntry[] = [
     quotaLabel: '25 jam / bulan (1.500 menit)',
     includedMinutes: 1500,
     diarizationIncluded: true,
-    retentionSummary: 'Retensi cloud lebih panjang dengan masa tenggang 30 hari setelah paket berakhir.',
+    retentionSummary: 'Retensi audio cloud 90 hari dengan masa tenggang 30 hari setelah paket berakhir.',
     availability: 'not_yet_open',
     ctaLabel: 'Pro belum dibuka',
     description: 'Untuk peneliti, jurnalis, dan tim kecil yang memproses banyak rekaman panjang.',
@@ -113,7 +121,7 @@ export const PLAN_CATALOG: readonly PlanPricingEntry[] = [
       '1.500 menit transkripsi cloud per bulan',
       'Pemisahan pembicara termasuk tanpa pengali kuota',
       'Antrean prioritas berbayar dan dukungan berkas hingga 2 GiB / 4 jam',
-      'Retensi audio cloud diperpanjang plus masa tenggang 30 hari',
+      'Retensi audio cloud 90 hari plus masa tenggang 30 hari',
     ],
   },
 ] as const;
@@ -157,12 +165,19 @@ export const PLAN_MEDIA_CAPS: Record<PlanTier | 'preview', MediaCapPolicy> = {
 
 export const CLOUD_PRIVACY_POLICY = {
   defaultRetentionDays: 30,
+  proRetentionDays: 90,
   paidGracePeriodDays: 30,
   processors: ['ElevenLabs', 'AssemblyAI'] as const,
   localModeRequiresAccount: false,
   providerDeletionNote:
     'Permintaan hapus menghapus salinan di server Catetin dan meminta penghapusan pada AssemblyAI jika tersedia. Endpoint sinkron ElevenLabs memproses inferensi tanpa penyimpanan transkrip yang dapat dihapus terpisah.',
 } as const;
+
+export function getRetentionDaysForPlan(planTier: PlanTier): number {
+  return planTier === 'pro'
+    ? CLOUD_PRIVACY_POLICY.proRetentionDays
+    : CLOUD_PRIVACY_POLICY.defaultRetentionDays;
+}
 
 export function getPlanConfig(tier: PlanTier): PlanPricingEntry {
   return PLAN_CATALOG.find(entry => entry.id === tier) ?? PLAN_CATALOG[0];

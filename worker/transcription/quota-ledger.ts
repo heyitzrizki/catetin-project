@@ -2,9 +2,16 @@ import type { D1Database } from '../env.ts';
 import type { CloudTranscriptionProviderId } from '../../src/lib/cloud-transcript.ts';
 import {
   CLOUD_PRIVACY_POLICY,
+  getRetentionDaysForPlan,
   PREVIEW_POLICY,
   type PlanTier,
 } from '../../src/config/pricing-config.ts';
+import {
+  PREVIEW_DEVICE_WINDOW_MS,
+  PREVIEW_IP_WINDOW_MS,
+  PREVIEW_MAX_PER_DEVICE_30D,
+  PREVIEW_MAX_PER_IP_24H,
+} from './abuse-controls.ts';
 
 export type TranscriptionJobStatus =
   | 'queued'
@@ -79,6 +86,8 @@ export class TranscriptionQuotaError extends Error {
     | 'PREVIEW_ALREADY_USED'
     | 'PREVIEW_CONCURRENCY_LIMIT'
     | 'PREVIEW_BUDGET_PAUSED'
+    | 'PREVIEW_IP_LIMIT'
+    | 'PREVIEW_DEVICE_LIMIT'
     | 'INSUFFICIENT_QUOTA'
     | 'IDEMPOTENCY_CONFLICT'
     | 'JOB_NOT_FOUND'
@@ -97,6 +106,11 @@ export class TranscriptionQuotaError extends Error {
 
 export const DEFAULT_PREVIEW_DAILY_BUDGET_IDR = 157_000; // ~1,000 previews/day cap unless configured
 export const DEFAULT_RETENTION_MS = CLOUD_PRIVACY_POLICY.defaultRetentionDays * 24 * 60 * 60 * 1000;
+export const PRO_RETENTION_MS = CLOUD_PRIVACY_POLICY.proRetentionDays * 24 * 60 * 60 * 1000;
+
+export function getRetentionMsForPlan(planTier: PlanTier): number {
+  return getRetentionDaysForPlan(planTier) * 24 * 60 * 60 * 1000;
+}
 
 export function getUtcDateKey(nowMs: number): string {
   return new Date(nowMs).toISOString().slice(0, 10);
@@ -272,6 +286,12 @@ export interface ReserveJobInput {
   previewDailyBudgetLimitUnits?: number;
   previewUnitCost?: number;
   previewKillSwitchOverride?: boolean;
+  ipHash?: string | null;
+  deviceHash?: string | null;
+  maxPreviewsPerIp24h?: number;
+  maxPreviewsPerDevice30d?: number;
+  ipWindowMs?: number;
+  deviceWindowMs?: number;
   nowMs?: number;
 }
 
@@ -289,6 +309,12 @@ export async function reserveJobQuotaAtomically(
   const budgetDate = getUtcDateKey(nowMs);
   const previewLimit = input.previewDailyBudgetLimitUnits ?? DEFAULT_PREVIEW_DAILY_BUDGET_IDR;
   const previewCost = input.previewUnitCost ?? PREVIEW_POLICY.estimatedCostIdrPerPreview;
+  const maxPerIp = input.maxPreviewsPerIp24h ?? PREVIEW_MAX_PER_IP_24H;
+  const maxPerDevice = input.maxPreviewsPerDevice30d ?? PREVIEW_MAX_PER_DEVICE_30D;
+  const ipWindowMs = input.ipWindowMs ?? PREVIEW_IP_WINDOW_MS;
+  const deviceWindowMs = input.deviceWindowMs ?? PREVIEW_DEVICE_WINDOW_MS;
+  const ipHash = input.ipHash?.trim() || null;
+  const deviceHash = input.deviceHash?.trim() || null;
 
   // 1. Idempotency check before reserving anything.
   const idemRes = await db
@@ -345,71 +371,133 @@ export async function reserveJobQuotaAtomically(
     await ensurePreviewBudgetRow(db, budgetDate, previewLimit, nowMs);
     const guardBudget = `g_pbud_${crypto.randomUUID()}`;
     const guardUser = `g_pusr_${crypto.randomUUID()}`;
+    const guardIds: string[] = [guardBudget, guardUser];
+    const deviceCutoff = nowMs - deviceWindowMs;
+    const ipCutoff = nowMs - ipWindowMs;
+
+    const statements = [
+      db
+        .prepare(
+          `UPDATE preview_budget_daily
+           SET spent_units = spent_units + ?, updated_at = ?
+           WHERE budget_date = ?
+             AND kill_switch_active = 0
+             AND (spent_units + ?) <= limit_units`
+        )
+        .bind(previewCost, nowMs, budgetDate, previewCost),
+      db
+        .prepare(
+          `INSERT INTO transcription_tx_guard (guard_id, assert_value)
+           VALUES (?, CASE WHEN changes() = 1 THEN 1 ELSE NULL END)`
+        )
+        .bind(guardBudget),
+    ];
+
+    if (deviceHash) {
+      const guardDevice = `g_pdev_${crypto.randomUUID()}`;
+      guardIds.push(guardDevice);
+      statements.push(
+        db
+          .prepare(
+            `INSERT INTO transcription_tx_guard (guard_id, assert_value)
+             VALUES (
+               ?,
+               CASE WHEN (
+                 SELECT COUNT(*) FROM preview_abuse_grant
+                 WHERE device_hash = ? AND status = 'active' AND created_at > ?
+               ) < ? THEN 1 ELSE NULL END
+             )`
+          )
+          .bind(guardDevice, deviceHash, deviceCutoff, maxPerDevice)
+      );
+    }
+
+    if (ipHash) {
+      const guardIp = `g_pip_${crypto.randomUUID()}`;
+      guardIds.push(guardIp);
+      statements.push(
+        db
+          .prepare(
+            `INSERT INTO transcription_tx_guard (guard_id, assert_value)
+             VALUES (
+               ?,
+               CASE WHEN (
+                 SELECT COUNT(*) FROM preview_abuse_grant
+                 WHERE ip_hash = ? AND status = 'active' AND created_at > ?
+               ) < ? THEN 1 ELSE NULL END
+             )`
+          )
+          .bind(guardIp, ipHash, ipCutoff, maxPerIp)
+      );
+    }
+
+    statements.push(
+      db
+        .prepare(
+          `UPDATE transcription_quota_account
+           SET preview_used_count = 1,
+               active_preview_jobs = 1,
+               version = version + 1,
+               updated_at = ?
+           WHERE user_id = ?
+             AND is_suspended = 0
+             AND preview_used_count = 0
+             AND active_preview_jobs = 0`
+        )
+        .bind(nowMs, input.userId),
+      db
+        .prepare(
+          `INSERT INTO transcription_tx_guard (guard_id, assert_value)
+           VALUES (?, CASE WHEN changes() = 1 THEN 1 ELSE NULL END)`
+        )
+        .bind(guardUser),
+      db
+        .prepare(
+          `INSERT INTO transcription_job (
+            id, user_id, workspace_id, recording_id, idempotency_key, request_hash,
+            file_sha256, mode, priority, status, provider, fallback_used, external_job_id,
+            mime_type, size_bytes, probed_duration_seconds, reserved_seconds, settled_seconds,
+            preview_unlocked, full_transcript_json, provider_deleted_at, provider_deletion_note,
+            error_code, retention_expires_at, created_at, updated_at, completed_at, deleted_at
+          ) VALUES (?, ?, ?, ?, ?, ?, ?, 'preview', 0, 'queued', NULL, 0, NULL, ?, ?, ?, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, ?, ?, NULL, NULL)`
+        )
+        .bind(
+          jobId,
+          input.userId,
+          input.workspaceId ?? null,
+          input.recordingId ?? null,
+          input.idempotencyKey,
+          input.requestHash,
+          input.fileSha256,
+          input.mimeType,
+          input.sizeBytes,
+          Math.min(input.probedDurationSeconds, PREVIEW_POLICY.transcribeSeconds),
+          nowMs,
+          nowMs
+        )
+    );
+
+    if (ipHash || deviceHash) {
+      statements.push(
+        db
+          .prepare(
+            `INSERT INTO preview_abuse_grant (
+              id, job_id, user_id, ip_hash, device_hash, status, created_at, updated_at
+            ) VALUES (?, ?, ?, ?, ?, 'active', ?, ?)`
+          )
+          .bind(`pab_${crypto.randomUUID()}`, jobId, input.userId, ipHash, deviceHash, nowMs, nowMs)
+      );
+    }
+
+    const placeholders = guardIds.map(() => '?').join(', ');
+    statements.push(
+      db
+        .prepare(`DELETE FROM transcription_tx_guard WHERE guard_id IN (${placeholders})`)
+        .bind(...guardIds)
+    );
 
     try {
-      await db.batch([
-        db
-          .prepare(
-            `UPDATE preview_budget_daily
-             SET spent_units = spent_units + ?, updated_at = ?
-             WHERE budget_date = ?
-               AND kill_switch_active = 0
-               AND (spent_units + ?) <= limit_units`
-          )
-          .bind(previewCost, nowMs, budgetDate, previewCost),
-        db
-          .prepare(
-            `INSERT INTO transcription_tx_guard (guard_id, assert_value)
-             VALUES (?, CASE WHEN changes() = 1 THEN 1 ELSE NULL END)`
-          )
-          .bind(guardBudget),
-        db
-          .prepare(
-            `UPDATE transcription_quota_account
-             SET preview_used_count = 1,
-                 active_preview_jobs = 1,
-                 version = version + 1,
-                 updated_at = ?
-             WHERE user_id = ?
-               AND is_suspended = 0
-               AND preview_used_count = 0
-               AND active_preview_jobs = 0`
-          )
-          .bind(nowMs, input.userId),
-        db
-          .prepare(
-            `INSERT INTO transcription_tx_guard (guard_id, assert_value)
-             VALUES (?, CASE WHEN changes() = 1 THEN 1 ELSE NULL END)`
-          )
-          .bind(guardUser),
-        db
-          .prepare(
-            `INSERT INTO transcription_job (
-              id, user_id, workspace_id, recording_id, idempotency_key, request_hash,
-              file_sha256, mode, priority, status, provider, fallback_used, external_job_id,
-              mime_type, size_bytes, probed_duration_seconds, reserved_seconds, settled_seconds,
-              preview_unlocked, full_transcript_json, provider_deleted_at, provider_deletion_note,
-              error_code, retention_expires_at, created_at, updated_at, completed_at, deleted_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, 'preview', 0, 'queued', NULL, 0, NULL, ?, ?, ?, 0, 0, 0, NULL, NULL, NULL, NULL, NULL, ?, ?, NULL, NULL)`
-          )
-          .bind(
-            jobId,
-            input.userId,
-            input.workspaceId ?? null,
-            input.recordingId ?? null,
-            input.idempotencyKey,
-            input.requestHash,
-            input.fileSha256,
-            input.mimeType,
-            input.sizeBytes,
-            Math.min(input.probedDurationSeconds, PREVIEW_POLICY.transcribeSeconds),
-            nowMs,
-            nowMs
-          ),
-        db
-          .prepare(`DELETE FROM transcription_tx_guard WHERE guard_id IN (?, ?)`)
-          .bind(guardBudget, guardUser),
-      ]);
+      await db.batch(statements);
     } catch {
       // Inspect current authoritative state to return accurate domain error.
       const budgetCheck = await db
@@ -441,6 +529,38 @@ export async function reserveJobQuotaAtomically(
           'Akun ini sudah menggunakan 1x pratinjau gratis.',
           403
         );
+      }
+      if (deviceHash) {
+        const devCheck = await db
+          .prepare(
+            `SELECT COUNT(*) AS cnt FROM preview_abuse_grant
+             WHERE device_hash = ? AND status = 'active' AND created_at > ?`
+          )
+          .bind(deviceHash, deviceCutoff)
+          .all<{ cnt: number }>();
+        if (Number(devCheck.results[0]?.cnt ?? 0) >= maxPerDevice) {
+          throw new TranscriptionQuotaError(
+            'PREVIEW_DEVICE_LIMIT',
+            'Perangkat ini sudah menggunakan kuota pratinjau gratis dalam 30 hari terakhir.',
+            429
+          );
+        }
+      }
+      if (ipHash) {
+        const ipCheck = await db
+          .prepare(
+            `SELECT COUNT(*) AS cnt FROM preview_abuse_grant
+             WHERE ip_hash = ? AND status = 'active' AND created_at > ?`
+          )
+          .bind(ipHash, ipCutoff)
+          .all<{ cnt: number }>();
+        if (Number(ipCheck.results[0]?.cnt ?? 0) >= maxPerIp) {
+          throw new TranscriptionQuotaError(
+            'PREVIEW_IP_LIMIT',
+            'Batas pratinjau gratis dari jaringan ini tercapai untuk 24 jam terakhir. Coba lagi nanti atau gunakan paket Coba.',
+            429
+          );
+        }
       }
       throw new TranscriptionQuotaError('PREVIEW_BUDGET_PAUSED', 'Gagal mereservasi pratinjau.', 503);
     }
@@ -607,7 +727,11 @@ export async function settleJobQuotaAtomically(
     throw new TranscriptionQuotaError('JOB_ALREADY_SETTLED', 'Tugas sudah berakhir dan tidak dapat diselesaikan ulang.', 409);
   }
 
-  const retentionExpiresAt = nowMs + DEFAULT_RETENTION_MS;
+  let retentionExpiresAt = nowMs + DEFAULT_RETENTION_MS;
+  if (job.mode === 'paid') {
+    const account = await ensureQuotaAccount(db, job.user_id, nowMs);
+    retentionExpiresAt = nowMs + getRetentionMsForPlan(account.plan_tier);
+  }
   const guardId = `g_set_${crypto.randomUUID()}`;
 
   if (job.mode === 'preview') {
@@ -816,6 +940,13 @@ export async function refundJobQuotaAtomically(
              WHERE budget_date = ?`
           )
           .bind(previewCost, nowMs, budgetDate),
+        db
+          .prepare(
+            `UPDATE preview_abuse_grant
+             SET status = 'refunded', updated_at = ?
+             WHERE job_id = ? AND status = 'active'`
+          )
+          .bind(nowMs, job.id),
         db
           .prepare(`DELETE FROM transcription_tx_guard WHERE guard_id = ?`)
           .bind(guardId),

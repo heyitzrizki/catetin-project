@@ -11,10 +11,15 @@ import {
 import {
   AbuseControlError,
   assertNoUrlImport,
+  buildPreviewDeviceSetCookieHeader,
   createHttpTurnstileVerifier,
   enforceTurnstileCheck,
   isDisposableEmail,
   MemoryVelocityLimiter,
+  parseCookieHeader,
+  PREVIEW_DEVICE_COOKIE_NAME,
+  signPreviewDeviceToken,
+  verifyPreviewDeviceToken,
   type TurnstileVerifier,
   type VelocityLimiter,
 } from './abuse-controls.ts';
@@ -60,11 +65,11 @@ export interface TranscriptionApiDependencies {
 
 const defaultVelocityLimiter = new MemoryVelocityLimiter();
 
-function apiJson(data: unknown, status = 200): Response {
-  return jsonResponse(data, status, {
-    'Cache-Control': 'no-store',
-    Vary: 'Cookie, Origin',
-  });
+function apiJson(data: unknown, status = 200, extraHeaders?: HeadersInit): Response {
+  const merged = new Headers(extraHeaders);
+  merged.set('Cache-Control', 'no-store');
+  merged.set('Vary', 'Cookie, Origin');
+  return jsonResponse(data, status, merged);
 }
 
 function decodeBase64ToBytes(base64: string): Uint8Array | null {
@@ -370,7 +375,33 @@ export async function handleTranscriptionRequest(
         JSON.stringify({ mode, mimeType: probed.mimeType, sha: probed.fileSha256, lang: languageRaw ?? 'id' })
       );
 
-      // 7. Atomic quota reservation (with idempotency, dedup, kill switch, and concurrency check)
+      // 7. Signed preview device cookie & persistent hashes (for preview mode only)
+      let previewDeviceHash: string | null = null;
+      let previewSetCookie: string | null = null;
+      if (mode === 'preview') {
+        const cookieSecret = env.BETTER_AUTH_SECRET || '';
+        const cookies = parseCookieHeader(request.headers.get('Cookie'));
+        const rawDeviceCookie = cookies.get(PREVIEW_DEVICE_COOKIE_NAME);
+        let deviceToken = rawDeviceCookie
+          ? await verifyPreviewDeviceToken(rawDeviceCookie, cookieSecret)
+          : null;
+        if (!deviceToken) {
+          deviceToken = crypto.randomUUID();
+          if (cookieSecret) {
+            const signed = await signPreviewDeviceToken(deviceToken, cookieSecret);
+            previewSetCookie = buildPreviewDeviceSetCookieHeader(
+              signed,
+              canonical.startsWith('https://')
+            );
+          }
+        }
+        previewDeviceHash = await sha256Hex(`preview-device:${deviceToken}`);
+      }
+      const previewResponseHeaders = previewSetCookie
+        ? new Headers({ 'Set-Cookie': previewSetCookie })
+        : undefined;
+
+      // 8. Atomic quota reservation (with idempotency, dedup, kill switch, concurrency, IP/device locks)
       const envBudget = env.PREVIEW_DAILY_BUDGET_IDR ? Number(env.PREVIEW_DAILY_BUDGET_IDR) : undefined;
       const previewDailyBudgetLimitUnits =
         envBudget !== undefined && Number.isFinite(envBudget) && envBudget >= 0
@@ -391,15 +422,21 @@ export async function handleTranscriptionRequest(
         probedDurationSeconds: probed.probedDurationSeconds,
         previewDailyBudgetLimitUnits,
         previewKillSwitchOverride,
+        ipHash: mode === 'preview' ? ipKey : null,
+        deviceHash: previewDeviceHash,
         nowMs,
       });
 
       if (reserved.idempotentReplay || reserved.deduplicatedByHash) {
-        return apiJson({
-          job: parseJobResponse(reserved.job),
-          idempotentReplay: reserved.idempotentReplay,
-          deduplicatedByHash: reserved.deduplicatedByHash,
-        });
+        return apiJson(
+          {
+            job: parseJobResponse(reserved.job),
+            idempotentReplay: reserved.idempotentReplay,
+            deduplicatedByHash: reserved.deduplicatedByHash,
+          },
+          200,
+          previewResponseHeaders
+        );
       }
 
       if (mode === 'preview') {
@@ -449,11 +486,15 @@ export async function handleTranscriptionRequest(
           });
         }
 
-        return apiJson({
-          job: parseJobResponse(settled.job),
-          idempotentReplay: false,
-          deduplicatedByHash: false,
-        }, 201);
+        return apiJson(
+          {
+            job: parseJobResponse(settled.job),
+            idempotentReplay: false,
+            deduplicatedByHash: false,
+          },
+          201,
+          previewResponseHeaders
+        );
       } catch (providerErr) {
         const errorCode =
           providerErr instanceof TranscriptionProviderError ? providerErr.code : 'PROVIDER_NETWORK_ERROR';

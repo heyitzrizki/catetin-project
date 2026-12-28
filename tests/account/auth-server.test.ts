@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { handleAuthRequest } from '../../worker/auth.ts';
+import { createAuth, handleAuthRequest } from '../../worker/auth.ts';
 import {
   configurationProblem,
   DEV_ORIGINS,
@@ -386,4 +386,10 @@ test('Cache policy endpoint auth: Cache-Control no-store, Vary Cookie Origin, da
   } finally {
     rawDb.close();
   }
+});
+
+test('createAuth mengaktifkan session cookieCache 5 menit tanpa refreshCache', () => {
+  const auth = createAuth(createMockEnv());
+  assert.equal(auth.options.session?.cookieCache?.enabled, true);
+  assert.equal(auth.options.session?.cookieCache?.maxAge, 300);
 });

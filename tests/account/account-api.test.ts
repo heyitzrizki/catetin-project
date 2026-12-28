@@ -456,6 +456,13 @@ test('unit test transaksi kompatibel (SQLite): atomic account deletion me-rollba
 
     assert.equal(successDelRes.status, 200);
     assert.equal(successDelRes.headers.get('cache-control'), 'no-store');
+    const setCookies = typeof (successDelRes.headers as any).getSetCookie === 'function'
+      ? ((successDelRes.headers as any).getSetCookie() as string[])
+      : [];
+    assert.ok(setCookies.some((c) => c.startsWith('better-auth.session_token=;')));
+    assert.ok(setCookies.some((c) => c.startsWith('__Secure-better-auth.session_token=;')));
+    assert.ok(setCookies.some((c) => c.startsWith('better-auth.session_data=;')));
+    assert.ok(setCookies.some((c) => c.startsWith('__Secure-better-auth.session_data=;')));
 
     // Verifikasi database: semua tabel cloud telah bersih
     const userRow = db.prepare('SELECT * FROM "user" WHERE "id" = ?').get('user_del');

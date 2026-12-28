@@ -17,8 +17,15 @@ import {
   purgeExpiredTranscriptionJobs,
 } from '../../worker/transcription/deletion-service.ts';
 import {
+  assertPaymentMethodAllowedForTier,
+  createDisabledPaymentBoundary,
+  PaymentMethodNotAllowedError,
+  PaymentNotActivatedError,
+} from '../../worker/transcription/payment-boundary.ts';
+import {
   DEFAULT_RETENTION_MS,
   grantPaidCredits,
+  PRO_RETENTION_MS,
   reserveJobQuotaAtomically,
   settleJobQuotaAtomically,
 } from '../../worker/transcription/quota-ledger.ts';
@@ -111,7 +118,7 @@ test('job deletion wipes transcript, calls AssemblyAI DELETE, records honest Ele
       },
     };
 
-    await grantPaidCredits(db, { userId: 'u_del', planTier: 'pro', addSeconds: 1000, idempotencyKey: 'g_del', nowMs });
+    await grantPaidCredits(db, { userId: 'u_del', planTier: 'plus', addSeconds: 1000, idempotencyKey: 'g_del', nowMs });
 
     // 1. AssemblyAI job deletion
     const j1 = await reserveJobQuotaAtomically(db, {
@@ -218,4 +225,82 @@ test('job deletion wipes transcript, calls AssemblyAI DELETE, records honest Ele
   } finally {
     sqlite.close();
   }
+});
+
+test('pro tier jobs settle with 90-day retention and purgeExpiredTranscriptionJobs enforces bounded oldest-first batches', async () => {
+  const { sqlite, db } = createDb();
+  try {
+    seedUser(sqlite, 'u_pro_ret', 'proret@example.com');
+    const nowMs = Date.UTC(2026, 11, 28, 6, 0, 0);
+    await grantPaidCredits(db, { userId: 'u_pro_ret', planTier: 'pro', addSeconds: 5000, idempotencyKey: 'g_pro_ret', nowMs });
+
+    const jobIds: string[] = [];
+    for (let i = 0; i < 5; i++) {
+      const createdAt = nowMs + i * 1000;
+      const res = await reserveJobQuotaAtomically(db, {
+        userId: 'u_pro_ret',
+        idempotencyKey: `pro_j_${i}`,
+        requestHash: `pro_h_${i}`,
+        fileSha256: `pro_s_${i}`,
+        mode: 'paid',
+        mimeType: 'audio/wav',
+        sizeBytes: 1000,
+        probedDurationSeconds: 60,
+        nowMs: createdAt,
+      });
+      const settled = await settleJobQuotaAtomically(db, {
+        jobId: res.job.id,
+        userId: 'u_pro_ret',
+        actualDurationSeconds: 60,
+        provider: 'elevenlabs-scribe',
+        fallbackUsed: false,
+        externalJobId: null,
+        transcriptJson: JSON.stringify({ provider: 'elevenlabs-scribe', language: 'id', durationSeconds: 60, segments: [] }),
+        nowMs: createdAt,
+      });
+      assert.equal(settled.job.retention_expires_at, createdAt + PRO_RETENTION_MS);
+      jobIds.push(res.job.id);
+    }
+
+    const sweepAt = nowMs + PRO_RETENTION_MS + 10_000;
+    const batch1 = await purgeExpiredTranscriptionJobs(db, undefined, sweepAt, 2);
+    assert.deepEqual(batch1.map((o) => o.jobId), jobIds.slice(0, 2));
+
+    const batch2 = await purgeExpiredTranscriptionJobs(db, undefined, sweepAt, 2);
+    assert.deepEqual(batch2.map((o) => o.jobId), jobIds.slice(2, 4));
+
+    const batch3 = await purgeExpiredTranscriptionJobs(db, undefined, sweepAt, 2);
+    assert.deepEqual(batch3.map((o) => o.jobId), jobIds.slice(4, 5));
+
+    const batch4 = await purgeExpiredTranscriptionJobs(db, undefined, sweepAt, 2);
+    assert.equal(batch4.length, 0);
+  } finally {
+    sqlite.close();
+  }
+});
+
+test('payment boundary blocks flat-fee Virtual Account on Coba Rp10.000 while keeping payments disabled', async () => {
+  assert.throws(
+    () => assertPaymentMethodAllowedForTier('coba', 'virtual_account'),
+    (err: unknown) => err instanceof PaymentMethodNotAllowedError && err.httpStatus === 400
+  );
+  assert.doesNotThrow(() => assertPaymentMethodAllowedForTier('coba', 'qris'));
+  assert.doesNotThrow(() => assertPaymentMethodAllowedForTier('coba', 'ewallet'));
+  assert.doesNotThrow(() => assertPaymentMethodAllowedForTier('plus', 'virtual_account'));
+  assert.doesNotThrow(() => assertPaymentMethodAllowedForTier('pro', 'virtual_account'));
+
+  const boundary = createDisabledPaymentBoundary();
+  assert.equal(boundary.enabled, false);
+  await assert.rejects(
+    () => boundary.createCheckout({ userId: 'u_pay', planTier: 'coba', idempotencyKey: 'k1', paymentMethod: 'virtual_account' }),
+    (err: unknown) => err instanceof PaymentMethodNotAllowedError && err.httpStatus === 400
+  );
+  await assert.rejects(
+    () => boundary.createCheckout({ userId: 'u_pay', planTier: 'coba', idempotencyKey: 'k2', paymentMethod: 'qris' }),
+    (err: unknown) => err instanceof PaymentNotActivatedError && err.httpStatus === 503
+  );
+  await assert.rejects(
+    () => boundary.createCheckout({ userId: 'u_pay', planTier: 'pro', idempotencyKey: 'k3', paymentMethod: 'virtual_account' }),
+    (err: unknown) => err instanceof PaymentNotActivatedError && err.httpStatus === 503
+  );
 });

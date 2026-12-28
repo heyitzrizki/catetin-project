@@ -57,11 +57,10 @@ async function parseStrictJsonObject(
 }
 
 function accountJsonResponse(data: unknown, status = 200, headers?: HeadersInit): Response {
-  return jsonResponse(data, status, {
-    'Cache-Control': 'no-store',
-    'Vary': 'Cookie, Origin',
-    ...headers,
-  });
+  const merged = new Headers(headers);
+  merged.set('Cache-Control', 'no-store');
+  merged.set('Vary', 'Cookie, Origin');
+  return jsonResponse(data, status, merged);
 }
 
 export async function handleAccountRequest(request: Request, env: Env): Promise<Response> {
@@ -247,6 +246,14 @@ export async function handleAccountRequest(request: Request, env: Env): Promise<
       headers.append(
         'Set-Cookie',
         '__Secure-better-auth.session_token=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax; Secure'
+      );
+      headers.append(
+        'Set-Cookie',
+        'better-auth.session_data=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax'
+      );
+      headers.append(
+        'Set-Cookie',
+        '__Secure-better-auth.session_data=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax; Secure'
       );
 
       return accountJsonResponse({ ok: true, message: 'account_deleted' }, 200, headers);

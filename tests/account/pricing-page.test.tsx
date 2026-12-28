@@ -100,6 +100,7 @@ test('PricingPage: mengganti harga lama dengan Gratis Lokal, Coba Rp10.000, Plus
   assert.ok(html.includes('Catetin Pro'));
   assert.ok(html.includes('Rp119.000'));
   assert.ok(html.includes('25 jam'));
+  assert.ok(html.includes('90 hari'));
 
   assert.ok(html.indexOf('Catetin Plus') < html.indexOf('Catetin Pro'), 'Plus harus berada di bawah Pro dalam urutan tampil');
 });
@@ -117,6 +118,7 @@ test('PricingPage: menjelaskan pratinjau 3 menit, privasi ElevenLabs/AssemblyAI,
   // Pengungkapan privasi dan retensi
   assert.ok(html.includes('ElevenLabs'));
   assert.ok(html.includes('30 hari'));
+  assert.ok(html.includes('90 hari'));
   assert.ok(html.includes('tanpa akun'));
 
   // Tidak ada checkout/midtrans palsu atau klaim pembayaran aktif
@@ -199,6 +201,7 @@ test('AccountCenterView: menampilkan status Paket Akun Free, Coba, Plus, dan Pro
   );
   assert.ok(proHtml.includes('Catetin Pro'));
   assert.ok(proHtml.includes('25 jam/bulan'));
+  assert.ok(proHtml.includes('90 hari'));
   assert.ok(proHtml.includes('Berlaku hingga:'));
 });
 

@@ -115,23 +115,33 @@ export async function applyEntitlementLossGracePeriod(
   return graceUntil;
 }
 
+export const DEFAULT_PURGE_BATCH_LIMIT = 50;
+export const MAX_PURGE_BATCH_LIMIT = 200;
+
 /**
- * Sweeps transcription jobs whose retention deadline has passed, wiping stored transcript text
- * and attempting provider-side deletion where supported.
+ * Sweeps transcription jobs whose retention deadline has passed in bounded batches,
+ * wiping stored transcript text and attempting provider-side deletion where supported.
  */
 export async function purgeExpiredTranscriptionJobs(
   db: D1Database,
   providers?: Partial<Record<CloudTranscriptionProviderId, CloudTranscriptionProvider>>,
-  nowMs: number = Date.now()
+  nowMs: number = Date.now(),
+  batchLimit: number = DEFAULT_PURGE_BATCH_LIMIT
 ): Promise<JobDeletionOutcome[]> {
+  const effectiveLimit = Math.min(
+    MAX_PURGE_BATCH_LIMIT,
+    Math.max(1, Math.floor(Number.isFinite(batchLimit) ? batchLimit : DEFAULT_PURGE_BATCH_LIMIT))
+  );
   const expiredRes = await db
     .prepare(
       `SELECT * FROM transcription_job
        WHERE status = 'ready'
          AND retention_expires_at IS NOT NULL
-         AND retention_expires_at <= ?`
+         AND retention_expires_at <= ?
+       ORDER BY retention_expires_at ASC
+       LIMIT ?`
     )
-    .bind(nowMs)
+    .bind(nowMs, effectiveLimit)
     .all<TranscriptionJobRow>();
 
   const outcomes: JobDeletionOutcome[] = [];

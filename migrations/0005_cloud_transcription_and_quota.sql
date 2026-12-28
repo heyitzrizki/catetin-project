@@ -118,3 +118,19 @@ CREATE TABLE IF NOT EXISTS funnel_analytics_event (
 );
 CREATE INDEX IF NOT EXISTS idx_funnel_analytics_date_event
   ON funnel_analytics_event(event_date, event_name);
+
+-- 7. Persistent preview abuse tracking (hashed IP 24h window + signed device cookie 30d window)
+CREATE TABLE IF NOT EXISTS preview_abuse_grant (
+  id TEXT PRIMARY KEY,
+  job_id TEXT NOT NULL UNIQUE,
+  user_id TEXT NOT NULL REFERENCES "user"("id") ON DELETE CASCADE,
+  ip_hash TEXT,
+  device_hash TEXT,
+  status TEXT NOT NULL CHECK (status IN ('active', 'refunded')),
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_preview_abuse_ip_active
+  ON preview_abuse_grant(ip_hash, status, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_preview_abuse_device_active
+  ON preview_abuse_grant(device_hash, status, created_at DESC);
