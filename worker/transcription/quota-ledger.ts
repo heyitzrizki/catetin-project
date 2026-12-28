@@ -78,6 +78,8 @@ export interface TranscriptionJobRow {
   updated_at: number;
   completed_at: number | null;
   deleted_at: number | null;
+  r2_object_key?: string | null;
+  upload_session_id?: string | null;
 }
 
 export class TranscriptionQuotaError extends Error {
@@ -1025,4 +1027,54 @@ export async function getQuotaSummary(
     isSuspended: account.is_suspended === 1,
     retentionGraceUntil: account.retention_grace_until,
   };
+}
+
+export async function attachJobR2Reference(
+  db: D1Database,
+  jobId: string,
+  userId: string,
+  r2ObjectKey: string,
+  uploadSessionId: string,
+  nowMs: number = Date.now()
+): Promise<void> {
+  await db
+    .prepare(
+      `UPDATE transcription_job
+       SET r2_object_key = ?,
+           upload_session_id = ?,
+           updated_at = ?
+       WHERE id = ? AND user_id = ?`
+    )
+    .bind(r2ObjectKey, uploadSessionId, nowMs, jobId, userId)
+    .run();
+}
+
+export async function markJobAsyncSubmitted(
+  db: D1Database,
+  jobId: string,
+  userId: string,
+  provider: CloudTranscriptionProviderId,
+  externalJobId: string,
+  nowMs: number = Date.now()
+): Promise<TranscriptionJobRow> {
+  await db
+    .prepare(
+      `UPDATE transcription_job
+       SET status = 'transcribing',
+           provider = ?,
+           external_job_id = ?,
+           updated_at = ?
+       WHERE id = ? AND user_id = ? AND status IN ('queued', 'uploading', 'transcribing')`
+    )
+    .bind(provider, externalJobId, nowMs, jobId, userId)
+    .run();
+
+  const updated = await db
+    .prepare(`SELECT * FROM transcription_job WHERE id = ? AND user_id = ?`)
+    .bind(jobId, userId)
+    .all<TranscriptionJobRow>();
+  if (!updated.results[0]) {
+    throw new TranscriptionQuotaError('JOB_NOT_FOUND', 'Tugas transkripsi tidak ditemukan.', 404);
+  }
+  return updated.results[0];
 }

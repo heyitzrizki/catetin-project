@@ -22,5 +22,8 @@
       "database_id": "1f573ae1-19ad-49c1-8f64-78c8d5826de7",
       "migrations_dir": "migrations"
     }
-  ]
+  ],
+  "triggers": {
+    "crons": ["0 */6 * * *"]
+  }
 }

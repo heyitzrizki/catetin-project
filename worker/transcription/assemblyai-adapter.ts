@@ -8,6 +8,8 @@ import {
   estimateProviderCostUsd,
   mapHttpStatusToErrorCode,
   TranscriptionProviderError,
+  type AsyncPollResult,
+  type AsyncSubmitResult,
   type CloudTranscriptionProvider,
   type FetchLike,
   type ProviderDeleteResult,
@@ -342,6 +344,174 @@ export class AssemblyAIAdapter implements CloudTranscriptionProvider {
     } finally {
       clearTimeout(timer);
     }
+  }
+
+  async submitAsync(request: ProviderTranscribeRequest): Promise<AsyncSubmitResult> {
+    if (!this.apiKey || !this.apiKey.trim()) {
+      throw new TranscriptionProviderError('PROVIDER_AUTH_FAILED', this.id, { retryable: false });
+    }
+    if (!request.audioBytes && !request.audioUrl) {
+      throw new TranscriptionProviderError('PROVIDER_INVALID_REQUEST', this.id, { retryable: false });
+    }
+
+    const timeoutMs = request.timeoutMs ?? 30_000;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+
+    try {
+      let audioUrl = request.audioUrl;
+      if (!audioUrl && request.audioBytes) {
+        const uploadRes = await this.fetchImpl(`${this.baseUrl}/v2/upload`, {
+          method: 'POST',
+          headers: {
+            authorization: this.apiKey,
+            'content-type': 'application/octet-stream',
+          },
+          body: request.audioBytes.buffer.slice(
+            request.audioBytes.byteOffset,
+            request.audioBytes.byteOffset + request.audioBytes.byteLength
+          ) as ArrayBuffer,
+          signal: controller.signal,
+        });
+        if (!uploadRes.ok) {
+          throw new TranscriptionProviderError(mapHttpStatusToErrorCode(uploadRes.status), this.id, {
+            httpStatus: uploadRes.status,
+          });
+        }
+        let uploadJson: unknown;
+        try {
+          uploadJson = await uploadRes.json();
+        } catch {
+          throw new TranscriptionProviderError('PROVIDER_MALFORMED_RESPONSE', this.id);
+        }
+        if (
+          !uploadJson ||
+          typeof uploadJson !== 'object' ||
+          typeof (uploadJson as Record<string, unknown>).upload_url !== 'string'
+        ) {
+          throw new TranscriptionProviderError('PROVIDER_MALFORMED_RESPONSE', this.id);
+        }
+        audioUrl = (uploadJson as Record<string, string>).upload_url;
+      }
+
+      const createBody: Record<string, unknown> = {
+        audio_url: audioUrl,
+        speech_model: 'universal',
+        speaker_labels: true,
+      };
+      if (request.language) {
+        createBody.language_code = request.language;
+      } else {
+        createBody.language_detection = true;
+      }
+      if (
+        typeof request.maxDurationSeconds === 'number' &&
+        Number.isFinite(request.maxDurationSeconds) &&
+        request.maxDurationSeconds > 0
+      ) {
+        createBody.audio_end_at = Math.round(request.maxDurationSeconds * 1000);
+      }
+
+      const createRes = await this.fetchImpl(`${this.baseUrl}/v2/transcript`, {
+        method: 'POST',
+        headers: {
+          authorization: this.apiKey,
+          'content-type': 'application/json',
+        },
+        body: JSON.stringify(createBody),
+        signal: controller.signal,
+      });
+      if (!createRes.ok) {
+        throw new TranscriptionProviderError(mapHttpStatusToErrorCode(createRes.status), this.id, {
+          httpStatus: createRes.status,
+        });
+      }
+      let createJson: unknown;
+      try {
+        createJson = await createRes.json();
+      } catch {
+        throw new TranscriptionProviderError('PROVIDER_MALFORMED_RESPONSE', this.id);
+      }
+      const jobId =
+        createJson && typeof createJson === 'object'
+          ? (createJson as Record<string, unknown>).id
+          : undefined;
+      if (typeof jobId !== 'string' || !jobId.trim()) {
+        throw new TranscriptionProviderError('PROVIDER_MALFORMED_RESPONSE', this.id);
+      }
+      return { externalJobId: jobId, provider: this.id };
+    } catch (err) {
+      if (err instanceof TranscriptionProviderError) throw err;
+      if (err instanceof Error && err.name === 'AbortError') {
+        throw new TranscriptionProviderError('PROVIDER_TIMEOUT', this.id);
+      }
+      throw new TranscriptionProviderError('PROVIDER_NETWORK_ERROR', this.id);
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  async pollStatus(
+    externalJobId: string,
+    options?: { language?: string; maxDurationSeconds?: number }
+  ): Promise<AsyncPollResult> {
+    if (!this.apiKey || !this.apiKey.trim()) {
+      throw new TranscriptionProviderError('PROVIDER_AUTH_FAILED', this.id, { retryable: false });
+    }
+    if (!externalJobId || !externalJobId.trim()) {
+      throw new TranscriptionProviderError('PROVIDER_INVALID_REQUEST', this.id, { retryable: false });
+    }
+
+    const startedAt = this.now();
+    const pollRes = await this.fetchImpl(
+      `${this.baseUrl}/v2/transcript/${encodeURIComponent(externalJobId)}`,
+      {
+        method: 'GET',
+        headers: { authorization: this.apiKey },
+      }
+    );
+    if (!pollRes.ok) {
+      throw new TranscriptionProviderError(mapHttpStatusToErrorCode(pollRes.status), this.id, {
+        httpStatus: pollRes.status,
+      });
+    }
+    let pollJson: unknown;
+    try {
+      pollJson = await pollRes.json();
+    } catch {
+      throw new TranscriptionProviderError('PROVIDER_MALFORMED_RESPONSE', this.id);
+    }
+    if (!pollJson || typeof pollJson !== 'object' || Array.isArray(pollJson)) {
+      throw new TranscriptionProviderError('PROVIDER_MALFORMED_RESPONSE', this.id);
+    }
+    const statusObj = pollJson as Record<string, unknown>;
+    if (statusObj.status === 'error') {
+      return { status: 'failed', errorCode: 'PROVIDER_JOB_FAILED' };
+    }
+    if (statusObj.status !== 'completed') {
+      return { status: 'processing' };
+    }
+
+    const transcript = normalizeAssemblyAIResponse(statusObj, options?.language ?? 'id');
+    const latencyMs = Math.max(0, this.now() - startedAt);
+    const effectiveDuration =
+      options?.maxDurationSeconds !== undefined
+        ? Math.min(transcript.durationSeconds, options.maxDurationSeconds)
+        : transcript.durationSeconds;
+
+    return {
+      status: 'completed',
+      result: {
+        transcript,
+        externalJobId,
+        metrics: {
+          provider: this.id,
+          latencyMs,
+          durationSeconds: effectiveDuration,
+          estimatedCostUsd: estimateProviderCostUsd(this.id, effectiveDuration),
+        },
+      },
+    };
   }
 
   async deleteExternalArtifact(externalJobId: string): Promise<ProviderDeleteResult> {

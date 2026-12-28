@@ -91,9 +91,24 @@ export interface ZeroContentProviderLog {
   errorCode?: ProviderErrorCode;
 }
 
+export interface AsyncSubmitResult {
+  externalJobId: string;
+  provider: CloudTranscriptionProviderId;
+}
+
+export type AsyncPollResult =
+  | { status: 'processing' }
+  | { status: 'completed'; result: ProviderTranscribeResult }
+  | { status: 'failed'; errorCode: ProviderErrorCode };
+
 export interface CloudTranscriptionProvider {
   readonly id: CloudTranscriptionProviderId;
   transcribe(request: ProviderTranscribeRequest): Promise<ProviderTranscribeResult>;
+  submitAsync?(request: ProviderTranscribeRequest): Promise<AsyncSubmitResult>;
+  pollStatus?(
+    externalJobId: string,
+    options?: { language?: string; maxDurationSeconds?: number }
+  ): Promise<AsyncPollResult>;
   deleteExternalArtifact(externalJobId: string): Promise<ProviderDeleteResult>;
 }
 
