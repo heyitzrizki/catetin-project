@@ -436,7 +436,7 @@ export class TranscriptionJobController {
       if (inspection.errorCode === 'exceeds-safe-limit') {
         const maxMb = Math.round(inspection.maxAllowedBytes / (1024 * 1024));
         const maxMin = Math.round(inspection.maxAllowedDurationSeconds / 60);
-        this.failJob(jobId, 'failed', 'exceeds-safe-limit', 'Berkas melewati batas pengaman private alpha ({maxMb} MB atau {maxMin} menit untuk format ini).', { maxMb, maxMin }, 'Gunakan berkas yang lebih pendek atau bagi rekaman menjadi beberapa bagian.');
+        this.failJob(jobId, 'failed', 'exceeds-safe-limit', 'Berkas melewati batas pengaman mode lokal ({maxMb} MB atau {maxMin} menit untuk format ini).', { maxMb, maxMin }, 'Gunakan berkas yang lebih pendek atau bagi rekaman menjadi beberapa bagian.');
         return;
       }
       if (inspection.errorCode === 'unverified-duration') {
@@ -495,7 +495,7 @@ export class TranscriptionJobController {
           fullPcm = null;
           const maxMb = Math.round(inspection.maxAllowedBytes / (1024 * 1024));
           const maxMin = Math.round(inspection.maxAllowedDurationSeconds / 60);
-          this.failJob(jobId, 'failed', 'exceeds-safe-limit', 'Durasi rekaman melewati batas pengaman private alpha ({maxMin} menit) untuk format terkompresi.', { maxMb, maxMin }, 'Gunakan berkas WAV PCM 16-bit atau potong rekaman menjadi bagian yang lebih pendek.');
+          this.failJob(jobId, 'failed', 'exceeds-safe-limit', 'Durasi rekaman melewati batas pengaman mode lokal ({maxMin} menit) untuk format terkompresi.', { maxMb, maxMin }, 'Gunakan berkas WAV PCM 16-bit atau potong rekaman menjadi bagian yang lebih pendek.');
           return;
         }
 

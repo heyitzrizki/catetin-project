@@ -53,7 +53,7 @@ export function PricingPage({ onOpenStudio }: PricingPageProps) {
                 {t('Label pembicara langsung terlihat di pratinjau. Hanya menit pertama yang ditampilkan dalam teks penuh; menit 2 dan 3 serta fitur ekspor terkunci di server sampai Anda membuka dengan top-up Coba Rp10.000.')}
               </p>
               <p className="text-xs text-stone-600">
-                {t('Tidak ada paket cloud gratis permanen dan tidak ada uji coba penuh. Pemrosesan pratinjau menggunakan AssemblyAI ({minutes} menit pertama).', { minutes: PREVIEW_POLICY.transcribeSeconds / 60 })}
+                {t('Tidak ada paket cloud gratis permanen dan tidak ada uji coba penuh. Pemrosesan pratinjau menggunakan AssemblyAI ({minutes} menit pertama) dengan batas wajar per perangkat dan jaringan.', { minutes: PREVIEW_POLICY.transcribeSeconds / 60 })}
               </p>
             </div>
             <div className="shrink-0">
@@ -231,6 +231,7 @@ export function PricingPage({ onOpenStudio }: PricingPageProps) {
                         <span className="text-sm text-stone-600">{t(plan.billingLabel)}</span>
                       </div>
                       <p className="text-xs font-medium text-[#172f49] mt-1">{t(plan.quotaLabel)}</p>
+                      <p className="text-xs text-stone-600 mt-1">{t('Arah pembayaran QRIS, e-wallet, dan transfer Virtual Account.')}</p>
                     </div>
 
                     <ul className="space-y-2.5 text-sm text-stone-700 mb-7">

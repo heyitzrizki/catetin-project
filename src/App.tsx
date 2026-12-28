@@ -560,7 +560,7 @@ export default function App() {
       if (inspection.errorCode === 'exceeds-safe-limit') {
         const maxMb = Math.round(inspection.maxAllowedBytes / (1024 * 1024));
         const maxMin = Math.round(inspection.maxAllowedDurationSeconds / 60);
-        setUploadError(t("Berkas melewati batas pengaman private alpha ({maxMb} MB atau {maxMin} menit untuk format ini).", { maxMb, maxMin }));
+        setUploadError(t("Berkas melewati batas pengaman mode lokal ({maxMb} MB atau {maxMin} menit untuk format ini).", { maxMb, maxMin }));
         return;
       }
       if (inspection.errorCode === 'unverified-duration') {
@@ -729,6 +729,9 @@ export default function App() {
             <ArrowLeft className="size-4" aria-hidden="true" />
             {t("Studio")}
           </Button>
+          <Button variant="ghost" onClick={openPricing}>
+            {t("Harga")}
+          </Button>
           <Button variant="ghost" onClick={goHome}>
             {t("Beranda")}
           </Button>
@@ -752,6 +755,9 @@ export default function App() {
             </Button>
           )}
           <span>{t("Studio transkrip")}</span>
+          <Button variant="ghost" onClick={openPricing}>
+            {t("Harga")}
+          </Button>
           <Button variant="ghost" onClick={goHome}><ArrowLeft aria-hidden="true" />{t("Beranda")}</Button>
         </div>
       )}
@@ -1053,7 +1059,7 @@ export default function App() {
           )}
         </div>
 
-        <label className={`file-picker ${pendingFile ? 'file-picked' : ''}`}><FileAudio aria-hidden="true" /><strong>{pendingFile ? pendingFile.name : t("Pilih berkas audio atau video")}</strong><span>{pendingFile ? `${(pendingFile.size / 1024 / 1024).toFixed(1)} MB · ${t('Replace file')}` : t("WAV (PCM 16-bit), MP3, M4A, atau WebM (batas pengaman private alpha berlaku)")}</span><input type="file" aria-label={t("Pilih berkas rekaman")} accept=".wav,.mp3,.m4a,.webm,audio/wav,audio/mpeg,audio/mp4,audio/x-m4a,audio/webm,video/webm" onChange={event => { void chooseFile(event.target.files?.[0]); }} /></label>{uploadError && <p className="form-error" role="alert">{t(uploadError)}</p>}<p className="text-sm text-muted-foreground leading-relaxed">{t("Aplikasi tidak mengunggah rekaman. Berkas dan draf disimpan di browser pada perangkat ini.")}</p><Button disabled={!pendingFile} onClick={importAudio}><Upload aria-hidden="true" />{t("Buka rekaman")}</Button>
+        <label className={`file-picker ${pendingFile ? 'file-picked' : ''}`}><FileAudio aria-hidden="true" /><strong>{pendingFile ? pendingFile.name : t("Pilih berkas audio atau video")}</strong><span>{pendingFile ? `${(pendingFile.size / 1024 / 1024).toFixed(1)} MB · ${t('Replace file')}` : t("WAV (PCM 16-bit), MP3, M4A, atau WebM (batas pengaman mode lokal berlaku)")}</span><input type="file" aria-label={t("Pilih berkas rekaman")} accept=".wav,.mp3,.m4a,.webm,audio/wav,audio/mpeg,audio/mp4,audio/x-m4a,audio/webm,video/webm" onChange={event => { void chooseFile(event.target.files?.[0]); }} /></label>{uploadError && <p className="form-error" role="alert">{t(uploadError)}</p>}<p className="text-sm text-muted-foreground leading-relaxed">{t("Pada mode lokal ini, aplikasi tidak mengunggah rekaman. Berkas dan draf disimpan di browser pada perangkat ini.")}</p><Button disabled={!pendingFile} onClick={importAudio}><Upload aria-hidden="true" />{t("Buka rekaman")}</Button>
       </DialogContent>
     </Dialog>
 

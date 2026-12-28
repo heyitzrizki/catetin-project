@@ -29,7 +29,6 @@ import {
   RotateCw,
   HardDrive,
   Info,
-  Sparkles,
 } from 'lucide-react';
 import { createGuardedAction } from './AccountControl';
 import { SignOutConfirmDialog } from './SignOutConfirmDialog';
@@ -246,7 +245,7 @@ export function AccountCenterView({
           </div>
           <h2 className="text-xl font-serif text-stone-900 mb-2">{t('Pusat Akun Catetin')}</h2>
           <p className="text-sm text-stone-600 mb-6 leading-relaxed">
-            {t('Masuk dengan akun Google untuk melihat riwayat aktivitas dan mengelola sesi perangkat. Audio dan naskah transkripsi Anda akan selalu tersimpan lokal di perangkat ini.')}
+            {t('Masuk dengan akun Google untuk mengelola sesi, melihat ringkasan aktivitas, dan menyiapkan akses transkripsi cloud saat dibuka. Ruang kerja lokal tetap tersimpan di perangkat ini.')}
           </p>
           <button
             type="button"
@@ -319,7 +318,7 @@ export function AccountCenterView({
         <ShieldCheck className="size-5 text-emerald-600 shrink-0 mt-0.5" aria-hidden="true" />
         <p className="text-xs text-stone-600 leading-relaxed">
           {t(
-            'Akun dan sesi Anda disimpan di cloud secara aman. Rekaman audio, transkrip, dan proyek Anda tetap berada di perangkat lokal ini dan tidak pernah diunggah.'
+            'Akun dan sesi Anda tersimpan di cloud. Rekaman, transkrip, dan proyek lokal tetap berada di perangkat lokal ini; audio hanya dikirim ke ElevenLabs atau AssemblyAI jika Anda memilih transkripsi cloud.'
           )}
         </p>
       </section>
@@ -424,7 +423,7 @@ export function AccountCenterView({
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-2">
                   <span className="flex size-7 items-center justify-center rounded-lg bg-[#172f49] text-white">
-                    <Sparkles className="size-4 text-amber-400" aria-hidden="true" />
+                    <ShieldCheck className="size-4 text-emerald-300" aria-hidden="true" />
                   </span>
                   <span className="text-sm font-semibold text-stone-900">
                     {entitlement.plan === 'coba'
@@ -478,7 +477,7 @@ export function AccountCenterView({
               </div>
               <p className="text-xs text-stone-600 leading-relaxed">
                 {entitlement?.status === 'pending'
-                  ? t('Paket Pro dijadwalkan aktif pada masa mendatang. Saat ini Anda menggunakan paket Free.')
+                  ? t('Paket berbayar dijadwalkan aktif pada masa mendatang. Saat ini Anda menggunakan paket Free.')
                   : t('Paket Free aktif. Transkripsi lokal tanpa kuota cloud, mengikuti batas pengaman format dan perangkat.')}
               </p>
               {entitlement?.status === 'pending' && entitlement.startsAt && (
@@ -492,7 +491,7 @@ export function AccountCenterView({
               )}
               <div className="mt-3 pt-3 border-t border-stone-200/60 flex items-center justify-between">
                 <span className="text-[11px] text-stone-500">
-                  {t('Ingin fitur editorial lanjutan?')}
+                  {t('Butuh transkripsi cloud dan pemisahan pembicara?')}
                 </span>
                 {onOpenPricing ? (
                   <button
@@ -500,14 +499,14 @@ export function AccountCenterView({
                     onClick={onOpenPricing}
                     className="text-xs font-semibold text-[#172f49] hover:underline"
                   >
-                    {t('Pelajari paket Pro')} &rarr;
+                    {t('Lihat paket & harga')}
                   </button>
                 ) : (
                   <a
                     href="#pricing"
                     className="text-xs font-semibold text-[#172f49] hover:underline"
                   >
-                    {t('Pelajari paket Pro')} &rarr;
+                    {t('Lihat paket & harga')}
                   </a>
                 )}
               </div>
@@ -820,7 +819,7 @@ export function AccountCenterView({
             <DialogTitle>{t('Konfirmasi Hapus Akun Cloud')}</DialogTitle>
             <DialogDescription>
               {t(
-                'Tindakan ini akan menghapus data profil akun Google Anda dan riwayat hitungan di server Catetin secara permanen.'
+                'Tindakan ini akan menghapus data profil akun Google, riwayat hitungan, serta data transkripsi cloud Anda di server Catetin secara permanen.'
               )}
             </DialogDescription>
           </DialogHeader>

@@ -27,7 +27,7 @@ export function useLanguage() {
  useEffect(() => {
   document.documentElement.lang = current;
   const description = document.querySelector('meta[name="description"]');
-  description?.setAttribute('content', current === 'en' ? 'Review recordings, edit transcripts, and export your work. Audio files open locally in your browser. Try the editor without an account.' : 'Dengarkan rekaman, sunting transkrip, dan ekspor naskah. Berkas audio dibuka secara lokal di browser. Coba editor tanpa akun.');
+  description?.setAttribute('content', current === 'en' ? 'Transcribe, edit, and export conversations. Free on-device local mode works without an account; cloud transcription with speaker diarization is coming soon.' : 'Transkripsikan, sunting, dan ekspor naskah percakapan. Mode lokal gratis bekerja di browser tanpa akun; transkripsi cloud dengan pemisahan pembicara segera hadir.');
  }, [current]);
  return current;
 }

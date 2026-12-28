@@ -733,5 +733,405 @@
   "Paket Pro aktif (25 jam/bulan). Pemisahan pembicara termasuk dengan retensi audio cloud 90 hari dan masa tenggang 30 hari.": {
     "id": "Paket Pro aktif (25 jam/bulan). Pemisahan pembicara termasuk dengan retensi audio cloud 90 hari dan masa tenggang 30 hari.",
     "en": "Pro plan active (25 hours/month). Speaker diarization included with 90-day cloud audio retention and a 30-day grace period."
+  },
+  "Mode lokal berjalan gratis di browser tanpa akun. Jalur transkripsi cloud dengan pemisahan pembicara otomatis segera dibuka.": {
+    "id": "Mode lokal berjalan gratis di browser tanpa akun. Jalur transkripsi cloud dengan pemisahan pembicara otomatis segera dibuka.",
+    "en": "Local mode runs free in your browser with no account required. Cloud transcription with automatic speaker diarization is opening soon."
+  },
+  "KENDALI PENUH ATAS REKAMANMU": {
+    "id": "KENDALI PENUH ATAS REKAMANMU",
+    "en": "FULL CONTROL OVER YOUR RECORDINGS"
+  },
+  "Pilih proses lokal": {
+    "id": "Pilih proses lokal",
+    "en": "Process locally"
+  },
+  "atau cloud saat perlu.": {
+    "id": "atau cloud saat perlu.",
+    "en": "or use the cloud when needed."
+  },
+  "Ketahui dengan jelas bagaimana Catetin menangani rekaman di mode lokal maupun mode cloud.": {
+    "id": "Ketahui dengan jelas bagaimana Catetin menangani rekaman di mode lokal maupun mode cloud.",
+    "en": "See clearly how Catetin handles recordings in both local mode and cloud mode."
+  },
+  "Mode lokal tanpa unggah": {
+    "id": "Mode lokal tanpa unggah",
+    "en": "Local mode with zero uploads"
+  },
+  "Di mode lokal gratis, rekaman diputar dan ditranskripsikan langsung di browser perangkatmu tanpa dikirim ke server.": {
+    "id": "Di mode lokal gratis, rekaman diputar dan ditranskripsikan langsung di browser perangkatmu tanpa dikirim ke server.",
+    "en": "In free local mode, recordings are played and transcribed directly in your browser without being sent to a server."
+  },
+  "Mode cloud hanya atas pilihanmu": {
+    "id": "Mode cloud hanya atas pilihanmu",
+    "en": "Cloud mode only when you choose"
+  },
+  "Saat mode cloud dibuka nanti, hanya berkas yang kamu kirim secara eksplisit yang diproses melalui ElevenLabs dan/atau AssemblyAI.": {
+    "id": "Saat mode cloud dibuka nanti, hanya berkas yang kamu kirim secara eksplisit yang diproses melalui ElevenLabs dan/atau AssemblyAI.",
+    "en": "When cloud mode opens, only files you explicitly submit are processed through ElevenLabs and/or AssemblyAI."
+  },
+  "Retensi jelas & kontrol hapus": {
+    "id": "Retensi jelas & kontrol hapus",
+    "en": "Clear retention & deletion controls"
+  },
+  "Draf lokal tersimpan di browser tanpa akun. Data cloud memakai retensi bawaan 30 hari (90 hari untuk Pro) dan dapat dihapus kapan saja.": {
+    "id": "Draf lokal tersimpan di browser tanpa akun. Data cloud memakai retensi bawaan 30 hari (90 hari untuk Pro) dan dapat dihapus kapan saja.",
+    "en": "Local drafts stay in your browser with no account. Cloud data uses a 30-day default retention (90 days for Pro) and can be deleted anytime."
+  },
+  "Pada mode lokal, koneksi internet hanya diperlukan untuk membuka aplikasi dan mengunduh model Whisper pertama kali. Setelah itu, aset model dapat digunakan kembali dari cache browser.": {
+    "id": "Pada mode lokal, koneksi internet hanya diperlukan untuk membuka aplikasi dan mengunduh model Whisper pertama kali. Setelah itu, aset model dapat digunakan kembali dari cache browser.",
+    "en": "In local mode, an internet connection is only needed to open the app and download the Whisper model the first time. After that, model assets can be reused from your browser cache."
+  },
+  "Ya. Mode lokal gratis sudah berjalan sekarang menggunakan Whisper di perangkatmu tanpa akun. Mode cloud dengan pemisahan pembicara otomatis (ElevenLabs dan AssemblyAI) sedang disiapkan.": {
+    "id": "Ya. Mode lokal gratis sudah berjalan sekarang menggunakan Whisper di perangkatmu tanpa akun. Mode cloud dengan pemisahan pembicara otomatis (ElevenLabs dan AssemblyAI) sedang disiapkan.",
+    "en": "Yes. Free local mode is available now using Whisper on your device with no account required. Cloud mode with automatic speaker diarization (ElevenLabs and AssemblyAI) is currently in preparation."
+  },
+  "Pada mode lokal, tidak. Audio diputar dan diproses langsung di browser. Pada mode cloud nanti, hanya berkas yang kamu pilih untuk ditranskripsi di cloud yang dikirim ke ElevenLabs dan/atau AssemblyAI dengan retensi bawaan 30 hari (90 hari untuk Pro).": {
+    "id": "Pada mode lokal, tidak. Audio diputar dan diproses langsung di browser. Pada mode cloud nanti, hanya berkas yang kamu pilih untuk ditranskripsi di cloud yang dikirim ke ElevenLabs dan/atau AssemblyAI dengan retensi bawaan 30 hari (90 hari untuk Pro).",
+    "en": "In local mode, no. Audio is played and processed directly in your browser. In upcoming cloud mode, only files you choose to transcribe in the cloud are sent to ElevenLabs and/or AssemblyAI with 30-day default retention (90 days for Pro)."
+  },
+  "Bagaimana aturan pratinjau cloud gratis?": {
+    "id": "Bagaimana aturan pratinjau cloud gratis?",
+    "en": "How does the free cloud preview work?"
+  },
+  "Setiap akun mendapat 1x pratinjau 3 menit pertama melalui AssemblyAI (dengan batas wajar per perangkat dan jaringan). Label pembicara langsung terlihat, menit pertama terbaca penuh, sedangkan menit 2 dan 3 serta fitur ekspor terbuka setelah top-up Coba Rp10.000.": {
+    "id": "Setiap akun mendapat 1x pratinjau 3 menit pertama melalui AssemblyAI (dengan batas wajar per perangkat dan jaringan). Label pembicara langsung terlihat, menit pertama terbaca penuh, sedangkan menit 2 dan 3 serta fitur ekspor terbuka setelah top-up Coba Rp10.000.",
+    "en": "Each account gets 1x preview of the first 3 minutes via AssemblyAI (with fair per-device and per-network limits). Speaker labels are visible right away and the first minute is readable in full; minutes 2 and 3 plus export unlock after a Rp10,000 Coba top-up."
+  },
+  "Ya. Pada mode lokal, rekaman, naskah, dan nama pembicara disimpan di penyimpanan browser perangkatmu. Ekspor arsip .catetin atau hasil naskah secara berkala agar tetap aman jika cache browser dibersihkan.": {
+    "id": "Ya. Pada mode lokal, rekaman, naskah, dan nama pembicara disimpan di penyimpanan browser perangkatmu. Ekspor arsip .catetin atau hasil naskah secara berkala agar tetap aman jika cache browser dibersihkan.",
+    "en": "Yes. In local mode, recordings, transcripts, and speaker names are saved in your browser storage. Export a .catetin archive or your transcript regularly so your work stays safe if browser data is cleared."
+  },
+  "Teks polos (.txt), subtitle bertimestamp (.srt), dokumen kompatibel Word (.doc), serta cadangan ruang kerja (.catetin). Format .doc ini bukan berkas .docx.": {
+    "id": "Teks polos (.txt), subtitle bertimestamp (.srt), dokumen kompatibel Word (.doc), serta cadangan ruang kerja (.catetin). Format .doc ini bukan berkas .docx.",
+    "en": "Plain text (.txt), timestamped subtitles (.srt), Word-compatible documents (.doc), and workspace backups (.catetin). The .doc format is not a .docx file."
+  },
+  "Bisakah saya menghapus data cloud saya?": {
+    "id": "Bisakah saya menghapus data cloud saya?",
+    "en": "Can I delete my cloud data?"
+  },
+  "Ya. Permintaan hapus akan menghapus salinan di server Catetin dan mengirimkan permintaan penghapusan ke AssemblyAI jika tersedia. Endpoint sinkron ElevenLabs memproses inferensi secara sementara tanpa menyimpan transkrip terpisah.": {
+    "id": "Ya. Permintaan hapus akan menghapus salinan di server Catetin dan mengirimkan permintaan penghapusan ke AssemblyAI jika tersedia. Endpoint sinkron ElevenLabs memproses inferensi secara sementara tanpa menyimpan transkrip terpisah.",
+    "en": "Yes. A deletion request wipes copies on Catetin servers and sends a deletion request to AssemblyAI when available. ElevenLabs synchronous endpoints process inference transiently without storing a separate transcript."
+  },
+  "Bandingkan mode lokal gratis yang aktif sekarang dengan mode cloud Catetin yang sedang disiapkan.": {
+    "id": "Bandingkan mode lokal gratis yang aktif sekarang dengan mode cloud Catetin yang sedang disiapkan.",
+    "en": "Compare the free local mode active today with the upcoming Catetin cloud mode."
+  },
+  "Perbandingan Catetin Mode Lokal dan Catetin Mode Cloud.": {
+    "id": "Perbandingan Catetin Mode Lokal dan Catetin Mode Cloud.",
+    "en": "Comparison between Catetin Local Mode and Catetin Cloud Mode."
+  },
+  "Catetin Lokal": {
+    "id": "Catetin Lokal",
+    "en": "Catetin Local"
+  },
+  "Aktif sekarang · Gratis": {
+    "id": "Aktif sekarang · Gratis",
+    "en": "Active now · Free"
+  },
+  "DI SERVER CLOUD": {
+    "id": "DI SERVER CLOUD",
+    "en": "ON CLOUD SERVERS"
+  },
+  "Catetin Cloud": {
+    "id": "Catetin Cloud",
+    "en": "Catetin Cloud"
+  },
+  "Segera hadir · Mulai Rp10.000": {
+    "id": "Segera hadir · Mulai Rp10.000",
+    "en": "Coming soon · From Rp10,000"
+  },
+  "Dibuka dan diproses di browser perangkatmu": {
+    "id": "Dibuka dan diproses di browser perangkatmu",
+    "en": "Opened and processed in your device browser"
+  },
+  "Dikirim ke ElevenLabs atau AssemblyAI atas pilihanmu": {
+    "id": "Dikirim ke ElevenLabs atau AssemblyAI atas pilihanmu",
+    "en": "Sent to ElevenLabs or AssemblyAI only when you choose"
+  },
+  "Transkripsi & pembicara": {
+    "id": "Transkripsi & pembicara",
+    "en": "Transcription & speakers"
+  },
+  "Whisper di perangkat (tanpa pemisahan pembicara otomatis)": {
+    "id": "Whisper di perangkat (tanpa pemisahan pembicara otomatis)",
+    "en": "On-device Whisper (without automatic speaker diarization)"
+  },
+  "Pemisahan pembicara otomatis termasuk tanpa pengali kuota": {
+    "id": "Pemisahan pembicara otomatis termasuk tanpa pengali kuota",
+    "en": "Automatic speaker diarization included with no quota multiplier"
+  },
+  "Durasi & ukuran berkas": {
+    "id": "Durasi & ukuran berkas",
+    "en": "Duration & file size"
+  },
+  "Mengikuti batas perangkat dan format lokal": {
+    "id": "Mengikuti batas perangkat dan format lokal",
+    "en": "Follows local device and format limits"
+  },
+  "Mendukung rekaman panjang hingga 2 sampai 4 jam sesuai paket": {
+    "id": "Mendukung rekaman panjang hingga 2 sampai 4 jam sesuai paket",
+    "en": "Supports long recordings of 2 to 4 hours depending on plan"
+  },
+  "Penyimpanan & retensi": {
+    "id": "Penyimpanan & retensi",
+    "en": "Storage & retention"
+  },
+  "Retensi cloud 30 hari (90 hari untuk Pro), dapat dihapus kapan saja": {
+    "id": "Retensi cloud 30 hari (90 hari untuk Pro), dapat dihapus kapan saja",
+    "en": "30-day cloud retention (90 days for Pro), deletable anytime"
+  },
+  "Akun & biaya": {
+    "id": "Akun & biaya",
+    "en": "Account & cost"
+  },
+  "Gratis selamanya tanpa wajib akun": {
+    "id": "Gratis selamanya tanpa wajib akun",
+    "en": "Free forever with no account required"
+  },
+  "Pratinjau 3 menit, Coba Rp10.000, Plus Rp59.000, Pro Rp119.000": {
+    "id": "Pratinjau 3 menit, Coba Rp10.000, Plus Rp59.000, Pro Rp119.000",
+    "en": "3-min preview, Coba Rp10,000, Plus Rp59,000, Pro Rp119,000"
+  },
+  "Hanya untuk membuka aplikasi dan unduhan awal model": {
+    "id": "Hanya untuk membuka aplikasi dan unduhan awal model",
+    "en": "Only to load the app and download the initial model"
+  },
+  "Diperlukan untuk mengunggah audio dan menerima hasil transkrip": {
+    "id": "Diperlukan untuk mengunggah audio dan menerima hasil transkrip",
+    "en": "Required to upload audio and receive transcript results"
+  },
+  "Mode lokal di perangkat aktif sekarang tanpa akun. Untuk mode cloud yang sedang disiapkan, audio diproses melalui ElevenLabs dan/atau AssemblyAI dengan retensi bawaan 30 hari (90 hari untuk Pro) dan kontrol hapus pengguna.": {
+    "id": "Mode lokal di perangkat aktif sekarang tanpa akun. Untuk mode cloud yang sedang disiapkan, audio diproses melalui ElevenLabs dan/atau AssemblyAI dengan retensi bawaan 30 hari (90 hari untuk Pro) dan kontrol hapus pengguna.",
+    "en": "On-device local mode is active now without an account. For the upcoming cloud mode, audio is processed by ElevenLabs and/or AssemblyAI with 30-day default retention (90 days for Pro) and user deletion controls."
+  },
+  "Lihat rincian paket & arah harga": {
+    "id": "Lihat rincian paket & arah harga",
+    "en": "View plan details & pricing direction"
+  },
+  "Lihat paket & arah harga": {
+    "id": "Lihat paket & arah harga",
+    "en": "View plans & pricing"
+  },
+  "Tidak ada paket cloud gratis permanen dan tidak ada uji coba penuh. Pemrosesan pratinjau menggunakan AssemblyAI ({minutes} menit pertama) dengan batas wajar per perangkat dan jaringan.": {
+    "id": "Tidak ada paket cloud gratis permanen dan tidak ada uji coba penuh. Pemrosesan pratinjau menggunakan AssemblyAI ({minutes} menit pertama) dengan batas wajar per perangkat dan jaringan.",
+    "en": "There is no permanent free cloud tier and no full-file free trial. Previews are processed by AssemblyAI (first {minutes} minutes) with fair per-device and per-network limits."
+  },
+  "Pembelian cloud belum dibuka pada tahap ini. Anda belum perlu membayar atau memasukkan data pembayaran.": {
+    "id": "Pembelian cloud belum dibuka pada tahap ini. Anda belum perlu membayar atau memasukkan data pembayaran.",
+    "en": "Cloud purchases are not open yet at this stage. You do not need to pay or enter any payment details."
+  },
+  "Arah pembayaran QRIS, e-wallet, dan transfer Virtual Account.": {
+    "id": "Arah pembayaran QRIS, e-wallet, dan transfer Virtual Account.",
+    "en": "Planned payment options: QRIS, e-wallet, and Virtual Account transfer."
+  },
+  "Permintaan hapus menghapus salinan di server Catetin dan meminta penghapusan pada AssemblyAI jika tersedia. Endpoint sinkron ElevenLabs memproses inferensi tanpa penyimpanan transkrip yang dapat dihapus terpisah.": {
+    "id": "Permintaan hapus menghapus salinan di server Catetin dan meminta penghapusan pada AssemblyAI jika tersedia. Endpoint sinkron ElevenLabs memproses inferensi tanpa penyimpanan transkrip yang dapat dihapus terpisah.",
+    "en": "Deletion requests remove copies on Catetin servers and ask AssemblyAI to delete artifacts when available. ElevenLabs synchronous endpoints process inference transiently without storing transcripts that can be deleted separately."
+  },
+  "Menghubungkan ke layanan identitas": {
+    "id": "Menghubungkan ke layanan identitas",
+    "en": "Connecting to identity service"
+  },
+  "Koneksi ke backend akun cloud sedang tidak tersedia. Rekaman dan Studio lokal Anda di browser ini tetap dapat digunakan dengan aman tanpa gangguan.": {
+    "id": "Koneksi ke backend akun cloud sedang tidak tersedia. Rekaman dan Studio lokal Anda di browser ini tetap dapat digunakan dengan aman tanpa gangguan.",
+    "en": "The cloud account backend is currently unavailable. Your local recordings and Studio in this browser remain safe and ready to use."
+  },
+  "Masuk dengan akun Google untuk mengelola sesi, melihat ringkasan aktivitas, dan menyiapkan akses transkripsi cloud saat dibuka. Ruang kerja lokal tetap tersimpan di perangkat ini.": {
+    "id": "Masuk dengan akun Google untuk mengelola sesi, melihat ringkasan aktivitas, dan menyiapkan akses transkripsi cloud saat dibuka. Ruang kerja lokal tetap tersimpan di perangkat ini.",
+    "en": "Sign in with Google to manage sessions, view activity totals, and prepare access for cloud transcription when it opens. Your local workspace stays on this device."
+  },
+  "Akun dan sesi Anda tersimpan di cloud. Rekaman, transkrip, dan proyek lokal tetap berada di perangkat lokal ini; audio hanya dikirim ke ElevenLabs atau AssemblyAI jika Anda memilih transkripsi cloud.": {
+    "id": "Akun dan sesi Anda tersimpan di cloud. Rekaman, transkrip, dan proyek lokal tetap berada di perangkat lokal ini; audio hanya dikirim ke ElevenLabs atau AssemblyAI jika Anda memilih transkripsi cloud.",
+    "en": "Your account and sessions are stored in the cloud. Local recordings, transcripts, and projects remain on this local device; audio is sent to ElevenLabs or AssemblyAI only when you choose cloud transcription."
+  },
+  "Memuat status paket...": {
+    "id": "Memuat status paket...",
+    "en": "Loading plan status..."
+  },
+  "Gagal memuat status paket akun.": {
+    "id": "Gagal memuat status paket akun.",
+    "en": "Failed to load account plan status."
+  },
+  "Catetin Pro": {
+    "id": "Catetin Pro",
+    "en": "Catetin Pro"
+  },
+  "Masa tenggang": {
+    "id": "Masa tenggang",
+    "en": "Grace period"
+  },
+  "Aktif": {
+    "id": "Aktif",
+    "en": "Active"
+  },
+  "Saldo top-up Coba aktif. Transkripsi cloud diproses melalui ElevenLabs dan/atau AssemblyAI dengan retensi bawaan 30 hari.": {
+    "id": "Saldo top-up Coba aktif. Transkripsi cloud diproses melalui ElevenLabs dan/atau AssemblyAI dengan retensi bawaan 30 hari.",
+    "en": "Coba top-up balance is active. Cloud transcription is processed via ElevenLabs and/or AssemblyAI with 30-day default retention."
+  },
+  "Paket Plus aktif (10 jam/bulan). Pemisahan pembicara termasuk dengan retensi audio cloud bawaan 30 hari.": {
+    "id": "Paket Plus aktif (10 jam/bulan). Pemisahan pembicara termasuk dengan retensi audio cloud bawaan 30 hari.",
+    "en": "Plus plan active (10 hours/month). Speaker diarization included with 30-day default cloud audio retention."
+  },
+  "Berlaku hingga:": {
+    "id": "Berlaku hingga:",
+    "en": "Valid until:"
+  },
+  "Catetin Free": {
+    "id": "Catetin Free",
+    "en": "Catetin Free"
+  },
+  "Aktif selamanya": {
+    "id": "Aktif selamanya",
+    "en": "Active forever"
+  },
+  "Paket berbayar dijadwalkan aktif pada masa mendatang. Saat ini Anda menggunakan paket Free.": {
+    "id": "Paket berbayar dijadwalkan aktif pada masa mendatang. Saat ini Anda menggunakan paket Free.",
+    "en": "A paid plan is scheduled to activate in the future. You are currently on the Free plan."
+  },
+  "Butuh transkripsi cloud dan pemisahan pembicara?": {
+    "id": "Butuh transkripsi cloud dan pemisahan pembicara?",
+    "en": "Need cloud transcription and speaker diarization?"
+  },
+  "Lihat paket & harga": {
+    "id": "Lihat paket & harga",
+    "en": "View plans & pricing"
+  },
+  "Hitungan aktivitas ini mencatat total penggunaan Anda untuk sinkronisasi riwayat lintas perangkat, tanpa menyimpan naskah atau rekaman suara.": {
+    "id": "Hitungan aktivitas ini mencatat total penggunaan Anda untuk sinkronisasi riwayat lintas perangkat, tanpa menyimpan naskah atau rekaman suara.",
+    "en": "These activity counts track usage totals across devices without storing transcripts or voice recordings."
+  },
+  "Gagal memuat ringkasan penggunaan.": {
+    "id": "Gagal memuat ringkasan penggunaan.",
+    "en": "Failed to load usage summary."
+  },
+  "Proyek:": {
+    "id": "Proyek:",
+    "en": "Projects:"
+  },
+  "Rekaman:": {
+    "id": "Rekaman:",
+    "en": "Recordings:"
+  },
+  "Total Durasi:": {
+    "id": "Total Durasi:",
+    "en": "Total Duration:"
+  },
+  "menit": {
+    "id": "menit",
+    "en": "minutes"
+  },
+  "Gagal memuat daftar sesi.": {
+    "id": "Gagal memuat daftar sesi.",
+    "en": "Failed to load session list."
+  },
+  "Tidak ada sesi yang terdaftar.": {
+    "id": "Tidak ada sesi yang terdaftar.",
+    "en": "No active sessions registered."
+  },
+  "Menghapus akun cloud akan menghapus data profil, sesi aktif, riwayat hitungan, serta data transkripsi cloud (termasuk permintaan hapus ke AssemblyAI jika tersedia; retensi bawaan 30 hari dengan masa tenggang 30 hari setelah paket berakhir). Rekaman audio, transkrip, dan proyek lokal di perangkat ini TIDAK akan dihapus dan tetap aman tersimpan di peramban Anda.": {
+    "id": "Menghapus akun cloud akan menghapus data profil, sesi aktif, riwayat hitungan, serta data transkripsi cloud (termasuk permintaan hapus ke AssemblyAI jika tersedia; retensi bawaan 30 hari dengan masa tenggang 30 hari setelah paket berakhir). Rekaman audio, transkrip, dan proyek lokal di perangkat ini TIDAK akan dihapus dan tetap aman tersimpan di peramban Anda.",
+    "en": "Deleting your cloud account removes your profile, active sessions, usage totals, and cloud transcription data (including deletion requests to AssemblyAI when available; 30-day default retention with a 30-day grace period after plan expiration). Local audio recordings, transcripts, and projects on this device will NOT be deleted and remain safe in your browser."
+  },
+  "Tindakan ini akan menghapus data profil akun Google, riwayat hitungan, serta data transkripsi cloud Anda di server Catetin secara permanen.": {
+    "id": "Tindakan ini akan menghapus data profil akun Google, riwayat hitungan, serta data transkripsi cloud Anda di server Catetin secara permanen.",
+    "en": "This action permanently deletes your Google account profile, usage counts, and cloud transcription data from Catetin servers."
+  },
+  "Batal": {
+    "id": "Batal",
+    "en": "Cancel"
+  },
+  "Mode lokal menjalankan Whisper langsung di perangkat Anda tanpa mengirim audio ke server.": {
+    "id": "Mode lokal menjalankan Whisper langsung di perangkat Anda tanpa mengirim audio ke server.",
+    "en": "Local mode runs Whisper directly on your device without sending audio to a server."
+  },
+  "Model default mode lokal: Whisper Tiny (onnx-community/whisper-tiny). WebGPU digunakan bila tersedia; perangkat lain memakai WebAssembly.": {
+    "id": "Model default mode lokal: Whisper Tiny (onnx-community/whisper-tiny). WebGPU digunakan bila tersedia; perangkat lain memakai WebAssembly.",
+    "en": "Default local mode model: Whisper Tiny (onnx-community/whisper-tiny). WebGPU is used when available; other devices use WebAssembly."
+  },
+  "Batas pengaman mode lokal (bukan jaminan durasi): WAV PCM 16-bit maks. 20 menit / 40 MB; MP3, M4A, atau WebM maks. 5 menit / 10 MB.": {
+    "id": "Batas pengaman mode lokal (bukan jaminan durasi): WAV PCM 16-bit maks. 20 menit / 40 MB; MP3, M4A, atau WebM maks. 5 menit / 10 MB.",
+    "en": "Local mode safety limits (not a duration guarantee): 16-bit PCM WAV max 20 minutes / 40 MB; MP3, M4A, or WebM max 5 minutes / 10 MB."
+  },
+  "Ditolak browser": {
+    "id": "Ditolak browser",
+    "en": "Denied by browser"
+  },
+  "Tidak didukung": {
+    "id": "Tidak didukung",
+    "en": "Not supported"
+  },
+  "Di ruang kerja lokal, rekaman, audio, dan naskah disimpan langsung di browser perangkat Anda.": {
+    "id": "Di ruang kerja lokal, rekaman, audio, dan naskah disimpan langsung di browser perangkat Anda.",
+    "en": "In the local workspace, recordings, audio, and transcripts are saved directly in your device browser."
+  },
+  "Estimasi tidak tersedia": {
+    "id": "Estimasi tidak tersedia",
+    "en": "Estimate unavailable"
+  },
+  "dari batas alokasi browser": {
+    "id": "dari batas alokasi browser",
+    "en": "of browser storage allocation"
+  },
+  "Penyimpanan persisten mengurangi kemungkinan browser menghapus data saat ruang disk perangkat menipis.": {
+    "id": "Penyimpanan persisten mengurangi kemungkinan browser menghapus data saat ruang disk perangkat menipis.",
+    "en": "Persistent storage reduces the chance of your browser clearing data when disk space runs low."
+  },
+  "Menghubungi browser...": {
+    "id": "Menghubungi browser...",
+    "en": "Contacting browser..."
+  },
+  "Rekaman saya": {
+    "id": "Rekaman saya",
+    "en": "My recordings"
+  },
+  "Pilihan Paket & Harga": {
+    "id": "Pilihan Paket & Harga",
+    "en": "Plans & Pricing"
+  },
+  "Berkas melewati batas pengaman mode lokal ({maxMb} MB atau {maxMin} menit untuk format ini).": {
+    "id": "Berkas melewati batas pengaman mode lokal ({maxMb} MB atau {maxMin} menit untuk format ini).",
+    "en": "File exceeds the local mode safety limit ({maxMb} MB or {maxMin} minutes for this format)."
+  },
+  "Durasi rekaman melewati batas pengaman mode lokal ({maxMin} menit) untuk format terkompresi.": {
+    "id": "Durasi rekaman melewati batas pengaman mode lokal ({maxMin} menit) untuk format terkompresi.",
+    "en": "Recording duration exceeds the local mode safety limit ({maxMin} minutes) for compressed formats."
+  },
+  "Harga": {
+    "id": "Harga",
+    "en": "Pricing"
+  },
+  "Studio": {
+    "id": "Studio",
+    "en": "Studio"
+  },
+  "Semua": {
+    "id": "Semua",
+    "en": "All"
+  },
+  "WAV (PCM 16-bit), MP3, M4A, atau WebM (batas pengaman mode lokal berlaku)": {
+    "id": "WAV (PCM 16-bit), MP3, M4A, atau WebM (batas pengaman mode lokal berlaku)",
+    "en": "WAV (16-bit PCM), MP3, M4A, or WebM (local mode safety limits apply)"
+  },
+  "Pada mode lokal ini, aplikasi tidak mengunggah rekaman. Berkas dan draf disimpan di browser pada perangkat ini.": {
+    "id": "Pada mode lokal ini, aplikasi tidak mengunggah rekaman. Berkas dan draf disimpan di browser pada perangkat ini.",
+    "en": "In local mode, the app does not upload recordings. Files and drafts are stored in the browser on this device."
+  },
+  "Mode lokal dapat digunakan tanpa akun atau pembayaran. Paket cloud segera dibuka.": {
+    "id": "Mode lokal dapat digunakan tanpa akun atau pembayaran. Paket cloud segera dibuka.",
+    "en": "Local mode works without an account or payment. Cloud plans are opening soon."
+  },
+  "Mode lokal Catetin menjalankan Whisper langsung di perangkat Anda tanpa mengirim audio ke server. Jalur cloud dengan pemisahan pembicara (ElevenLabs dan AssemblyAI) sedang disiapkan secara terpisah.": {
+    "id": "Mode lokal Catetin menjalankan Whisper langsung di perangkat Anda tanpa mengirim audio ke server. Jalur cloud dengan pemisahan pembicara (ElevenLabs dan AssemblyAI) sedang disiapkan secara terpisah.",
+    "en": "Catetin local mode runs Whisper directly on your device without sending audio to a server. Cloud transcription with speaker diarization (ElevenLabs and AssemblyAI) is being prepared separately."
+  },
+  "Draf lokal disimpan di browser dan dapat diekspor sebagai TXT, SRT, atau dokumen kompatibel Word.": {
+    "id": "Draf lokal disimpan di browser dan dapat diekspor sebagai TXT, SRT, atau dokumen kompatibel Word.",
+    "en": "Local drafts are saved in your browser and can be exported as TXT, SRT, or Word-compatible documents."
+  },
+  "Arah harga cloud: Coba Rp10.000 (sekitar 100 menit, Rp99/menit), Plus Rp59.000/bulan (10 jam), dan Pro Rp119.000/bulan (25 jam). Pembelian belum dibuka; mode lokal tetap gratis.": {
+    "id": "Arah harga cloud: Coba Rp10.000 (sekitar 100 menit, Rp99/menit), Plus Rp59.000/bulan (10 jam), dan Pro Rp119.000/bulan (25 jam). Pembelian belum dibuka; mode lokal tetap gratis.",
+    "en": "Planned cloud pricing: Coba Rp10,000 (~100 minutes, Rp99/minute), Plus Rp59,000/month (10 hours), and Pro Rp119,000/month (25 hours). Purchases are not open yet; local mode remains free."
   }
 }

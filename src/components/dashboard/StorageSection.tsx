@@ -101,7 +101,7 @@ export const StorageSection: React.FC<StorageSectionProps> = ({
             {getPersistenceBadge()}
           </div>
           <p className="text-xs sm:text-sm text-[#526171] leading-relaxed">
-            {t('Semua rekaman, audio, dan naskah disimpan langsung di browser perangkat Anda.')}
+            {t('Di ruang kerja lokal, rekaman, audio, dan naskah disimpan langsung di browser perangkat Anda.')}
           </p>
         </div>
 

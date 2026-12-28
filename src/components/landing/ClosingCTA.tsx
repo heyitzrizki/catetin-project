@@ -95,14 +95,22 @@ export function ClosingCTA({
             'Mulai dari contoh, kenali alurnya, lalu gunakan rekamanmu sendiri saat siap.'
           )}
         </p>
-        <Button
-          data-primary-cta="true"
-          size="lg"
-          onClick={() => onOpenStudio(recording.id)}
-        >
-          {t('Buka contoh di Studio')}{' '}
-          <ArrowRight size={16} aria-hidden="true" />
-        </Button>
+        <div className="flex flex-wrap items-center gap-3">
+          <Button
+            data-primary-cta="true"
+            size="lg"
+            onClick={() => onOpenStudio(recording.id)}
+          >
+            {t('Buka contoh di Studio')}{' '}
+            <ArrowRight size={16} aria-hidden="true" />
+          </Button>
+          <a
+            href="#pricing"
+            className="inline-flex items-center justify-center min-h-[48px] px-5 rounded-md border border-[#4a6b8a] text-[#f6f1e6] hover:bg-[#1f3a52] text-sm font-medium transition-colors"
+          >
+            {t('Lihat paket & arah harga')}
+          </a>
+        </div>
       </div>
       <figure className="closing-illustration scroll-reveal-child-illustration">
         <img

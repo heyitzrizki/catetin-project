@@ -120,6 +120,8 @@ test('PricingPage: menjelaskan pratinjau 3 menit, privasi ElevenLabs/AssemblyAI,
   assert.ok(html.includes('30 hari'));
   assert.ok(html.includes('90 hari'));
   assert.ok(html.includes('tanpa akun'));
+  assert.ok(html.includes('batas wajar per perangkat dan jaringan'));
+  assert.ok(html.includes('Arah pembayaran QRIS, e-wallet, dan transfer Virtual Account.'));
 
   // Tidak ada checkout/midtrans palsu atau klaim pembayaran aktif
   assert.ok(html.includes('Pembayaran belum dibuka'));
@@ -150,6 +152,9 @@ test('AccountCenterView: menampilkan status Paket Akun Free, Coba, Plus, dan Pro
   );
   assert.ok(freeHtml.includes('Catetin Free'));
   assert.ok(freeHtml.includes('Aktif selamanya'));
+  assert.ok(freeHtml.includes('Butuh transkripsi cloud dan pemisahan pembicara?'));
+  assert.ok(freeHtml.includes('Lihat paket &amp; harga'));
+  assert.equal(freeHtml.includes('Pelajari paket Pro'), false);
 
   const cobaHtml = renderToString(
     <AccountCenterView
@@ -250,21 +255,47 @@ test('copy jujur: pricing dan account center tidak mengklaim durasi lokal tanpa 
   assert.ok(accountHtml.includes('Transkripsi lokal tanpa kuota cloud, mengikuti batas pengaman format dan perangkat.'));
 });
 
-test('bilingual pricing: teks utama diterjemahkan saat bahasa diubah ke English', () => {
+test('bilingual pricing dan account center: teks utama diterjemahkan saat bahasa diubah ke English', () => {
   setLanguage('en');
-  const enHtml = renderToString(<PricingPage onOpenStudio={() => {}} onGoHome={() => {}} />);
-  assert.ok(enHtml.includes('Free Local'));
-  assert.ok(enHtml.includes('Local Workspace'));
-  assert.ok(enHtml.includes('On-Device Whisper Transcription'));
-  assert.ok(enHtml.includes('Standard Exports'));
-  assert.ok(enHtml.includes('Payments not open yet'));
-  assert.ok(enHtml.includes('Plus not open yet'));
-  assert.ok(enHtml.includes('Pro not open yet'));
-  assert.ok(enHtml.includes('ElevenLabs'));
-  assert.ok(enHtml.includes('AssemblyAI'));
-  assert.equal(enHtml.includes('—'), false);
+  try {
+    const enHtml = renderToString(<PricingPage onOpenStudio={() => {}} onGoHome={() => {}} />);
+    assert.ok(enHtml.includes('Free Local'));
+    assert.ok(enHtml.includes('Local Workspace'));
+    assert.ok(enHtml.includes('On-Device Whisper Transcription'));
+    assert.ok(enHtml.includes('Standard Exports'));
+    assert.ok(enHtml.includes('Payments not open yet'));
+    assert.ok(enHtml.includes('Plus not open yet'));
+    assert.ok(enHtml.includes('Pro not open yet'));
+    assert.ok(enHtml.includes('Planned payment options: QRIS, e-wallet, and Virtual Account transfer.'));
+    assert.ok(enHtml.includes('fair per-device and per-network limits'));
+    assert.ok(enHtml.includes('ElevenLabs'));
+    assert.ok(enHtml.includes('AssemblyAI'));
+    assert.equal(enHtml.includes('—'), false);
 
-  setLanguage('id');
+    const enAccountHtml = renderToString(
+      <AccountCenterView
+        {...createMockViewProps({
+          entitlementStatus: 'success',
+          entitlement: {
+            plan: 'free',
+            status: 'none',
+            startsAt: null,
+            endsAt: null,
+            source: null,
+            serverNow: '2026-10-28T10:00:00Z',
+            features: ['local_workspace', 'local_transcription', 'standard_exports', 'local_backup'],
+          },
+        })}
+      />
+    );
+    assert.ok(enAccountHtml.includes('Need cloud transcription and speaker diarization?'));
+    assert.ok(enAccountHtml.includes('View plans &amp; pricing'));
+    assert.ok(enAccountHtml.includes('Active forever'));
+    assert.equal(enAccountHtml.includes('—'), false);
+  } finally {
+    setLanguage('id');
+  }
+
   const idHtml = renderToString(<PricingPage onOpenStudio={() => {}} onGoHome={() => {}} />);
   assert.ok(idHtml.includes('Gratis Lokal'));
   assert.ok(idHtml.includes(FEATURE_CATALOG.local_workspace.name));
