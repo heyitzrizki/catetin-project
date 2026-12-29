@@ -4,12 +4,12 @@ import { AccountCenter } from '@/components/account/AccountCenter';
 import { useAccountSession } from '@/features/account/use-account-session';
 import { recordUsageEvent } from '@/features/account/account-api';
 import { t, useLanguage } from '@/lib/i18n';
-import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, FileAudio, Folder, Info, Plus, Tag, Upload, X } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, Check, FileAudio, Info, Plus, Upload, X } from 'lucide-react';
 import { LandingPage, questions } from '@/components/LandingPage';
-import { PricingPage } from '@/components/pricing/PricingPage';
+import { PricingPage, type PricingPendingContext } from '@/components/pricing/PricingPage';
 import { PrivacyPolicyPage, TermsOfServicePage } from '@/components/legal/LegalPages';
-import { WorkspaceHeader } from '@/components/workspace/WorkspaceHeader';
+import { WorkspaceHeader, type WorkspaceCloudBadge } from '@/components/workspace/WorkspaceHeader';
 import { ContinuousTranscriptEditor } from '@/components/workspace/ContinuousTranscriptEditor';
 import { ContextualUtilityPanel, type CloudPanelState } from '@/components/workspace/ContextualUtilityPanel';
 import { AudioDock } from '@/components/workspace/AudioDock';
@@ -20,13 +20,14 @@ import { ManageTagsDialog } from '@/components/dashboard/ManageTagsDialog';
 import { MoveFolderDialog } from '@/components/dashboard/MoveFolderDialog';
 import { ExportDialog } from '@/components/dashboard/ExportDialog';
 import { ImportDialog } from '@/components/dashboard/ImportDialog';
+import { StartTranscriptionDialog } from '@/components/transcription/StartTranscriptionDialog';
 import { useLocalRecording } from '@/features/recording/use-local-recording';
 import { RecordingConsentDialog } from '@/components/recording/RecordingConsentDialog';
 import { RecordingSetupDialog } from '@/components/recording/RecordingSetupDialog';
 import { ActiveRecordingDialog } from '@/components/recording/ActiveRecordingDialog';
 import { DiscardRecordingDialog } from '@/components/recording/DiscardRecordingDialog';
 import { CatetinBrand } from '@/components/brand/CatetinBrand';
-import { formatDocumentTitle, PRODUCT_IDENTITY } from '@/config/product-identity';
+import { formatDocumentTitle } from '@/config/product-identity';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@/components/ui/accordion';
@@ -60,30 +61,64 @@ import {
   type RecentRecording,
   type WorkspaceStats,
 } from '@/features/workspace/workspace-store';
-import { inspectAudioFile } from '@/features/transcription/audio-preparation';
+import {
+  inspectAudioFile,
+  inspectCloudAudioFile,
+  type CloudAudioInspectionResult,
+} from '@/features/transcription/audio-preparation';
 import {
   deleteCloudTranscriptionJob,
   fetchCloudConfig,
   fetchCloudQuota,
   getCloudTranscriptionJob,
+  listCloudJobs,
   submitCloudTranscriptionJob,
+  type CloudJobDto,
   type CloudQuotaSummary,
   type CloudRuntimeConfig,
 } from '@/features/transcription/cloud-transcription-api';
+import {
+  clearPendingCheckoutContext,
+  clearPendingCloudIntent,
+  getNextPollDelayMs,
+  loadPendingCheckoutContext,
+  loadPendingCloudIntent,
+  reconcileCloudTranscriptDraft,
+  savePendingCheckoutContext,
+  savePendingCloudIntent,
+} from '@/features/transcription/cloud-job-reconciler';
 import { uploadFileToR2Multipart } from '@/features/transcription/r2-multipart-uploader';
 
 type InfoPage = 'about' | 'faq' | 'pricing' | null;
+type AppPage = 'landing' | 'studio' | 'account' | 'pricing' | 'privacy' | 'terms';
+
+function parseRouteHash(hash: string): { page: AppPage; returnOrderId: string | null } {
+  if (hash === '#account') return { page: 'account', returnOrderId: null };
+  if (hash === '#studio' || hash.startsWith('#studio/')) return { page: 'studio', returnOrderId: null };
+  if (hash === '#pricing' || hash.startsWith('#pricing?')) {
+    const queryIndex = hash.indexOf('?');
+    let returnOrderId: string | null = null;
+    if (queryIndex >= 0) {
+      const params = new URLSearchParams(hash.slice(queryIndex + 1));
+      const orderId = params.get('order_id')?.trim();
+      if (orderId) returnOrderId = orderId;
+    }
+    return { page: 'pricing', returnOrderId };
+  }
+  if (hash === '#privacy') return { page: 'privacy', returnOrderId: null };
+  if (hash === '#terms') return { page: 'terms', returnOrderId: null };
+  return { page: 'landing', returnOrderId: null };
+}
 
 export default function App() {
   const language = useLanguage();
   const session = useAccountSession();
-  const [page, setPage] = useState<'landing' | 'studio' | 'account' | 'pricing' | 'privacy' | 'terms'>(() => {
-    if (location.hash === '#account') return 'account';
-    if (location.hash === '#studio' || location.hash.startsWith('#studio/')) return 'studio';
-    if (location.hash === '#pricing') return 'pricing';
-    if (location.hash === '#privacy') return 'privacy';
-    if (location.hash === '#terms') return 'terms';
-    return 'landing';
+  const initialRoute = parseRouteHash(typeof location !== 'undefined' ? location.hash : '');
+  const [page, setPage] = useState<AppPage>(initialRoute.page);
+  const [returnOrderId, setReturnOrderId] = useState<string | null>(initialRoute.returnOrderId);
+  const [checkoutContext, setCheckoutContext] = useState<PricingPendingContext | null>(() => {
+    const saved = loadPendingCheckoutContext();
+    return saved ? { contextId: saved.recordingId, jobId: saved.jobId, title: saved.recordingTitle } : null;
   });
   const [studioView, setStudioView] = useState<'dashboard' | 'editor'>('dashboard');
   const [activeProjectId, setActiveProjectId] = useState<string | null>(null);
@@ -132,15 +167,24 @@ export default function App() {
   const [audioSources, setAudioSources] = useState<Record<string, string>>({});
   const [uploadOpen, setUploadOpen] = useState(false);
   const [pendingFile, setPendingFile] = useState<File | null>(null);
+  const [pendingInspection, setPendingInspection] = useState<CloudAudioInspectionResult | null>(null);
+  const [selectedCloudMode, setSelectedCloudMode] = useState<'preview' | 'paid'>('preview');
+  const [uploadNotice, setUploadNotice] = useState<string | null>(null);
   const [uploadError, setUploadError] = useState('');
+  const [uploadTargetRecordingId, setUploadTargetRecordingId] = useState<string | null>(null);
+  const [startDialogBusy, setStartDialogBusy] = useState(false);
   const [toolsOpen, setToolsOpen] = useState(false);
   const [workspaceReady, setWorkspaceReady] = useState(false);
   const [infoPage, setInfoPage] = useState<InfoPage>(null);
   const [toast, setToast] = useState('');
   const [cloudConfig, setCloudConfig] = useState<CloudRuntimeConfig | null>(null);
   const [cloudQuota, setCloudQuota] = useState<CloudQuotaSummary | null>(null);
-  const [cloudState, setCloudState] = useState<CloudPanelState>({ status: 'idle' });
-  const [cloudJobIdsByRecording, setCloudJobIdsByRecording] = useState<Record<string, string>>({});
+  const [cloudPanelMetaByRecording, setCloudPanelMetaByRecording] = useState<
+    Record<string, { uploadPercent?: number; connectionWarning?: string | null; errorMessage?: string | null }>
+  >({});
+  const [conflictSegmentsByRecording, setConflictSegmentsByRecording] = useState<
+    Record<string, DialogSegment[]>
+  >({});
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -148,6 +192,13 @@ export default function App() {
   const audioFiles = useRef<Record<string, Blob>>({});
   const sessionRef = useRef(session);
   sessionRef.current = session;
+  const availableRecordingsRef = useRef(availableRecordings);
+  availableRecordingsRef.current = availableRecordings;
+  const draftsRef = useRef(drafts);
+  draftsRef.current = drafts;
+  const pollAttemptRef = useRef<Record<string, number>>({});
+  const inFlightPollRef = useRef<Set<string>>(new Set());
+  const handledAuthIntentRef = useRef(false);
 
   const active = availableRecordings.find(item => item.id === activeId) ?? availableRecordings[0] ?? recordings[0];
   const effectiveId = active?.id ?? '';
@@ -250,19 +301,9 @@ export default function App() {
 
   useEffect(() => {
     const syncPage = () => {
-      if (location.hash === '#account') {
-        setPage('account');
-      } else if (location.hash === '#studio' || location.hash.startsWith('#studio/')) {
-        setPage('studio');
-      } else if (location.hash === '#pricing') {
-        setPage('pricing');
-      } else if (location.hash === '#privacy') {
-        setPage('privacy');
-      } else if (location.hash === '#terms') {
-        setPage('terms');
-      } else {
-        setPage('landing');
-      }
+      const next = parseRouteHash(location.hash);
+      setPage(next.page);
+      setReturnOrderId(next.returnOrderId);
     };
     window.addEventListener('hashchange', syncPage);
     return () => window.removeEventListener('hashchange', syncPage);
@@ -432,16 +473,21 @@ export default function App() {
     notify(t('Project berhasil dibuat.'));
   };
 
-  const handleOpenUpload = (projectId?: string, folderId?: string | null) => {
+  const handleOpenUpload = (projectId?: string, _folderId?: string | null) => {
     setPendingFile(null);
+    setPendingInspection(null);
+    setUploadTargetRecordingId(null);
+    setUploadNotice(null);
     setUploadError('');
     if (projectId && projectId !== 'demo') {
       setTargetProjectId(projectId);
     } else if (dashboardProjects.length > 0) {
       setTargetProjectId(dashboardProjects[0].id);
     } else {
-      setTargetProjectId('new');
+      setTargetProjectId('default');
     }
+    const canPreview = Boolean(cloudConfig?.previewAvailable && !cloudQuota?.previewUsed);
+    setSelectedCloudMode(canPreview ? 'preview' : 'paid');
     setNewProjectTitleForUpload('');
     setUploadOpen(true);
   };
@@ -497,13 +543,35 @@ export default function App() {
     } else setIsPlaying(value => !value);
   };
 
-  const updateText = (id: number, text: string) => setDrafts(previous => ({ ...previous, [effectiveId]: (previous[effectiveId] ?? active.segments).map(s => s.id === id ? { ...s, text } : s) }));
+  const markRecordingEdited = (recordingId: string) => {
+    setAvailableRecordings(previous =>
+      previous.map(rec =>
+        rec.id === recordingId
+          ? {
+              ...rec,
+              updatedAt: Date.now(),
+              transcriptMeta: { ...rec.transcriptMeta, userEdited: true },
+            }
+          : rec
+      )
+    );
+  };
+
+  const updateText = (id: number, text: string) => {
+    setDrafts(previous => ({
+      ...previous,
+      [effectiveId]: (previous[effectiveId] ?? active.segments).map(s => (s.id === id ? { ...s, text } : s)),
+    }));
+    markRecordingEdited(effectiveId);
+  };
+
   const addSegment = () => {
     const lastTime = segments.at(-1)?.seconds ?? -1;
     const seconds = Math.floor(Math.max(currentTime, lastTime + 1));
-    if (active.durationSec && seconds >= active.durationSec) { notify(t("Naskah sudah mencapai akhir rekaman. Sunting segmen yang ada.")); return; }
+    if (active.durationSec && seconds >= active.durationSec) { notify(t("Naskah sudah mencapai akhir rekaman. Edit segmen yang ada.")); return; }
     const id = Math.max(0, ...segments.map(s => s.id)) + 1;
     setDrafts(previous => ({ ...previous, [effectiveId]: [...segments, { id, seconds, time: formatSeconds(seconds), speaker: 'Pembicara', text: '' }] }));
+    markRecordingEdited(effectiveId);
     requestAnimationFrame(() => {
       const fields = document.querySelectorAll<HTMLElement>('.segment-text');
       fields[fields.length - 1]?.focus();
@@ -568,8 +636,41 @@ export default function App() {
   };
 
   const chooseFile = async (file?: File) => {
-    setUploadError(''); setPendingFile(null);
+    setUploadError('');
+    setPendingFile(null);
+    setPendingInspection(null);
+    setUploadTargetRecordingId(null);
     if (!file) return;
+    if (cloudConfig?.cloudEnabled) {
+      const inspection = await inspectCloudAudioFile(file, {
+        planTier: cloudQuota?.planTier ?? 'free',
+        mode: selectedCloudMode,
+      });
+      if (!inspection.valid) {
+        if (inspection.errorCode === 'empty-file') {
+          setUploadError(t("Berkas ini kosong. Pilih rekaman lain."));
+          return;
+        }
+        if (inspection.errorCode === 'exceeds-cloud-limit') {
+          const maxMb = Math.round(inspection.maxAllowedBytes / (1024 * 1024));
+          const maxMin = Math.round(inspection.maxAllowedDurationSeconds / 60);
+          setUploadError(
+            t("Berkas melewati batas cloud ({maxMb} MB atau {maxMin} menit).", { maxMb, maxMin })
+          );
+          return;
+        }
+        if (inspection.errorCode === 'corrupt-wav') {
+          setUploadError(t("Berkas WAV ini bukan PCM 16-bit standar atau headernya rusak."));
+          return;
+        }
+        setUploadError(t("Format berkas belum didukung oleh pemutar audio ini."));
+        return;
+      }
+      setPendingInspection(inspection);
+      setPendingFile(file);
+      return;
+    }
+
     const inspection = await inspectAudioFile(file);
     if (!inspection.valid) {
       if (inspection.errorCode === 'empty-file') { setUploadError(t("Berkas ini kosong. Pilih rekaman lain.")); return; }
@@ -590,17 +691,38 @@ export default function App() {
       setUploadError(t("Format berkas belum didukung oleh pemutar audio ini."));
       return;
     }
+    setPendingInspection({
+      valid: true,
+      errorCode: null,
+      mimeType: file.type || 'audio/mpeg',
+      sizeBytes: file.size,
+      durationSeconds: inspection.durationSeconds,
+      durationVerified: inspection.durationSeconds !== null && inspection.durationSeconds > 0,
+      maxAllowedBytes: inspection.maxAllowedBytes,
+      maxAllowedDurationSeconds: inspection.maxAllowedDurationSeconds,
+    });
     setPendingFile(file);
   };
 
-  const importAudio = async () => {
-    if (!pendingFile) return;
+  const importAudioAndReturn = async (): Promise<Recording | null> => {
+    if (!pendingFile) return null;
 
     let chosenProjectId = targetProjectId;
-    if (chosenProjectId === 'new' || !chosenProjectId) {
-      const titleToUse = newProjectTitleForUpload.trim() || t("Rekaman saya");
-      const created = await createProject(titleToUse);
-      chosenProjectId = created.id;
+    if (chosenProjectId === 'new' || chosenProjectId === 'default' || !chosenProjectId) {
+      const titleToUse =
+        chosenProjectId === 'new'
+          ? newProjectTitleForUpload.trim() || t("Rekaman saya")
+          : t("Rekaman saya");
+      const existingDefault =
+        chosenProjectId === 'default'
+          ? dashboardProjects.find(p => p.id === 'project-default' || p.title === t("Rekaman saya"))
+          : undefined;
+      if (existingDefault) {
+        chosenProjectId = existingDefault.id;
+      } else {
+        const created = await createProject(titleToUse);
+        chosenProjectId = created.id;
+      }
     }
 
     const id = `local-${Date.now()}`;
@@ -608,12 +730,16 @@ export default function App() {
     objectUrls.current.push(source);
     audioFiles.current[id] = pendingFile;
     const now = Date.now();
-    const recording: Recording = {
+    const initialDuration =
+      pendingInspection?.durationVerified && pendingInspection.durationSeconds
+        ? pendingInspection.durationSeconds
+        : 0;
+    const newRec: Recording = {
       id,
       title: pendingFile.name.replace(/\.[^.]+$/, ''),
       filename: pendingFile.name,
       category: t("Rekaman saya"),
-      durationSec: 0,
+      durationSec: initialDuration,
       segments: [],
       projectId: chosenProjectId,
       folderId: null,
@@ -622,7 +748,7 @@ export default function App() {
       updatedAt: now,
     };
     audioRef.current?.pause();
-    setAvailableRecordings(previous => [...previous.filter(r => r.id !== id), recording]);
+    setAvailableRecordings(previous => [...previous.filter(r => r.id !== id), newRec]);
     setAudioSources(previous => ({ ...previous, [id]: source }));
     setActiveId(id);
     setActiveProjectId(chosenProjectId);
@@ -635,139 +761,767 @@ export default function App() {
     setSpeakerFilter(null);
     setUploadOpen(false);
     setPendingFile(null);
+    setPendingInspection(null);
+    setUploadNotice(null);
     setStudioView('editor');
+    setPage('studio');
+    if (location.hash !== '#studio') location.hash = 'studio';
     void refreshDashboardData();
+    return newRec;
   };
 
-  const refreshCloudQuota = async () => {
+  const importAudio = async () => {
+    await importAudioAndReturn();
+  };
+
+  const refreshCloudQuota = useCallback(async () => {
     if (sessionRef.current.status !== 'authenticated' || !cloudConfig?.cloudEnabled) return;
     const res = await fetchCloudQuota();
     if (res.status === 'success') setCloudQuota(res.data);
-  };
+  }, [cloudConfig?.cloudEnabled]);
 
-  const handleStartCloudTranscription = async (mode: 'preview' | 'paid') => {
-    const fileBlob = audioFiles.current[effectiveId];
-    if (!fileBlob || !active) {
-      setCloudState({
-        status: 'error',
-        message: t('Pilih atau buka berkas rekaman audio terlebih dahulu untuk mulai transkripsi cloud.'),
+  const applyCloudJobToRecording = useCallback(
+    async (job: CloudJobDto, fallbackRecordingId?: string, showToast = false) => {
+      const targetRec =
+        (job.recordingId
+          ? availableRecordingsRef.current.find(r => r.id === job.recordingId)
+          : undefined) ??
+        availableRecordingsRef.current.find(r => r.cloudJob?.jobId === job.id) ??
+        (fallbackRecordingId
+          ? availableRecordingsRef.current.find(r => r.id === fallbackRecordingId)
+          : undefined);
+
+      if (!targetRec) return;
+      const targetRecordingId = targetRec.id;
+      const now = Date.now();
+
+      setCloudPanelMetaByRecording(prev => ({
+        ...prev,
+        [targetRecordingId]: { ...prev[targetRecordingId], connectionWarning: null, errorMessage: null },
+      }));
+
+      if (job.status === 'ready' && job.transcript) {
+        const mappedSegments = cloudTranscriptToDialogSegments(job.transcript);
+        const existingSegments = draftsRef.current[targetRecordingId] ?? targetRec.segments ?? [];
+        const previousPreviewLocked = isTranscriptPreviewLocked(existingSegments, targetRec.transcriptMeta);
+        const nowUnlocked = !(job.mode === 'preview' && !job.previewUnlocked);
+        const reconciled = reconcileCloudTranscriptDraft(existingSegments, mappedSegments, {
+          userEdited: Boolean(targetRec.transcriptMeta?.userEdited),
+          previousPreviewLocked,
+          nowUnlocked,
+        });
+
+        if (reconciled.action === 'conflict') {
+          setConflictSegmentsByRecording(prev => ({
+            ...prev,
+            [targetRecordingId]: reconciled.pendingSegments,
+          }));
+          setAvailableRecordings(previous =>
+            previous.map(rec =>
+              rec.id === targetRecordingId
+                ? {
+                    ...rec,
+                    durationSec: rec.durationSec || job.probedDurationSeconds,
+                    cloudJob: {
+                      jobId: job.id,
+                      mode: job.mode,
+                      status: 'ready',
+                      previewUnlocked: job.previewUnlocked,
+                      probedDurationSeconds: job.probedDurationSeconds,
+                      settledSeconds: job.settledSeconds,
+                      updatedAt: now,
+                      lastAppliedJobId: rec.cloudJob?.lastAppliedJobId,
+                    },
+                  }
+                : rec
+            )
+          );
+          if (showToast) {
+            notify(t('Hasil transkripsi cloud baru tersedia. Suntingan manualmu tetap aman.'));
+          }
+        } else {
+          setConflictSegmentsByRecording(prev => {
+            if (!(targetRecordingId in prev)) return prev;
+            const next = { ...prev };
+            delete next[targetRecordingId];
+            return next;
+          });
+          setDrafts(previous => ({ ...previous, [targetRecordingId]: reconciled.segments }));
+          setAvailableRecordings(previous =>
+            previous.map(rec =>
+              rec.id === targetRecordingId
+                ? {
+                    ...rec,
+                    segments: reconciled.segments,
+                    durationSec: rec.durationSec || job.probedDurationSeconds,
+                    updatedAt: now,
+                    transcriptMeta: {
+                      provider: job.transcript!.provider,
+                      language: job.transcript!.language,
+                      durationSeconds: job.transcript!.durationSeconds,
+                      previewState:
+                        job.mode === 'preview' && !job.previewUnlocked ? 'preview_locked' : 'full',
+                      userEdited: reconciled.action === 'merge_unlock' ? true : false,
+                    },
+                    cloudJob: {
+                      jobId: job.id,
+                      mode: job.mode,
+                      status: 'ready',
+                      previewUnlocked: job.previewUnlocked,
+                      probedDurationSeconds: job.probedDurationSeconds,
+                      settledSeconds: job.settledSeconds,
+                      updatedAt: now,
+                      lastAppliedJobId: job.id,
+                    },
+                  }
+                : rec
+            )
+          );
+          if (showToast) {
+            notify(t('Transkripsi cloud selesai dan siap diedit.'));
+          }
+        }
+        delete pollAttemptRef.current[job.id];
+        setTurnstileToken(null);
+        void refreshCloudQuota();
+      } else if (job.status === 'failed') {
+        const failMessage = t('Transkripsi cloud gagal. Kuota Anda telah dikembalikan otomatis.');
+        setAvailableRecordings(previous =>
+          previous.map(rec =>
+            rec.id === targetRecordingId
+              ? {
+                  ...rec,
+                  cloudJob: {
+                    jobId: job.id,
+                    mode: job.mode,
+                    status: 'failed',
+                    errorCode: job.errorCode,
+                    errorMessage: failMessage,
+                    probedDurationSeconds: job.probedDurationSeconds,
+                    updatedAt: now,
+                  },
+                }
+              : rec
+          )
+        );
+        setCloudPanelMetaByRecording(prev => ({
+          ...prev,
+          [targetRecordingId]: { ...prev[targetRecordingId], errorMessage: failMessage },
+        }));
+        delete pollAttemptRef.current[job.id];
+        void refreshCloudQuota();
+      } else if (job.status === 'queued' || job.status === 'transcribing') {
+        setAvailableRecordings(previous =>
+          previous.map(rec =>
+            rec.id === targetRecordingId
+              ? {
+                  ...rec,
+                  cloudJob: {
+                    jobId: job.id,
+                    mode: job.mode,
+                    status: job.status,
+                    previewUnlocked: job.previewUnlocked,
+                    probedDurationSeconds: job.probedDurationSeconds,
+                    updatedAt: now,
+                    lastAppliedJobId: rec.cloudJob?.lastAppliedJobId,
+                  },
+                }
+              : rec
+          )
+        );
+      }
+    },
+    [refreshCloudQuota]
+  );
+
+  const pollSingleCloudJob = useCallback(
+    async (jobId: string, recordingId: string, manual = false) => {
+      if (inFlightPollRef.current.has(jobId)) return;
+      inFlightPollRef.current.add(jobId);
+      try {
+        const poll = await getCloudTranscriptionJob(jobId);
+        if (poll.status === 'error') {
+          const msg = t('Koneksi terputus saat memeriksa status. Transkripsi tetap diproses di server.');
+          setCloudPanelMetaByRecording(prev => ({
+            ...prev,
+            [recordingId]: { ...prev[recordingId], connectionWarning: msg },
+          }));
+          if (manual) notify(msg);
+          return;
+        }
+        await applyCloudJobToRecording(poll.data, recordingId, true);
+      } finally {
+        inFlightPollRef.current.delete(jobId);
+      }
+    },
+    [applyCloudJobToRecording]
+  );
+
+  const syncAllCloudJobs = useCallback(async () => {
+    if (sessionRef.current.status !== 'authenticated' || !cloudConfig?.cloudEnabled) return;
+    const res = await listCloudJobs();
+    if (res.status !== 'success') return;
+    for (const job of res.data) {
+      const targetRec =
+        (job.recordingId
+          ? availableRecordingsRef.current.find(r => r.id === job.recordingId)
+          : undefined) ?? availableRecordingsRef.current.find(r => r.cloudJob?.jobId === job.id);
+      if (!targetRec) continue;
+      if (job.status === 'ready') {
+        const unlockedChanged =
+          Boolean(job.previewUnlocked) !== Boolean(targetRec.cloudJob?.previewUnlocked);
+        const notAppliedYet = targetRec.cloudJob?.lastAppliedJobId !== job.id;
+        if (notAppliedYet || unlockedChanged) {
+          await pollSingleCloudJob(job.id, targetRec.id, false);
+        }
+      } else if (job.status === 'queued' || job.status === 'transcribing' || job.status === 'failed') {
+        await applyCloudJobToRecording(job, targetRec.id, false);
+      }
+    }
+  }, [cloudConfig?.cloudEnabled, applyCloudJobToRecording, pollSingleCloudJob]);
+
+  // Reconcile cloud jobs on workspace ready, login, and tab visibility regain
+  useEffect(() => {
+    if (!workspaceReady || session.status !== 'authenticated' || !cloudConfig?.cloudEnabled) return;
+    void syncAllCloudJobs();
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        void syncAllCloudJobs();
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => document.removeEventListener('visibilitychange', onVisibility);
+  }, [workspaceReady, session.status, session.user?.id, cloudConfig?.cloudEnabled, syncAllCloudJobs]);
+
+  // Visibility-aware self-scheduling bounded-backoff background poller keyed on activePollSignature
+  const activePollSignature = availableRecordings
+    .filter(
+      r =>
+        r.cloudJob?.jobId &&
+        !r.cloudJob.jobId.startsWith('pending_') &&
+        (r.cloudJob.status === 'queued' || r.cloudJob.status === 'transcribing')
+    )
+    .map(r => `${r.id}:${r.cloudJob!.jobId}`)
+    .sort()
+    .join('|');
+
+  useEffect(() => {
+    if (!workspaceReady || session.status !== 'authenticated' || !cloudConfig?.cloudEnabled) return;
+    if (!activePollSignature) return;
+
+    let cancelled = false;
+    const timers = new Map<string, number>();
+    const entries = activePollSignature.split('|').map(pair => {
+      const sep = pair.indexOf(':');
+      return { recordingId: pair.slice(0, sep), jobId: pair.slice(sep + 1) };
+    });
+
+    const isJobStillActive = (recordingId: string, jobId: string) => {
+      const rec = availableRecordingsRef.current.find(r => r.id === recordingId);
+      return Boolean(
+        rec?.cloudJob?.jobId === jobId &&
+          (rec.cloudJob.status === 'queued' || rec.cloudJob.status === 'transcribing')
+      );
+    };
+
+    const scheduleEntry = (recordingId: string, jobId: string) => {
+      if (cancelled || document.visibilityState === 'hidden') return;
+      if (!isJobStillActive(recordingId, jobId)) return;
+      const existingTimer = timers.get(jobId);
+      if (existingTimer !== undefined) clearTimeout(existingTimer);
+
+      const attempt = pollAttemptRef.current[jobId] ?? 0;
+      const delay = getNextPollDelayMs(attempt);
+      const timer = window.setTimeout(() => {
+        timers.delete(jobId);
+        if (cancelled || document.visibilityState === 'hidden') return;
+        pollAttemptRef.current[jobId] = attempt + 1;
+        void pollSingleCloudJob(jobId, recordingId, false).finally(() => {
+          if (!cancelled && isJobStillActive(recordingId, jobId)) {
+            scheduleEntry(recordingId, jobId);
+          }
+        });
+      }, delay);
+      timers.set(jobId, timer);
+    };
+
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        for (const entry of entries) {
+          if (!timers.has(entry.jobId)) {
+            scheduleEntry(entry.recordingId, entry.jobId);
+          }
+        }
+      }
+    };
+
+    for (const entry of entries) {
+      scheduleEntry(entry.recordingId, entry.jobId);
+    }
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      cancelled = true;
+      document.removeEventListener('visibilitychange', onVisibility);
+      for (const timer of timers.values()) clearTimeout(timer);
+      timers.clear();
+    };
+  }, [workspaceReady, session.status, cloudConfig?.cloudEnabled, activePollSignature, pollSingleCloudJob]);
+
+  // Restore pending cloud intent after OAuth redirect (never auto-uploads)
+  useEffect(() => {
+    if (handledAuthIntentRef.current) return;
+    if (!workspaceReady || session.status !== 'authenticated' || !cloudConfig?.cloudEnabled) return;
+    const intent = loadPendingCloudIntent();
+    if (!intent) return;
+    handledAuthIntentRef.current = true;
+    clearPendingCloudIntent();
+    if (intent.projectId) setTargetProjectId(intent.projectId);
+    setSelectedCloudMode(intent.mode);
+
+    const existingRec = intent.recordingId
+      ? availableRecordingsRef.current.find(r => r.id === intent.recordingId)
+      : undefined;
+    const existingBlob = intent.recordingId ? audioFiles.current[intent.recordingId] : undefined;
+
+    if (existingRec && existingBlob) {
+      const restoredFile =
+        existingBlob instanceof File
+          ? existingBlob
+          : new File([existingBlob], existingRec.filename || intent.filename || 'recording.mp3', {
+              type: existingBlob.type || 'audio/mpeg',
+            });
+      if (existingRec.projectId) setActiveProjectId(existingRec.projectId);
+      setActiveId(existingRec.id);
+      setStudioView('editor');
+      setPage('studio');
+      if (location.hash !== '#studio') location.hash = 'studio';
+      setUploadTargetRecordingId(existingRec.id);
+      setPendingFile(restoredFile);
+      setPendingInspection({
+        valid: true,
+        errorCode: null,
+        mimeType: restoredFile.type || 'audio/mpeg',
+        sizeBytes: restoredFile.size,
+        durationSeconds: existingRec.durationSec > 0 ? existingRec.durationSec : null,
+        durationVerified: existingRec.durationSec > 0,
+        maxAllowedBytes: restoredFile.size,
+        maxAllowedDurationSeconds: existingRec.durationSec > 0 ? existingRec.durationSec : 180,
       });
+      setUploadNotice(t('Kamu sudah masuk. Konfirmasi dan klik tombol mulai untuk memulai transkripsi.'));
+      setUploadOpen(true);
       return;
     }
 
-    const targetRecordingId = effectiveId;
+    setUploadTargetRecordingId(null);
+    setUploadNotice(
+      intent.filename
+        ? t('Kamu sudah masuk. Pilih ulang "{file}" untuk melanjutkan transkripsi.', { file: intent.filename })
+        : t('Kamu sudah masuk. Pilih berkas audio untuk melanjutkan transkripsi.')
+    );
+    setUploadOpen(true);
+  }, [workspaceReady, session.status, cloudConfig?.cloudEnabled]);
+
+  const handleOpenCloudStartForActive = (preferredMode?: 'preview' | 'paid') => {
+    const fileBlob = active ? audioFiles.current[effectiveId] : undefined;
+    if (!active || !fileBlob) {
+      handleOpenUpload(activeProjectId ?? undefined);
+      return;
+    }
+    const restoredFile =
+      fileBlob instanceof File
+        ? fileBlob
+        : new File([fileBlob], active.filename || 'recording.mp3', {
+            type: fileBlob.type || 'audio/mpeg',
+          });
+    setUploadTargetRecordingId(effectiveId);
+    setPendingFile(restoredFile);
+    setPendingInspection({
+      valid: true,
+      errorCode: null,
+      mimeType: restoredFile.type || 'audio/mpeg',
+      sizeBytes: restoredFile.size,
+      durationSeconds: active.durationSec > 0 ? active.durationSec : null,
+      durationVerified: active.durationSec > 0,
+      maxAllowedBytes: restoredFile.size,
+      maxAllowedDurationSeconds: active.durationSec > 0 ? active.durationSec : 180,
+    });
+    setTargetProjectId(active.projectId ?? 'default');
+    const defaultMode: 'preview' | 'paid' =
+      preferredMode ?? ((cloudQuota?.remainingSpendableSeconds ?? 0) > 0 ? 'paid' : 'preview');
+    setSelectedCloudMode(defaultMode);
+    setUploadNotice(null);
+    setUploadError('');
+    setUploadOpen(true);
+  };
+
+  const handleStartCloudTranscription = async (
+    mode: 'preview' | 'paid',
+    override?: { recording: Recording; file: Blob; inspection?: CloudAudioInspectionResult | null }
+  ) => {
+    const targetRec = override?.recording ?? active;
+    const targetRecordingId = targetRec?.id ?? effectiveId;
+    const fileBlob = override?.file ?? audioFiles.current[targetRecordingId];
+    if (!fileBlob || !targetRec) {
+      setCloudPanelMetaByRecording(prev => ({
+        ...prev,
+        [targetRecordingId]: {
+          errorMessage: t('Pilih atau buka berkas rekaman audio terlebih dahulu untuk mulai transkripsi cloud.'),
+        },
+      }));
+      return;
+    }
+
+    const knownDuration =
+      (override?.inspection?.durationVerified && override.inspection.durationSeconds) ||
+      (targetRec.durationSec > 0 ? targetRec.durationSec : 0);
+
+    if (cloudConfig?.r2UploadEnabled && mode === 'paid' && knownDuration <= 0) {
+      const msg = t('Durasi audio belum terbaca di peramban. Tunggu metadata audio dimuat atau konversi berkas ke WAV/MP3 berdurasi valid.');
+      setCloudPanelMetaByRecording(prev => ({
+        ...prev,
+        [targetRecordingId]: { errorMessage: msg },
+      }));
+      notify(msg);
+      return;
+    }
+
     const idempotencyKey = `job_${targetRecordingId}_${Date.now()}`;
-    setCloudState({ status: 'uploading', progressPercent: 0 });
+    const tempJobId = `pending_${idempotencyKey}`;
+    setCloudPanelMetaByRecording(prev => ({
+      ...prev,
+      [targetRecordingId]: { uploadPercent: 0, connectionWarning: null, errorMessage: null },
+    }));
+    setAvailableRecordings(previous =>
+      previous.map(rec =>
+        rec.id === targetRecordingId
+          ? {
+              ...rec,
+              cloudJob: {
+                jobId: tempJobId,
+                mode,
+                status: 'uploading',
+                uploadPercent: 0,
+                updatedAt: Date.now(),
+              },
+            }
+          : rec
+      )
+    );
 
     try {
       let submitRes;
       if (cloudConfig?.r2UploadEnabled) {
+        const uploadDurationSeconds =
+          knownDuration > 0 ? Math.max(1, Math.round(knownDuration)) : 180;
         const uploadSession = await uploadFileToR2Multipart({
           file: fileBlob,
           mimeType: fileBlob.type || 'audio/mpeg',
-          durationSeconds: Math.max(1, active.durationSec || 60),
+          durationSeconds: uploadDurationSeconds,
           mode,
           onProgress: p => {
-            setCloudState({ status: 'uploading', progressPercent: p.percent });
+            setCloudPanelMetaByRecording(prev => ({
+              ...prev,
+              [targetRecordingId]: { ...prev[targetRecordingId], uploadPercent: p.percent },
+            }));
           },
         });
-        setCloudState({ status: 'transcribing' });
+        // Keep status as 'uploading' until submitCloudTranscriptionJob returns a real server job.id
         submitRes = await submitCloudTranscriptionJob({
           mode,
           idempotencyKey,
           uploadSessionId: uploadSession.id,
+          recordingId: targetRecordingId,
+          workspaceId: targetRec.projectId ?? null,
           language: 'id',
           turnstileToken,
           async: true,
         });
       } else {
-        setCloudState({ status: 'transcribing' });
+        // Keep status as 'uploading' until submitCloudTranscriptionJob returns a real server job.id
         submitRes = await submitCloudTranscriptionJob({
           mode,
           idempotencyKey,
           file: fileBlob,
-          filename: active.filename || 'recording.mp3',
+          filename: targetRec.filename || 'recording.mp3',
           mimeType: fileBlob.type || 'audio/mpeg',
-          durationSeconds: Math.max(1, active.durationSec || 60),
+          durationSeconds: knownDuration > 0 ? Math.max(1, Math.round(knownDuration)) : undefined,
+          recordingId: targetRecordingId,
+          workspaceId: targetRec.projectId ?? null,
           language: 'id',
           turnstileToken,
         });
       }
 
       if (submitRes.status === 'error') {
-        setCloudState({ status: 'error', message: submitRes.message });
-        return;
-      }
-
-      let job = submitRes.data.job;
-      if (submitRes.data.async && job.status === 'transcribing') {
-        for (let attempt = 0; attempt < 60; attempt++) {
-          await new Promise(resolve => setTimeout(resolve, 2500));
-          const poll = await getCloudTranscriptionJob(job.id);
-          if (poll.status === 'error') {
-            setCloudState({ status: 'error', message: poll.message });
-            return;
-          }
-          job = poll.data;
-          if (job.status !== 'transcribing') break;
-        }
-      }
-
-      if (job.status === 'ready' && job.transcript) {
-        const mappedSegments = cloudTranscriptToDialogSegments(job.transcript);
-        setDrafts(previous => ({ ...previous, [targetRecordingId]: mappedSegments }));
         setAvailableRecordings(previous =>
           previous.map(rec =>
             rec.id === targetRecordingId
               ? {
                   ...rec,
-                  segments: mappedSegments,
-                  durationSec: rec.durationSec || job.probedDurationSeconds,
-                  transcriptMeta: {
-                    provider: job.transcript!.provider,
-                    language: job.transcript!.language,
-                    durationSeconds: job.transcript!.durationSeconds,
-                    previewState: job.mode === 'preview' && !job.previewUnlocked ? 'preview_locked' : 'full',
+                  cloudJob: {
+                    jobId: tempJobId,
+                    mode,
+                    status: 'failed',
+                    errorMessage: submitRes.message,
+                    updatedAt: Date.now(),
                   },
                 }
               : rec
           )
         );
-        setCloudJobIdsByRecording(prev => ({ ...prev, [targetRecordingId]: job.id }));
-        setCloudState({ status: 'completed' });
-        setTurnstileToken(null);
-        await refreshCloudQuota();
-        notify(t('Transkripsi cloud selesai dan siap disunting.'));
-      } else if (job.status === 'failed') {
-        setCloudState({
-          status: 'error',
-          message: t('Transkripsi cloud gagal. Kuota Anda telah dikembalikan otomatis.'),
-        });
-        await refreshCloudQuota();
+        setCloudPanelMetaByRecording(prev => ({
+          ...prev,
+          [targetRecordingId]: { errorMessage: submitRes.message },
+        }));
+        return;
+      }
+
+      const job = submitRes.data.job;
+      pollAttemptRef.current[job.id] = 0;
+      if (job.status === 'queued' || job.status === 'transcribing') {
+        await applyCloudJobToRecording(job, targetRecordingId, false);
+        notify(t('Transkripsi sedang diproses. Kamu bisa melanjutkan pekerjaan lain.'));
       } else {
-        setCloudState({
-          status: 'error',
-          message: t('Transkripsi masih diproses di server. Periksa kembali riwayat di Pusat Akun.'),
-        });
+        await applyCloudJobToRecording(job, targetRecordingId, true);
       }
     } catch {
-      setCloudState({
-        status: 'error',
-        message: t('Gagal mengunggah audio ke server pemrosesan audio terenkripsi.'),
+      const msg = t('Gagal mengunggah audio ke server pemrosesan audio terenkripsi.');
+      setAvailableRecordings(previous =>
+        previous.map(rec =>
+          rec.id === targetRecordingId
+            ? {
+                ...rec,
+                cloudJob: {
+                  jobId: tempJobId,
+                  mode,
+                  status: 'failed',
+                  errorMessage: msg,
+                  updatedAt: Date.now(),
+                },
+              }
+            : rec
+        )
+      );
+      setCloudPanelMetaByRecording(prev => ({
+        ...prev,
+        [targetRecordingId]: { errorMessage: msg },
+      }));
+    }
+  };
+
+  const handleStartFromDialog = async () => {
+    if (!pendingFile || startDialogBusy) return;
+    const chosenFile = pendingFile;
+    const chosenInspection = pendingInspection;
+    const chosenMode = selectedCloudMode;
+    const existingTargetId = uploadTargetRecordingId;
+    setStartDialogBusy(true);
+    try {
+      const existingRec = existingTargetId
+        ? availableRecordingsRef.current.find(r => r.id === existingTargetId)
+        : undefined;
+      if (existingRec) {
+        setUploadOpen(false);
+        setPendingFile(null);
+        setPendingInspection(null);
+        setUploadTargetRecordingId(null);
+        setUploadNotice(null);
+        void handleStartCloudTranscription(chosenMode, {
+          recording: existingRec,
+          file: chosenFile,
+          inspection: chosenInspection,
+        });
+        return;
+      }
+      const createdRec = await importAudioAndReturn();
+      if (createdRec) {
+        void handleStartCloudTranscription(chosenMode, {
+          recording: createdRec,
+          file: chosenFile,
+          inspection: chosenInspection,
+        });
+      }
+    } finally {
+      setStartDialogBusy(false);
+    }
+  };
+
+  const handleSignInFromStartDialog = async () => {
+    let savedRecordingId: string | undefined = uploadTargetRecordingId ?? undefined;
+    let savedProjectId: string | undefined = targetProjectId;
+    const savedFilename = pendingFile?.name;
+
+    if (pendingFile && !uploadTargetRecordingId) {
+      const createdRec = await importAudioAndReturn();
+      if (createdRec) {
+        savedRecordingId = createdRec.id;
+        savedProjectId = createdRec.projectId;
+        try {
+          await saveWorkspace({
+            recordings: [
+              ...availableRecordingsRef.current.filter(r => r.id !== createdRec.id),
+              createdRec,
+            ],
+            drafts: draftsRef.current,
+            speakerNames: speakerNamesByRecording,
+            audioFiles: audioFiles.current,
+            activeId: createdRec.id,
+            selectedModel: 'tiny',
+          });
+        } catch {
+          // Proceed with auth redirect; user will be prompted to reselect if persistence fails.
+        }
+      }
+    }
+
+    savePendingCloudIntent({
+      recordingId: savedRecordingId,
+      projectId: savedProjectId,
+      mode: selectedCloudMode,
+      filename: savedFilename,
+    });
+    void session.signInWithGoogle();
+  };
+
+  const handleOpenCloudCheckout = (rec?: Recording) => {
+    const target = rec ?? active;
+    if (target && !isDemoRecordingId(target.id)) {
+      savePendingCheckoutContext({
+        recordingId: target.id,
+        jobId: target.cloudJob?.jobId,
+        recordingTitle: target.title,
+      });
+      setCheckoutContext({
+        contextId: target.id,
+        jobId: target.cloudJob?.jobId,
+        title: target.title,
       });
     }
+    openPricing();
+  };
+
+  const handleReturnToCheckoutRecording = async () => {
+    const saved = loadPendingCheckoutContext();
+    const recId = saved?.recordingId || checkoutContext?.contextId;
+    const jobId = saved?.jobId || checkoutContext?.jobId;
+    if (jobId && recId) {
+      await pollSingleCloudJob(jobId, recId, false);
+    }
+    clearPendingCheckoutContext();
+    setCheckoutContext(null);
+    setReturnOrderId(null);
+    if (recId) {
+      const found = availableRecordingsRef.current.find(r => r.id === recId);
+      if (found) {
+        if (found.projectId) setActiveProjectId(found.projectId);
+        loadRecording(found.id);
+        setStudioView('editor');
+        setPage('studio');
+        location.hash = '#studio';
+        return;
+      }
+    }
+    openStudio();
+  };
+
+  const handlePaymentVerified = useCallback(
+    (orderId: string) => {
+      void refreshCloudQuota();
+      const saved = loadPendingCheckoutContext();
+      if (saved?.jobId && saved?.recordingId) {
+        void pollSingleCloudJob(saved.jobId, saved.recordingId, false);
+      } else {
+        void syncAllCloudJobs();
+      }
+      savePendingCheckoutContext({
+        recordingId: saved?.recordingId,
+        jobId: saved?.jobId,
+        recordingTitle: saved?.recordingTitle,
+        orderId,
+      });
+    },
+    [refreshCloudQuota, pollSingleCloudJob, syncAllCloudJobs]
+  );
+
+  const handleOpenCloudJobFromAccount = async (job: CloudJobDto) => {
+    const res = await getCloudTranscriptionJob(job.id);
+    if (res.status !== 'success' || !res.data.transcript) {
+      notify(res.status === 'error' ? res.message : t('Naskah cloud belum siap dibuka.'));
+      return;
+    }
+    const fullJob = res.data;
+    const fullTranscript = fullJob.transcript!;
+    const existing =
+      (fullJob.recordingId
+        ? availableRecordingsRef.current.find(r => r.id === fullJob.recordingId)
+        : undefined) ?? availableRecordingsRef.current.find(r => r.cloudJob?.jobId === fullJob.id);
+
+    if (existing) {
+      await applyCloudJobToRecording(fullJob, existing.id, false);
+      if (existing.projectId) setActiveProjectId(existing.projectId);
+      loadRecording(existing.id);
+      setStudioView('editor');
+      setPage('studio');
+      location.hash = '#studio';
+      return;
+    }
+
+    const mappedSegments = cloudTranscriptToDialogSegments(fullTranscript);
+    let targetProjId = dashboardProjects[0]?.id ?? '';
+    if (!targetProjId) {
+      const created = await createProject(t('Rekaman saya'));
+      targetProjId = created.id;
+    }
+    const newId = fullJob.recordingId || `cloud-${fullJob.id}`;
+    const now = Date.now();
+    const newRec: Recording = {
+      id: newId,
+      title:
+        fullJob.mode === 'preview'
+          ? t('Pratinjau cloud 3 menit')
+          : t('Transkrip cloud'),
+      filename: `${newId}.audio`,
+      category: t('Transkrip cloud'),
+      durationSec: fullJob.probedDurationSeconds || fullTranscript.durationSeconds || 0,
+      segments: mappedSegments,
+      projectId: targetProjId,
+      folderId: null,
+      tags: [],
+      createdAt: fullJob.createdAt,
+      updatedAt: now,
+      transcriptMeta: {
+        provider: fullTranscript.provider,
+        language: fullTranscript.language,
+        durationSeconds: fullTranscript.durationSeconds,
+        previewState: fullJob.mode === 'preview' && !fullJob.previewUnlocked ? 'preview_locked' : 'full',
+      },
+      cloudJob: {
+        jobId: fullJob.id,
+        mode: fullJob.mode,
+        status: 'ready',
+        previewUnlocked: fullJob.previewUnlocked,
+        probedDurationSeconds: fullJob.probedDurationSeconds,
+        settledSeconds: fullJob.settledSeconds,
+        updatedAt: now,
+        lastAppliedJobId: fullJob.id,
+      },
+    };
+    setAvailableRecordings(prev => [...prev.filter(r => r.id !== newId), newRec]);
+    setDrafts(prev => ({ ...prev, [newId]: mappedSegments }));
+    setActiveProjectId(targetProjId);
+    loadRecording(newId);
+    setStudioView('editor');
+    setPage('studio');
+    location.hash = '#studio';
+    void refreshDashboardData();
   };
 
   const handleDeleteCloudJob = async (jobId: string) => {
     const res = await deleteCloudTranscriptionJob(jobId);
     if (res.status === 'success') {
-      setCloudJobIdsByRecording(prev => {
-        const next = { ...prev };
-        for (const [recId, id] of Object.entries(next)) {
-          if (id === jobId) delete next[recId];
-        }
-        return next;
-      });
+      setAvailableRecordings(prev =>
+        prev.map(rec => (rec.cloudJob?.jobId === jobId ? { ...rec, cloudJob: undefined } : rec))
+      );
       notify(t('Transkripsi cloud dihapus permanen.'));
     } else {
       notify(res.message);
@@ -775,6 +1529,56 @@ export default function App() {
   };
 
   const activePreviewLocked = isTranscriptPreviewLocked(segments, active?.transcriptMeta);
+  const activeCloudJob = active?.cloudJob ?? null;
+  const activeCloudMeta = cloudPanelMetaByRecording[effectiveId];
+  const activeCloudState: CloudPanelState = activeCloudJob
+    ? {
+        status:
+          activeCloudJob.status === 'uploading' || activeCloudJob.status === 'preparing'
+            ? 'uploading'
+            : activeCloudJob.status === 'queued' || activeCloudJob.status === 'transcribing'
+              ? 'transcribing'
+              : activeCloudJob.status === 'failed'
+                ? 'error'
+                : activeCloudJob.status === 'ready'
+                  ? 'completed'
+                  : 'idle',
+        progressPercent: activeCloudMeta?.uploadPercent ?? activeCloudJob.uploadPercent,
+        message: activeCloudMeta?.errorMessage ?? activeCloudJob.errorMessage,
+        connectionWarning: activeCloudMeta?.connectionWarning,
+      }
+    : {
+        status: activeCloudMeta?.errorMessage ? 'error' : 'idle',
+        message: activeCloudMeta?.errorMessage,
+        connectionWarning: activeCloudMeta?.connectionWarning,
+      };
+
+  const activeCloudBadge: WorkspaceCloudBadge | null = !activeCloudJob
+    ? null
+    : activeCloudJob.status === 'uploading' ||
+        activeCloudJob.status === 'preparing' ||
+        activeCloudJob.status === 'queued' ||
+        activeCloudJob.status === 'transcribing'
+      ? { tone: 'processing', label: t('Diproses') }
+      : activeCloudJob.status === 'failed'
+        ? { tone: 'failed', label: t('Gagal') }
+        : activePreviewLocked
+          ? { tone: 'preview', label: t('Pratinjau terkunci') }
+          : activeCloudJob.status === 'ready'
+            ? { tone: 'ready', label: t('Selesai') }
+            : null;
+
+  const showPrimaryTranscribeCta = Boolean(
+    cloudConfig?.cloudEnabled &&
+      isCustom &&
+      segments.length === 0 &&
+      activeCloudJob?.status !== 'uploading' &&
+      activeCloudJob?.status !== 'queued' &&
+      activeCloudJob?.status !== 'transcribing'
+  );
+
+  const activeConflictSegments = conflictSegmentsByRecording[effectiveId] ?? null;
+
   const exportActions = { onExportWord: () => exportAs('doc'), onExportTxt: () => exportAs('txt'), onExportSrt: () => exportAs('srt'), onCopyAll: copyAll };
   const utilityProps = {
     ...exportActions,
@@ -785,11 +1589,14 @@ export default function App() {
     activeSpeakerFilter: speakerFilter,
     onSelectSpeakerFilter: setSpeakerFilter,
     onOpenPricing: openPricing,
+    onOpenCloudCheckout: () => handleOpenCloudCheckout(active),
     exportLocked: activePreviewLocked,
     cloudConfig,
     cloudQuota,
-    cloudState,
-    activeCloudJobId: cloudJobIdsByRecording[effectiveId] ?? null,
+    cloudState: activeCloudState,
+    cloudJob: activeCloudJob,
+    recordingDurationSec: active?.durationSec,
+    activeCloudJobId: activeCloudJob?.jobId && !activeCloudJob.jobId.startsWith('pending_') ? activeCloudJob.jobId : null,
     canStartCloud: Boolean(audioFiles.current[effectiveId]),
     isAuthenticated: session.status === 'authenticated',
     turnstileToken,
@@ -797,6 +1604,12 @@ export default function App() {
     onStartCloudTranscription: (mode: 'preview' | 'paid') => {
       void handleStartCloudTranscription(mode);
     },
+    onRefreshCloudJob:
+      activeCloudJob?.jobId && !activeCloudJob.jobId.startsWith('pending_')
+        ? () => {
+            void pollSingleCloudJob(activeCloudJob.jobId, effectiveId, true);
+          }
+        : undefined,
     onDeleteCloudJob: (jobId: string) => {
       void handleDeleteCloudJob(jobId);
     },
@@ -871,6 +1684,9 @@ export default function App() {
           }
         }}
         onOpenPricing={openPricing}
+        onOpenCloudJob={job => {
+          void handleOpenCloudJobFromAccount(job);
+        }}
         localStats={dashboardStats}
         session={session}
       />
@@ -882,13 +1698,32 @@ export default function App() {
         onSignIn={() => {
           void session.signInWithGoogle();
         }}
+        returnOrderId={returnOrderId}
+        pendingContext={checkoutContext}
+        onCheckoutStarted={orderId => {
+          const saved = loadPendingCheckoutContext();
+          savePendingCheckoutContext({
+            recordingId: saved?.recordingId ?? checkoutContext?.contextId,
+            jobId: saved?.jobId ?? checkoutContext?.jobId,
+            recordingTitle: saved?.recordingTitle ?? checkoutContext?.title,
+            orderId,
+          });
+        }}
+        onPaymentVerified={handlePaymentVerified}
+        onReturnToRecording={() => {
+          void handleReturnToCheckoutRecording();
+        }}
       />
     ) : page === 'privacy' ? (
       <PrivacyPolicyPage onBack={goHome} onOpenPricing={openPricing} />
     ) : page === 'terms' ? (
       <TermsOfServicePage onBack={goHome} onOpenPricing={openPricing} />
     ) : page === 'landing' ? (
-      <LandingPage onOpenStudio={openStudio} onOpenRecording={() => handleOpenUpload()} />
+      <LandingPage
+        onOpenStudio={openStudio}
+        onOpenRecording={() => handleOpenUpload()}
+        cloudEnabled={Boolean(cloudConfig?.cloudEnabled)}
+      />
     ) : studioView === 'dashboard' ? (
       <main id="main-content" className="workspace-main" tabIndex={-1}>
         <WorkspaceDashboard
@@ -1106,6 +1941,9 @@ export default function App() {
                 isCustom={isCustom}
                 canExport={segments.length > 0}
                 exportLocked={activePreviewLocked}
+                cloudStatusBadge={activeCloudBadge}
+                showPrimaryTranscribeCta={showPrimaryTranscribeCta}
+                onOpenCloudStart={() => handleOpenCloudStartForActive()}
                 folderName={activeFolder?.name}
                 tags={active?.tags ?? []}
                 onOpenFolderModal={() => {
@@ -1119,7 +1957,76 @@ export default function App() {
                 {...exportActions}
               />
               {audioError && <div className="audio-error" role="alert"><Info aria-hidden="true" /><p>{t(audioError)}{t(" Anda tetap dapat menulis naskah secara manual.")}</p><Button variant="ghost" onClick={() => handleOpenUpload(activeProjectId ?? undefined)}>{t("Pilih berkas lain")}</Button></div>}
-              <div className="workspace-body"><ContinuousTranscriptEditor key={effectiveId} segments={segments} speakerNames={speakerNames} currentTime={currentTime} onSeek={seek} onRenameSpeaker={(oldName, newName) => { setSpeakerNames(previous => ({ ...previous, [effectiveId]: { ...previous[effectiveId], [oldName]: newName } })); notify(t("Nama pembicara diperbarui di seluruh naskah.")); }} onUpdateText={updateText} searchQuery={searchQuery} activeSpeakerFilter={speakerFilter} viewMode={viewMode} onClearFilters={() => { setSearchQuery(''); setSpeakerFilter(null); }} onAddSegment={addSegment} isCustom={isCustom} isPreviewLocked={activePreviewLocked} onUnlockPreview={() => { location.hash = '#pricing'; }} /><aside className="desktop-utilities" aria-label={t("Alat naskah")}><ContextualUtilityPanel {...utilityProps} /></aside></div>
+              <div className="workspace-body">
+                <ContinuousTranscriptEditor
+                  key={effectiveId}
+                  segments={segments}
+                  speakerNames={speakerNames}
+                  currentTime={currentTime}
+                  onSeek={seek}
+                  onRenameSpeaker={(oldName, newName) => {
+                    setSpeakerNames(previous => ({ ...previous, [effectiveId]: { ...previous[effectiveId], [oldName]: newName } }));
+                    markRecordingEdited(effectiveId);
+                    notify(t("Nama pembicara diperbarui di seluruh naskah."));
+                  }}
+                  onUpdateText={updateText}
+                  searchQuery={searchQuery}
+                  activeSpeakerFilter={speakerFilter}
+                  viewMode={viewMode}
+                  onClearFilters={() => { setSearchQuery(''); setSpeakerFilter(null); }}
+                  onAddSegment={addSegment}
+                  isCustom={isCustom}
+                  isPreviewLocked={activePreviewLocked}
+                  onUnlockPreview={() => handleOpenCloudCheckout(active)}
+                  cloudEnabled={Boolean(cloudConfig?.cloudEnabled)}
+                  isPreviewJob={activeCloudJob?.mode === 'preview'}
+                  canTranscribeFullRecording={Boolean(cloudConfig?.cloudEnabled && audioFiles.current[effectiveId])}
+                  onStartFullTranscription={() => handleOpenCloudStartForActive('paid')}
+                  onStartCloudFromEmpty={() => handleOpenCloudStartForActive()}
+                  pendingConflictSegments={activeConflictSegments}
+                  onApplyReconciledTranscript={() => {
+                    if (!activeConflictSegments) return;
+                    setDrafts(prev => ({ ...prev, [effectiveId]: activeConflictSegments }));
+                    setAvailableRecordings(prev =>
+                      prev.map(r =>
+                        r.id === effectiveId
+                          ? {
+                              ...r,
+                              segments: activeConflictSegments,
+                              updatedAt: Date.now(),
+                              transcriptMeta: { ...r.transcriptMeta, userEdited: false },
+                              cloudJob: r.cloudJob
+                                ? { ...r.cloudJob, lastAppliedJobId: r.cloudJob.jobId }
+                                : undefined,
+                            }
+                          : r
+                      )
+                    );
+                    setConflictSegmentsByRecording(prev => {
+                      const next = { ...prev };
+                      delete next[effectiveId];
+                      return next;
+                    });
+                    notify(t('Hasil transkripsi cloud diterapkan.'));
+                  }}
+                  onKeepLocalEdits={() => {
+                    setAvailableRecordings(prev =>
+                      prev.map(r =>
+                        r.id === effectiveId && r.cloudJob
+                          ? { ...r, cloudJob: { ...r.cloudJob, lastAppliedJobId: r.cloudJob.jobId } }
+                          : r
+                      )
+                    );
+                    setConflictSegmentsByRecording(prev => {
+                      const next = { ...prev };
+                      delete next[effectiveId];
+                      return next;
+                    });
+                    notify(t('Suntingan manualmu tetap dipertahankan.'));
+                  }}
+                />
+                <aside className="desktop-utilities" aria-label={t("Alat naskah")}><ContextualUtilityPanel {...utilityProps} /></aside>
+              </div>
               <AudioDock currentTime={currentTime} durationSec={active.durationSec} isPlaying={isPlaying} playbackSpeed={playbackSpeed} onTogglePlay={togglePlay} onSeek={seek} onReset={() => { seek(0); audioRef.current?.pause(); setIsPlaying(false); }} onChangeSpeed={setPlaybackSpeed} isDemo={!isCustom} isLoading={audioLoading} />
             </div>
           )}
@@ -1129,44 +2036,35 @@ export default function App() {
 
     {page === 'landing' && <footer className="site-footer page-container"><div><span className="footer-brand inline-flex items-center"><CatetinBrand height={24} /></span><p>{t("Ruang untuk setiap cerita.")}</p></div><nav aria-label={t("Navigasi footer")}><button onClick={() => setInfoPage('about')}>{t("Tentang")}</button><a href="#pertanyaan">{t("Pertanyaan")}</a><a href="#pricing">{t("Harga & lisensi")}</a><a href="#privacy">{t("Kebijakan Privasi")}</a><a href="#terms">{t("Syarat & Ketentuan")}</a></nav><span>© {new Date().getFullYear()} Catetin</span></footer>}
 
-    <Dialog open={uploadOpen} onOpenChange={setUploadOpen}>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>{t("Buka rekaman Anda")}</DialogTitle>
-          <DialogDescription>{t("Buka berkas audio untuk diputar, disunting secara manual, dan disiapkan di Studio Catetin.")}</DialogDescription>
-        </DialogHeader>
-        <div className="info-notice"><Info aria-hidden="true" /><p>{t("Transkripsi cloud otomatis dengan pemisahan pembicara segera dibuka. Saat ini Anda sudah dapat memutar audio, mencatat segmen, dan mengekspor naskah di Studio.")}</p></div>
-
-        <div className="project-binding-section flex flex-col gap-1.5 my-2">
-          <label htmlFor="upload-target-project" className="text-xs font-semibold text-[var(--foreground)]">
-            {t("Pilih project tujuan")}
-          </label>
-          <select
-            id="upload-target-project"
-            value={targetProjectId}
-            onChange={e => setTargetProjectId(e.target.value)}
-            className="w-full px-3 py-2 text-sm rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] min-h-[44px]"
-          >
-            {dashboardProjects.map(p => (
-              <option key={p.id} value={p.id}>{p.title}</option>
-            ))}
-            <option value="new">{t("+ Buat project baru...")}</option>
-          </select>
-          {targetProjectId === 'new' && (
-            <input
-              type="text"
-              value={newProjectTitleForUpload}
-              onChange={e => setNewProjectTitleForUpload(e.target.value)}
-              placeholder={t("Nama project")}
-              className="w-full px-3 py-2 text-sm rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] mt-1.5 min-h-[44px]"
-              maxLength={80}
-            />
-          )}
-        </div>
-
-        <label className={`file-picker ${pendingFile ? 'file-picked' : ''}`}><FileAudio aria-hidden="true" /><strong>{pendingFile ? pendingFile.name : t("Pilih berkas audio atau video")}</strong><span>{pendingFile ? `${(pendingFile.size / 1024 / 1024).toFixed(1)} MB · ${t('Replace file')}` : t("WAV (PCM 16-bit), MP3, M4A, atau WebM")}</span><input type="file" aria-label={t("Pilih berkas rekaman")} accept=".wav,.mp3,.m4a,.webm,audio/wav,audio/mpeg,audio/mp4,audio/x-m4a,audio/webm,video/webm" onChange={event => { void chooseFile(event.target.files?.[0]); }} /></label>{uploadError && <p className="form-error" role="alert">{t(uploadError)}</p>}<p className="text-sm text-muted-foreground leading-relaxed">{t("Berkas saat ini hanya dibuka di pemutar browser untuk penyuntingan manual. Saat transkripsi cloud dibuka, audio hanya dikirim ke server pemrosesan audio terenkripsi atas perintah Anda.")}</p><Button disabled={!pendingFile} onClick={importAudio}><Upload aria-hidden="true" />{t("Buka rekaman")}</Button>
-      </DialogContent>
-    </Dialog>
+    <StartTranscriptionDialog
+      open={uploadOpen}
+      onOpenChange={setUploadOpen}
+      projects={dashboardProjects}
+      targetProjectId={targetProjectId}
+      onTargetProjectIdChange={setTargetProjectId}
+      newProjectTitle={newProjectTitleForUpload}
+      onNewProjectTitleChange={setNewProjectTitleForUpload}
+      pendingFile={pendingFile}
+      inspection={pendingInspection}
+      onFileSelected={file => { void chooseFile(file); }}
+      uploadError={uploadError}
+      noticeMessage={uploadNotice}
+      selectedMode={selectedCloudMode}
+      onModeChange={setSelectedCloudMode}
+      cloudConfig={cloudConfig}
+      cloudQuota={cloudQuota}
+      isAuthenticated={session.status === 'authenticated'}
+      turnstileToken={turnstileToken}
+      onTurnstileToken={setTurnstileToken}
+      busy={startDialogBusy}
+      onOpenStudioOnly={() => { void importAudio(); }}
+      onStartCloud={() => { void handleStartFromDialog(); }}
+      onSignInForCloud={() => { void handleSignInFromStartDialog(); }}
+      onOpenPricing={() => {
+        setUploadOpen(false);
+        handleOpenCloudCheckout();
+      }}
+    />
 
     <NewProjectDialog
       open={newProjectOpen}

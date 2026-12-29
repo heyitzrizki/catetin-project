@@ -377,3 +377,141 @@ test('POST /api/billing/midtrans/webhook verifies SHA-512 signature, rejects tam
     sqlite.close();
   }
 });
+
+test('Snap checkout sets callbacks.finish, GET /api/billing/orders/:orderId isolates owners, and webhook reconciles paid order missing ledger entry', async () => {
+  const { sqlite, env } = setupEnv({
+    PAYMENT_ENABLED: 'true',
+    MIDTRANS_SERVER_KEY: MIDTRANS_KEY,
+    MIDTRANS_CLIENT_KEY: 'SB-Mid-client-123',
+  });
+  try {
+    const ownerCookie = await createSessionCookie(sqlite, 'u_own', 'own@example.com');
+    const otherCookie = await createSessionCookie(sqlite, 'u_oth', 'oth@example.com');
+
+    let capturedBody: any = null;
+    const mockFetch: typeof fetch = async (_url, init) => {
+      capturedBody = JSON.parse(String(init?.body ?? '{}'));
+      return new Response(
+        JSON.stringify({ token: 'snap-tok-cb', redirect_url: 'https://app.sandbox.midtrans.com/snap/v2/vtweb/snap-tok-cb' }),
+        { status: 201 }
+      );
+    };
+
+    const checkoutRes = await handleBillingRequest(
+      new Request(`${APP_ORIGIN}/api/billing/checkout`, {
+        method: 'POST',
+        headers: { Origin: APP_ORIGIN, Cookie: ownerCookie, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          planTier: 'coba',
+          paymentMethod: 'qris',
+          idempotencyKey: 'idem_cb_1',
+        }),
+      }),
+      env,
+      { fetchImpl: mockFetch, now: () => 1_700_000_000_000 }
+    );
+    assert.equal(checkoutRes.status, 201);
+    const created = (await checkoutRes.json()) as any;
+    assert.ok(
+      typeof capturedBody?.callbacks?.finish === 'string' &&
+        capturedBody.callbacks.finish.includes('/#pricing?payment_return=1&order_id=' + encodeURIComponent(created.orderId)),
+      'Snap payload must include callbacks.finish pointing to payment return URL'
+    );
+
+    // Owner can inspect order status + quota
+    const ownOrderRes = await handleBillingRequest(
+      new Request(`${APP_ORIGIN}/api/billing/orders/${encodeURIComponent(created.orderId)}`, {
+        method: 'GET',
+        headers: { Cookie: ownerCookie },
+      }),
+      env
+    );
+    assert.equal(ownOrderRes.status, 200);
+    const ownOrderBody = (await ownOrderRes.json()) as any;
+    assert.equal(ownOrderBody.order.orderId, created.orderId);
+    assert.equal(ownOrderBody.order.status, 'pending');
+    assert.equal(typeof ownOrderBody.quota.remainingSpendableSeconds, 'number');
+
+    // Cross-user and unknown order IDs return 404
+    const otherOrderRes = await handleBillingRequest(
+      new Request(`${APP_ORIGIN}/api/billing/orders/${encodeURIComponent(created.orderId)}`, {
+        method: 'GET',
+        headers: { Cookie: otherCookie },
+      }),
+      env
+    );
+    assert.equal(otherOrderRes.status, 404);
+    assert.equal(((await otherOrderRes.json()) as any).error, 'ORDER_NOT_FOUND');
+
+    const missingOrderRes = await handleBillingRequest(
+      new Request(`${APP_ORIGIN}/api/billing/orders/CTN-MISSING-999`, {
+        method: 'GET',
+        headers: { Cookie: ownerCookie },
+      }),
+      env
+    );
+    assert.equal(missingOrderRes.status, 404);
+
+    // Simulate crash recovery: order stuck 'paid' without transcription_quota_ledger grant
+    sqlite
+      .prepare("UPDATE payment_order SET status = 'paid' WHERE order_id = ?")
+      .run(created.orderId);
+    const sig = await computeMidtransSignatureHex(created.orderId, '200', '10000.00', MIDTRANS_KEY);
+    const reconcileRes = await handleBillingRequest(
+      new Request(`${APP_ORIGIN}/api/billing/midtrans/webhook`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          order_id: created.orderId,
+          status_code: '200',
+          gross_amount: '10000.00',
+          signature_key: sig,
+          transaction_status: 'settlement',
+        }),
+      }),
+      env
+    );
+    assert.equal(reconcileRes.status, 200);
+    const recBody = (await reconcileRes.json()) as any;
+    assert.equal(recBody.status, 'paid');
+    assert.equal(recBody.reconciled, true);
+
+    const acctAfterReconcile = sqlite
+      .prepare('SELECT plan_tier, available_seconds FROM transcription_quota_account WHERE user_id = ?')
+      .get('u_own') as { plan_tier: string; available_seconds: number };
+    assert.equal(acctAfterReconcile.plan_tier, 'coba');
+    assert.equal(acctAfterReconcile.available_seconds, 6000);
+
+    const entAfterReconcile = sqlite
+      .prepare('SELECT "plan", "status" FROM "account_entitlement" WHERE "userId" = ?')
+      .get('u_own') as { plan: string; status: string };
+    assert.equal(entAfterReconcile.plan, 'coba');
+    assert.equal(entAfterReconcile.status, 'active');
+
+    // Replaying webhook again is purely idempotent (zero double credit)
+    const replayRes = await handleBillingRequest(
+      new Request(`${APP_ORIGIN}/api/billing/midtrans/webhook`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          order_id: created.orderId,
+          status_code: '200',
+          gross_amount: '10000.00',
+          signature_key: sig,
+          transaction_status: 'settlement',
+        }),
+      }),
+      env
+    );
+    assert.equal(replayRes.status, 200);
+    const replayBody = (await replayRes.json()) as any;
+    assert.equal(replayBody.idempotent, true);
+    assert.equal(replayBody.reconciled, undefined);
+    const acctFinal = sqlite
+      .prepare('SELECT available_seconds FROM transcription_quota_account WHERE user_id = ?')
+      .get('u_own') as { available_seconds: number };
+    assert.equal(acctFinal.available_seconds, 6000);
+  } finally {
+    sqlite.close();
+  }
+});

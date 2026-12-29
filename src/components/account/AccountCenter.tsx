@@ -79,6 +79,7 @@ export interface AccountCenterViewProps {
   onRevokeSession: (token: string) => Promise<void>;
   onDeleteAccount: () => Promise<void>;
   onDeleteCloudJob?: (jobId: string) => Promise<void>;
+  onOpenCloudJob?: (job: CloudJobDto) => void;
   onRetry: () => void;
   onRetrySummary?: () => void;
   onRetrySessions?: () => void;
@@ -115,6 +116,7 @@ export function AccountCenterView({
   onRevokeSession,
   onDeleteAccount,
   onDeleteCloudJob,
+  onOpenCloudJob,
   onRetry,
   onRetrySummary,
   onRetrySessions,
@@ -126,6 +128,7 @@ export function AccountCenterView({
   const [internalBusy, setInternalBusy] = useState(false);
   const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
   const [signOutConfirmOpen, setSignOutConfirmOpen] = useState(false);
+  const [confirmDeleteJobId, setConfirmDeleteJobId] = useState<string | null>(null);
   const signOutTriggerRef = useRef<HTMLButtonElement | null>(null);
   const [actionMessage, setActionMessage] = useState<{ text: string; type: 'success' | 'error' } | null>(null);
 
@@ -672,22 +675,63 @@ export function AccountCenterView({
                           })}
                         </span>
                       </div>
-                      {onDeleteCloudJob && (
-                        <button
-                          type="button"
-                          onClick={() => void handleDeleteJob(job.id)}
-                          disabled={busy || isDeleting}
-                          className="account-btn min-h-[44px] px-3 py-1.5 rounded-lg border border-rose-200 text-rose-700 hover:bg-rose-50 inline-flex items-center justify-center gap-1.5 text-xs font-medium transition-colors"
-                          aria-label={t('Hapus permanen')}
-                        >
-                          {isDeleting ? (
-                            <Loader2 className="size-3.5 animate-spin" aria-hidden="true" />
+                      <div className="flex flex-wrap items-center gap-2 shrink-0">
+                        {onOpenCloudJob && job.status === 'ready' && (
+                          <button
+                            type="button"
+                            onClick={() => onOpenCloudJob(job)}
+                            className="account-btn min-h-[44px] px-3 py-1.5 rounded-lg border border-stone-300 bg-white text-[#172f49] hover:bg-stone-50 inline-flex items-center justify-center gap-1.5 text-xs font-semibold transition-colors"
+                          >
+                            <FileText className="size-3.5" aria-hidden="true" />
+                            <span>{t('Buka naskah')}</span>
+                          </button>
+                        )}
+                        {onDeleteCloudJob && (
+                          confirmDeleteJobId === job.id ? (
+                            <div className="flex items-center gap-1.5" role="group" aria-label={t('Konfirmasi hapus dari cloud')}>
+                              <button
+                                type="button"
+                                onClick={() => setConfirmDeleteJobId(null)}
+                                disabled={busy || isDeleting}
+                                className="account-btn min-h-[44px] px-2.5 py-1.5 rounded-lg border border-stone-300 text-stone-700 hover:bg-stone-50 text-xs font-medium"
+                              >
+                                {t('Batal')}
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setConfirmDeleteJobId(null);
+                                  void handleDeleteJob(job.id);
+                                }}
+                                disabled={busy || isDeleting}
+                                className="account-btn min-h-[44px] px-3 py-1.5 rounded-lg bg-rose-600 text-white hover:bg-rose-700 inline-flex items-center justify-center gap-1.5 text-xs font-medium transition-colors"
+                              >
+                                {isDeleting ? (
+                                  <Loader2 className="size-3.5 animate-spin" aria-hidden="true" />
+                                ) : (
+                                  <Trash2 className="size-3.5" aria-hidden="true" />
+                                )}
+                                <span>{t('Ya, hapus')}</span>
+                              </button>
+                            </div>
                           ) : (
-                            <Trash2 className="size-3.5" aria-hidden="true" />
-                          )}
-                          <span>{t('Hapus permanen')}</span>
-                        </button>
-                      )}
+                            <button
+                              type="button"
+                              onClick={() => setConfirmDeleteJobId(job.id)}
+                              disabled={busy || isDeleting}
+                              className="account-btn min-h-[44px] px-3 py-1.5 rounded-lg border border-rose-200 text-rose-700 hover:bg-rose-50 inline-flex items-center justify-center gap-1.5 text-xs font-medium transition-colors"
+                              aria-label={t('Hapus permanen')}
+                            >
+                              {isDeleting ? (
+                                <Loader2 className="size-3.5 animate-spin" aria-hidden="true" />
+                              ) : (
+                                <Trash2 className="size-3.5" aria-hidden="true" />
+                              )}
+                              <span>{t('Hapus permanen')}</span>
+                            </button>
+                          )
+                        )}
+                      </div>
                     </li>
                   );
                 })}
@@ -1041,6 +1085,7 @@ export interface AccountCenterProps {
   session: UseAccountSessionResult;
   onBack: () => void;
   onOpenPricing?: () => void;
+  onOpenCloudJob?: (job: CloudJobDto) => void;
   localStats?: {
     projectCount: number;
     recordingCount: number;
@@ -1048,7 +1093,7 @@ export interface AccountCenterProps {
   };
 }
 
-export function AccountCenter({ session, onBack, onOpenPricing, localStats }: AccountCenterProps) {
+export function AccountCenter({ session, onBack, onOpenPricing, onOpenCloudJob, localStats }: AccountCenterProps) {
   const [summary, setSummary] = useState<AccountSummary | null>(null);
   const [summaryStatus, setSummaryStatus] = useState<'loading' | 'success' | 'error'>('loading');
   const [summaryError, setSummaryError] = useState<string | null>(null);
@@ -1346,6 +1391,7 @@ export function AccountCenter({ session, onBack, onOpenPricing, localStats }: Ac
       onRevokeSession={handleRevokeSession}
       onDeleteAccount={handleDeleteAccount}
       onDeleteCloudJob={handleDeleteCloudJob}
+      onOpenCloudJob={onOpenCloudJob}
       onRetry={session.refresh}
       onRetrySummary={loadSummary}
       onRetrySessions={loadSessions}

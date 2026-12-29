@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { Check, Clock, HardDrive, Loader2, ShieldCheck, AlertCircle } from 'lucide-react';
+import { useCallback, useEffect, useState } from 'react';
+import { Check, Clock, HardDrive, Loader2, RotateCw, ShieldCheck, AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { t } from '@/lib/i18n';
 import {
@@ -10,10 +10,18 @@ import {
 } from '@/config/pricing-config';
 import {
   createBillingCheckout,
+  fetchBillingOrderStatus,
   fetchBillingStatus,
+  type BillingOrderDto,
   type BillingStatusResponse,
 } from '@/features/transcription/cloud-transcription-api';
 import type { PaymentMethod } from '../../../worker/transcription/payment-boundary.ts';
+
+export interface PricingPendingContext {
+  contextId?: string;
+  jobId?: string;
+  title?: string;
+}
 
 export interface PricingPageProps {
   onOpenStudio: () => void;
@@ -21,6 +29,11 @@ export interface PricingPageProps {
   isAuthenticated?: boolean;
   onSignIn?: () => void;
   initialBillingStatus?: BillingStatusResponse | null;
+  returnOrderId?: string | null;
+  pendingContext?: PricingPendingContext | null;
+  onCheckoutStarted?: (orderId: string) => void;
+  onPaymentVerified?: (orderId: string) => void;
+  onReturnToRecording?: () => void;
 }
 
 const DISABLED_BILLING_STATUS: BillingStatusResponse = {
@@ -49,6 +62,11 @@ export function PricingPage({
   isAuthenticated = false,
   onSignIn,
   initialBillingStatus = null,
+  returnOrderId = null,
+  pendingContext = null,
+  onCheckoutStarted,
+  onPaymentVerified,
+  onReturnToRecording,
 }: PricingPageProps) {
   const [billingStatus, setBillingStatus] = useState<BillingStatusResponse>(
     initialBillingStatus ?? DISABLED_BILLING_STATUS
@@ -60,6 +78,9 @@ export function PricingPage({
   });
   const [busyTier, setBusyTier] = useState<Exclude<PlanTier, 'free'> | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [orderCheckState, setOrderCheckState] = useState<'idle' | 'checking' | 'paid' | 'pending' | 'failed' | 'error'>('idle');
+  const [verifiedOrder, setVerifiedOrder] = useState<BillingOrderDto | null>(null);
+  const [orderCheckError, setOrderCheckError] = useState<string | null>(null);
 
   useEffect(() => {
     if (initialBillingStatus) return;
@@ -78,6 +99,31 @@ export function PricingPage({
   const proPlan = PLAN_CATALOG.find(plan => plan.id === 'pro')!;
   const cloudPaidPlans = [plusPlan, proPlan];
   const billingEnabled = billingStatus.enabled;
+
+  const verifyOrder = useCallback(async (orderId: string) => {
+    setOrderCheckState('checking');
+    setOrderCheckError(null);
+    const res = await fetchBillingOrderStatus(orderId);
+    if (res.status === 'error') {
+      setOrderCheckState('error');
+      setOrderCheckError(res.message);
+      return;
+    }
+    setVerifiedOrder(res.data.order);
+    if (res.data.order.status === 'paid') {
+      setOrderCheckState('paid');
+      onPaymentVerified?.(orderId);
+    } else if (res.data.order.status === 'pending') {
+      setOrderCheckState('pending');
+    } else {
+      setOrderCheckState('failed');
+    }
+  }, [onPaymentVerified]);
+
+  useEffect(() => {
+    if (!billingEnabled || !returnOrderId || !isAuthenticated) return;
+    void verifyOrder(returnOrderId);
+  }, [billingEnabled, returnOrderId, isAuthenticated, verifyOrder]);
 
   const handlePurchase = async (tier: Exclude<PlanTier, 'free'>) => {
     if (!billingEnabled || busyTier) return;
@@ -98,6 +144,7 @@ export function PricingPage({
       setErrorMessage(result.message);
       return;
     }
+    onCheckoutStarted?.(result.data.orderId);
     if (result.data.redirectUrl && typeof window !== 'undefined') {
       window.location.assign(result.data.redirectUrl);
     }
@@ -118,6 +165,90 @@ export function PricingPage({
             {t('Mulai dari pratinjau gratis 3 menit, lanjut ke top-up Coba Rp10.000 tanpa langganan, atau pilih paket bulanan saat jalur cloud dibuka.')}
           </p>
         </div>
+
+        {billingEnabled && pendingContext && !returnOrderId && (
+          <div
+            role="status"
+            className="mb-6 rounded-xl border border-blue-200 bg-blue-50/80 p-4 text-sm text-[#172f49] flex flex-col sm:flex-row sm:items-center justify-between gap-3 max-w-3xl mx-auto"
+          >
+            <p className="leading-relaxed">
+              {pendingContext.title
+                ? t('Selesaikan top-up untuk membuka hasil pratinjau atau menambah kuota bagi "{title}".', { title: pendingContext.title })
+                : t('Selesaikan top-up untuk membuka hasil pratinjau atau menambah kuota transkripsi.')}
+            </p>
+            {onReturnToRecording && (
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                className="min-h-[44px] shrink-0 bg-white border-blue-200 text-[#172f49]"
+                onClick={onReturnToRecording}
+              >
+                {t('Kembali ke rekaman di Studio')}
+              </Button>
+            )}
+          </div>
+        )}
+
+        {billingEnabled && returnOrderId && (
+          <div
+            role="status"
+            className={`mb-6 rounded-xl border p-4 text-sm max-w-3xl mx-auto space-y-3 ${
+              orderCheckState === 'paid'
+                ? 'border-emerald-200 bg-emerald-50 text-emerald-950'
+                : orderCheckState === 'failed' || orderCheckState === 'error'
+                  ? 'border-rose-200 bg-rose-50 text-rose-900'
+                  : 'border-blue-200 bg-blue-50 text-[#172f49]'
+            }`}
+          >
+            <div className="flex items-start gap-2.5">
+              {(orderCheckState === 'checking' || orderCheckState === 'idle') && (
+                <Loader2 className="size-4 shrink-0 animate-spin mt-0.5" aria-hidden="true" />
+              )}
+              {orderCheckState === 'paid' && (
+                <Check className="size-4 shrink-0 text-emerald-700 mt-0.5" aria-hidden="true" />
+              )}
+              {(orderCheckState === 'failed' || orderCheckState === 'error') && (
+                <AlertCircle className="size-4 shrink-0 text-rose-700 mt-0.5" aria-hidden="true" />
+              )}
+              <p className="leading-relaxed">
+                {orderCheckState === 'paid'
+                  ? t('Pembayaran terverifikasi. Kuota aktif dan hasil pratinjau telah dibuka.')
+                  : orderCheckState === 'pending'
+                    ? t('Pembayaran masih menunggu konfirmasi dari penyedia pembayaran.')
+                    : orderCheckState === 'failed'
+                      ? t('Pembayaran tidak selesai atau dibatalkan ({status}). Kamu dapat mencoba lagi kapan saja.', { status: verifiedOrder?.status ?? 'failed' })
+                      : orderCheckState === 'error'
+                        ? (orderCheckError || t('Status pembayaran belum dapat diverifikasi.'))
+                        : t('Memverifikasi pembayaran di server...')}
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {orderCheckState === 'paid' ? (
+                <Button
+                  type="button"
+                  size="sm"
+                  className="min-h-[44px] bg-[#172f49] text-white hover:bg-[#102236]"
+                  onClick={onReturnToRecording ?? onOpenStudio}
+                >
+                  {t('Kembali ke rekaman di Studio')}
+                </Button>
+              ) : (
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  className="min-h-[44px] bg-white"
+                  disabled={orderCheckState === 'checking'}
+                  onClick={() => void verifyOrder(returnOrderId)}
+                >
+                  <RotateCw className={`size-3.5 mr-1.5 ${orderCheckState === 'checking' ? 'animate-spin' : ''}`} aria-hidden="true" />
+                  {t('Periksa status')}
+                </Button>
+              )}
+            </div>
+          </div>
+        )}
 
         {errorMessage && billingEnabled && (
           <div

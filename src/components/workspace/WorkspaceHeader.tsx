@@ -1,10 +1,15 @@
 import { t } from '@/lib/i18n';
 import * as Dropdown from '@radix-ui/react-dropdown-menu';
-import { ChevronDown, Check, FileAudio, Folder, Search, Upload, SlidersHorizontal, Tag } from 'lucide-react';
+import { ChevronDown, Check, Cloud, FileAudio, Folder, Search, Upload, SlidersHorizontal, Tag } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ExportMenu, type ExportActions } from '@/components/ui/export-menu';
 import type { Recording } from '@/lib/transcript';
+
+export interface WorkspaceCloudBadge {
+  tone: 'processing' | 'preview' | 'ready' | 'failed';
+  label: string;
+}
 
 interface WorkspaceHeaderProps extends ExportActions {
   activeSample: Recording;
@@ -21,6 +26,9 @@ interface WorkspaceHeaderProps extends ExportActions {
   onOpenFolderModal?: () => void;
   onOpenTagsModal?: () => void;
   exportLocked?: boolean;
+  cloudStatusBadge?: WorkspaceCloudBadge | null;
+  onOpenCloudStart?: () => void;
+  showPrimaryTranscribeCta?: boolean;
 }
 
 export function WorkspaceHeader({
@@ -38,17 +46,35 @@ export function WorkspaceHeader({
   onOpenFolderModal,
   onOpenTagsModal,
   exportLocked = false,
+  cloudStatusBadge = null,
+  onOpenCloudStart,
+  showPrimaryTranscribeCta = false,
   ...exports
 }: WorkspaceHeaderProps) {
+  const badgeToneClass = cloudStatusBadge
+    ? cloudStatusBadge.tone === 'ready'
+      ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+      : cloudStatusBadge.tone === 'failed'
+        ? 'bg-rose-50 text-rose-800 border-rose-200'
+        : cloudStatusBadge.tone === 'preview'
+          ? 'bg-amber-50 text-amber-900 border-amber-200'
+          : 'bg-blue-50 text-[#172f49] border-blue-200'
+    : '';
+
   return (
     <header className="workspace-toolbar">
       <div className="workspace-file-row">
         <div className="file-heading">
           <span className="file-icon"><FileAudio aria-hidden="true" /></span>
           <div className="file-heading-copy min-w-0">
-            <div className="file-title-group">
+            <div className="file-title-group flex-wrap">
               <h1 title={activeSample.filename}>{t(activeSample.title)}</h1>
               <span className="document-badge">{isCustom ? t('Rekaman saya') : t('Contoh naskah')}</span>
+              {cloudStatusBadge && (
+                <span className={`inline-flex items-center rounded border px-2 py-0.5 text-[11px] font-semibold ${badgeToneClass}`}>
+                  {cloudStatusBadge.label}
+                </span>
+              )}
             </div>
             {isCustom && (
               <div className="flex items-center gap-1.5 flex-wrap mt-1">
@@ -100,14 +126,20 @@ export function WorkspaceHeader({
           <Input id="transcript-search" type="search" aria-label={t('Cari dalam naskah')} placeholder={t('Cari dalam naskah…')} value={searchQuery} onChange={event => onSearchChange(event.target.value)} />
         </div>
         <div className="file-actions">
-          <Button className="toolbar-upload-btn" onClick={onUploadClick}><Upload aria-hidden="true" /><span>{t('Pilih audio')}</span></Button>
+          {showPrimaryTranscribeCta && onOpenCloudStart && (
+            <Button className="min-h-[44px] bg-[#172f49] text-white hover:bg-[#102236]" onClick={onOpenCloudStart}>
+              <Cloud className="size-4" aria-hidden="true" />
+              <span>{t('Transkripsikan')}</span>
+            </Button>
+          )}
+          <Button variant={showPrimaryTranscribeCta ? 'outline' : 'default'} className="toolbar-upload-btn min-h-[44px]" onClick={onUploadClick}><Upload aria-hidden="true" /><span>{t('Pilih audio')}</span></Button>
           <ExportMenu {...exports} disabled={!canExport || exportLocked} />
         </div>
       </div>
-      <div className="workspace-command-row">
+      <div className="workspace-command-row flex-wrap gap-2">
         <Dropdown.Root>
           <Dropdown.Trigger asChild>
-            <Button variant="ghost" className="sample-switcher">{t('Ganti naskah')} <ChevronDown aria-hidden="true" /></Button>
+            <Button variant="ghost" className="sample-switcher min-h-[44px]">{t('Ganti naskah')} <ChevronDown aria-hidden="true" /></Button>
           </Dropdown.Trigger>
           <Dropdown.Portal>
             <Dropdown.Content className="menu-content" align="start" sideOffset={8} collisionPadding={16}>
@@ -122,7 +154,15 @@ export function WorkspaceHeader({
             </Dropdown.Content>
           </Dropdown.Portal>
         </Dropdown.Root>
-        <Button variant="outline" className="mobile-tools" onClick={onOpenTools}><SlidersHorizontal aria-hidden="true" /><span>{t('Alat naskah')}</span></Button>
+        <div className="flex items-center gap-2 ml-auto">
+          {showPrimaryTranscribeCta && onOpenCloudStart && (
+            <Button className="md:hidden min-h-[44px] bg-[#172f49] text-white hover:bg-[#102236]" onClick={onOpenCloudStart}>
+              <Cloud className="size-4" aria-hidden="true" />
+              <span>{t('Transkripsikan')}</span>
+            </Button>
+          )}
+          <Button variant="outline" className="mobile-tools min-h-[44px]" onClick={onOpenTools}><SlidersHorizontal aria-hidden="true" /><span>{t('Alat naskah')}</span></Button>
+        </div>
       </div>
     </header>
   );

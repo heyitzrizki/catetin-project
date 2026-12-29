@@ -13,7 +13,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { t, useLanguage } from '@/lib/i18n';
-import type { Recording } from '@/lib/transcript';
+import { isTranscriptPreviewLocked, type Recording } from '@/lib/transcript';
 import type { FolderRecord, ProjectSummary } from '@/features/workspace/workspace-store';
 
 export interface WorkspaceLibraryProps {
@@ -121,9 +121,62 @@ export const WorkspaceLibrary: React.FC<WorkspaceLibraryProps> = ({
   const renderRecordingRow = (rec: Recording, showProjectSubtitle = false) => {
     const speakerCount = countDistinctSpeakers(rec);
     const hasTranscript = (rec.segments?.length ?? 0) > 0;
+    const isPreviewLocked = isTranscriptPreviewLocked(rec.segments ?? [], rec.transcriptMeta);
+    const cloudStatus = rec.cloudJob?.status;
+    const originLabel =
+      rec.transcriptMeta?.previewState === 'preview_locked' || rec.cloudJob?.mode === 'preview'
+        ? t('Pratinjau 3 menit')
+        : rec.transcriptMeta?.provider === 'elevenlabs-scribe' ||
+            rec.transcriptMeta?.provider === 'assemblyai-universal-2' ||
+            rec.cloudJob?.mode === 'paid'
+          ? t('Transkrip cloud')
+          : t('Draf Studio');
     const folder = rec.folderId ? folderMap.get(rec.folderId) : undefined;
     const proj = rec.projectId ? projectMap.get(rec.projectId) : undefined;
     const isMenuOpen = openMenuId === rec.id;
+
+    let statusPill: React.ReactNode;
+    if (cloudStatus === 'uploading' || cloudStatus === 'preparing') {
+      statusPill = (
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#E8F1FB] text-[#1D4E89] border border-[#C9DDF5]">
+          <LoaderCircle className="size-3 shrink-0 animate-spin" aria-hidden="true" />
+          <span className="truncate">{t('Mengunggah')}</span>
+        </span>
+      );
+    } else if (cloudStatus === 'queued' || cloudStatus === 'transcribing') {
+      statusPill = (
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#E8F1FB] text-[#1D4E89] border border-[#C9DDF5]">
+          <LoaderCircle className="size-3 shrink-0 animate-spin" aria-hidden="true" />
+          <span className="truncate">{t('Diproses')}</span>
+        </span>
+      );
+    } else if (cloudStatus === 'failed') {
+      statusPill = (
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-800 border border-rose-200">
+          <span className="truncate">{t('Gagal')}</span>
+        </span>
+      );
+    } else if (isPreviewLocked) {
+      statusPill = (
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-900 border border-amber-200">
+          <span className="truncate">{t('Pratinjau terkunci')}</span>
+        </span>
+      );
+    } else if (hasTranscript) {
+      statusPill = (
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#E6F5EC] text-[#17663A] border border-[#C6E9D3]">
+          <Check className="size-3 shrink-0" aria-hidden="true" />
+          <span className="truncate">{t('Selesai')}</span>
+        </span>
+      );
+    } else {
+      statusPill = (
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#E8F1FB] text-[#1D4E89] border border-[#C9DDF5]">
+          <LoaderCircle className="size-3 shrink-0" aria-hidden="true" />
+          <span className="truncate">{t('Siap ditranskripsi')}</span>
+        </span>
+      );
+    }
 
     return (
       <div
@@ -147,7 +200,7 @@ export const WorkspaceLibrary: React.FC<WorkspaceLibraryProps> = ({
               </strong>
               <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] text-[var(--muted-foreground)] mt-0.5">
                 <span className="whitespace-nowrap">
-                  {speakerCount} {t('pembicara')} • {t('Transkrip lokal')}
+                  {speakerCount} {t('pembicara')} • {originLabel}
                 </span>
                 {showProjectSubtitle && proj && (
                   <>
@@ -199,17 +252,7 @@ export const WorkspaceLibrary: React.FC<WorkspaceLibraryProps> = ({
 
           {/* Status Pill + Mobile Actions */}
           <div className="flex items-center justify-between md:justify-start gap-2">
-            {hasTranscript ? (
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#E6F5EC] text-[#17663A] border border-[#C6E9D3]">
-                <Check className="size-3 shrink-0" aria-hidden="true" />
-                <span className="truncate">{t('Selesai')}</span>
-              </span>
-            ) : (
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#E8F1FB] text-[#1D4E89] border border-[#C9DDF5]">
-                <LoaderCircle className="size-3 shrink-0" aria-hidden="true" />
-                <span className="truncate">{t('Siap ditranskripsi')}</span>
-              </span>
-            )}
+            {statusPill}
 
             {/* Mobile inline quick actions */}
             <div className="flex md:hidden items-center gap-1">

@@ -35,7 +35,7 @@ import type {
   WorkspaceStats,
 } from '@/features/workspace/workspace-store';
 import { searchLocalWorkspace } from '@/features/workspace/workspace-store';
-import type { Recording } from '@/lib/transcript';
+import { isTranscriptPreviewLocked, type Recording } from '@/lib/transcript';
 import { RecordingRecoveryPanel } from '../recording/RecordingRecoveryPanel';
 import type { RecordingSession } from '@/features/recording/recording-types';
 
@@ -616,15 +616,52 @@ export function WorkspaceDashboard({
                           </div>
 
                           <div className="flex items-center gap-3 shrink-0 self-end sm:self-center">
-                            {hasTranscriptSegments ? (
-                              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#E6F5EC] text-[#17663A] border border-[#C6E9D3]">
-                                {t('Selesai')}
-                              </span>
-                            ) : (
-                              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#E8F1FB] text-[#1D4E89] border border-[#C9DDF5]">
-                                {t('Transkrip belum selesai')}
-                              </span>
-                            )}
+                            {(() => {
+                              const cloudStatus = latestFullRecording?.cloudJob?.status;
+                              const isPreviewLocked = latestFullRecording
+                                ? isTranscriptPreviewLocked(latestFullRecording.segments ?? [], latestFullRecording.transcriptMeta)
+                                : false;
+                              if (cloudStatus === 'uploading' || cloudStatus === 'preparing') {
+                                return (
+                                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#E8F1FB] text-[#1D4E89] border border-[#C9DDF5]">
+                                    {t('Mengunggah')}
+                                  </span>
+                                );
+                              }
+                              if (cloudStatus === 'queued' || cloudStatus === 'transcribing') {
+                                return (
+                                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#E8F1FB] text-[#1D4E89] border border-[#C9DDF5]">
+                                    {t('Diproses')}
+                                  </span>
+                                );
+                              }
+                              if (cloudStatus === 'failed') {
+                                return (
+                                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-800 border border-rose-200">
+                                    {t('Gagal')}
+                                  </span>
+                                );
+                              }
+                              if (isPreviewLocked) {
+                                return (
+                                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-200">
+                                    {t('Pratinjau terkunci')}
+                                  </span>
+                                );
+                              }
+                              if (hasTranscriptSegments) {
+                                return (
+                                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#E6F5EC] text-[#17663A] border border-[#C6E9D3]">
+                                    {t('Selesai')}
+                                  </span>
+                                );
+                              }
+                              return (
+                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#E8F1FB] text-[#1D4E89] border border-[#C9DDF5]">
+                                  {t('Transkrip belum selesai')}
+                                </span>
+                              );
+                            })()}
                             <Button
                               variant="outline"
                               onClick={() => onOpenRecording(latestRecording.id, latestRecording.projectId)}

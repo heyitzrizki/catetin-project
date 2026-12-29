@@ -458,6 +458,8 @@ test('R2-backed async transcription job submits 202, polls to settle, lists meta
           mode: 'preview',
           idempotencyKey: 'idem_async_1',
           uploadSessionId: sessionId,
+          recordingId: 'rec_linked_42',
+          workspaceId: 'proj_linked_7',
           async: true,
         }),
       }),
@@ -466,7 +468,10 @@ test('R2-backed async transcription job submits 202, polls to settle, lists meta
     );
     assert.equal(submitRes.status, 202);
     assert.ok(receivedAudioUrl.includes('X-Amz-Signature='), 'Provider should receive signed R2 GET URL');
-    const jobId = ((await submitRes.json()) as any).job.id;
+    const submittedJob = ((await submitRes.json()) as any).job;
+    const jobId = submittedJob.id;
+    assert.equal(submittedJob.recordingId, 'rec_linked_42');
+    assert.equal(submittedJob.workspaceId, 'proj_linked_7');
 
     // First poll -> still processing
     const poll1 = await handleTranscriptionRequest(
@@ -492,9 +497,11 @@ test('R2-backed async transcription job submits 202, polls to settle, lists meta
     assert.equal(poll2.status, 200);
     const settledJob = ((await poll2.json()) as any).job;
     assert.equal(settledJob.status, 'ready');
+    assert.equal(settledJob.recordingId, 'rec_linked_42');
+    assert.equal(settledJob.workspaceId, 'proj_linked_7');
     assert.ok(settledJob.transcript);
 
-    // List jobs metadata excludes transcript blob
+    // List jobs metadata excludes transcript blob and includes linkage IDs
     const listRes = await handleTranscriptionRequest(
       new Request(`${APP_ORIGIN}/api/transcription/jobs`, {
         method: 'GET',
@@ -507,6 +514,8 @@ test('R2-backed async transcription job submits 202, polls to settle, lists meta
     const listBody = (await listRes.json()) as any;
     assert.equal(listBody.jobs.length, 1);
     assert.equal(listBody.jobs[0].transcript, null);
+    assert.equal(listBody.jobs[0].recordingId, 'rec_linked_42');
+    assert.equal(listBody.jobs[0].workspaceId, 'proj_linked_7');
 
     // Force R2 delete failure -> queued in outbox, then drained by worker.scheduled()
     r2.setFailNextDelete(true);

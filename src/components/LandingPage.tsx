@@ -9,7 +9,7 @@ import { ComparisonSection } from '@/components/landing/ComparisonSection';
 import { ClosingCTA } from '@/components/landing/ClosingCTA';
 import { useLandingMotion } from '@/hooks/use-scroll-reveal';
 
-interface LandingPageProps { onOpenStudio: (sampleId?: string) => void; onOpenRecording: () => void; }
+interface LandingPageProps { onOpenStudio: (sampleId?: string) => void; onOpenRecording: () => void; cloudEnabled?: boolean; }
 export const questions = [
  ['Apakah Catetin mengambil, membaca, atau melatih AI dari rekaman saya?', 'Tidak. Audio hanya dikirim ke server pemrosesan audio terenkripsi untuk menghasilkan transkripmu. Catetin tidak membaca isi percakapan, tidak menjual data, tidak membagikannya untuk iklan, dan tidak melatih model AI kami dari rekaman atau naskahmu.'],
  ['Bagaimana Catetin menjaga privasi data saya di cloud?', 'Sistem Catetin dirancang dengan log dan analitik bebas konten: isi transkrip, judul rekaman, nama berkas, pembicara, dan kata kunci pencarian tidak pernah dicatat. Audio hanya disimpan sementara selama masa retensi (30 hari bawaan, 90 hari untuk Pro) agar kamu bisa memutar ulang dan menyunting naskah.'],
@@ -23,7 +23,7 @@ const stages = [
  {title:'Sunting naskah',body:'Sunting kalimat langsung di editor, ubah nama pembicara sekaligus di seluruh naskah, dan temukan bagian tertentu dengan pencarian cepat.',label:'02 / SUNTING',headline:'Rapikan percakapannya.',image:'/illustrations/workflow-stage-2.jpg',caption:'Sunting langsung di naskah.'},
  {title:'Ekspor hasilnya',body:'Salin naskah atau unduh sebagai TXT, SRT bertimestamp, dokumen Word (.doc), atau arsip .catetin. Kamu memegang penuh kendali atas hasil akhirmu.',label:'03 / EKSPOR',headline:'Gunakan hasilnya sesuai kebutuhan.',image:'/illustrations/workflow-stage-3.jpg',caption:'Pilih format saat mengekspor di Studio.'},
 ];
-export function LandingPage({onOpenStudio,onOpenRecording}:LandingPageProps) {
+export function LandingPage({onOpenStudio,onOpenRecording,cloudEnabled=false}:LandingPageProps) {
  useLanguage();
  const mainRef = useRef<HTMLElement | null>(null);
  useLandingMotion(mainRef);
@@ -37,9 +37,9 @@ export function LandingPage({onOpenStudio,onOpenRecording}:LandingPageProps) {
   <section className="lp-hero lp-hero-fullbleed" aria-labelledby="hero-title">
    <div className="lp-hero-inner">
     <div className="lp-hero-copy">
-     <h1 id="hero-title">{t("Dengarkan rekamannya.")}<br/>{t("Rapikan naskahnya.")}</h1>
-     <p className="lp-fine">{t("Transkripsi cloud dengan pemisahan pembicara otomatis, dirancang tanpa membaca, menjual, atau mengambil data rekamanmu. Jalur unggah cloud segera dibuka; coba editor dan contoh naskah di Studio sekarang.")}</p>
-     <div className="lp-actions"><Button size="lg" onClick={()=>onOpenStudio(recordings[0].id)}>{t("Coba contoh")}</Button><Button size="lg" variant="outline" onClick={onOpenRecording}>{t("Buka rekaman")}</Button></div>
+     <h1 id="hero-title">{t("Ubah rekaman panjang menjadi transkrip yang siap diedit.")}</h1>
+     <p className="lp-fine">{cloudEnabled ? t("Dengarkan rekamannya. Rapikan naskahnya. Transkripsi cloud dengan pemisahan pembicara otomatis, dirancang tanpa membaca, menjual, atau melatih AI dari rekamanmu.") : t("Dengarkan rekamannya. Rapikan naskahnya. Transkripsi cloud dengan pemisahan pembicara otomatis sedang dalam tahap penyelesaian akhir; coba editor dan contoh naskah di Studio sekarang.")}</p>
+     <div className="lp-actions">{cloudEnabled ? <><Button size="lg" onClick={onOpenRecording}>{t("Transkripsikan rekaman")}</Button><Button size="lg" variant="outline" onClick={()=>onOpenStudio(recordings[0].id)}>{t("Lihat demo Studio")}</Button></> : <><Button size="lg" onClick={()=>onOpenStudio(recordings[0].id)}>{t("Coba Studio")}</Button><Button size="lg" variant="outline" onClick={onOpenRecording}>{t("Buka rekaman")}</Button></>}</div>
     </div>
     <figure className="hero-notebook-image">
      <button type="button" onClick={()=>onOpenStudio(recordings[0].id)} aria-label={t("Buka contoh naskah di Studio Catetin")}>

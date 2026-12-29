@@ -76,7 +76,13 @@ export const ContinueWorkPanel: React.FC<ContinueWorkPanelProps> = ({
                   {latestRecording.title}
                 </strong>
                 <span className="block text-xs text-[var(--muted-foreground)] truncate mt-0.5">
-                  {t('Transkrip lokal')} • {latestRecording.projectTitle}
+                  {(fullRecording?.transcriptMeta?.previewState === 'preview_locked' || fullRecording?.cloudJob?.mode === 'preview'
+                    ? t('Pratinjau 3 menit')
+                    : fullRecording?.transcriptMeta?.provider === 'elevenlabs-scribe' ||
+                        fullRecording?.transcriptMeta?.provider === 'assemblyai-universal-2' ||
+                        fullRecording?.cloudJob?.mode === 'paid'
+                      ? t('Transkrip cloud')
+                      : t('Draf Studio'))} • {latestRecording.projectTitle}
                 </span>
                 <div className="flex items-center justify-between gap-2 mt-2.5 text-[11px] text-[var(--muted-foreground)]">
                   <span className="inline-flex items-center gap-1.5 font-medium">

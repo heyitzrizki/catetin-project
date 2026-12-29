@@ -52,9 +52,9 @@ test('ContextualUtilityPanel switches cleanly between disabled honest card and l
     onCopyAll: () => {},
   };
 
-  // Disabled state preserves honest "Segera dibuka"
+  // Disabled state shows honest "Belum dibuka"
   const disabledHtml = renderToString(<ContextualUtilityPanel {...common} cloudConfig={null} />);
-  assert.ok(disabledHtml.includes('Segera dibuka'));
+  assert.ok(disabledHtml.includes('Belum dibuka'));
   assert.equal(disabledHtml.includes('Jalankan Pratinjau 3 Menit'), false);
 
   // Enabled guest state prompts Google sign-in
@@ -194,6 +194,8 @@ test('AccountCenterView renders Cloud Quota & Jobs Loading, Error, Empty, and Po
         cloudJobs: [
           {
             id: 'j1',
+            workspaceId: null,
+            recordingId: null,
             mode: 'paid',
             status: 'ready',
             provider: 'elevenlabs-scribe',

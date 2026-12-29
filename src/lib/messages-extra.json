@@ -1,443 +1,1752 @@
 {
-  "Ya. Catetin menjalankan Whisper langsung di perangkatmu. Model perlu diunduh saat pertama kali digunakan, tetapi audio tidak dikirim ke layanan transkripsi.": { "id": "Ya. Catetin menjalankan Whisper langsung di perangkat Anda. Model perlu diunduh saat pertama kali digunakan, tetapi audio tidak dikirim ke layanan transkripsi.", "en": "Yes. Catetin runs Whisper directly on your device. The model must be downloaded the first time, but your audio is never sent to a transcription service." },
-  "Tidak. Audio diputar dan diproses langsung di browser. Koneksi internet hanya diperlukan untuk membuka aplikasi dan mengunduh model pertama kali.": { "id": "Tidak. Audio diputar dan diproses langsung di browser. Koneksi internet hanya diperlukan untuk membuka aplikasi dan mengunduh model pertama kali.", "en": "No. Audio is played and processed directly in your browser. An internet connection is only needed to load the app and download a model the first time." },
-  "Ya. Rekaman, naskah, dan nama pembicara disimpan di penyimpanan browser pada perangkatmu. Data dapat hilang jika penyimpanan situs dibersihkan, jadi tetap ekspor hasil penting.": { "id": "Ya. Rekaman, naskah, dan nama pembicara disimpan di penyimpanan browser pada perangkat Anda. Data dapat hilang jika penyimpanan situs dibersihkan, jadi tetap ekspor hasil penting.", "en": "Yes. Recordings, transcripts, and speaker names are stored in this browser. Clearing site storage removes them, so export important work as a backup." },
-  "Rekaman dibuka di pemutar lokal. Kamu dapat menjalankan transkripsi Whisper dari menu Model & perangkat, atau menulis naskah secara manual.": { "id": "Rekaman dibuka di pemutar lokal. Anda dapat menjalankan transkripsi Whisper dari menu Model & perangkat, atau menulis naskah secara manual.", "en": "The recording opens in the local player. You can run Whisper from Model & device, or write the transcript manually." },
-  "Audio tetap di perangkatmu. Transkripsi Whisper berjalan langsung di browser.": { "id": "Audio tetap di perangkat Anda. Transkripsi Whisper berjalan langsung di browser.", "en": "Your audio stays on your device. Whisper transcription runs directly in the browser." },
-  "Draf tersimpan di perangkat": { "id": "Draf tersimpan di perangkat", "en": "Drafts stay on your device" },
-  "Rekaman dan naskah disimpan di penyimpanan browser, tanpa akun atau sinkronisasi cloud.": { "id": "Rekaman dan naskah disimpan di penyimpanan browser, tanpa akun atau sinkronisasi cloud.", "en": "Recordings and transcripts are stored in your browser, with no account or cloud sync." },
-  "Aplikasi dan font dapat digunakan kembali dari cache. Unduhan awal aplikasi dan model Whisper tetap memerlukan koneksi internet.": { "id": "Aplikasi dan font dapat digunakan kembali dari cache. Unduhan awal aplikasi dan model Whisper tetap memerlukan koneksi internet.", "en": "The app and fonts can be reused from cache. The initial app and Whisper model downloads still require an internet connection." },
-  "Whisper berjalan langsung di perangkat": { "id": "Whisper berjalan langsung di perangkat", "en": "Whisper runs directly on your device" },
-  "Umumnya diproses di server penyedia": { "id": "Umumnya diproses di server penyedia", "en": "Usually processed on the provider's servers" },
-  "Disimpan di penyimpanan browser perangkatmu": { "id": "Disimpan di penyimpanan browser perangkat Anda", "en": "Stored in this device's browser storage" },
-  "Pemutar, editor, dan model memakai perangkatmu": { "id": "Pemutar, editor, dan model menggunakan perangkat Anda", "en": "The player, editor, and model use your device" },
-  "Diperlukan untuk unduhan awal aplikasi dan model": { "id": "Diperlukan untuk unduhan awal aplikasi dan model", "en": "Required for the initial app and model downloads" },
-  "Diperlukan untuk mengirim audio dan mengakses layanan": { "id": "Diperlukan untuk mengirim audio dan mengakses layanan", "en": "Required to upload audio and access the service" },
-  "NASKAH TERSIMPAN LOKAL": { "id": "NASKAH TERSIMPAN LOKAL", "en": "LOCALLY SAVED TRANSCRIPTS" },
-  "Audio dan draf tersimpan lokal.": { "id": "Audio dan draf tersimpan lokal.", "en": "Audio and drafts are stored locally." },
-  "Ekspor hasil penting sebagai cadangan.": { "id": "Ekspor hasil penting sebagai cadangan.", "en": "Export important work as a backup." },
-  "Audio dan transkripsi diproses di perangkat Anda. Periksa hasil otomatis sebelum mengekspor.": { "id": "Audio dan transkripsi diproses di perangkat Anda. Periksa hasil otomatis sebelum mengekspor.", "en": "Audio and transcription are processed on your device. Review the automatic transcript before exporting." },
-  "Putar, transkripsikan, dan rapikan rekaman langsung di perangkat Anda.": { "id": "Putar, transkripsikan, dan rapikan rekaman langsung di perangkat Anda.", "en": "Play, transcribe, and refine a recording directly on your device." },
-  "Setelah rekaman dibuka, jalankan Whisper dari menu Model & perangkat untuk membuat transkripsi lokal.": { "id": "Setelah rekaman dibuka, jalankan Whisper dari menu Model & perangkat untuk membuat transkripsi lokal.", "en": "After opening a recording, run Whisper from Model & device to create a local transcript." },
-  "Aplikasi tidak mengunggah rekaman. Berkas dan draf disimpan di browser pada perangkat ini.": { "id": "Aplikasi tidak mengunggah rekaman. Berkas dan draf disimpan di browser pada perangkat ini.", "en": "The app does not upload your recording. The file and draft are stored in this browser." },
-  "Catetin adalah ruang kerja untuk mentranskripsikan, menyunting, dan menyiapkan naskah percakapan.": { "id": "Catetin adalah ruang kerja untuk mentranskripsikan, menyunting, dan menyiapkan naskah percakapan.", "en": "Catetin is a workspace for transcribing, editing, and preparing conversations." },
-  "Editor ini dapat dicoba tanpa akun atau pembayaran.": { "id": "Editor ini dapat dicoba tanpa akun atau pembayaran.", "en": "You can try the editor without an account or payment." },
-  "Catetin membantu mengubah rekaman menjadi naskah tanpa mengirim audio ke layanan transkripsi. Whisper berjalan langsung di perangkat Anda.": { "id": "Catetin membantu mengubah rekaman menjadi naskah tanpa mengirim audio ke layanan transkripsi. Whisper berjalan langsung di perangkat Anda.", "en": "Catetin turns recordings into transcripts without sending audio to a transcription service. Whisper runs directly on your device." },
-  "Draf disimpan di browser dan dapat diekspor sebagai TXT, SRT, atau dokumen kompatibel Word.": { "id": "Draf disimpan di browser dan dapat diekspor sebagai TXT, SRT, atau dokumen kompatibel Word.", "en": "Drafts are saved in your browser and can be exported as TXT, SRT, or a Word-compatible document." },
-  "Paket berbayar dan pembelian lisensi belum tersedia. Editor saat ini dapat digunakan tanpa biaya.": { "id": "Paket berbayar dan pembelian lisensi belum tersedia. Editor saat ini dapat digunakan tanpa biaya.", "en": "Paid plans and license purchases are not available yet. The current editor is free to use." },
-  "Transkripsi lokal": { "id": "Transkripsi lokal", "en": "Local transcription" },
-  "Whisper berjalan di perangkat Anda. Audio tidak dikirim ke layanan transkripsi.": { "id": "Whisper berjalan di perangkat Anda. Audio tidak dikirim ke layanan transkripsi.", "en": "Whisper runs on your device. Audio is not sent to a transcription service." },
-  "Model diunduh sekali saat pertama digunakan, lalu disimpan di cache browser untuk penggunaan berikutnya.": { "id": "Model diunduh sekali saat pertama digunakan, lalu disimpan di cache browser untuk penggunaan berikutnya.", "en": "The model is downloaded once, then kept in the browser cache for future use." },
-  "Pilih model": { "id": "Pilih model", "en": "Choose a model" },
-  "Paling ringan dan cepat": { "id": "Paling ringan dan cepat", "en": "Lightest and fastest" },
-  "Seimbang untuk penggunaan awal": { "id": "Seimbang untuk penggunaan awal", "en": "A balanced starting point" },
-  "Lebih akurat, memerlukan memori lebih besar": { "id": "Lebih akurat, memerlukan memori lebih besar", "en": "More accurate and uses more memory" },
-  "WebGPU digunakan bila tersedia; perangkat lain akan memakai WebAssembly yang lebih lambat.": { "id": "WebGPU digunakan bila tersedia; perangkat lain akan memakai WebAssembly yang lebih lambat.", "en": "WebGPU is used when available; other devices fall back to slower WebAssembly processing." },
-  "Model default private alpha: Whisper Tiny (onnx-community/whisper-tiny). WebGPU digunakan bila tersedia; perangkat lain memakai WebAssembly.": { "id": "Model default private alpha: Whisper Tiny (onnx-community/whisper-tiny). WebGPU digunakan bila tersedia; perangkat lain memakai WebAssembly.", "en": "Private alpha default model: Whisper Tiny (onnx-community/whisper-tiny). WebGPU is used when available; other devices use WebAssembly." },
-  "Batas pengaman private alpha (bukan jaminan durasi): WAV PCM 16-bit maks. 20 menit / 40 MB; MP3, M4A, atau WebM maks. 5 menit / 10 MB.": { "id": "Batas pengaman private alpha (bukan jaminan durasi): WAV PCM 16-bit maks. 20 menit / 40 MB; MP3, M4A, atau WebM maks. 5 menit / 10 MB.", "en": "Private alpha safety limits (not a guaranteed duration): 16-bit PCM WAV max 20 min / 40 MB; MP3, M4A, or WebM max 5 min / 10 MB." },
-  "WAV (PCM 16-bit), MP3, M4A, atau WebM (batas pengaman private alpha berlaku)": { "id": "WAV (PCM 16-bit), MP3, M4A, atau WebM (batas pengaman private alpha berlaku)", "en": "WAV (16-bit PCM), MP3, M4A, or WebM (private alpha safety limits apply)" },
-  "Durasi berkas terkompresi tidak dapat diverifikasi dengan aman sebelum dekode.": { "id": "Durasi berkas terkompresi tidak dapat diverifikasi dengan aman sebelum dekode.", "en": "The compressed file duration could not be safely verified before decoding." },
-  "Konversi berkas ke WAV PCM 16-bit atau gunakan rekaman MP3/M4A/WebM dengan metadata durasi yang valid.": { "id": "Konversi berkas ke WAV PCM 16-bit atau gunakan rekaman MP3/M4A/WebM dengan metadata durasi yang valid.", "en": "Convert the file to 16-bit PCM WAV or use an MP3/M4A/WebM recording with valid duration metadata." },
-  "Kemajuan unduhan model": { "id": "Kemajuan unduhan model", "en": "Model download progress" },
-  "1. Menyiapkan model": { "id": "1. Menyiapkan model", "en": "1. Preparing model" },
-  "2. Menyiapkan audio": { "id": "2. Menyiapkan audio", "en": "2. Preparing audio" },
-  "3. Mentranskripsi": { "id": "3. Mentranskripsi", "en": "3. Transcribing" },
-  "4. Menyusun hasil": { "id": "4. Menyusun hasil", "en": "4. Assembling result" },
-  "Batalkan": { "id": "Batalkan", "en": "Cancel" },
-  "Coba lagi": { "id": "Coba lagi", "en": "Try again" },
-  "Transkripsikan lagi": { "id": "Transkripsikan lagi", "en": "Transcribe again" },
-  "Mulai transkripsi": { "id": "Mulai transkripsi", "en": "Start transcription" },
-  "Buka rekaman lokal terlebih dahulu untuk menjalankan transkripsi.": { "id": "Buka rekaman lokal terlebih dahulu untuk menjalankan transkripsi.", "en": "Open a local recording before starting transcription." },
-  "Memvalidasi berkas audio dan kemampuan perangkat…": { "id": "Memvalidasi berkas audio dan kemampuan perangkat…", "en": "Validating audio file and device capabilities…" },
-  "Menyiapkan model transkripsi di perangkat…": { "id": "Menyiapkan model transkripsi di perangkat…", "en": "Preparing the transcription model on your device…" },
-  "Menyiapkan audio secara lokal…": { "id": "Menyiapkan audio secara lokal…", "en": "Preparing audio locally…" },
-  "Menyiapkan audio di perangkat…": { "id": "Menyiapkan audio di perangkat…", "en": "Preparing audio on your device…" },
-  "Menyiapkan model transkripsi…": { "id": "Menyiapkan model transkripsi…", "en": "Preparing the transcription model…" },
-  "Mengunduh atau memuat model di perangkat…": { "id": "Mengunduh atau memuat model di perangkat…", "en": "Downloading or loading the model on your device…" },
-  "Mentranskripsikan rekaman di perangkat…": { "id": "Mentranskripsikan rekaman di perangkat…", "en": "Transcribing the recording on your device…" },
-  "Mentranskripsikan bagian {current} dari {total} di perangkat…": { "id": "Mentranskripsikan bagian {current} dari {total} di perangkat…", "en": "Transcribing part {current} of {total} on your device…" },
-  "Menyusun hasil transkripsi bertimestamp…": { "id": "Menyusun hasil transkripsi bertimestamp…", "en": "Assembling timestamped transcript…" },
-  "WebGPU tidak dapat memuat model. Beralih ke WebAssembly…": { "id": "WebGPU tidak dapat memuat model. Beralih ke WebAssembly…", "en": "WebGPU could not load the model. Switching to WebAssembly…" },
-  "Proses transkripsi dibatalkan.": { "id": "Proses transkripsi dibatalkan.", "en": "Transcription was cancelled." },
-  "Anda dapat memulai ulang transkripsi kapan saja atau memilih berkas lain.": { "id": "Anda dapat memulai ulang transkripsi kapan saja atau memilih berkas lain.", "en": "You can restart transcription anytime or choose another file." },
-  "Berkas melewati batas pengaman private alpha ({maxMb} MB atau {maxMin} menit untuk format ini).": { "id": "Berkas melewati batas pengaman private alpha ({maxMb} MB atau {maxMin} menit untuk format ini).", "en": "This file exceeds the private alpha safety limit ({maxMb} MB or {maxMin} minutes for this format)." },
-  "Durasi rekaman melewati batas pengaman private alpha ({maxMin} menit) untuk format terkompresi.": { "id": "Durasi rekaman melewati batas pengaman private alpha ({maxMin} menit) untuk format terkompresi.", "en": "Recording duration exceeds the private alpha safety limit ({maxMin} minutes) for compressed formats." },
-  "Gunakan berkas yang lebih pendek atau bagi rekaman menjadi beberapa bagian.": { "id": "Gunakan berkas yang lebih pendek atau bagi rekaman menjadi beberapa bagian.", "en": "Use a shorter file or split the recording into smaller parts." },
-  "Gunakan berkas WAV PCM 16-bit atau potong rekaman menjadi bagian yang lebih pendek.": { "id": "Gunakan berkas WAV PCM 16-bit atau potong rekaman menjadi bagian yang lebih pendek.", "en": "Use a 16-bit PCM WAV file or trim the recording into shorter parts." },
-  "Berkas WAV ini bukan PCM 16-bit standar atau headernya rusak.": { "id": "Berkas WAV ini bukan PCM 16-bit standar atau headernya rusak.", "en": "This WAV file is not standard 16-bit PCM or has a damaged header." },
-  "Ekspor ulang sebagai WAV PCM 16-bit atau gunakan MP3/M4A/WebM berdurasi pendek.": { "id": "Ekspor ulang sebagai WAV PCM 16-bit atau gunakan MP3/M4A/WebM berdurasi pendek.", "en": "Re-export as 16-bit PCM WAV or use a short MP3/M4A/WebM file." },
-  "Format berkas belum didukung untuk transkripsi lokal.": { "id": "Format berkas belum didukung untuk transkripsi lokal.", "en": "This file format is not supported for local transcription." },
-  "Pilih berkas audio WAV (PCM 16-bit), MP3, M4A, atau WebM.": { "id": "Pilih berkas audio WAV (PCM 16-bit), MP3, M4A, atau WebM.", "en": "Choose a WAV (16-bit PCM), MP3, M4A, or WebM audio file." },
-  "Memori perangkat tidak cukup untuk memuat model transkripsi.": { "id": "Memori perangkat tidak cukup untuk memuat model transkripsi.", "en": "Device memory is insufficient to load the transcription model." },
-  "Model transkripsi gagal dimuat atau diunduh.": { "id": "Model transkripsi gagal dimuat atau diunduh.", "en": "The transcription model could not be downloaded or loaded." },
-  "Periksa koneksi internet untuk unduhan model awal, atau coba ulangi beberapa saat lagi.": { "id": "Periksa koneksi internet untuk unduhan model awal, atau coba ulangi beberapa saat lagi.", "en": "Check your internet connection for the initial model download, then try again." },
-  "Memori perangkat habis saat mentranskripsikan rekaman.": { "id": "Memori perangkat habis saat mentranskripsikan rekaman.", "en": "Device memory ran out while transcribing the recording." },
-  "Proses transkripsi terhenti karena kendala pada runtime browser.": { "id": "Proses transkripsi terhenti karena kendala pada runtime browser.", "en": "Transcription stopped due to a browser runtime error." },
-  "Klik Coba lagi untuk mengulangi proses transkripsi.": { "id": "Klik Coba lagi untuk mengulangi proses transkripsi.", "en": "Click Try again to retry transcription." },
-  "Memori perangkat habis saat menyiapkan atau mentranskripsikan rekaman.": { "id": "Memori perangkat habis saat menyiapkan atau mentranskripsikan rekaman.", "en": "Device memory ran out while preparing or transcribing the recording." },
-  "Audio tidak dapat diproses hingga selesai di perangkat ini.": { "id": "Audio tidak dapat diproses hingga selesai di perangkat ini.", "en": "The audio could not be processed to completion on this device." },
-  "Tutup tab browser lain atau gunakan berkas berdurasi lebih pendek.": { "id": "Tutup tab browser lain atau gunakan berkas berdurasi lebih pendek.", "en": "Close other browser tabs or use a shorter recording." },
-  "Periksa format rekaman lalu klik Coba lagi.": { "id": "Periksa format rekaman lalu klik Coba lagi.", "en": "Check the recording format and click Try again." },
-  "Transkripsi selesai dan siap disunting.": { "id": "Transkripsi selesai dan siap disunting.", "en": "Transcription is complete and ready to edit." },
-  "Transkripsi lokal selesai. Periksa hasilnya sebelum mengekspor.": { "id": "Transkripsi lokal selesai. Periksa hasilnya sebelum mengekspor.", "en": "Local transcription is complete. Review it before exporting." },
-  "Transkripsi gagal dijalankan di perangkat ini.": { "id": "Transkripsi gagal dijalankan di perangkat ini.", "en": "Transcription could not run on this device." },
-  "Audio tidak dapat disiapkan untuk transkripsi.": { "id": "Audio tidak dapat disiapkan untuk transkripsi.", "en": "The audio could not be prepared for transcription." },
-  "Draf lokal tidak dapat dipulihkan.": { "id": "Draf lokal tidak dapat dipulihkan.", "en": "Local drafts could not be restored." },
-  "Draf lokal tidak dapat disimpan. Periksa ruang penyimpanan browser.": { "id": "Draf lokal tidak dapat disimpan. Periksa ruang penyimpanan browser.", "en": "Local drafts could not be saved. Check your browser storage space." },
-  "Perubahan disimpan otomatis di browser pada perangkat ini.": { "id": "Perubahan disimpan otomatis di browser pada perangkat ini.", "en": "Changes are saved automatically in this browser." },
-  "Kriteria": { "id": "Kriteria", "en": "Criteria" },
-  "Pratinjau editor Catetin": { "id": "Pratinjau editor Catetin", "en": "Catetin editor preview" },
-  "COBA EDITOR CATETIN": { "id": "COBA EDITOR CATETIN", "en": "TRY THE CATETIN EDITOR" },
-  "Lihat cara Catetin": { "id": "Lihat cara Catetin", "en": "See how Catetin" },
-  "merapikan transkrip.": { "id": "merapikan transkrip.", "en": "helps refine a transcript." },
-  "Mulai dari contoh, kenali alurnya, lalu gunakan rekamanmu sendiri saat siap.": { "id": "Mulai dari contoh, kenali alurnya, lalu gunakan rekamanmu sendiri saat siap.", "en": "Start with a sample, learn the workflow, then use your own recording when you are ready." },
-  "Pratinjau transkrip Catetin yang sedang disunting": { "id": "Pratinjau transkrip Catetin yang sedang disunting", "en": "Preview of a Catetin transcript being edited" },
-  "Dengarkan tanpa kehilangan konteks.": { "id": "Dengarkan tanpa kehilangan konteks.", "en": "Listen without losing context." },
-  "Dengarkan ulang dengan kecepatan yang nyaman.": { "id": "Dengarkan ulang dengan kecepatan yang nyaman.", "en": "Listen again at a comfortable speed." },
-  "Buka rekaman, cari bagian yang ingin didengar, lalu atur kecepatan pemutaran. Berkas tetap diproses di browser.": { "id": "Buka rekaman, cari bagian yang ingin didengar, lalu atur kecepatan pemutaran. Berkas tetap diproses di browser.", "en": "Open a recording, find the part you want to hear, then adjust playback speed. The file stays in your browser." },
-  "Rapikan percakapannya.": { "id": "Rapikan percakapannya.", "en": "Refine the conversation." },
-  "Sunting kalimat langsung di editor, ubah nama pembicara, dan temukan bagian tertentu dengan pencarian.": { "id": "Sunting kalimat langsung di editor, ubah nama pembicara, dan temukan bagian tertentu dengan pencarian.", "en": "Edit sentences directly, rename speakers, and find specific passages with search." },
-  "Gunakan hasilnya sesuai kebutuhan.": { "id": "Gunakan hasilnya sesuai kebutuhan.", "en": "Use the result wherever you need it." },
-  "Salin naskah atau unduh sebagai TXT, SRT, dan dokumen yang dapat dibuka di Word. Bagikan hanya saat kamu siap.": { "id": "Salin naskah atau unduh sebagai TXT, SRT, dan dokumen yang dapat dibuka di Word. Bagikan hanya saat kamu siap.", "en": "Copy the transcript or download it as TXT, SRT, or a document that opens in Word. Share it only when you are ready." },
-  "DIPROSES DI PERANGKATMU": { "id": "DIPROSES DI PERANGKATMU", "en": "PROCESSED ON YOUR DEVICE" },
-  "Ketahui dengan jelas bagaimana Catetin menangani rekaman dan naskahmu.": { "id": "Ketahui dengan jelas bagaimana Catetin menangani rekaman dan naskahmu.", "en": "See clearly how Catetin handles your recording and transcript." },
-  "Audio tidak diunggah": { "id": "Audio tidak diunggah", "en": "Audio is not uploaded" },
-  "Rekaman dibuka dan diproses langsung di browser, tanpa dikirim ke server Catetin.": { "id": "Rekaman dibuka dan diproses langsung di browser, tanpa dikirim ke server Catetin.", "en": "Recordings are opened and processed directly in your browser, without being sent to Catetin servers." },
-  "Kamu menentukan yang dibagikan": { "id": "Kamu menentukan yang dibagikan", "en": "You decide what to share" },
-  "Catetin tidak membagikan atau menyinkronkan naskah ke cloud. Ekspor hasil hanya saat kamu membutuhkannya.": { "id": "Catetin tidak membagikan atau menyinkronkan naskah ke cloud. Ekspor hasil hanya saat kamu membutuhkannya.", "en": "Catetin does not share or sync transcripts to the cloud. Export your work only when you need it." },
-  "Koneksi internet diperlukan untuk membuka aplikasi dan mengunduh model Whisper pertama kali. Setelah itu, sebagian aset dapat digunakan kembali dari cache browser.": { "id": "Koneksi internet diperlukan untuk membuka aplikasi dan mengunduh model Whisper pertama kali. Setelah itu, sebagian aset dapat digunakan kembali dari cache browser.", "en": "An internet connection is required to open the app and download the Whisper model the first time. After that, some assets can be reused from your browser cache." },
-  "LOKAL ATAU CLOUD": { "id": "LOKAL ATAU CLOUD", "en": "LOCAL OR CLOUD" },
-  "Lihat perbedaan cara Catetin dan layanan cloud memproses rekamanmu.": { "id": "Lihat perbedaan cara Catetin dan layanan cloud memproses rekamanmu.", "en": "See how Catetin and cloud services process your recording differently." },
-  "Gambaran umum pemrosesan lokal dan cloud.": { "id": "Gambaran umum pemrosesan lokal dan cloud.", "en": "An overview of local and cloud processing." },
-  "DI SERVER PENYEDIA": { "id": "DI SERVER PENYEDIA", "en": "ON THE PROVIDER'S SERVER" },
-  "Tergantung penyedia": { "id": "Tergantung penyedia", "en": "Depends on the provider" },
-  "Fitur dan kebijakan setiap layanan cloud dapat berbeda. Periksa ketentuan penyedia sebelum menggunakannya.": { "id": "Fitur dan kebijakan setiap layanan cloud dapat berbeda. Periksa ketentuan penyedia sebelum menggunakannya.", "en": "Features and policies vary by cloud service. Review the provider's terms before using it." },
-  "Coba dengan berbagai": { "id": "Coba dengan berbagai", "en": "Try different kinds" },
-  "jenis percakapan.": { "id": "jenis percakapan.", "en": "of conversations." },
-  "Jawaban singkat tentang fitur, privasi, dan penyimpanan.": { "id": "Jawaban singkat tentang fitur, privasi, dan penyimpanan.", "en": "Short answers about features, privacy, and storage." },
-  "Memvalidasi berkas…": { "id": "Memvalidasi berkas…", "en": "Validating file…" },
-  "Transkripsi selesai": { "id": "Transkripsi selesai", "en": "Transcription complete" },
-  "Dibatalkan": { "id": "Dibatalkan", "en": "Cancelled" },
-  "Transkripsi terhenti": { "id": "Transkripsi terhenti", "en": "Transcription stopped" },
-  "Perangkat/format tidak didukung": { "id": "Perangkat/format tidak didukung", "en": "Unsupported device/format" },
-  "Siap ditranskripsi": { "id": "Siap ditranskripsi", "en": "Ready to transcribe" },
-  "Rekaman lokal siap ditranskripsikan di perangkat.": { "id": "Rekaman lokal siap ditranskripsikan di perangkat.", "en": "Local recording is ready for on-device transcription." },
-  "Kemajuan transkripsi tersimpan ({count} bagian selesai).": { "id": "Kemajuan transkripsi tersimpan ({count} bagian selesai).", "en": "Saved transcription progress ({count} parts completed)." },
-  "Melanjutkan dari bagian tersimpan ({count} bagian dilewati).": { "id": "Melanjutkan dari bagian tersimpan ({count} bagian dilewati).", "en": "Resuming from saved progress ({count} parts skipped)." },
-  "Berjalan dengan cadangan WebAssembly (WASM).": { "id": "Berjalan dengan cadangan WebAssembly (WASM).", "en": "Running with WebAssembly (WASM) fallback." },
-  "Lanjutkan transkripsi": { "id": "Lanjutkan transkripsi", "en": "Resume transcription" },
-  "Mulai dari awal": { "id": "Mulai dari awal", "en": "Start from scratch" },
-  "Hapus kemajuan": { "id": "Hapus kemajuan", "en": "Discard progress" },
-  "Kemajuan transkripsi yang tersimpan telah dihapus.": { "id": "Kemajuan transkripsi yang tersimpan telah dihapus.", "en": "Saved transcription progress has been discarded." },
-  "Transkripsi latar belakang: {title}": { "id": "Transkripsi latar belakang: {title}", "en": "Background transcription: {title}" },
-  "Kemajuan pemuatan model": { "id": "Kemajuan pemuatan model", "en": "Model loading progress" },
-  "Kemajuan persiapan audio": { "id": "Kemajuan persiapan audio", "en": "Audio preparation progress" },
-  "Kemajuan transkripsi bagian {current} dari {total}": { "id": "Kemajuan transkripsi bagian {current} dari {total}", "en": "Transcription progress part {current} of {total}" },
-  "Kemajuan penyusunan hasil": { "id": "Kemajuan penyusunan hasil", "en": "Result assembly progress" },
-  "Timpa naskah yang ada?": { "id": "Timpa naskah yang ada?", "en": "Overwrite existing transcript?" },
-  "Rekaman ini sudah memiliki isi atau suntingan naskah. Menjalankan transkripsi baru akan menggantikan naskah saat ini.": { "id": "Rekaman ini sudah memiliki isi atau suntingan naskah. Menjalankan transkripsi baru akan menggantikan naskah saat ini.", "en": "This recording already has transcript content or edits. Running a new transcription will replace the current transcript." },
-  "Timpa dan transkripsikan": { "id": "Timpa dan transkripsikan", "en": "Overwrite and transcribe" },
-  "Workspace lokal": { "id": "Workspace lokal", "en": "Local workspace" },
-  "Dashboard": { "id": "Dashboard", "en": "Dashboard" },
-  "Kembali ke dashboard": { "id": "Kembali ke dashboard", "en": "Back to dashboard" },
-  "Semua project": { "id": "Semua project", "en": "All projects" },
-  "Project baru": { "id": "Project baru", "en": "New project" },
-  "Buat project": { "id": "Buat project", "en": "Create project" },
-  "Buat project baru": { "id": "Buat project baru", "en": "Create new project" },
-  "Nama project": { "id": "Nama project", "en": "Project name" },
-  "Contoh: Wawancara Riset, Rapat Tim": { "id": "Contoh: Wawancara Riset, Rapat Tim", "en": "e.g. Research Interview, Team Meeting" },
-  "Rekaman terbaru": { "id": "Rekaman terbaru", "en": "Recent recordings" },
-  "Statistik workspace": { "id": "Statistik workspace", "en": "Workspace statistics" },
-  "Total project": { "id": "Total project", "en": "Total projects" },
-  "Total rekaman": { "id": "Total rekaman", "en": "Total recordings" },
-  "Total durasi": { "id": "Total durasi", "en": "Total duration" },
-  "Terakhir diperbarui": { "id": "Terakhir diperbarui", "en": "Last updated" },
-  "Belum ada project lokal": { "id": "Belum ada project lokal", "en": "No local projects yet" },
-  "Mulai workspace pertama Anda": { "id": "Mulai workspace pertama Anda", "en": "Start your first workspace" },
-  "Semua rekaman dan naskah tersimpan sepenuhnya di perangkat ini tanpa akun atau koneksi server.": { "id": "Semua rekaman dan naskah tersimpan sepenuhnya di perangkat ini tanpa akun atau koneksi server.", "en": "All recordings and transcripts stay strictly on this device without an account or server connection." },
-  "Mulai dengan membuat project baru atau mencoba contoh naskah.": { "id": "Mulai dengan membuat project baru atau mencoba contoh naskah.", "en": "Start by creating a new project or trying a sample transcript." },
-  "Buat project pertama": { "id": "Buat project pertama", "en": "Create first project" },
-  "Coba contoh": { "id": "Coba contoh", "en": "Try sample" },
-  "Privasi penuh di perangkat": { "id": "Privasi penuh di perangkat", "en": "Full on-device privacy" },
-  "Audio dan transkrip Anda diproses langsung di peramban dan tidak pernah diunggah ke server mana pun.": { "id": "Audio dan transkrip Anda diproses langsung di peramban dan tidak pernah diunggah ke server mana pun.", "en": "Your audio and transcripts are processed directly in your browser and never uploaded to any server." },
-  "Transkripsi lokal Whisper": { "id": "Transkripsi lokal Whisper", "en": "Local Whisper transcription" },
-  "Model dijalankan di perangkat Anda melalui WebGPU atau WebAssembly tanpa batas kuota cloud.": { "id": "Model dijalankan di perangkat Anda melalui WebGPU atau WebAssembly tanpa batas kuota cloud.", "en": "The model runs on your device via WebGPU or WebAssembly without cloud quotas." },
-  "Penyimpanan browser mandiri": { "id": "Penyimpanan browser mandiri", "en": "Independent browser storage" },
-  "Draf naskah tersimpan di IndexedDB browser Anda dan dapat diekspor kapan saja sebagai TXT, SRT, atau Word.": { "id": "Draf naskah tersimpan di IndexedDB browser Anda dan dapat diekspor kapan saja sebagai TXT, SRT, atau Word.", "en": "Drafts are saved in your browser's IndexedDB and can be exported anytime as TXT, SRT, or Word." },
-  "Pilih project": { "id": "Pilih project", "en": "Select project" },
-  "Pilih project tujuan": { "id": "Pilih project tujuan", "en": "Select target project" },
-  "Project": { "id": "Project", "en": "Project" },
-  "+ Buat project baru...": { "id": "+ Buat project baru...", "en": "+ Create new project..." },
-  "Rekaman": { "id": "Rekaman", "en": "Recordings" },
-  "rekaman": { "id": "rekaman", "en": "recordings" },
-  "Belum ada rekaman di project ini.": { "id": "Belum ada rekaman di project ini.", "en": "No recordings in this project yet." },
-  "Buka rekaman untuk mulai mentranskripsi atau menyunting naskah.": { "id": "Buka rekaman untuk mulai mentranskripsi atau menyunting naskah.", "en": "Open a recording to start transcribing or editing transcripts." },
-  "Belum ada pembaruan": { "id": "Belum ada pembaruan", "en": "No updates yet" },
-  "Mode contoh": { "id": "Mode contoh", "en": "Sample mode" },
-  "Mode contoh: Rekaman ini tidak disimpan ke workspace lokal.": { "id": "Mode contoh: Rekaman ini tidak disimpan ke workspace lokal.", "en": "Sample mode: This recording is not saved to the local workspace." },
-  "Project berhasil dibuat.": { "id": "Project berhasil dibuat.", "en": "Project created successfully." },
-  "Buka project": { "id": "Buka project", "en": "Open project" },
-  "Buka": { "id": "Buka", "en": "Open" },
-  "Baru saja": { "id": "Baru saja", "en": "Just now" },
-  "Kelompokkan beberapa rekaman dan naskah percakapan dalam satu project lokal.": { "id": "Kelompokkan beberapa rekaman dan naskah percakapan dalam satu project lokal.", "en": "Group multiple recordings and conversation transcripts in one local project." },
-  "Gagal membuat project.": { "id": "Gagal membuat project.", "en": "Failed to create project." },
-  "Folder": { "id": "Folder", "en": "Folder" },
-  "Semua folder": { "id": "Semua folder", "en": "All folders" },
-  "Tanpa folder": { "id": "Tanpa folder", "en": "No folder" },
-  "Folder baru": { "id": "Folder baru", "en": "New folder" },
-  "Buat folder baru": { "id": "Buat folder baru", "en": "Create new folder" },
-  "Nama folder": { "id": "Nama folder", "en": "Folder name" },
-  "Ganti nama folder": { "id": "Ganti nama folder", "en": "Rename folder" },
-  "Hapus folder": { "id": "Hapus folder", "en": "Delete folder" },
-  "Hapus folder ini? Rekaman di dalamnya akan dipindahkan ke Tanpa folder.": { "id": "Hapus folder ini? Rekaman di dalamnya akan dipindahkan ke Tanpa folder.", "en": "Delete this folder? Recordings inside will be moved to No folder." },
-  "Pindahkan ke folder": { "id": "Pindahkan ke folder", "en": "Move to folder" },
-  "Tag": { "id": "Tag", "en": "Tags" },
-  "Atur tag": { "id": "Atur tag", "en": "Manage tags" },
-  "Tambah tag": { "id": "Tambah tag", "en": "Add tag" },
-  "Ketik tag lalu tekan Enter": { "id": "Ketik tag lalu tekan Enter", "en": "Type a tag and press Enter" },
-  "Hapus tag": { "id": "Hapus tag", "en": "Delete tag" },
-  "Ganti nama tag": { "id": "Ganti nama tag", "en": "Rename tag" },
-  "Semua tag": { "id": "Semua tag", "en": "All tags" },
-  "Cari rekaman, naskah, pembicara, tag, atau project...": { "id": "Cari rekaman, naskah, pembicara, tag, atau project...", "en": "Search recordings, transcripts, speakers, tags, or projects..." },
-  "Hasil pencarian": { "id": "Hasil pencarian", "en": "Search results" },
-  "Hasil pencarian untuk": { "id": "Hasil pencarian untuk", "en": "Search results for" },
-  "Tidak ada rekaman yang cocok": { "id": "Tidak ada rekaman yang cocok", "en": "No matching recordings" },
-  "Tidak ada hasil yang sesuai dengan kata kunci atau filter saat ini.": { "id": "Tidak ada hasil yang sesuai dengan kata kunci atau filter saat ini.", "en": "No results match the current keywords or filters." },
-  "Folder ini masih kosong": { "id": "Folder ini masih kosong", "en": "This folder is empty" },
-  "Belum ada rekaman di dalam folder ini. Buka rekaman baru atau pindahkan rekaman ke sini.": { "id": "Belum ada rekaman di dalam folder ini. Buka rekaman baru atau pindahkan rekaman ke sini.", "en": "No recordings in this folder yet. Open a new recording or move one here." },
-  "Hapus semua filter": { "id": "Hapus semua filter", "en": "Clear all filters" },
-  "Filter aktif": { "id": "Filter aktif", "en": "Active filters" },
-  "Pencarian": { "id": "Pencarian", "en": "Search" },
-  "Cocok pada": { "id": "Cocok pada", "en": "Matched on" },
-  "Judul": { "id": "Judul", "en": "Title" },
-  "Nama berkas": { "id": "Nama berkas", "en": "File name" },
-  "Pembicara": { "id": "Pembicara", "en": "Speaker" },
-  "Isi naskah": { "id": "Isi naskah", "en": "Transcript content" },
-  "Pindahkan": { "id": "Pindahkan", "en": "Move" },
-  "Simpan": { "id": "Simpan", "en": "Save" },
-  "Hapus": { "id": "Hapus", "en": "Delete" },
-  "Folder berhasil dibuat.": { "id": "Folder berhasil dibuat.", "en": "Folder created successfully." },
-  "Folder berhasil dihapus.": { "id": "Folder berhasil dihapus.", "en": "Folder deleted successfully." },
-  "Folder berhasil diperbarui.": { "id": "Folder berhasil diperbarui.", "en": "Folder updated successfully." },
-  "Rekaman berhasil dipindahkan.": { "id": "Rekaman berhasil dipindahkan.", "en": "Recording moved successfully." },
-  "Tag berhasil diperbarui.": { "id": "Tag berhasil diperbarui.", "en": "Tags updated successfully." },
-  "Data dan penyimpanan": { "id": "Data dan penyimpanan", "en": "Data and storage" },
-  "Lindungi penyimpanan lokal": { "id": "Lindungi penyimpanan lokal", "en": "Protect local storage" },
-  "Export seluruh workspace": { "id": "Export seluruh workspace", "en": "Export entire workspace" },
-  "Import backup": { "id": "Import backup", "en": "Import backup" },
-  "Data arsip berhasil dipulihkan": { "id": "Data arsip berhasil dipulihkan", "en": "Archive data restored successfully" },
-  "Cadangan ringan (Disarankan)": { "id": "Cadangan ringan (Disarankan)", "en": "Lightweight backup (Recommended)" },
-  "Cadangan lengkap (Termasuk rekaman audio)": { "id": "Cadangan lengkap (Termasuk rekaman audio)", "en": "Full backup (Including audio recordings)" },
-  "Unduh arsip .catetin": { "id": "Unduh arsip .catetin", "en": "Download .catetin archive" },
-  "Pulihkan data": { "id": "Pulihkan data", "en": "Restore data" },
-  "Masuk": { "id": "Masuk", "en": "Sign in" },
-  "Masuk dengan Google": { "id": "Masuk dengan Google", "en": "Sign in with Google" },
-  "Keluar": { "id": "Keluar", "en": "Sign out" },
-  "Memuat akun...": { "id": "Memuat akun...", "en": "Loading account..." },
-  "Layanan akun offline (Studio lokal tetap aktif)": { "id": "Layanan akun offline (Studio lokal tetap aktif)", "en": "Account service offline (Local Studio stays active)" },
-  "Akun": { "id": "Akun", "en": "Account" },
-  "Akun Google": { "id": "Akun Google", "en": "Google account" },
-  "Coba lagi menghubungkan akun": { "id": "Coba lagi menghubungkan akun", "en": "Retry connecting account" },
-  "Pusat Akun": { "id": "Pusat Akun", "en": "Account Center" },
-  "Pusat Akun Catetin": { "id": "Pusat Akun Catetin", "en": "Catetin Account Center" },
-  "Buka Pusat Akun": { "id": "Buka Pusat Akun", "en": "Open Account Center" },
-  "Kembali": { "id": "Kembali", "en": "Back" },
-  "Kembali ke Studio": { "id": "Kembali ke Studio", "en": "Back to Studio" },
-  "Kembali ke Beranda": { "id": "Kembali ke Beranda", "en": "Back to Home" },
-  "Bergabung sejak": { "id": "Bergabung sejak", "en": "Member since" },
-  "Ringkasan Penggunaan": { "id": "Ringkasan Penggunaan", "en": "Usage Summary" },
-  "Memuat ringkasan penggunaan...": { "id": "Memuat ringkasan penggunaan...", "en": "Loading usage summary..." },
-  "Transkripsi selesai": { "id": "Transkripsi selesai", "en": "Transcriptions completed" },
-  "Ekspor naskah": { "id": "Ekspor naskah", "en": "Transcripts exported" },
-  "Backup arsip": { "id": "Backup arsip", "en": "Backups created" },
-  "Aktivitas Terbaru": { "id": "Aktivitas Terbaru", "en": "Recent Activity" },
-  "Transkripsi lokal selesai": { "id": "Transkripsi lokal selesai", "en": "Local transcription completed" },
-  "Ekspor naskah selesai": { "id": "Ekspor naskah selesai", "en": "Transcript export completed" },
-  "Backup arsip selesai": { "id": "Backup arsip selesai", "en": "Archive backup completed" },
-  "Belum ada riwayat aktivitas. Jalankan transkripsi, ekspor naskah, atau backup arsip untuk melihat riwayat di sini.": { "id": "Belum ada riwayat aktivitas. Jalankan transkripsi, ekspor naskah, atau backup arsip untuk melihat riwayat di sini.", "en": "No activity history yet. Run a transcription, export a transcript, or create a backup to see history here." },
-  "Di perangkat ini (hanya di peramban ini)": { "id": "Di perangkat ini (hanya di peramban ini)", "en": "On this device (in this browser only)" },
-  "Statistik lokal ini tidak diunggah ke cloud dan hanya dihitung dari IndexedDB peramban Anda saat ini.": { "id": "Statistik lokal ini tidak diunggah ke cloud dan hanya dihitung dari IndexedDB peramban Anda saat ini.", "en": "These local statistics are never uploaded to the cloud and are computed only from your current browser IndexedDB." },
-  "Kelola Sesi": { "id": "Kelola Sesi", "en": "Manage Sessions" },
-  "Daftar perangkat dan peramban yang sedang aktif masuk ke akun Anda.": { "id": "Daftar perangkat dan peramban yang sedang aktif masuk ke akun Anda.", "en": "List of devices and browsers currently signed in to your account." },
-  "Keluar dari perangkat lain": { "id": "Keluar dari perangkat lain", "en": "Sign out of other devices" },
-  "Memuat sesi...": { "id": "Memuat sesi...", "en": "Loading sessions..." },
-  "Perangkat ini": { "id": "Perangkat ini", "en": "This device" },
-  "Perangkat lain": { "id": "Perangkat lain", "en": "Other devices" },
-  "Keluarkan sesi ini": { "id": "Keluarkan sesi ini", "en": "Sign out this session" },
-  "Keluarkan": { "id": "Keluarkan", "en": "Sign out" },
-  "Hapus Akun Cloud": { "id": "Hapus Akun Cloud", "en": "Delete Cloud Account" },
-  "Konfirmasi Hapus Akun Cloud": { "id": "Konfirmasi Hapus Akun Cloud", "en": "Confirm Cloud Account Deletion" },
-  "Data lokal aman:": { "id": "Data lokal aman:", "en": "Local data is safe:" },
-  "Seluruh rekaman suara, transkrip, draf, dan proyek di perangkat ini TIDAK akan dihapus.": { "id": "Seluruh rekaman suara, transkrip, draf, dan proyek di perangkat ini TIDAK akan dihapus.", "en": "All voice recordings, transcripts, drafts, and projects on this device will NOT be deleted." },
-  "Ya, Hapus Akun Saya": { "id": "Ya, Hapus Akun Saya", "en": "Yes, Delete My Account" },
-  "Berhasil keluar dari seluruh perangkat lain.": { "id": "Berhasil keluar dari seluruh perangkat lain.", "en": "Successfully signed out of all other devices." },
-  "Gagal mengeluarkan sesi lain.": { "id": "Gagal mengeluarkan sesi lain.", "en": "Failed to sign out of other devices." },
-  "Sesi berhasil dikeluarkan.": { "id": "Sesi berhasil dikeluarkan.", "en": "Session signed out successfully." },
-  "Gagal mengeluarkan sesi.": { "id": "Gagal mengeluarkan sesi.", "en": "Failed to sign out session." },
-  "Gagal menghapus akun cloud.": { "id": "Gagal menghapus akun cloud.", "en": "Failed to delete cloud account." },
-  "Ruang Kerja Lokal": { "id": "Ruang Kerja Lokal", "en": "Local Workspace" },
-  "Transkripsi Whisper di Perangkat": { "id": "Transkripsi Whisper di Perangkat", "en": "On-Device Whisper Transcription" },
-  "Ekspor Standar": { "id": "Ekspor Standar", "en": "Standard Exports" },
-  "Cadangan Arsip .catetin": { "id": "Cadangan Arsip .catetin", "en": ".catetin Archive Backup" },
-  "Template Naskah": { "id": "Template Naskah", "en": "Transcript Templates" },
-  "Profil Ekspor Lanjutan": { "id": "Profil Ekspor Lanjutan", "en": "Advanced Export Profiles" },
-  "Dukungan Prioritas": { "id": "Dukungan Prioritas", "en": "Priority Support" },
-  "Transkripsi Batch": { "id": "Transkripsi Batch", "en": "Batch Transcription" },
-  "Alat Pembicara Lanjutan": { "id": "Alat Pembicara Lanjutan", "en": "Advanced Speaker Tools" },
-  "Impor Google Drive": { "id": "Impor Google Drive", "en": "Google Drive Import" },
-  "Bantuan Cloud Opsional": { "id": "Bantuan Cloud Opsional", "en": "Optional Cloud Assistance" },
-  "Penyimpanan rekaman, naskah, project, folder, dan tag langsung di peramban perangkat.": { "id": "Penyimpanan rekaman, naskah, project, folder, dan tag langsung di peramban perangkat.", "en": "Recordings, transcripts, projects, folders, and tags stored directly in this device browser." },
-  "Model Whisper berjalan lokal via WebGPU atau WASM tanpa mengirim audio ke server.": { "id": "Model Whisper berjalan lokal via WebGPU atau WASM tanpa mengirim audio ke server.", "en": "Whisper model runs locally via WebGPU or WASM without sending audio to a server." },
-  "Ekspor naskah transkrip ke format teks TXT, subtitle SRT, dan dokumen Word.": { "id": "Ekspor naskah transkrip ke format teks TXT, subtitle SRT, dan dokumen Word.", "en": "Export transcripts to TXT plain text, SRT subtitles, and Word documents." },
-  "Ekspor dan impor cadangan arsip utuh tanpa ketergantungan cloud.": { "id": "Ekspor dan impor cadangan arsip utuh tanpa ketergantungan cloud.", "en": "Export and restore complete archive backups with no cloud dependency." },
-  "Struktur naskah siap pakai untuk wawancara, rapat, podcast, dan catatan riset.": { "id": "Struktur naskah siap pakai untuk wawancara, rapat, podcast, dan catatan riset.", "en": "Ready-to-use transcript structures for interviews, meetings, podcasts, and research notes." },
-  "Konfigurasi penataan waktu, pemformatan pembicara kustom, dan tata letak dokumen siap cetak.": { "id": "Konfigurasi penataan waktu, pemformatan pembicara kustom, dan tata letak dokumen siap cetak.", "en": "Custom timestamps, speaker formatting, and print-ready document layouts." },
-  "Saluran bantuan langsung untuk kendala teknis dan alur kerja editorial.": { "id": "Saluran bantuan langsung untuk kendala teknis dan alur kerja editorial.", "en": "Direct support channel for technical troubleshooting and editorial workflows." },
-  "Antrean proses beberapa berkas audio sekaligus secara berurutan di perangkat.": { "id": "Antrean proses beberapa berkas audio sekaligus secara berurutan di perangkat.", "en": "Queue and process multiple audio files sequentially on your device." },
-  "Penandaan pembicara otomatis dan manajemen profil nama pembicara.": { "id": "Penandaan pembicara otomatis dan manajemen profil nama pembicara.", "en": "Automatic speaker tagging and speaker name profile management." },
-  "Koneksi langsung untuk mengambil rekaman suara dari Google Drive Anda.": { "id": "Koneksi langsung untuk mengambil rekaman suara dari Google Drive Anda.", "en": "Direct connection to fetch audio recordings from your Google Drive." },
-  "Ringkasan, terjemahan, dan bantuan penyuntingan melalui cloud hanya ketika pengguna memilih menggunakannya.": { "id": "Ringkasan, terjemahan, dan bantuan penyuntingan melalui cloud hanya ketika pengguna memilih menggunakannya.", "en": "Summaries, translation, and editorial assistance via the cloud only when you choose to use them." },
-  "PILIHAN PAKET": { "id": "PILIHAN PAKET", "en": "PRICING PLANS" },
-  "PAKET DASAR": { "id": "PAKET DASAR", "en": "BASIC PLAN" },
-  "UNTUK PROFESIONAL": { "id": "UNTUK PROFESIONAL", "en": "FOR PROFESSIONALS" },
-  "Transparan, jujur, dan tetap local-first.": { "id": "Transparan, jujur, dan tetap local-first.", "en": "Transparent, honest, and strictly local-first." },
-  "Seluruh fitur lokal yang ada hari ini tetap gratis selamanya. Paket Pro disiapkan untuk alur kerja editorial lanjutan.": { "id": "Seluruh fitur lokal yang ada hari ini tetap gratis selamanya. Paket Pro disiapkan untuk alur kerja editorial lanjutan.", "en": "All current local features remain free forever. The Pro plan is designed for advanced editorial workflows." },
-  "Transkripsi lokal tanpa kuota cloud, mengikuti batas pengaman format dan perangkat.": { "id": "Transkripsi lokal tanpa kuota cloud, mengikuti batas pengaman format dan perangkat.", "en": "Local transcription with zero cloud quota, adhering to device and format safety limits." },
-  "Paket Free aktif. Transkripsi lokal tanpa kuota cloud, mengikuti batas pengaman format dan perangkat.": { "id": "Paket Free aktif. Transkripsi lokal tanpa kuota cloud, mengikuti batas pengaman format dan perangkat.", "en": "Free plan active. Local transcription with zero cloud quota, adhering to device and format safety limits." },
-  "Paket Pro dijadwalkan aktif pada masa mendatang. Saat ini Anda menggunakan paket Free.": { "id": "Paket Pro dijadwalkan aktif pada masa mendatang. Saat ini Anda menggunakan paket Free.", "en": "Pro plan is scheduled to activate in the future. You are currently on the Free plan." },
-  "Segera aktif": { "id": "Segera aktif", "en": "Pending activation" },
-  "Mulai aktif:": { "id": "Mulai aktif:", "en": "Starts on:" },
-  "Direncanakan": { "id": "Direncanakan", "en": "Planned" },
-  "Segera hadir": { "id": "Segera hadir", "en": "Coming soon" },
-  "Harga perkenalan": { "id": "Harga perkenalan", "en": "Introductory price" },
-  "Pro Belum Dibuka": { "id": "Pro Belum Dibuka", "en": "Pro Not Yet Available" },
-  "Buka Studio Sekarang": { "id": "Buka Studio Sekarang", "en": "Open Studio Now" },
-  "Tahunan": { "id": "Tahunan", "en": "Yearly" },
-  "Bulanan": { "id": "Bulanan", "en": "Monthly" },
-  "Hemat Rp119.000": { "id": "Hemat Rp119.000", "en": "Save Rp119.000" },
-  "/ selamanya": { "id": "/ selamanya", "en": "/ forever" },
-  "/ tahun": { "id": "/ tahun", "en": "/ year" },
-  "/ bulan": { "id": "/ bulan", "en": "/ month" },
-  "Aktif di perangkat": { "id": "Aktif di perangkat", "en": "Active on device" },
-  "Tidak memerlukan kartu kredit atau akun cloud untuk mulai.": { "id": "Tidak memerlukan kartu kredit atau akun cloud untuk mulai.", "en": "No credit card or cloud account required to get started." },
-  "Termasuk dalam Free:": { "id": "Termasuk dalam Free:", "en": "Included in Free:" },
-  "Semua fitur Free, ditambah:": { "id": "Semua fitur Free, ditambah:", "en": "All Free features, plus:" },
-  "Setara dengan": { "id": "Setara dengan", "en": "Equivalent to" },
-  "Hemat Rp119.000 per tahun dibanding pembayaran bulanan.": { "id": "Hemat Rp119.000 per tahun dibanding pembayaran bulanan.", "en": "Save Rp119.000 per year compared to monthly billing." },
-  "Dibayar setiap bulan. Dapat dibatalkan kapan saja setelah pembelian dibuka.": { "id": "Dibayar setiap bulan. Dapat dibatalkan kapan saja setelah pembelian dibuka.", "en": "Billed monthly. Can be cancelled anytime once purchases are opened." },
-  "Pembelian paket Pro belum dibuka pada tahap ini. Anda tidak perlu membayar atau memasukkan data apa pun sekarang.": { "id": "Pembelian paket Pro belum dibuka pada tahap ini. Anda tidak perlu membayar atau memasukkan data apa pun sekarang.", "en": "Pro plan purchases are not open yet at this stage. You do not need to pay or enter any information now." },
-  "Komitmen Privasi Local-First Catetin": { "id": "Komitmen Privasi Local-First Catetin", "en": "Catetin Local-First Privacy Commitment" },
-  "Baik Anda menggunakan paket Free maupun Pro di masa depan, rekaman audio, transkrip teks, judul project, dan catatan Anda tetap diproses dan disimpan secara privat di perangkat Anda sendiri.": { "id": "Baik Anda menggunakan paket Free maupun Pro di masa depan, rekaman audio, transkrip teks, judul project, dan catatan Anda tetap diproses dan disimpan secara privat di perangkat Anda sendiri.", "en": "Whether you use Free today or Pro in the future, your voice recordings, transcripts, project titles, and notes are always processed and stored privately on your own device." },
-  "Dukungan percepatan GPU WebGPU dan WebAssembly": { "id": "Dukungan percepatan GPU WebGPU dan WebAssembly", "en": "WebGPU and WebAssembly GPU acceleration support" },
-  "Paket Akun": { "id": "Paket Akun", "en": "Account Plan" },
-  "Status langganan dan akses fitur akun Anda.": { "id": "Status langganan dan akses fitur akun Anda.", "en": "Your subscription status and account feature access." },
-  "Detail paket & harga": { "id": "Detail paket & harga", "en": "Plan details & pricing" },
-  "Pelajari paket Pro": { "id": "Pelajari paket Pro", "en": "Learn about Pro" },
-  "Ingin fitur editorial lanjutan?": { "id": "Ingin fitur editorial lanjutan?", "en": "Looking for advanced editorial features?" },
-  "Rekam pertemuan": { "id": "Rekam pertemuan", "en": "Record meeting" },
-  "Lokal di perangkat": { "id": "Lokal di perangkat", "en": "Local on device" },
-  "Rekam pertemuan di perangkat ini": { "id": "Rekam pertemuan di perangkat ini", "en": "Record meeting on this device" },
-  "Catetin menggunakan mikrofon untuk merekam percakapan. Audio dan transkrip tetap tersimpan di perangkat ini dan tidak dikirim ke server.": { "id": "Catetin menggunakan mikrofon untuk merekam percakapan. Audio dan transkrip tetap tersimpan di perangkat ini dan tidak dikirim ke server.", "en": "Catetin uses your microphone to record conversation. Audio and transcripts remain stored on this device and are not sent to any server." },
-  "Pastikan semua peserta mengetahui dan menyetujui perekaman.": { "id": "Pastikan semua peserta mengetahui dan menyetujui perekaman.", "en": "Ensure all participants are aware of and agree to the recording." },
-  "Saya sudah memberi tahu peserta bahwa pertemuan ini direkam.": { "id": "Saya sudah memberi tahu peserta bahwa pertemuan ini direkam.", "en": "I have informed participants that this meeting is being recorded." },
-  "Lanjut pilih mikrofon": { "id": "Lanjut pilih mikrofon", "en": "Continue to select microphone" },
-  "Atur rekaman": { "id": "Atur rekaman", "en": "Setup recording" },
-  "Atur rekaman pertemuan": { "id": "Atur rekaman pertemuan", "en": "Setup meeting recording" },
-  "Nama rekaman": { "id": "Nama rekaman", "en": "Recording title" },
-  "Pilih mikrofon": { "id": "Pilih mikrofon", "en": "Select microphone" },
-  "Mikrofon bawaan": { "id": "Mikrofon bawaan", "en": "Default microphone" },
-  "Uji suara": { "id": "Uji suara", "en": "Test sound" },
-  "Mulai merekam": { "id": "Mulai merekam", "en": "Start recording" },
-  "Sedang merekam": { "id": "Sedang merekam", "en": "Recording" },
-  "Rekaman dijeda": { "id": "Rekaman dijeda", "en": "Recording paused" },
-  "Jeda": { "id": "Jeda", "en": "Pause" },
-  "Lanjutkan": { "id": "Lanjutkan", "en": "Resume" },
-  "Selesai": { "id": "Selesai", "en": "Finish" },
-  "Batalkan rekaman": { "id": "Batalkan rekaman", "en": "Cancel recording" },
-  "Batalkan rekaman?": { "id": "Batalkan rekaman?", "en": "Cancel recording?" },
-  "Audio yang belum diselesaikan akan dihapus dari draft lokal.": { "id": "Audio yang belum diselesaikan akan dihapus dari draft lokal.", "en": "Unfinished audio will be deleted from your local draft." },
-  "Lanjut merekam": { "id": "Lanjut merekam", "en": "Keep recording" },
-  "Batalkan dan hapus": { "id": "Batalkan dan hapus", "en": "Cancel and delete" },
-  "Menyelesaikan rekaman": { "id": "Menyelesaikan rekaman", "en": "Finalizing recording" },
-  "Menyimpan audio": { "id": "Menyimpan audio", "en": "Saving audio" },
-  "Menyiapkan transkripsi": { "id": "Menyiapkan transkripsi", "en": "Preparing transcription" },
-  "Merapikan hasil": { "id": "Merapikan hasil", "en": "Organizing results" },
-  "Rekaman berhasil disimpan ke workspace.": { "id": "Rekaman berhasil disimpan ke workspace.", "en": "Recording successfully saved to workspace." },
-  "Coba simpan lagi": { "id": "Coba simpan lagi", "en": "Try saving again" },
-  "Rekaman lokal belum selesai": { "id": "Rekaman lokal belum selesai", "en": "Unfinished local recording" },
-  "Catetin akan memulihkan bagian audio yang sudah tersimpan di perangkat.": { "id": "Catetin akan memulihkan bagian audio yang sudah tersimpan di perangkat.", "en": "Catetin will recover audio portions already saved on this device." },
-  "Pulihkan rekaman": { "id": "Pulihkan rekaman", "en": "Recover recording" },
-  "Hapus draft": { "id": "Hapus draft", "en": "Delete draft" },
-  "Hapus draft rekaman?": { "id": "Hapus draft rekaman?", "en": "Delete draft recording?" },
-  "Draft rekaman ini akan dihapus permanen dari browser perangkat Anda.": { "id": "Draft rekaman ini akan dihapus permanen dari browser perangkat Anda.", "en": "This draft recording will be permanently deleted from your browser." },
-  "Akses mikrofon belum diberikan. Izinkan mikrofon dari ikon di bilah alamat, lalu coba lagi.": { "id": "Akses mikrofon belum diberikan. Izinkan mikrofon dari ikon di bilah alamat, lalu coba lagi.", "en": "Microphone access not granted. Allow microphone access from the address bar icon, then try again." },
-  "Ruang penyimpanan browser tidak cukup. Bagian rekaman yang sudah tersimpan tetap dipertahankan.": { "id": "Ruang penyimpanan browser tidak cukup. Bagian rekaman yang sudah tersimpan tetap dipertahankan.", "en": "Not enough browser storage. Already saved recording parts are preserved." },
-  "Mikrofon berhenti terhubung. Catetin mempertahankan audio yang sudah tersimpan.": { "id": "Mikrofon berhenti terhubung. Catetin mempertahankan audio yang sudah tersimpan.", "en": "Microphone disconnected. Catetin preserved already saved audio." },
-  "Catetin belum dapat membaca hasil sementara. Rekaman tetap aman dan dapat dicoba lagi.": { "id": "Catetin belum dapat membaca hasil sementara. Rekaman tetap aman dan dapat dicoba lagi.", "en": "Unable to read temporary checkpoints. Recording remains safe and can be retried." },
-  "Mikrofon tidak ditemukan pada perangkat Anda. Hubungkan mikrofon lalu coba lagi.": { "id": "Mikrofon tidak ditemukan pada perangkat Anda. Hubungkan mikrofon lalu coba lagi.", "en": "Microphone not found on your device. Connect a microphone and try again." },
-  "Mikrofon tidak dapat dibaca oleh sistem. Periksa izin perangkat atau coba mikrofon lain.": { "id": "Mikrofon tidak dapat dibaca oleh sistem. Periksa izin perangkat atau coba mikrofon lain.", "en": "Microphone cannot be read by the system. Check device permissions or try another microphone." },
-  "Konteks tidak aman. Perekaman mikrofon hanya dapat berjalan di HTTPS atau localhost.": { "id": "Konteks tidak aman. Perekaman mikrofon hanya dapat berjalan di HTTPS atau localhost.", "en": "Insecure context. Microphone recording requires HTTPS or localhost." },
-  "Perekaman lokal belum didukung di peramban ini pada tahap awal. Gunakan Chrome, Edge, atau peramban berbasis Chromium desktop.": { "id": "Perekaman lokal belum didukung di peramban ini pada tahap awal. Gunakan Chrome, Edge, atau peramban berbasis Chromium desktop.", "en": "Local recording is not yet supported on this browser in the initial release. Please use Chrome, Edge, or a desktop Chromium-based browser." },
-  "Peramban ini belum mendukung perekaman lokal. Gunakan Chrome, Edge, atau peramban berbasis Chromium desktop.": { "id": "Peramban ini belum mendukung perekaman lokal. Gunakan Chrome, Edge, atau peramban berbasis Chromium desktop.", "en": "This browser does not support local recording yet. Use Chrome, Edge, or a desktop Chromium-based browser." },
-  "Penyimpanan lokal mengalami gangguan. Audio yang sudah tersimpan tetap dipertahankan.": { "id": "Penyimpanan lokal mengalami gangguan. Audio yang sudah tersimpan tetap dipertahankan.", "en": "Local storage error. Already saved audio is preserved." },
-  "Gagal merakit arsip rekaman akhir. Data sementara tetap aman untuk dicoba kembali.": { "id": "Gagal merakit arsip rekaman akhir. Data sementara tetap aman untuk dicoba kembali.", "en": "Failed to assemble final recording archive. Temporary data remains safe to retry." },
-  "Gagal menyimpan rekaman ke workspace. Data sementara tetap tersimpan aman.": { "id": "Gagal menyimpan rekaman ke workspace. Data sementara tetap tersimpan aman.", "en": "Failed to save recording to workspace. Temporary data remains safe." },
-  "Transkripsi sementara mengalami gangguan. Audio rekaman tetap aman.": { "id": "Transkripsi sementara mengalami gangguan. Audio rekaman tetap aman.", "en": "Temporary transcription error. Audio recording remains safe." },
-  "Penyimpanan browser persisten aktif.": { "id": "Penyimpanan browser persisten aktif.", "en": "Persistent browser storage is active." },
-  "Penyimpanan persisten belum aktif. Browser dapat membersihkan data lokal saat ruang perangkat terbatas. Selesaikan dan ekspor rekaman penting sebagai cadangan.": { "id": "Penyimpanan persisten belum aktif. Browser dapat membersihkan data lokal saat ruang perangkat terbatas. Selesaikan dan ekspor rekaman penting sebagai cadangan.", "en": "Persistent storage is not active yet. The browser may clear local data when device space is low. Finish and export important recordings as a backup." },
-  "Belum ada bagian audio yang tersimpan pada draft ini.": { "id": "Belum ada bagian audio yang tersimpan pada draft ini.", "en": "No audio segments were saved in this draft yet." },
-  "Terhenti": { "id": "Terhenti", "en": "Interrupted" },
-  "Level audio input": { "id": "Level audio input", "en": "Input audio level" },
-  "Suara terdeteksi": { "id": "Suara terdeteksi", "en": "Sound detected" },
-  "Suara tidak terdeteksi": { "id": "Suara tidak terdeteksi", "en": "No sound detected" },
-  "Workspace": { "id": "Workspace", "en": "Workspace" },
-  "Projects": { "id": "Projects", "en": "Projects" },
-  "Folder & tag": { "id": "Folder & tag", "en": "Folders & tags" },
-  "Penyimpanan": { "id": "Penyimpanan", "en": "Storage" },
-  "Account": { "id": "Account", "en": "Account" },
-  "Penyimpanan lokal": { "id": "Penyimpanan lokal", "en": "Local storage" },
-  "Backup siap": { "id": "Backup siap", "en": "Backup ready" },
-  "Tersimpan lokal": { "id": "Tersimpan lokal", "en": "Saved locally" },
-  "Semua data di perangkat ini.": { "id": "Semua data di perangkat ini.", "en": "All data on this device." },
-  "Tersimpan di browser perangkat ini": { "id": "Tersimpan di browser perangkat ini", "en": "Saved in this device's browser" },
-  "dari": { "id": "dari", "en": "of" },
-  "Navigasi workspace": { "id": "Navigasi workspace", "en": "Workspace navigation" },
-  "Sidebar workspace": { "id": "Sidebar workspace", "en": "Workspace sidebar" },
-  "Buka navigasi": { "id": "Buka navigasi", "en": "Open navigation" },
-  "Tutup navigasi": { "id": "Tutup navigasi", "en": "Close navigation" },
-  "Padatkan navigasi": { "id": "Padatkan navigasi", "en": "Collapse navigation" },
-  "Perluas navigasi": { "id": "Perluas navigasi", "en": "Expand navigation" },
-  "Rekam pertemuan, transkripsikan secara lokal, dan kelola semua project Anda.": { "id": "Rekam pertemuan, transkripsikan secara lokal, dan kelola semua project Anda.", "en": "Record meetings, transcribe locally, and manage all your projects." },
-  "Cari workspace": { "id": "Cari workspace", "en": "Search workspace" },
-  "Terakhir dibuka": { "id": "Terakhir dibuka", "en": "Last opened" },
-  "Judul A-Z": { "id": "Judul A-Z", "en": "Title A-Z" },
-  "Durasi terpanjang": { "id": "Durasi terpanjang", "en": "Longest duration" },
-  "Urutkan": { "id": "Urutkan", "en": "Sort by" },
-  "Filter lanjutan": { "id": "Filter lanjutan", "en": "More filters" },
-  "NAMA PROJECT / REKAMAN": { "id": "NAMA PROJECT / REKAMAN", "en": "PROJECT / RECORDING NAME" },
-  "DURASI": { "id": "DURASI", "en": "DURATION" },
-  "PEMBICARA": { "id": "PEMBICARA", "en": "SPEAKERS" },
-  "TERAKHIR DIBUKA": { "id": "TERAKHIR DIBUKA", "en": "LAST OPENED" },
-  "STATUS": { "id": "STATUS", "en": "STATUS" },
-  "pembicara": { "id": "pembicara", "en": "speakers" },
-  "Transkrip lokal": { "id": "Transkrip lokal", "en": "Local transcript" },
-  "Siap ditranskripsi": { "id": "Siap ditranskripsi", "en": "Ready to transcribe" },
-  "Memproses": { "id": "Memproses", "en": "Processing" },
-  "Lanjutkan pekerjaan": { "id": "Lanjutkan pekerjaan", "en": "Continue work" },
-  "Lanjutkan dari transkrip terakhir yang Anda buka.": { "id": "Lanjutkan dari transkrip terakhir yang Anda buka.", "en": "Pick up from the last transcript you opened." },
-  "Lanjutkan transkrip": { "id": "Lanjutkan transkrip", "en": "Continue transcript" },
-  "Edit transkrip": { "id": "Edit transkrip", "en": "Edit transcript" },
-  "Buka folder": { "id": "Buka folder", "en": "Open folder" },
-  "Lihat detail": { "id": "Lihat detail", "en": "View details" },
-  "Belum ada transkrip terakhir": { "id": "Belum ada transkrip terakhir", "en": "No recent transcript yet" },
-  "Mulai rekam pertemuan atau buka rekaman audio untuk melanjutkan pekerjaan di sini.": { "id": "Mulai rekam pertemuan atau buka rekaman audio untuk melanjutkan pekerjaan di sini.", "en": "Record a meeting or open an audio file to continue your work here." },
-  "Aksi rekaman": { "id": "Aksi rekaman", "en": "Recording actions" },
-  "Aksi project": { "id": "Aksi project", "en": "Project actions" },
-  "Export": { "id": "Export", "en": "Export" },
-  "Import": { "id": "Import", "en": "Import" },
-  "Hari ini": { "id": "Hari ini", "en": "Today" },
-  "Kemarin": { "id": "Kemarin", "en": "Yesterday" },
-  "Memuat workspace lokal...": { "id": "Memuat workspace lokal...", "en": "Loading local workspace..." },
+  "Ya. Catetin menjalankan Whisper langsung di perangkatmu. Model perlu diunduh saat pertama kali digunakan, tetapi audio tidak dikirim ke layanan transkripsi.": {
+    "id": "Ya. Catetin menjalankan Whisper langsung di perangkat Anda. Model perlu diunduh saat pertama kali digunakan, tetapi audio tidak dikirim ke layanan transkripsi.",
+    "en": "Yes. Catetin runs Whisper directly on your device. The model must be downloaded the first time, but your audio is never sent to a transcription service."
+  },
+  "Tidak. Audio diputar dan diproses langsung di browser. Koneksi internet hanya diperlukan untuk membuka aplikasi dan mengunduh model pertama kali.": {
+    "id": "Tidak. Audio diputar dan diproses langsung di browser. Koneksi internet hanya diperlukan untuk membuka aplikasi dan mengunduh model pertama kali.",
+    "en": "No. Audio is played and processed directly in your browser. An internet connection is only needed to load the app and download a model the first time."
+  },
+  "Ya. Rekaman, naskah, dan nama pembicara disimpan di penyimpanan browser pada perangkatmu. Data dapat hilang jika penyimpanan situs dibersihkan, jadi tetap ekspor hasil penting.": {
+    "id": "Ya. Rekaman, naskah, dan nama pembicara disimpan di penyimpanan browser pada perangkat Anda. Data dapat hilang jika penyimpanan situs dibersihkan, jadi tetap ekspor hasil penting.",
+    "en": "Yes. Recordings, transcripts, and speaker names are stored in this browser. Clearing site storage removes them, so export important work as a backup."
+  },
+  "Rekaman dibuka di pemutar lokal. Kamu dapat menjalankan transkripsi Whisper dari menu Model & perangkat, atau menulis naskah secara manual.": {
+    "id": "Rekaman dibuka di pemutar lokal. Anda dapat menjalankan transkripsi Whisper dari menu Model & perangkat, atau menulis naskah secara manual.",
+    "en": "The recording opens in the local player. You can run Whisper from Model & device, or write the transcript manually."
+  },
+  "Audio tetap di perangkatmu. Transkripsi Whisper berjalan langsung di browser.": {
+    "id": "Audio tetap di perangkat Anda. Transkripsi Whisper berjalan langsung di browser.",
+    "en": "Your audio stays on your device. Whisper transcription runs directly in the browser."
+  },
+  "Draf tersimpan di perangkat": {
+    "id": "Draf tersimpan di perangkat",
+    "en": "Drafts stay on your device"
+  },
+  "Rekaman dan naskah disimpan di penyimpanan browser, tanpa akun atau sinkronisasi cloud.": {
+    "id": "Rekaman dan naskah disimpan di penyimpanan browser, tanpa akun atau sinkronisasi cloud.",
+    "en": "Recordings and transcripts are stored in your browser, with no account or cloud sync."
+  },
+  "Aplikasi dan font dapat digunakan kembali dari cache. Unduhan awal aplikasi dan model Whisper tetap memerlukan koneksi internet.": {
+    "id": "Aplikasi dan font dapat digunakan kembali dari cache. Unduhan awal aplikasi dan model Whisper tetap memerlukan koneksi internet.",
+    "en": "The app and fonts can be reused from cache. The initial app and Whisper model downloads still require an internet connection."
+  },
+  "Whisper berjalan langsung di perangkat": {
+    "id": "Whisper berjalan langsung di perangkat",
+    "en": "Whisper runs directly on your device"
+  },
+  "Umumnya diproses di server penyedia": {
+    "id": "Umumnya diproses di server penyedia",
+    "en": "Usually processed on the provider's servers"
+  },
+  "Disimpan di penyimpanan browser perangkatmu": {
+    "id": "Disimpan di penyimpanan browser perangkat Anda",
+    "en": "Stored in this device's browser storage"
+  },
+  "Pemutar, editor, dan model memakai perangkatmu": {
+    "id": "Pemutar, editor, dan model menggunakan perangkat Anda",
+    "en": "The player, editor, and model use your device"
+  },
+  "Diperlukan untuk unduhan awal aplikasi dan model": {
+    "id": "Diperlukan untuk unduhan awal aplikasi dan model",
+    "en": "Required for the initial app and model downloads"
+  },
+  "Diperlukan untuk mengirim audio dan mengakses layanan": {
+    "id": "Diperlukan untuk mengirim audio dan mengakses layanan",
+    "en": "Required to upload audio and access the service"
+  },
+  "NASKAH TERSIMPAN LOKAL": {
+    "id": "NASKAH TERSIMPAN LOKAL",
+    "en": "LOCALLY SAVED TRANSCRIPTS"
+  },
+  "Audio dan draf tersimpan lokal.": {
+    "id": "Audio dan draf tersimpan lokal.",
+    "en": "Audio and drafts are stored locally."
+  },
+  "Ekspor hasil penting sebagai cadangan.": {
+    "id": "Ekspor hasil penting sebagai cadangan.",
+    "en": "Export important work as a backup."
+  },
+  "Audio dan transkripsi diproses di perangkat Anda. Periksa hasil otomatis sebelum mengekspor.": {
+    "id": "Audio dan transkripsi diproses di perangkat Anda. Periksa hasil otomatis sebelum mengekspor.",
+    "en": "Audio and transcription are processed on your device. Review the automatic transcript before exporting."
+  },
+  "Putar, transkripsikan, dan rapikan rekaman langsung di perangkat Anda.": {
+    "id": "Putar, transkripsikan, dan rapikan rekaman langsung di perangkat Anda.",
+    "en": "Play, transcribe, and refine a recording directly on your device."
+  },
+  "Setelah rekaman dibuka, jalankan Whisper dari menu Model & perangkat untuk membuat transkripsi lokal.": {
+    "id": "Setelah rekaman dibuka, jalankan Whisper dari menu Model & perangkat untuk membuat transkripsi lokal.",
+    "en": "After opening a recording, run Whisper from Model & device to create a local transcript."
+  },
+  "Aplikasi tidak mengunggah rekaman. Berkas dan draf disimpan di browser pada perangkat ini.": {
+    "id": "Aplikasi tidak mengunggah rekaman. Berkas dan draf disimpan di browser pada perangkat ini.",
+    "en": "The app does not upload your recording. The file and draft are stored in this browser."
+  },
+  "Catetin adalah ruang kerja untuk mentranskripsikan, menyunting, dan menyiapkan naskah percakapan.": {
+    "id": "Catetin adalah ruang kerja untuk mentranskripsikan, menyunting, dan menyiapkan naskah percakapan.",
+    "en": "Catetin is a workspace for transcribing, editing, and preparing conversations."
+  },
+  "Editor ini dapat dicoba tanpa akun atau pembayaran.": {
+    "id": "Editor ini dapat dicoba tanpa akun atau pembayaran.",
+    "en": "You can try the editor without an account or payment."
+  },
+  "Catetin membantu mengubah rekaman menjadi naskah tanpa mengirim audio ke layanan transkripsi. Whisper berjalan langsung di perangkat Anda.": {
+    "id": "Catetin membantu mengubah rekaman menjadi naskah tanpa mengirim audio ke layanan transkripsi. Whisper berjalan langsung di perangkat Anda.",
+    "en": "Catetin turns recordings into transcripts without sending audio to a transcription service. Whisper runs directly on your device."
+  },
+  "Draf disimpan di browser dan dapat diekspor sebagai TXT, SRT, atau dokumen kompatibel Word.": {
+    "id": "Draf disimpan di browser dan dapat diekspor sebagai TXT, SRT, atau dokumen kompatibel Word.",
+    "en": "Drafts are saved in your browser and can be exported as TXT, SRT, or a Word-compatible document."
+  },
+  "Paket berbayar dan pembelian lisensi belum tersedia. Editor saat ini dapat digunakan tanpa biaya.": {
+    "id": "Paket berbayar dan pembelian lisensi belum tersedia. Editor saat ini dapat digunakan tanpa biaya.",
+    "en": "Paid plans and license purchases are not available yet. The current editor is free to use."
+  },
+  "Transkripsi lokal": {
+    "id": "Transkripsi lokal",
+    "en": "Local transcription"
+  },
+  "Whisper berjalan di perangkat Anda. Audio tidak dikirim ke layanan transkripsi.": {
+    "id": "Whisper berjalan di perangkat Anda. Audio tidak dikirim ke layanan transkripsi.",
+    "en": "Whisper runs on your device. Audio is not sent to a transcription service."
+  },
+  "Model diunduh sekali saat pertama digunakan, lalu disimpan di cache browser untuk penggunaan berikutnya.": {
+    "id": "Model diunduh sekali saat pertama digunakan, lalu disimpan di cache browser untuk penggunaan berikutnya.",
+    "en": "The model is downloaded once, then kept in the browser cache for future use."
+  },
+  "Pilih model": {
+    "id": "Pilih model",
+    "en": "Choose a model"
+  },
+  "Paling ringan dan cepat": {
+    "id": "Paling ringan dan cepat",
+    "en": "Lightest and fastest"
+  },
+  "Seimbang untuk penggunaan awal": {
+    "id": "Seimbang untuk penggunaan awal",
+    "en": "A balanced starting point"
+  },
+  "Lebih akurat, memerlukan memori lebih besar": {
+    "id": "Lebih akurat, memerlukan memori lebih besar",
+    "en": "More accurate and uses more memory"
+  },
+  "WebGPU digunakan bila tersedia; perangkat lain akan memakai WebAssembly yang lebih lambat.": {
+    "id": "WebGPU digunakan bila tersedia; perangkat lain akan memakai WebAssembly yang lebih lambat.",
+    "en": "WebGPU is used when available; other devices fall back to slower WebAssembly processing."
+  },
+  "Model default private alpha: Whisper Tiny (onnx-community/whisper-tiny). WebGPU digunakan bila tersedia; perangkat lain memakai WebAssembly.": {
+    "id": "Model default private alpha: Whisper Tiny (onnx-community/whisper-tiny). WebGPU digunakan bila tersedia; perangkat lain memakai WebAssembly.",
+    "en": "Private alpha default model: Whisper Tiny (onnx-community/whisper-tiny). WebGPU is used when available; other devices use WebAssembly."
+  },
+  "Batas pengaman private alpha (bukan jaminan durasi): WAV PCM 16-bit maks. 20 menit / 40 MB; MP3, M4A, atau WebM maks. 5 menit / 10 MB.": {
+    "id": "Batas pengaman private alpha (bukan jaminan durasi): WAV PCM 16-bit maks. 20 menit / 40 MB; MP3, M4A, atau WebM maks. 5 menit / 10 MB.",
+    "en": "Private alpha safety limits (not a guaranteed duration): 16-bit PCM WAV max 20 min / 40 MB; MP3, M4A, or WebM max 5 min / 10 MB."
+  },
+  "WAV (PCM 16-bit), MP3, M4A, atau WebM (batas pengaman private alpha berlaku)": {
+    "id": "WAV (PCM 16-bit), MP3, M4A, atau WebM (batas pengaman private alpha berlaku)",
+    "en": "WAV (16-bit PCM), MP3, M4A, or WebM (private alpha safety limits apply)"
+  },
+  "Durasi berkas terkompresi tidak dapat diverifikasi dengan aman sebelum dekode.": {
+    "id": "Durasi berkas terkompresi tidak dapat diverifikasi dengan aman sebelum dekode.",
+    "en": "The compressed file duration could not be safely verified before decoding."
+  },
+  "Konversi berkas ke WAV PCM 16-bit atau gunakan rekaman MP3/M4A/WebM dengan metadata durasi yang valid.": {
+    "id": "Konversi berkas ke WAV PCM 16-bit atau gunakan rekaman MP3/M4A/WebM dengan metadata durasi yang valid.",
+    "en": "Convert the file to 16-bit PCM WAV or use an MP3/M4A/WebM recording with valid duration metadata."
+  },
+  "Kemajuan unduhan model": {
+    "id": "Kemajuan unduhan model",
+    "en": "Model download progress"
+  },
+  "1. Menyiapkan model": {
+    "id": "1. Menyiapkan model",
+    "en": "1. Preparing model"
+  },
+  "2. Menyiapkan audio": {
+    "id": "2. Menyiapkan audio",
+    "en": "2. Preparing audio"
+  },
+  "3. Mentranskripsi": {
+    "id": "3. Mentranskripsi",
+    "en": "3. Transcribing"
+  },
+  "4. Menyusun hasil": {
+    "id": "4. Menyusun hasil",
+    "en": "4. Assembling result"
+  },
+  "Batalkan": {
+    "id": "Batalkan",
+    "en": "Cancel"
+  },
+  "Coba lagi": {
+    "id": "Coba lagi",
+    "en": "Try again"
+  },
+  "Transkripsikan lagi": {
+    "id": "Transkripsikan lagi",
+    "en": "Transcribe again"
+  },
+  "Mulai transkripsi": {
+    "id": "Mulai transkripsi",
+    "en": "Start transcription"
+  },
+  "Buka rekaman lokal terlebih dahulu untuk menjalankan transkripsi.": {
+    "id": "Buka rekaman lokal terlebih dahulu untuk menjalankan transkripsi.",
+    "en": "Open a local recording before starting transcription."
+  },
+  "Memvalidasi berkas audio dan kemampuan perangkat…": {
+    "id": "Memvalidasi berkas audio dan kemampuan perangkat…",
+    "en": "Validating audio file and device capabilities…"
+  },
+  "Menyiapkan model transkripsi di perangkat…": {
+    "id": "Menyiapkan model transkripsi di perangkat…",
+    "en": "Preparing the transcription model on your device…"
+  },
+  "Menyiapkan audio secara lokal…": {
+    "id": "Menyiapkan audio secara lokal…",
+    "en": "Preparing audio locally…"
+  },
+  "Menyiapkan audio di perangkat…": {
+    "id": "Menyiapkan audio di perangkat…",
+    "en": "Preparing audio on your device…"
+  },
+  "Menyiapkan model transkripsi…": {
+    "id": "Menyiapkan model transkripsi…",
+    "en": "Preparing the transcription model…"
+  },
+  "Mengunduh atau memuat model di perangkat…": {
+    "id": "Mengunduh atau memuat model di perangkat…",
+    "en": "Downloading or loading the model on your device…"
+  },
+  "Mentranskripsikan rekaman di perangkat…": {
+    "id": "Mentranskripsikan rekaman di perangkat…",
+    "en": "Transcribing the recording on your device…"
+  },
+  "Mentranskripsikan bagian {current} dari {total} di perangkat…": {
+    "id": "Mentranskripsikan bagian {current} dari {total} di perangkat…",
+    "en": "Transcribing part {current} of {total} on your device…"
+  },
+  "Menyusun hasil transkripsi bertimestamp…": {
+    "id": "Menyusun hasil transkripsi bertimestamp…",
+    "en": "Assembling timestamped transcript…"
+  },
+  "WebGPU tidak dapat memuat model. Beralih ke WebAssembly…": {
+    "id": "WebGPU tidak dapat memuat model. Beralih ke WebAssembly…",
+    "en": "WebGPU could not load the model. Switching to WebAssembly…"
+  },
+  "Proses transkripsi dibatalkan.": {
+    "id": "Proses transkripsi dibatalkan.",
+    "en": "Transcription was cancelled."
+  },
+  "Anda dapat memulai ulang transkripsi kapan saja atau memilih berkas lain.": {
+    "id": "Anda dapat memulai ulang transkripsi kapan saja atau memilih berkas lain.",
+    "en": "You can restart transcription anytime or choose another file."
+  },
+  "Berkas melewati batas pengaman private alpha ({maxMb} MB atau {maxMin} menit untuk format ini).": {
+    "id": "Berkas melewati batas pengaman private alpha ({maxMb} MB atau {maxMin} menit untuk format ini).",
+    "en": "This file exceeds the private alpha safety limit ({maxMb} MB or {maxMin} minutes for this format)."
+  },
+  "Durasi rekaman melewati batas pengaman private alpha ({maxMin} menit) untuk format terkompresi.": {
+    "id": "Durasi rekaman melewati batas pengaman private alpha ({maxMin} menit) untuk format terkompresi.",
+    "en": "Recording duration exceeds the private alpha safety limit ({maxMin} minutes) for compressed formats."
+  },
+  "Gunakan berkas yang lebih pendek atau bagi rekaman menjadi beberapa bagian.": {
+    "id": "Gunakan berkas yang lebih pendek atau bagi rekaman menjadi beberapa bagian.",
+    "en": "Use a shorter file or split the recording into smaller parts."
+  },
+  "Gunakan berkas WAV PCM 16-bit atau potong rekaman menjadi bagian yang lebih pendek.": {
+    "id": "Gunakan berkas WAV PCM 16-bit atau potong rekaman menjadi bagian yang lebih pendek.",
+    "en": "Use a 16-bit PCM WAV file or trim the recording into shorter parts."
+  },
+  "Berkas WAV ini bukan PCM 16-bit standar atau headernya rusak.": {
+    "id": "Berkas WAV ini bukan PCM 16-bit standar atau headernya rusak.",
+    "en": "This WAV file is not standard 16-bit PCM or has a damaged header."
+  },
+  "Ekspor ulang sebagai WAV PCM 16-bit atau gunakan MP3/M4A/WebM berdurasi pendek.": {
+    "id": "Ekspor ulang sebagai WAV PCM 16-bit atau gunakan MP3/M4A/WebM berdurasi pendek.",
+    "en": "Re-export as 16-bit PCM WAV or use a short MP3/M4A/WebM file."
+  },
+  "Format berkas belum didukung untuk transkripsi lokal.": {
+    "id": "Format berkas belum didukung untuk transkripsi lokal.",
+    "en": "This file format is not supported for local transcription."
+  },
+  "Pilih berkas audio WAV (PCM 16-bit), MP3, M4A, atau WebM.": {
+    "id": "Pilih berkas audio WAV (PCM 16-bit), MP3, M4A, atau WebM.",
+    "en": "Choose a WAV (16-bit PCM), MP3, M4A, or WebM audio file."
+  },
+  "Memori perangkat tidak cukup untuk memuat model transkripsi.": {
+    "id": "Memori perangkat tidak cukup untuk memuat model transkripsi.",
+    "en": "Device memory is insufficient to load the transcription model."
+  },
+  "Model transkripsi gagal dimuat atau diunduh.": {
+    "id": "Model transkripsi gagal dimuat atau diunduh.",
+    "en": "The transcription model could not be downloaded or loaded."
+  },
+  "Periksa koneksi internet untuk unduhan model awal, atau coba ulangi beberapa saat lagi.": {
+    "id": "Periksa koneksi internet untuk unduhan model awal, atau coba ulangi beberapa saat lagi.",
+    "en": "Check your internet connection for the initial model download, then try again."
+  },
+  "Memori perangkat habis saat mentranskripsikan rekaman.": {
+    "id": "Memori perangkat habis saat mentranskripsikan rekaman.",
+    "en": "Device memory ran out while transcribing the recording."
+  },
+  "Proses transkripsi terhenti karena kendala pada runtime browser.": {
+    "id": "Proses transkripsi terhenti karena kendala pada runtime browser.",
+    "en": "Transcription stopped due to a browser runtime error."
+  },
+  "Klik Coba lagi untuk mengulangi proses transkripsi.": {
+    "id": "Klik Coba lagi untuk mengulangi proses transkripsi.",
+    "en": "Click Try again to retry transcription."
+  },
+  "Memori perangkat habis saat menyiapkan atau mentranskripsikan rekaman.": {
+    "id": "Memori perangkat habis saat menyiapkan atau mentranskripsikan rekaman.",
+    "en": "Device memory ran out while preparing or transcribing the recording."
+  },
+  "Audio tidak dapat diproses hingga selesai di perangkat ini.": {
+    "id": "Audio tidak dapat diproses hingga selesai di perangkat ini.",
+    "en": "The audio could not be processed to completion on this device."
+  },
+  "Tutup tab browser lain atau gunakan berkas berdurasi lebih pendek.": {
+    "id": "Tutup tab browser lain atau gunakan berkas berdurasi lebih pendek.",
+    "en": "Close other browser tabs or use a shorter recording."
+  },
+  "Periksa format rekaman lalu klik Coba lagi.": {
+    "id": "Periksa format rekaman lalu klik Coba lagi.",
+    "en": "Check the recording format and click Try again."
+  },
+  "Transkripsi selesai dan siap disunting.": {
+    "id": "Transkripsi selesai dan siap disunting.",
+    "en": "Transcription is complete and ready to edit."
+  },
+  "Transkripsi lokal selesai. Periksa hasilnya sebelum mengekspor.": {
+    "id": "Transkripsi lokal selesai. Periksa hasilnya sebelum mengekspor.",
+    "en": "Local transcription is complete. Review it before exporting."
+  },
+  "Transkripsi gagal dijalankan di perangkat ini.": {
+    "id": "Transkripsi gagal dijalankan di perangkat ini.",
+    "en": "Transcription could not run on this device."
+  },
+  "Audio tidak dapat disiapkan untuk transkripsi.": {
+    "id": "Audio tidak dapat disiapkan untuk transkripsi.",
+    "en": "The audio could not be prepared for transcription."
+  },
+  "Draf lokal tidak dapat dipulihkan.": {
+    "id": "Draf lokal tidak dapat dipulihkan.",
+    "en": "Local drafts could not be restored."
+  },
+  "Draf lokal tidak dapat disimpan. Periksa ruang penyimpanan browser.": {
+    "id": "Draf lokal tidak dapat disimpan. Periksa ruang penyimpanan browser.",
+    "en": "Local drafts could not be saved. Check your browser storage space."
+  },
+  "Perubahan disimpan otomatis di browser pada perangkat ini.": {
+    "id": "Perubahan disimpan otomatis di browser pada perangkat ini.",
+    "en": "Changes are saved automatically in this browser."
+  },
+  "Kriteria": {
+    "id": "Kriteria",
+    "en": "Criteria"
+  },
+  "Pratinjau editor Catetin": {
+    "id": "Pratinjau editor Catetin",
+    "en": "Catetin editor preview"
+  },
+  "COBA EDITOR CATETIN": {
+    "id": "COBA EDITOR CATETIN",
+    "en": "TRY THE CATETIN EDITOR"
+  },
+  "Lihat cara Catetin": {
+    "id": "Lihat cara Catetin",
+    "en": "See how Catetin"
+  },
+  "merapikan transkrip.": {
+    "id": "merapikan transkrip.",
+    "en": "helps refine a transcript."
+  },
+  "Mulai dari contoh, kenali alurnya, lalu gunakan rekamanmu sendiri saat siap.": {
+    "id": "Mulai dari contoh, kenali alurnya, lalu gunakan rekamanmu sendiri saat siap.",
+    "en": "Start with a sample, learn the workflow, then use your own recording when you are ready."
+  },
+  "Pratinjau transkrip Catetin yang sedang disunting": {
+    "id": "Pratinjau transkrip Catetin yang sedang disunting",
+    "en": "Preview of a Catetin transcript being edited"
+  },
+  "Dengarkan tanpa kehilangan konteks.": {
+    "id": "Dengarkan tanpa kehilangan konteks.",
+    "en": "Listen without losing context."
+  },
+  "Dengarkan ulang dengan kecepatan yang nyaman.": {
+    "id": "Dengarkan ulang dengan kecepatan yang nyaman.",
+    "en": "Listen again at a comfortable speed."
+  },
+  "Buka rekaman, cari bagian yang ingin didengar, lalu atur kecepatan pemutaran. Berkas tetap diproses di browser.": {
+    "id": "Buka rekaman, cari bagian yang ingin didengar, lalu atur kecepatan pemutaran. Berkas tetap diproses di browser.",
+    "en": "Open a recording, find the part you want to hear, then adjust playback speed. The file stays in your browser."
+  },
+  "Rapikan percakapannya.": {
+    "id": "Rapikan percakapannya.",
+    "en": "Refine the conversation."
+  },
+  "Sunting kalimat langsung di editor, ubah nama pembicara, dan temukan bagian tertentu dengan pencarian.": {
+    "id": "Sunting kalimat langsung di editor, ubah nama pembicara, dan temukan bagian tertentu dengan pencarian.",
+    "en": "Edit sentences directly, rename speakers, and find specific passages with search."
+  },
+  "Gunakan hasilnya sesuai kebutuhan.": {
+    "id": "Gunakan hasilnya sesuai kebutuhan.",
+    "en": "Use the result wherever you need it."
+  },
+  "Salin naskah atau unduh sebagai TXT, SRT, dan dokumen yang dapat dibuka di Word. Bagikan hanya saat kamu siap.": {
+    "id": "Salin naskah atau unduh sebagai TXT, SRT, dan dokumen yang dapat dibuka di Word. Bagikan hanya saat kamu siap.",
+    "en": "Copy the transcript or download it as TXT, SRT, or a document that opens in Word. Share it only when you are ready."
+  },
+  "DIPROSES DI PERANGKATMU": {
+    "id": "DIPROSES DI PERANGKATMU",
+    "en": "PROCESSED ON YOUR DEVICE"
+  },
+  "Ketahui dengan jelas bagaimana Catetin menangani rekaman dan naskahmu.": {
+    "id": "Ketahui dengan jelas bagaimana Catetin menangani rekaman dan naskahmu.",
+    "en": "See clearly how Catetin handles your recording and transcript."
+  },
+  "Audio tidak diunggah": {
+    "id": "Audio tidak diunggah",
+    "en": "Audio is not uploaded"
+  },
+  "Rekaman dibuka dan diproses langsung di browser, tanpa dikirim ke server Catetin.": {
+    "id": "Rekaman dibuka dan diproses langsung di browser, tanpa dikirim ke server Catetin.",
+    "en": "Recordings are opened and processed directly in your browser, without being sent to Catetin servers."
+  },
+  "Kamu menentukan yang dibagikan": {
+    "id": "Kamu menentukan yang dibagikan",
+    "en": "You decide what to share"
+  },
+  "Catetin tidak membagikan atau menyinkronkan naskah ke cloud. Ekspor hasil hanya saat kamu membutuhkannya.": {
+    "id": "Catetin tidak membagikan atau menyinkronkan naskah ke cloud. Ekspor hasil hanya saat kamu membutuhkannya.",
+    "en": "Catetin does not share or sync transcripts to the cloud. Export your work only when you need it."
+  },
+  "Koneksi internet diperlukan untuk membuka aplikasi dan mengunduh model Whisper pertama kali. Setelah itu, sebagian aset dapat digunakan kembali dari cache browser.": {
+    "id": "Koneksi internet diperlukan untuk membuka aplikasi dan mengunduh model Whisper pertama kali. Setelah itu, sebagian aset dapat digunakan kembali dari cache browser.",
+    "en": "An internet connection is required to open the app and download the Whisper model the first time. After that, some assets can be reused from your browser cache."
+  },
+  "LOKAL ATAU CLOUD": {
+    "id": "LOKAL ATAU CLOUD",
+    "en": "LOCAL OR CLOUD"
+  },
+  "Lihat perbedaan cara Catetin dan layanan cloud memproses rekamanmu.": {
+    "id": "Lihat perbedaan cara Catetin dan layanan cloud memproses rekamanmu.",
+    "en": "See how Catetin and cloud services process your recording differently."
+  },
+  "Gambaran umum pemrosesan lokal dan cloud.": {
+    "id": "Gambaran umum pemrosesan lokal dan cloud.",
+    "en": "An overview of local and cloud processing."
+  },
+  "DI SERVER PENYEDIA": {
+    "id": "DI SERVER PENYEDIA",
+    "en": "ON THE PROVIDER'S SERVER"
+  },
+  "Tergantung penyedia": {
+    "id": "Tergantung penyedia",
+    "en": "Depends on the provider"
+  },
+  "Fitur dan kebijakan setiap layanan cloud dapat berbeda. Periksa ketentuan penyedia sebelum menggunakannya.": {
+    "id": "Fitur dan kebijakan setiap layanan cloud dapat berbeda. Periksa ketentuan penyedia sebelum menggunakannya.",
+    "en": "Features and policies vary by cloud service. Review the provider's terms before using it."
+  },
+  "Coba dengan berbagai": {
+    "id": "Coba dengan berbagai",
+    "en": "Try different kinds"
+  },
+  "jenis percakapan.": {
+    "id": "jenis percakapan.",
+    "en": "of conversations."
+  },
+  "Jawaban singkat tentang fitur, privasi, dan penyimpanan.": {
+    "id": "Jawaban singkat tentang fitur, privasi, dan penyimpanan.",
+    "en": "Short answers about features, privacy, and storage."
+  },
+  "Memvalidasi berkas…": {
+    "id": "Memvalidasi berkas…",
+    "en": "Validating file…"
+  },
+  "Transkripsi selesai": {
+    "id": "Transkripsi selesai",
+    "en": "Transcriptions completed"
+  },
+  "Dibatalkan": {
+    "id": "Dibatalkan",
+    "en": "Cancelled"
+  },
+  "Transkripsi terhenti": {
+    "id": "Transkripsi terhenti",
+    "en": "Transcription stopped"
+  },
+  "Perangkat/format tidak didukung": {
+    "id": "Perangkat/format tidak didukung",
+    "en": "Unsupported device/format"
+  },
+  "Siap ditranskripsi": {
+    "id": "Siap ditranskripsi",
+    "en": "Ready to transcribe"
+  },
+  "Rekaman lokal siap ditranskripsikan di perangkat.": {
+    "id": "Rekaman lokal siap ditranskripsikan di perangkat.",
+    "en": "Local recording is ready for on-device transcription."
+  },
+  "Kemajuan transkripsi tersimpan ({count} bagian selesai).": {
+    "id": "Kemajuan transkripsi tersimpan ({count} bagian selesai).",
+    "en": "Saved transcription progress ({count} parts completed)."
+  },
+  "Melanjutkan dari bagian tersimpan ({count} bagian dilewati).": {
+    "id": "Melanjutkan dari bagian tersimpan ({count} bagian dilewati).",
+    "en": "Resuming from saved progress ({count} parts skipped)."
+  },
+  "Berjalan dengan cadangan WebAssembly (WASM).": {
+    "id": "Berjalan dengan cadangan WebAssembly (WASM).",
+    "en": "Running with WebAssembly (WASM) fallback."
+  },
+  "Lanjutkan transkripsi": {
+    "id": "Lanjutkan transkripsi",
+    "en": "Resume transcription"
+  },
+  "Mulai dari awal": {
+    "id": "Mulai dari awal",
+    "en": "Start from scratch"
+  },
+  "Hapus kemajuan": {
+    "id": "Hapus kemajuan",
+    "en": "Discard progress"
+  },
+  "Kemajuan transkripsi yang tersimpan telah dihapus.": {
+    "id": "Kemajuan transkripsi yang tersimpan telah dihapus.",
+    "en": "Saved transcription progress has been discarded."
+  },
+  "Transkripsi latar belakang: {title}": {
+    "id": "Transkripsi latar belakang: {title}",
+    "en": "Background transcription: {title}"
+  },
+  "Kemajuan pemuatan model": {
+    "id": "Kemajuan pemuatan model",
+    "en": "Model loading progress"
+  },
+  "Kemajuan persiapan audio": {
+    "id": "Kemajuan persiapan audio",
+    "en": "Audio preparation progress"
+  },
+  "Kemajuan transkripsi bagian {current} dari {total}": {
+    "id": "Kemajuan transkripsi bagian {current} dari {total}",
+    "en": "Transcription progress part {current} of {total}"
+  },
+  "Kemajuan penyusunan hasil": {
+    "id": "Kemajuan penyusunan hasil",
+    "en": "Result assembly progress"
+  },
+  "Timpa naskah yang ada?": {
+    "id": "Timpa naskah yang ada?",
+    "en": "Overwrite existing transcript?"
+  },
+  "Rekaman ini sudah memiliki isi atau suntingan naskah. Menjalankan transkripsi baru akan menggantikan naskah saat ini.": {
+    "id": "Rekaman ini sudah memiliki isi atau suntingan naskah. Menjalankan transkripsi baru akan menggantikan naskah saat ini.",
+    "en": "This recording already has transcript content or edits. Running a new transcription will replace the current transcript."
+  },
+  "Timpa dan transkripsikan": {
+    "id": "Timpa dan transkripsikan",
+    "en": "Overwrite and transcribe"
+  },
+  "Workspace lokal": {
+    "id": "Workspace lokal",
+    "en": "Local workspace"
+  },
+  "Dashboard": {
+    "id": "Dashboard",
+    "en": "Dashboard"
+  },
+  "Kembali ke dashboard": {
+    "id": "Kembali ke dashboard",
+    "en": "Back to dashboard"
+  },
+  "Semua project": {
+    "id": "Semua project",
+    "en": "All projects"
+  },
+  "Project baru": {
+    "id": "Project baru",
+    "en": "New project"
+  },
+  "Buat project": {
+    "id": "Buat project",
+    "en": "Create project"
+  },
+  "Buat project baru": {
+    "id": "Buat project baru",
+    "en": "Create new project"
+  },
+  "Nama project": {
+    "id": "Nama project",
+    "en": "Project name"
+  },
+  "Contoh: Wawancara Riset, Rapat Tim": {
+    "id": "Contoh: Wawancara Riset, Rapat Tim",
+    "en": "e.g. Research Interview, Team Meeting"
+  },
+  "Rekaman terbaru": {
+    "id": "Rekaman terbaru",
+    "en": "Recent recordings"
+  },
+  "Statistik workspace": {
+    "id": "Statistik workspace",
+    "en": "Workspace statistics"
+  },
+  "Total project": {
+    "id": "Total project",
+    "en": "Total projects"
+  },
+  "Total rekaman": {
+    "id": "Total rekaman",
+    "en": "Total recordings"
+  },
+  "Total durasi": {
+    "id": "Total durasi",
+    "en": "Total duration"
+  },
+  "Terakhir diperbarui": {
+    "id": "Terakhir diperbarui",
+    "en": "Last updated"
+  },
+  "Belum ada project lokal": {
+    "id": "Belum ada project lokal",
+    "en": "No local projects yet"
+  },
+  "Mulai workspace pertama Anda": {
+    "id": "Mulai workspace pertama Anda",
+    "en": "Start your first workspace"
+  },
+  "Semua rekaman dan naskah tersimpan sepenuhnya di perangkat ini tanpa akun atau koneksi server.": {
+    "id": "Semua rekaman dan naskah tersimpan sepenuhnya di perangkat ini tanpa akun atau koneksi server.",
+    "en": "All recordings and transcripts stay strictly on this device without an account or server connection."
+  },
+  "Mulai dengan membuat project baru atau mencoba contoh naskah.": {
+    "id": "Mulai dengan membuat project baru atau mencoba contoh naskah.",
+    "en": "Start by creating a new project or trying a sample transcript."
+  },
+  "Buat project pertama": {
+    "id": "Buat project pertama",
+    "en": "Create first project"
+  },
+  "Coba contoh": {
+    "id": "Coba contoh",
+    "en": "Try sample"
+  },
+  "Privasi penuh di perangkat": {
+    "id": "Privasi penuh di perangkat",
+    "en": "Full on-device privacy"
+  },
+  "Audio dan transkrip Anda diproses langsung di peramban dan tidak pernah diunggah ke server mana pun.": {
+    "id": "Audio dan transkrip Anda diproses langsung di peramban dan tidak pernah diunggah ke server mana pun.",
+    "en": "Your audio and transcripts are processed directly in your browser and never uploaded to any server."
+  },
+  "Transkripsi lokal Whisper": {
+    "id": "Transkripsi lokal Whisper",
+    "en": "Local Whisper transcription"
+  },
+  "Model dijalankan di perangkat Anda melalui WebGPU atau WebAssembly tanpa batas kuota cloud.": {
+    "id": "Model dijalankan di perangkat Anda melalui WebGPU atau WebAssembly tanpa batas kuota cloud.",
+    "en": "The model runs on your device via WebGPU or WebAssembly without cloud quotas."
+  },
+  "Penyimpanan browser mandiri": {
+    "id": "Penyimpanan browser mandiri",
+    "en": "Independent browser storage"
+  },
+  "Draf naskah tersimpan di IndexedDB browser Anda dan dapat diekspor kapan saja sebagai TXT, SRT, atau Word.": {
+    "id": "Draf naskah tersimpan di IndexedDB browser Anda dan dapat diekspor kapan saja sebagai TXT, SRT, atau Word.",
+    "en": "Drafts are saved in your browser's IndexedDB and can be exported anytime as TXT, SRT, or Word."
+  },
+  "Pilih project": {
+    "id": "Pilih project",
+    "en": "Select project"
+  },
+  "Pilih project tujuan": {
+    "id": "Pilih project tujuan",
+    "en": "Select target project"
+  },
+  "Project": {
+    "id": "Project",
+    "en": "Project"
+  },
+  "+ Buat project baru...": {
+    "id": "+ Buat project baru...",
+    "en": "+ Create new project..."
+  },
+  "Rekaman": {
+    "id": "Rekaman",
+    "en": "Recordings"
+  },
+  "rekaman": {
+    "id": "rekaman",
+    "en": "recordings"
+  },
+  "Belum ada rekaman di project ini.": {
+    "id": "Belum ada rekaman di project ini.",
+    "en": "No recordings in this project yet."
+  },
+  "Buka rekaman untuk mulai mentranskripsi atau menyunting naskah.": {
+    "id": "Buka rekaman untuk mulai mentranskripsi atau menyunting naskah.",
+    "en": "Open a recording to start transcribing or editing transcripts."
+  },
+  "Belum ada pembaruan": {
+    "id": "Belum ada pembaruan",
+    "en": "No updates yet"
+  },
+  "Mode contoh": {
+    "id": "Mode contoh",
+    "en": "Sample mode"
+  },
+  "Mode contoh: Rekaman ini tidak disimpan ke workspace lokal.": {
+    "id": "Mode contoh: Rekaman ini tidak disimpan ke workspace lokal.",
+    "en": "Sample mode: This recording is not saved to the local workspace."
+  },
+  "Project berhasil dibuat.": {
+    "id": "Project berhasil dibuat.",
+    "en": "Project created successfully."
+  },
+  "Buka project": {
+    "id": "Buka project",
+    "en": "Open project"
+  },
+  "Buka": {
+    "id": "Buka",
+    "en": "Open"
+  },
+  "Baru saja": {
+    "id": "Baru saja",
+    "en": "Just now"
+  },
+  "Kelompokkan beberapa rekaman dan naskah percakapan dalam satu project lokal.": {
+    "id": "Kelompokkan beberapa rekaman dan naskah percakapan dalam satu project lokal.",
+    "en": "Group multiple recordings and conversation transcripts in one local project."
+  },
+  "Gagal membuat project.": {
+    "id": "Gagal membuat project.",
+    "en": "Failed to create project."
+  },
+  "Folder": {
+    "id": "Folder",
+    "en": "Folder"
+  },
+  "Semua folder": {
+    "id": "Semua folder",
+    "en": "All folders"
+  },
+  "Tanpa folder": {
+    "id": "Tanpa folder",
+    "en": "No folder"
+  },
+  "Folder baru": {
+    "id": "Folder baru",
+    "en": "New folder"
+  },
+  "Buat folder baru": {
+    "id": "Buat folder baru",
+    "en": "Create new folder"
+  },
+  "Nama folder": {
+    "id": "Nama folder",
+    "en": "Folder name"
+  },
+  "Ganti nama folder": {
+    "id": "Ganti nama folder",
+    "en": "Rename folder"
+  },
+  "Hapus folder": {
+    "id": "Hapus folder",
+    "en": "Delete folder"
+  },
+  "Hapus folder ini? Rekaman di dalamnya akan dipindahkan ke Tanpa folder.": {
+    "id": "Hapus folder ini? Rekaman di dalamnya akan dipindahkan ke Tanpa folder.",
+    "en": "Delete this folder? Recordings inside will be moved to No folder."
+  },
+  "Pindahkan ke folder": {
+    "id": "Pindahkan ke folder",
+    "en": "Move to folder"
+  },
+  "Tag": {
+    "id": "Tag",
+    "en": "Tags"
+  },
+  "Atur tag": {
+    "id": "Atur tag",
+    "en": "Manage tags"
+  },
+  "Tambah tag": {
+    "id": "Tambah tag",
+    "en": "Add tag"
+  },
+  "Ketik tag lalu tekan Enter": {
+    "id": "Ketik tag lalu tekan Enter",
+    "en": "Type a tag and press Enter"
+  },
+  "Hapus tag": {
+    "id": "Hapus tag",
+    "en": "Delete tag"
+  },
+  "Ganti nama tag": {
+    "id": "Ganti nama tag",
+    "en": "Rename tag"
+  },
+  "Semua tag": {
+    "id": "Semua tag",
+    "en": "All tags"
+  },
+  "Cari rekaman, naskah, pembicara, tag, atau project...": {
+    "id": "Cari rekaman, naskah, pembicara, tag, atau project...",
+    "en": "Search recordings, transcripts, speakers, tags, or projects..."
+  },
+  "Hasil pencarian": {
+    "id": "Hasil pencarian",
+    "en": "Search results"
+  },
+  "Hasil pencarian untuk": {
+    "id": "Hasil pencarian untuk",
+    "en": "Search results for"
+  },
+  "Tidak ada rekaman yang cocok": {
+    "id": "Tidak ada rekaman yang cocok",
+    "en": "No matching recordings"
+  },
+  "Tidak ada hasil yang sesuai dengan kata kunci atau filter saat ini.": {
+    "id": "Tidak ada hasil yang sesuai dengan kata kunci atau filter saat ini.",
+    "en": "No results match the current keywords or filters."
+  },
+  "Folder ini masih kosong": {
+    "id": "Folder ini masih kosong",
+    "en": "This folder is empty"
+  },
+  "Belum ada rekaman di dalam folder ini. Buka rekaman baru atau pindahkan rekaman ke sini.": {
+    "id": "Belum ada rekaman di dalam folder ini. Buka rekaman baru atau pindahkan rekaman ke sini.",
+    "en": "No recordings in this folder yet. Open a new recording or move one here."
+  },
+  "Hapus semua filter": {
+    "id": "Hapus semua filter",
+    "en": "Clear all filters"
+  },
+  "Filter aktif": {
+    "id": "Filter aktif",
+    "en": "Active filters"
+  },
+  "Pencarian": {
+    "id": "Pencarian",
+    "en": "Search"
+  },
+  "Cocok pada": {
+    "id": "Cocok pada",
+    "en": "Matched on"
+  },
+  "Judul": {
+    "id": "Judul",
+    "en": "Title"
+  },
+  "Nama berkas": {
+    "id": "Nama berkas",
+    "en": "File name"
+  },
+  "Pembicara": {
+    "id": "Pembicara",
+    "en": "Speaker"
+  },
+  "Isi naskah": {
+    "id": "Isi naskah",
+    "en": "Transcript content"
+  },
+  "Pindahkan": {
+    "id": "Pindahkan",
+    "en": "Move"
+  },
+  "Simpan": {
+    "id": "Simpan",
+    "en": "Save"
+  },
+  "Hapus": {
+    "id": "Hapus",
+    "en": "Delete"
+  },
+  "Folder berhasil dibuat.": {
+    "id": "Folder berhasil dibuat.",
+    "en": "Folder created successfully."
+  },
+  "Folder berhasil dihapus.": {
+    "id": "Folder berhasil dihapus.",
+    "en": "Folder deleted successfully."
+  },
+  "Folder berhasil diperbarui.": {
+    "id": "Folder berhasil diperbarui.",
+    "en": "Folder updated successfully."
+  },
+  "Rekaman berhasil dipindahkan.": {
+    "id": "Rekaman berhasil dipindahkan.",
+    "en": "Recording moved successfully."
+  },
+  "Tag berhasil diperbarui.": {
+    "id": "Tag berhasil diperbarui.",
+    "en": "Tags updated successfully."
+  },
+  "Data dan penyimpanan": {
+    "id": "Data dan penyimpanan",
+    "en": "Data and storage"
+  },
+  "Lindungi penyimpanan lokal": {
+    "id": "Lindungi penyimpanan lokal",
+    "en": "Protect local storage"
+  },
+  "Export seluruh workspace": {
+    "id": "Export seluruh workspace",
+    "en": "Export entire workspace"
+  },
+  "Import backup": {
+    "id": "Import backup",
+    "en": "Import backup"
+  },
+  "Data arsip berhasil dipulihkan": {
+    "id": "Data arsip berhasil dipulihkan",
+    "en": "Archive data restored successfully"
+  },
+  "Cadangan ringan (Disarankan)": {
+    "id": "Cadangan ringan (Disarankan)",
+    "en": "Lightweight backup (Recommended)"
+  },
+  "Cadangan lengkap (Termasuk rekaman audio)": {
+    "id": "Cadangan lengkap (Termasuk rekaman audio)",
+    "en": "Full backup (Including audio recordings)"
+  },
+  "Unduh arsip .catetin": {
+    "id": "Unduh arsip .catetin",
+    "en": "Download .catetin archive"
+  },
+  "Pulihkan data": {
+    "id": "Pulihkan data",
+    "en": "Restore data"
+  },
+  "Masuk": {
+    "id": "Masuk",
+    "en": "Sign in"
+  },
+  "Masuk dengan Google": {
+    "id": "Masuk dengan Google",
+    "en": "Sign in with Google"
+  },
+  "Keluar": {
+    "id": "Keluar",
+    "en": "Sign out"
+  },
+  "Memuat akun...": {
+    "id": "Memuat akun...",
+    "en": "Loading account..."
+  },
+  "Layanan akun offline (Studio lokal tetap aktif)": {
+    "id": "Layanan akun offline (Studio lokal tetap aktif)",
+    "en": "Account service offline (Local Studio stays active)"
+  },
+  "Akun": {
+    "id": "Akun",
+    "en": "Account"
+  },
+  "Akun Google": {
+    "id": "Akun Google",
+    "en": "Google account"
+  },
+  "Coba lagi menghubungkan akun": {
+    "id": "Coba lagi menghubungkan akun",
+    "en": "Retry connecting account"
+  },
+  "Pusat Akun": {
+    "id": "Pusat Akun",
+    "en": "Account Center"
+  },
+  "Pusat Akun Catetin": {
+    "id": "Pusat Akun Catetin",
+    "en": "Catetin Account Center"
+  },
+  "Buka Pusat Akun": {
+    "id": "Buka Pusat Akun",
+    "en": "Open Account Center"
+  },
+  "Kembali": {
+    "id": "Kembali",
+    "en": "Back"
+  },
+  "Kembali ke Studio": {
+    "id": "Kembali ke Studio",
+    "en": "Back to Studio"
+  },
+  "Kembali ke Beranda": {
+    "id": "Kembali ke Beranda",
+    "en": "Back to Home"
+  },
+  "Bergabung sejak": {
+    "id": "Bergabung sejak",
+    "en": "Member since"
+  },
+  "Ringkasan Penggunaan": {
+    "id": "Ringkasan Penggunaan",
+    "en": "Usage Summary"
+  },
+  "Memuat ringkasan penggunaan...": {
+    "id": "Memuat ringkasan penggunaan...",
+    "en": "Loading usage summary..."
+  },
+  "Ekspor naskah": {
+    "id": "Ekspor naskah",
+    "en": "Transcripts exported"
+  },
+  "Backup arsip": {
+    "id": "Backup arsip",
+    "en": "Backups created"
+  },
+  "Aktivitas Terbaru": {
+    "id": "Aktivitas Terbaru",
+    "en": "Recent Activity"
+  },
+  "Transkripsi lokal selesai": {
+    "id": "Transkripsi lokal selesai",
+    "en": "Local transcription completed"
+  },
+  "Ekspor naskah selesai": {
+    "id": "Ekspor naskah selesai",
+    "en": "Transcript export completed"
+  },
+  "Backup arsip selesai": {
+    "id": "Backup arsip selesai",
+    "en": "Archive backup completed"
+  },
+  "Belum ada riwayat aktivitas. Jalankan transkripsi, ekspor naskah, atau backup arsip untuk melihat riwayat di sini.": {
+    "id": "Belum ada riwayat aktivitas. Jalankan transkripsi, ekspor naskah, atau backup arsip untuk melihat riwayat di sini.",
+    "en": "No activity history yet. Run a transcription, export a transcript, or create a backup to see history here."
+  },
+  "Di perangkat ini (hanya di peramban ini)": {
+    "id": "Di perangkat ini (hanya di peramban ini)",
+    "en": "On this device (in this browser only)"
+  },
+  "Statistik lokal ini tidak diunggah ke cloud dan hanya dihitung dari IndexedDB peramban Anda saat ini.": {
+    "id": "Statistik lokal ini tidak diunggah ke cloud dan hanya dihitung dari IndexedDB peramban Anda saat ini.",
+    "en": "These local statistics are never uploaded to the cloud and are computed only from your current browser IndexedDB."
+  },
+  "Kelola Sesi": {
+    "id": "Kelola Sesi",
+    "en": "Manage Sessions"
+  },
+  "Daftar perangkat dan peramban yang sedang aktif masuk ke akun Anda.": {
+    "id": "Daftar perangkat dan peramban yang sedang aktif masuk ke akun Anda.",
+    "en": "List of devices and browsers currently signed in to your account."
+  },
+  "Keluar dari perangkat lain": {
+    "id": "Keluar dari perangkat lain",
+    "en": "Sign out of other devices"
+  },
+  "Memuat sesi...": {
+    "id": "Memuat sesi...",
+    "en": "Loading sessions..."
+  },
+  "Perangkat ini": {
+    "id": "Perangkat ini",
+    "en": "This device"
+  },
+  "Perangkat lain": {
+    "id": "Perangkat lain",
+    "en": "Other devices"
+  },
+  "Keluarkan sesi ini": {
+    "id": "Keluarkan sesi ini",
+    "en": "Sign out this session"
+  },
+  "Keluarkan": {
+    "id": "Keluarkan",
+    "en": "Sign out"
+  },
+  "Hapus Akun Cloud": {
+    "id": "Hapus Akun Cloud",
+    "en": "Delete Cloud Account"
+  },
+  "Konfirmasi Hapus Akun Cloud": {
+    "id": "Konfirmasi Hapus Akun Cloud",
+    "en": "Confirm Cloud Account Deletion"
+  },
+  "Data lokal aman:": {
+    "id": "Data lokal aman:",
+    "en": "Local data is safe:"
+  },
+  "Seluruh rekaman suara, transkrip, draf, dan proyek di perangkat ini TIDAK akan dihapus.": {
+    "id": "Seluruh rekaman suara, transkrip, draf, dan proyek di perangkat ini TIDAK akan dihapus.",
+    "en": "All voice recordings, transcripts, drafts, and projects on this device will NOT be deleted."
+  },
+  "Ya, Hapus Akun Saya": {
+    "id": "Ya, Hapus Akun Saya",
+    "en": "Yes, Delete My Account"
+  },
+  "Berhasil keluar dari seluruh perangkat lain.": {
+    "id": "Berhasil keluar dari seluruh perangkat lain.",
+    "en": "Successfully signed out of all other devices."
+  },
+  "Gagal mengeluarkan sesi lain.": {
+    "id": "Gagal mengeluarkan sesi lain.",
+    "en": "Failed to sign out of other devices."
+  },
+  "Sesi berhasil dikeluarkan.": {
+    "id": "Sesi berhasil dikeluarkan.",
+    "en": "Session signed out successfully."
+  },
+  "Gagal mengeluarkan sesi.": {
+    "id": "Gagal mengeluarkan sesi.",
+    "en": "Failed to sign out session."
+  },
+  "Gagal menghapus akun cloud.": {
+    "id": "Gagal menghapus akun cloud.",
+    "en": "Failed to delete cloud account."
+  },
+  "Ruang Kerja Lokal": {
+    "id": "Ruang Kerja Lokal",
+    "en": "Local Workspace"
+  },
+  "Transkripsi Whisper di Perangkat": {
+    "id": "Transkripsi Whisper di Perangkat",
+    "en": "On-Device Whisper Transcription"
+  },
+  "Ekspor Standar": {
+    "id": "Ekspor Standar",
+    "en": "Standard Exports"
+  },
+  "Cadangan Arsip .catetin": {
+    "id": "Cadangan Arsip .catetin",
+    "en": ".catetin Archive Backup"
+  },
+  "Template Naskah": {
+    "id": "Template Naskah",
+    "en": "Transcript Templates"
+  },
+  "Profil Ekspor Lanjutan": {
+    "id": "Profil Ekspor Lanjutan",
+    "en": "Advanced Export Profiles"
+  },
+  "Dukungan Prioritas": {
+    "id": "Dukungan Prioritas",
+    "en": "Priority Support"
+  },
+  "Transkripsi Batch": {
+    "id": "Transkripsi Batch",
+    "en": "Batch Transcription"
+  },
+  "Alat Pembicara Lanjutan": {
+    "id": "Alat Pembicara Lanjutan",
+    "en": "Advanced Speaker Tools"
+  },
+  "Impor Google Drive": {
+    "id": "Impor Google Drive",
+    "en": "Google Drive Import"
+  },
+  "Bantuan Cloud Opsional": {
+    "id": "Bantuan Cloud Opsional",
+    "en": "Optional Cloud Assistance"
+  },
+  "Penyimpanan rekaman, naskah, project, folder, dan tag langsung di peramban perangkat.": {
+    "id": "Penyimpanan rekaman, naskah, project, folder, dan tag langsung di peramban perangkat.",
+    "en": "Recordings, transcripts, projects, folders, and tags stored directly in this device browser."
+  },
+  "Model Whisper berjalan lokal via WebGPU atau WASM tanpa mengirim audio ke server.": {
+    "id": "Model Whisper berjalan lokal via WebGPU atau WASM tanpa mengirim audio ke server.",
+    "en": "Whisper model runs locally via WebGPU or WASM without sending audio to a server."
+  },
+  "Ekspor naskah transkrip ke format teks TXT, subtitle SRT, dan dokumen Word.": {
+    "id": "Ekspor naskah transkrip ke format teks TXT, subtitle SRT, dan dokumen Word.",
+    "en": "Export transcripts to TXT plain text, SRT subtitles, and Word documents."
+  },
+  "Ekspor dan impor cadangan arsip utuh tanpa ketergantungan cloud.": {
+    "id": "Ekspor dan impor cadangan arsip utuh tanpa ketergantungan cloud.",
+    "en": "Export and restore complete archive backups with no cloud dependency."
+  },
+  "Struktur naskah siap pakai untuk wawancara, rapat, podcast, dan catatan riset.": {
+    "id": "Struktur naskah siap pakai untuk wawancara, rapat, podcast, dan catatan riset.",
+    "en": "Ready-to-use transcript structures for interviews, meetings, podcasts, and research notes."
+  },
+  "Konfigurasi penataan waktu, pemformatan pembicara kustom, dan tata letak dokumen siap cetak.": {
+    "id": "Konfigurasi penataan waktu, pemformatan pembicara kustom, dan tata letak dokumen siap cetak.",
+    "en": "Custom timestamps, speaker formatting, and print-ready document layouts."
+  },
+  "Saluran bantuan langsung untuk kendala teknis dan alur kerja editorial.": {
+    "id": "Saluran bantuan langsung untuk kendala teknis dan alur kerja editorial.",
+    "en": "Direct support channel for technical troubleshooting and editorial workflows."
+  },
+  "Antrean proses beberapa berkas audio sekaligus secara berurutan di perangkat.": {
+    "id": "Antrean proses beberapa berkas audio sekaligus secara berurutan di perangkat.",
+    "en": "Queue and process multiple audio files sequentially on your device."
+  },
+  "Penandaan pembicara otomatis dan manajemen profil nama pembicara.": {
+    "id": "Penandaan pembicara otomatis dan manajemen profil nama pembicara.",
+    "en": "Automatic speaker tagging and speaker name profile management."
+  },
+  "Koneksi langsung untuk mengambil rekaman suara dari Google Drive Anda.": {
+    "id": "Koneksi langsung untuk mengambil rekaman suara dari Google Drive Anda.",
+    "en": "Direct connection to fetch audio recordings from your Google Drive."
+  },
+  "Ringkasan, terjemahan, dan bantuan penyuntingan melalui cloud hanya ketika pengguna memilih menggunakannya.": {
+    "id": "Ringkasan, terjemahan, dan bantuan penyuntingan melalui cloud hanya ketika pengguna memilih menggunakannya.",
+    "en": "Summaries, translation, and editorial assistance via the cloud only when you choose to use them."
+  },
+  "PILIHAN PAKET": {
+    "id": "PILIHAN PAKET",
+    "en": "PRICING PLANS"
+  },
+  "PAKET DASAR": {
+    "id": "PAKET DASAR",
+    "en": "BASIC PLAN"
+  },
+  "UNTUK PROFESIONAL": {
+    "id": "UNTUK PROFESIONAL",
+    "en": "FOR PROFESSIONALS"
+  },
+  "Transparan, jujur, dan tetap local-first.": {
+    "id": "Transparan, jujur, dan tetap local-first.",
+    "en": "Transparent, honest, and strictly local-first."
+  },
+  "Seluruh fitur lokal yang ada hari ini tetap gratis selamanya. Paket Pro disiapkan untuk alur kerja editorial lanjutan.": {
+    "id": "Seluruh fitur lokal yang ada hari ini tetap gratis selamanya. Paket Pro disiapkan untuk alur kerja editorial lanjutan.",
+    "en": "All current local features remain free forever. The Pro plan is designed for advanced editorial workflows."
+  },
+  "Transkripsi lokal tanpa kuota cloud, mengikuti batas pengaman format dan perangkat.": {
+    "id": "Transkripsi lokal tanpa kuota cloud, mengikuti batas pengaman format dan perangkat.",
+    "en": "Local transcription with zero cloud quota, adhering to device and format safety limits."
+  },
+  "Paket Free aktif. Transkripsi lokal tanpa kuota cloud, mengikuti batas pengaman format dan perangkat.": {
+    "id": "Paket Free aktif. Transkripsi lokal tanpa kuota cloud, mengikuti batas pengaman format dan perangkat.",
+    "en": "Free plan active. Local transcription with zero cloud quota, adhering to device and format safety limits."
+  },
+  "Paket Pro dijadwalkan aktif pada masa mendatang. Saat ini Anda menggunakan paket Free.": {
+    "id": "Paket Pro dijadwalkan aktif pada masa mendatang. Saat ini Anda menggunakan paket Free.",
+    "en": "Pro plan is scheduled to activate in the future. You are currently on the Free plan."
+  },
+  "Segera aktif": {
+    "id": "Segera aktif",
+    "en": "Pending activation"
+  },
+  "Mulai aktif:": {
+    "id": "Mulai aktif:",
+    "en": "Starts on:"
+  },
+  "Direncanakan": {
+    "id": "Direncanakan",
+    "en": "Planned"
+  },
+  "Segera hadir": {
+    "id": "Segera hadir",
+    "en": "Coming soon"
+  },
+  "Harga perkenalan": {
+    "id": "Harga perkenalan",
+    "en": "Introductory price"
+  },
+  "Pro Belum Dibuka": {
+    "id": "Pro Belum Dibuka",
+    "en": "Pro Not Yet Available"
+  },
+  "Buka Studio Sekarang": {
+    "id": "Buka Studio Sekarang",
+    "en": "Open Studio Now"
+  },
+  "Tahunan": {
+    "id": "Tahunan",
+    "en": "Yearly"
+  },
+  "Bulanan": {
+    "id": "Bulanan",
+    "en": "Monthly"
+  },
+  "Hemat Rp119.000": {
+    "id": "Hemat Rp119.000",
+    "en": "Save Rp119.000"
+  },
+  "/ selamanya": {
+    "id": "/ selamanya",
+    "en": "/ forever"
+  },
+  "/ tahun": {
+    "id": "/ tahun",
+    "en": "/ year"
+  },
+  "/ bulan": {
+    "id": "/ bulan",
+    "en": "/ month"
+  },
+  "Aktif di perangkat": {
+    "id": "Aktif di perangkat",
+    "en": "Active on device"
+  },
+  "Tidak memerlukan kartu kredit atau akun cloud untuk mulai.": {
+    "id": "Tidak memerlukan kartu kredit atau akun cloud untuk mulai.",
+    "en": "No credit card or cloud account required to get started."
+  },
+  "Termasuk dalam Free:": {
+    "id": "Termasuk dalam Free:",
+    "en": "Included in Free:"
+  },
+  "Semua fitur Free, ditambah:": {
+    "id": "Semua fitur Free, ditambah:",
+    "en": "All Free features, plus:"
+  },
+  "Setara dengan": {
+    "id": "Setara dengan",
+    "en": "Equivalent to"
+  },
+  "Hemat Rp119.000 per tahun dibanding pembayaran bulanan.": {
+    "id": "Hemat Rp119.000 per tahun dibanding pembayaran bulanan.",
+    "en": "Save Rp119.000 per year compared to monthly billing."
+  },
+  "Dibayar setiap bulan. Dapat dibatalkan kapan saja setelah pembelian dibuka.": {
+    "id": "Dibayar setiap bulan. Dapat dibatalkan kapan saja setelah pembelian dibuka.",
+    "en": "Billed monthly. Can be cancelled anytime once purchases are opened."
+  },
+  "Pembelian paket Pro belum dibuka pada tahap ini. Anda tidak perlu membayar atau memasukkan data apa pun sekarang.": {
+    "id": "Pembelian paket Pro belum dibuka pada tahap ini. Anda tidak perlu membayar atau memasukkan data apa pun sekarang.",
+    "en": "Pro plan purchases are not open yet at this stage. You do not need to pay or enter any information now."
+  },
+  "Komitmen Privasi Local-First Catetin": {
+    "id": "Komitmen Privasi Local-First Catetin",
+    "en": "Catetin Local-First Privacy Commitment"
+  },
+  "Baik Anda menggunakan paket Free maupun Pro di masa depan, rekaman audio, transkrip teks, judul project, dan catatan Anda tetap diproses dan disimpan secara privat di perangkat Anda sendiri.": {
+    "id": "Baik Anda menggunakan paket Free maupun Pro di masa depan, rekaman audio, transkrip teks, judul project, dan catatan Anda tetap diproses dan disimpan secara privat di perangkat Anda sendiri.",
+    "en": "Whether you use Free today or Pro in the future, your voice recordings, transcripts, project titles, and notes are always processed and stored privately on your own device."
+  },
+  "Dukungan percepatan GPU WebGPU dan WebAssembly": {
+    "id": "Dukungan percepatan GPU WebGPU dan WebAssembly",
+    "en": "WebGPU and WebAssembly GPU acceleration support"
+  },
+  "Paket Akun": {
+    "id": "Paket Akun",
+    "en": "Account Plan"
+  },
+  "Status langganan dan akses fitur akun Anda.": {
+    "id": "Status langganan dan akses fitur akun Anda.",
+    "en": "Your subscription status and account feature access."
+  },
+  "Detail paket & harga": {
+    "id": "Detail paket & harga",
+    "en": "Plan details & pricing"
+  },
+  "Pelajari paket Pro": {
+    "id": "Pelajari paket Pro",
+    "en": "Learn about Pro"
+  },
+  "Ingin fitur editorial lanjutan?": {
+    "id": "Ingin fitur editorial lanjutan?",
+    "en": "Looking for advanced editorial features?"
+  },
+  "Rekam pertemuan": {
+    "id": "Rekam pertemuan",
+    "en": "Record meeting"
+  },
+  "Lokal di perangkat": {
+    "id": "Lokal di perangkat",
+    "en": "Local on device"
+  },
+  "Rekam pertemuan di perangkat ini": {
+    "id": "Rekam pertemuan di perangkat ini",
+    "en": "Record meeting on this device"
+  },
+  "Catetin menggunakan mikrofon untuk merekam percakapan. Audio dan transkrip tetap tersimpan di perangkat ini dan tidak dikirim ke server.": {
+    "id": "Catetin menggunakan mikrofon untuk merekam percakapan. Audio dan transkrip tetap tersimpan di perangkat ini dan tidak dikirim ke server.",
+    "en": "Catetin uses your microphone to record conversation. Audio and transcripts remain stored on this device and are not sent to any server."
+  },
+  "Pastikan semua peserta mengetahui dan menyetujui perekaman.": {
+    "id": "Pastikan semua peserta mengetahui dan menyetujui perekaman.",
+    "en": "Ensure all participants are aware of and agree to the recording."
+  },
+  "Saya sudah memberi tahu peserta bahwa pertemuan ini direkam.": {
+    "id": "Saya sudah memberi tahu peserta bahwa pertemuan ini direkam.",
+    "en": "I have informed participants that this meeting is being recorded."
+  },
+  "Lanjut pilih mikrofon": {
+    "id": "Lanjut pilih mikrofon",
+    "en": "Continue to select microphone"
+  },
+  "Atur rekaman": {
+    "id": "Atur rekaman",
+    "en": "Setup recording"
+  },
+  "Atur rekaman pertemuan": {
+    "id": "Atur rekaman pertemuan",
+    "en": "Setup meeting recording"
+  },
+  "Nama rekaman": {
+    "id": "Nama rekaman",
+    "en": "Recording title"
+  },
+  "Pilih mikrofon": {
+    "id": "Pilih mikrofon",
+    "en": "Select microphone"
+  },
+  "Mikrofon bawaan": {
+    "id": "Mikrofon bawaan",
+    "en": "Default microphone"
+  },
+  "Uji suara": {
+    "id": "Uji suara",
+    "en": "Test sound"
+  },
+  "Mulai merekam": {
+    "id": "Mulai merekam",
+    "en": "Start recording"
+  },
+  "Sedang merekam": {
+    "id": "Sedang merekam",
+    "en": "Recording"
+  },
+  "Rekaman dijeda": {
+    "id": "Rekaman dijeda",
+    "en": "Recording paused"
+  },
+  "Jeda": {
+    "id": "Jeda",
+    "en": "Pause"
+  },
+  "Lanjutkan": {
+    "id": "Lanjutkan",
+    "en": "Resume"
+  },
+  "Selesai": {
+    "id": "Selesai",
+    "en": "Completed"
+  },
+  "Batalkan rekaman": {
+    "id": "Batalkan rekaman",
+    "en": "Cancel recording"
+  },
+  "Batalkan rekaman?": {
+    "id": "Batalkan rekaman?",
+    "en": "Cancel recording?"
+  },
+  "Audio yang belum diselesaikan akan dihapus dari draft lokal.": {
+    "id": "Audio yang belum diselesaikan akan dihapus dari draft lokal.",
+    "en": "Unfinished audio will be deleted from your local draft."
+  },
+  "Lanjut merekam": {
+    "id": "Lanjut merekam",
+    "en": "Keep recording"
+  },
+  "Batalkan dan hapus": {
+    "id": "Batalkan dan hapus",
+    "en": "Cancel and delete"
+  },
+  "Menyelesaikan rekaman": {
+    "id": "Menyelesaikan rekaman",
+    "en": "Finalizing recording"
+  },
+  "Menyimpan audio": {
+    "id": "Menyimpan audio",
+    "en": "Saving audio"
+  },
+  "Menyiapkan transkripsi": {
+    "id": "Menyiapkan transkripsi",
+    "en": "Preparing transcription"
+  },
+  "Merapikan hasil": {
+    "id": "Merapikan hasil",
+    "en": "Organizing results"
+  },
+  "Rekaman berhasil disimpan ke workspace.": {
+    "id": "Rekaman berhasil disimpan ke workspace.",
+    "en": "Recording successfully saved to workspace."
+  },
+  "Coba simpan lagi": {
+    "id": "Coba simpan lagi",
+    "en": "Try saving again"
+  },
+  "Rekaman lokal belum selesai": {
+    "id": "Rekaman lokal belum selesai",
+    "en": "Unfinished local recording"
+  },
+  "Catetin akan memulihkan bagian audio yang sudah tersimpan di perangkat.": {
+    "id": "Catetin akan memulihkan bagian audio yang sudah tersimpan di perangkat.",
+    "en": "Catetin will recover audio portions already saved on this device."
+  },
+  "Pulihkan rekaman": {
+    "id": "Pulihkan rekaman",
+    "en": "Recover recording"
+  },
+  "Hapus draft": {
+    "id": "Hapus draft",
+    "en": "Delete draft"
+  },
+  "Hapus draft rekaman?": {
+    "id": "Hapus draft rekaman?",
+    "en": "Delete draft recording?"
+  },
+  "Draft rekaman ini akan dihapus permanen dari browser perangkat Anda.": {
+    "id": "Draft rekaman ini akan dihapus permanen dari browser perangkat Anda.",
+    "en": "This draft recording will be permanently deleted from your browser."
+  },
+  "Akses mikrofon belum diberikan. Izinkan mikrofon dari ikon di bilah alamat, lalu coba lagi.": {
+    "id": "Akses mikrofon belum diberikan. Izinkan mikrofon dari ikon di bilah alamat, lalu coba lagi.",
+    "en": "Microphone access not granted. Allow microphone access from the address bar icon, then try again."
+  },
+  "Ruang penyimpanan browser tidak cukup. Bagian rekaman yang sudah tersimpan tetap dipertahankan.": {
+    "id": "Ruang penyimpanan browser tidak cukup. Bagian rekaman yang sudah tersimpan tetap dipertahankan.",
+    "en": "Not enough browser storage. Already saved recording parts are preserved."
+  },
+  "Mikrofon berhenti terhubung. Catetin mempertahankan audio yang sudah tersimpan.": {
+    "id": "Mikrofon berhenti terhubung. Catetin mempertahankan audio yang sudah tersimpan.",
+    "en": "Microphone disconnected. Catetin preserved already saved audio."
+  },
+  "Catetin belum dapat membaca hasil sementara. Rekaman tetap aman dan dapat dicoba lagi.": {
+    "id": "Catetin belum dapat membaca hasil sementara. Rekaman tetap aman dan dapat dicoba lagi.",
+    "en": "Unable to read temporary checkpoints. Recording remains safe and can be retried."
+  },
+  "Mikrofon tidak ditemukan pada perangkat Anda. Hubungkan mikrofon lalu coba lagi.": {
+    "id": "Mikrofon tidak ditemukan pada perangkat Anda. Hubungkan mikrofon lalu coba lagi.",
+    "en": "Microphone not found on your device. Connect a microphone and try again."
+  },
+  "Mikrofon tidak dapat dibaca oleh sistem. Periksa izin perangkat atau coba mikrofon lain.": {
+    "id": "Mikrofon tidak dapat dibaca oleh sistem. Periksa izin perangkat atau coba mikrofon lain.",
+    "en": "Microphone cannot be read by the system. Check device permissions or try another microphone."
+  },
+  "Konteks tidak aman. Perekaman mikrofon hanya dapat berjalan di HTTPS atau localhost.": {
+    "id": "Konteks tidak aman. Perekaman mikrofon hanya dapat berjalan di HTTPS atau localhost.",
+    "en": "Insecure context. Microphone recording requires HTTPS or localhost."
+  },
+  "Perekaman lokal belum didukung di peramban ini pada tahap awal. Gunakan Chrome, Edge, atau peramban berbasis Chromium desktop.": {
+    "id": "Perekaman lokal belum didukung di peramban ini pada tahap awal. Gunakan Chrome, Edge, atau peramban berbasis Chromium desktop.",
+    "en": "Local recording is not yet supported on this browser in the initial release. Please use Chrome, Edge, or a desktop Chromium-based browser."
+  },
+  "Peramban ini belum mendukung perekaman lokal. Gunakan Chrome, Edge, atau peramban berbasis Chromium desktop.": {
+    "id": "Peramban ini belum mendukung perekaman lokal. Gunakan Chrome, Edge, atau peramban berbasis Chromium desktop.",
+    "en": "This browser does not support local recording yet. Use Chrome, Edge, or a desktop Chromium-based browser."
+  },
+  "Penyimpanan lokal mengalami gangguan. Audio yang sudah tersimpan tetap dipertahankan.": {
+    "id": "Penyimpanan lokal mengalami gangguan. Audio yang sudah tersimpan tetap dipertahankan.",
+    "en": "Local storage error. Already saved audio is preserved."
+  },
+  "Gagal merakit arsip rekaman akhir. Data sementara tetap aman untuk dicoba kembali.": {
+    "id": "Gagal merakit arsip rekaman akhir. Data sementara tetap aman untuk dicoba kembali.",
+    "en": "Failed to assemble final recording archive. Temporary data remains safe to retry."
+  },
+  "Gagal menyimpan rekaman ke workspace. Data sementara tetap tersimpan aman.": {
+    "id": "Gagal menyimpan rekaman ke workspace. Data sementara tetap tersimpan aman.",
+    "en": "Failed to save recording to workspace. Temporary data remains safe."
+  },
+  "Transkripsi sementara mengalami gangguan. Audio rekaman tetap aman.": {
+    "id": "Transkripsi sementara mengalami gangguan. Audio rekaman tetap aman.",
+    "en": "Temporary transcription error. Audio recording remains safe."
+  },
+  "Penyimpanan browser persisten aktif.": {
+    "id": "Penyimpanan browser persisten aktif.",
+    "en": "Persistent browser storage is active."
+  },
+  "Penyimpanan persisten belum aktif. Browser dapat membersihkan data lokal saat ruang perangkat terbatas. Selesaikan dan ekspor rekaman penting sebagai cadangan.": {
+    "id": "Penyimpanan persisten belum aktif. Browser dapat membersihkan data lokal saat ruang perangkat terbatas. Selesaikan dan ekspor rekaman penting sebagai cadangan.",
+    "en": "Persistent storage is not active yet. The browser may clear local data when device space is low. Finish and export important recordings as a backup."
+  },
+  "Belum ada bagian audio yang tersimpan pada draft ini.": {
+    "id": "Belum ada bagian audio yang tersimpan pada draft ini.",
+    "en": "No audio segments were saved in this draft yet."
+  },
+  "Terhenti": {
+    "id": "Terhenti",
+    "en": "Interrupted"
+  },
+  "Level audio input": {
+    "id": "Level audio input",
+    "en": "Input audio level"
+  },
+  "Suara terdeteksi": {
+    "id": "Suara terdeteksi",
+    "en": "Sound detected"
+  },
+  "Suara tidak terdeteksi": {
+    "id": "Suara tidak terdeteksi",
+    "en": "No sound detected"
+  },
+  "Workspace": {
+    "id": "Workspace",
+    "en": "Workspace"
+  },
+  "Projects": {
+    "id": "Projects",
+    "en": "Projects"
+  },
+  "Folder & tag": {
+    "id": "Folder & tag",
+    "en": "Folders & tags"
+  },
+  "Penyimpanan": {
+    "id": "Penyimpanan",
+    "en": "Storage"
+  },
+  "Account": {
+    "id": "Account",
+    "en": "Account"
+  },
+  "Penyimpanan lokal": {
+    "id": "Penyimpanan lokal",
+    "en": "Local storage"
+  },
+  "Backup siap": {
+    "id": "Backup siap",
+    "en": "Backup ready"
+  },
+  "Tersimpan lokal": {
+    "id": "Tersimpan lokal",
+    "en": "Saved locally"
+  },
+  "Semua data di perangkat ini.": {
+    "id": "Semua data di perangkat ini.",
+    "en": "All data on this device."
+  },
+  "Tersimpan di browser perangkat ini": {
+    "id": "Tersimpan di browser perangkat ini",
+    "en": "Saved in this device's browser"
+  },
+  "dari": {
+    "id": "dari",
+    "en": "of"
+  },
+  "Navigasi workspace": {
+    "id": "Navigasi workspace",
+    "en": "Workspace navigation"
+  },
+  "Sidebar workspace": {
+    "id": "Sidebar workspace",
+    "en": "Workspace sidebar"
+  },
+  "Buka navigasi": {
+    "id": "Buka navigasi",
+    "en": "Open navigation"
+  },
+  "Tutup navigasi": {
+    "id": "Tutup navigasi",
+    "en": "Close navigation"
+  },
+  "Padatkan navigasi": {
+    "id": "Padatkan navigasi",
+    "en": "Collapse navigation"
+  },
+  "Perluas navigasi": {
+    "id": "Perluas navigasi",
+    "en": "Expand navigation"
+  },
+  "Rekam pertemuan, transkripsikan secara lokal, dan kelola semua project Anda.": {
+    "id": "Rekam pertemuan, transkripsikan secara lokal, dan kelola semua project Anda.",
+    "en": "Record meetings, transcribe locally, and manage all your projects."
+  },
+  "Cari workspace": {
+    "id": "Cari workspace",
+    "en": "Search workspace"
+  },
+  "Terakhir dibuka": {
+    "id": "Terakhir dibuka",
+    "en": "Last opened"
+  },
+  "Judul A-Z": {
+    "id": "Judul A-Z",
+    "en": "Title A-Z"
+  },
+  "Durasi terpanjang": {
+    "id": "Durasi terpanjang",
+    "en": "Longest duration"
+  },
+  "Urutkan": {
+    "id": "Urutkan",
+    "en": "Sort by"
+  },
+  "Filter lanjutan": {
+    "id": "Filter lanjutan",
+    "en": "More filters"
+  },
+  "NAMA PROJECT / REKAMAN": {
+    "id": "NAMA PROJECT / REKAMAN",
+    "en": "PROJECT / RECORDING NAME"
+  },
+  "DURASI": {
+    "id": "DURASI",
+    "en": "DURATION"
+  },
+  "PEMBICARA": {
+    "id": "PEMBICARA",
+    "en": "SPEAKERS"
+  },
+  "TERAKHIR DIBUKA": {
+    "id": "TERAKHIR DIBUKA",
+    "en": "LAST OPENED"
+  },
+  "STATUS": {
+    "id": "STATUS",
+    "en": "STATUS"
+  },
+  "pembicara": {
+    "id": "pembicara",
+    "en": "speakers"
+  },
+  "Transkrip lokal": {
+    "id": "Transkrip lokal",
+    "en": "Local transcript"
+  },
+  "Memproses": {
+    "id": "Memproses",
+    "en": "Processing"
+  },
+  "Lanjutkan pekerjaan": {
+    "id": "Lanjutkan pekerjaan",
+    "en": "Continue work"
+  },
+  "Lanjutkan dari transkrip terakhir yang Anda buka.": {
+    "id": "Lanjutkan dari transkrip terakhir yang Anda buka.",
+    "en": "Pick up from the last transcript you opened."
+  },
+  "Lanjutkan transkrip": {
+    "id": "Lanjutkan transkrip",
+    "en": "Continue transcript"
+  },
+  "Edit transkrip": {
+    "id": "Edit transkrip",
+    "en": "Edit transcript"
+  },
+  "Buka folder": {
+    "id": "Buka folder",
+    "en": "Open folder"
+  },
+  "Lihat detail": {
+    "id": "Lihat detail",
+    "en": "View details"
+  },
+  "Belum ada transkrip terakhir": {
+    "id": "Belum ada transkrip terakhir",
+    "en": "No recent transcript yet"
+  },
+  "Mulai rekam pertemuan atau buka rekaman audio untuk melanjutkan pekerjaan di sini.": {
+    "id": "Mulai rekam pertemuan atau buka rekaman audio untuk melanjutkan pekerjaan di sini.",
+    "en": "Record a meeting or open an audio file to continue your work here."
+  },
+  "Aksi rekaman": {
+    "id": "Aksi rekaman",
+    "en": "Recording actions"
+  },
+  "Aksi project": {
+    "id": "Aksi project",
+    "en": "Project actions"
+  },
+  "Export": {
+    "id": "Export",
+    "en": "Export"
+  },
+  "Import": {
+    "id": "Import",
+    "en": "Import"
+  },
+  "Hari ini": {
+    "id": "Hari ini",
+    "en": "Today"
+  },
+  "Kemarin": {
+    "id": "Kemarin",
+    "en": "Yesterday"
+  },
+  "Memuat workspace lokal...": {
+    "id": "Memuat workspace lokal...",
+    "en": "Loading local workspace..."
+  },
   "Kelola pekerjaan transkrip Anda secara lokal di perangkat ini.": {
     "id": "Kelola pekerjaan transkrip Anda secara lokal di perangkat ini.",
     "en": "Manage your transcript work locally on this device."
@@ -558,10 +1867,6 @@
     "id": "Rekaman dapat terhapus jika data situs atau riwayat browser dibersihkan. Ekspor workspace secara rutin untuk menyimpan cadangan di komputer Anda.",
     "en": "Recordings may be deleted if site data or browser history is cleared. Export your workspace regularly to keep a backup on your computer."
   },
-  "Buat project pertama": {
-    "id": "Buat project pertama",
-    "en": "Create first project"
-  },
   "Rekam langsung atau buka audio yang sudah ada untuk mulai membuat naskah.": {
     "id": "Rekam langsung atau buka audio yang sudah ada untuk mulai membuat naskah.",
     "en": "Record live or open existing audio to start creating transcripts."
@@ -617,10 +1922,6 @@
   "Gratis Lokal": {
     "id": "Gratis Lokal",
     "en": "Free Local"
-  },
-  "Lokal di perangkat": {
-    "id": "Lokal di perangkat",
-    "en": "Local on device"
   },
   "Termasuk dalam Gratis Lokal:": {
     "id": "Termasuk dalam Gratis Lokal:",
@@ -1870,10 +3171,6 @@
     "id": "Belum ada tugas transkripsi cloud yang tersimpan.",
     "en": "No saved cloud transcription jobs yet."
   },
-  "Selesai": {
-    "id": "Selesai",
-    "en": "Completed"
-  },
   "Diproses": {
     "id": "Diproses",
     "en": "Processing"
@@ -2105,5 +3402,437 @@
   "Baca Kebijakan Privasi": {
     "id": "Baca Kebijakan Privasi",
     "en": "Read Privacy Policy"
+  },
+  "Audio diunggah hanya setelah kamu memulai.": {
+    "id": "Audio diunggah hanya setelah kamu memulai.",
+    "en": "Audio is uploaded only after you start."
+  },
+  "Audio rekaman dan draft Anda tetap aman tersimpan di perangkat ini.": {
+    "id": "Audio rekaman dan draft Anda tetap aman tersimpan di perangkat ini.",
+    "en": "Your recorded audio and draft remain safely stored on this device."
+  },
+  "Bagian pratinjau terkunci. Menit 2 dan 3 serta ekspor terbuka dengan top-up Coba Rp10.000.": {
+    "id": "Bagian pratinjau terkunci. Menit 2 dan 3 serta ekspor terbuka dengan top-up Coba Rp10.000.",
+    "en": "Preview section locked. Minutes 2 and 3 plus exports unlock with a Coba Rp10,000 top-up."
+  },
+  "Beli kuota Coba Rp10.000": {
+    "id": "Beli kuota Coba Rp10.000",
+    "en": "Buy Coba Rp10,000 quota"
+  },
+  "Belum ada tag pada rekaman ini.": {
+    "id": "Belum ada tag pada rekaman ini.",
+    "en": "No tags on this recording yet."
+  },
+  "Berbayar": {
+    "id": "Berbayar",
+    "en": "Paid"
+  },
+  "Berkas melewati batas cloud ({maxMb} MB atau {maxMin} menit).": {
+    "id": "Berkas melewati batas cloud ({maxMb} MB atau {maxMin} menit).",
+    "en": "File exceeds the cloud limit ({maxMb} MB or {maxMin} minutes)."
+  },
+  "Berkas saat ini hanya dibuka di pemutar browser untuk pengeditan manual.": {
+    "id": "Berkas saat ini hanya dibuka di pemutar browser untuk pengeditan manual.",
+    "en": "This file is currently opened only in the browser player for manual editing."
+  },
+  "Buka berkas audio untuk diputar, diedit manual, dan disiapkan di Studio Catetin.": {
+    "id": "Buka berkas audio untuk diputar, diedit manual, dan disiapkan di Studio Catetin.",
+    "en": "Open an audio file to play, edit manually, and prepare in Catetin Studio."
+  },
+  "Buka di Studio saja": {
+    "id": "Buka di Studio saja",
+    "en": "Open in Studio only"
+  },
+  "Buka hasil pratinjau": {
+    "id": "Buka hasil pratinjau",
+    "en": "Unlock preview result"
+  },
+  "Buka naskah": {
+    "id": "Buka naskah",
+    "en": "Open transcript"
+  },
+  "Buka rekaman di Studio": {
+    "id": "Buka rekaman di Studio",
+    "en": "Open recording in Studio"
+  },
+  "Contoh: Wawancara Narasumber, Bab 1": {
+    "id": "Contoh: Wawancara Narasumber, Bab 1",
+    "en": "Example: Interview Notes, Chapter 1"
+  },
+  "Dengarkan rekaman Anda, lalu tambahkan bagian percakapan. Transkripsi cloud otomatis belum dibuka.": {
+    "id": "Dengarkan rekaman Anda, lalu tambahkan bagian percakapan. Transkripsi cloud otomatis belum dibuka.",
+    "en": "Listen to your recording, then add conversation segments. Automatic cloud transcription is not open yet."
+  },
+  "Dengarkan rekamannya. Rapikan naskahnya. Transkripsi cloud dengan pemisahan pembicara otomatis sedang dalam tahap penyelesaian akhir; coba editor dan contoh naskah di Studio sekarang.": {
+    "id": "Dengarkan rekamannya. Rapikan naskahnya. Transkripsi cloud dengan pemisahan pembicara otomatis sedang dalam tahap penyelesaian akhir; coba editor dan contoh naskah di Studio sekarang.",
+    "en": "Listen to the recording. Refine the script. Automatic cloud transcription with speaker diarization is in final preparation; try the editor and sample transcripts in Studio now."
+  },
+  "Dengarkan rekamannya. Rapikan naskahnya. Transkripsi cloud dengan pemisahan pembicara otomatis, dirancang tanpa membaca, menjual, atau melatih AI dari rekamanmu.": {
+    "id": "Dengarkan rekamannya. Rapikan naskahnya. Transkripsi cloud dengan pemisahan pembicara otomatis, dirancang tanpa membaca, menjual, atau melatih AI dari rekamanmu.",
+    "en": "Listen to the recording. Refine the script. Cloud transcription with automatic speaker diarization, built without reading, selling, or training AI on your recordings."
+  },
+  "Diperbarui:": {
+    "id": "Diperbarui:",
+    "en": "Updated:"
+  },
+  "Draf Studio": {
+    "id": "Draf Studio",
+    "en": "Studio draft"
+  },
+  "Draft rekaman berhasil dihapus.": {
+    "id": "Draft rekaman berhasil dihapus.",
+    "en": "Recording draft deleted."
+  },
+  "Durasi akan diverifikasi server": {
+    "id": "Durasi akan diverifikasi server",
+    "en": "Duration will be verified by server"
+  },
+  "Durasi akan diverifikasi server. Saldo tersedia: {available} menit.": {
+    "id": "Durasi akan diverifikasi server. Saldo tersedia: {available} menit.",
+    "en": "Duration will be verified by server. Available balance: {available} minutes."
+  },
+  "Durasi aktif:": {
+    "id": "Durasi aktif:",
+    "en": "Active duration:"
+  },
+  "Durasi audio belum terbaca di peramban. Tunggu metadata audio dimuat atau konversi berkas ke WAV/MP3 berdurasi valid.": {
+    "id": "Durasi audio belum terbaca di peramban. Tunggu metadata audio dimuat atau konversi berkas ke WAV/MP3 berdurasi valid.",
+    "en": "Audio duration could not be read in the browser yet. Wait for audio metadata to load or convert the file to a WAV/MP3 with valid duration."
+  },
+  "Durasi rekaman aktif": {
+    "id": "Durasi rekaman aktif",
+    "en": "Active recording duration"
+  },
+  "Ekspor terkunci pada pratinjau gratis. Buka hasil pratinjau dengan top-up Coba Rp10.000.": {
+    "id": "Ekspor terkunci pada pratinjau gratis. Buka hasil pratinjau dengan top-up Coba Rp10.000.",
+    "en": "Exports are locked on the free preview. Unlock the preview result with a Coba Rp10,000 top-up."
+  },
+  "Folder satu tingkat untuk mengelompokkan rekaman dalam project ini.": {
+    "id": "Folder satu tingkat untuk mengelompokkan rekaman dalam project ini.",
+    "en": "Single-level folder to organize recordings in this project."
+  },
+  "Gagal keluar dari akun. Silakan coba lagi.": {
+    "id": "Gagal keluar dari akun. Silakan coba lagi.",
+    "en": "Failed to sign out. Please try again."
+  },
+  "Gagal menyimpan folder.": {
+    "id": "Gagal menyimpan folder.",
+    "en": "Failed to save folder."
+  },
+  "Ganti berkas": {
+    "id": "Ganti berkas",
+    "en": "Replace file"
+  },
+  "Ganti nama": {
+    "id": "Ganti nama",
+    "en": "Rename"
+  },
+  "Hapus audio dan transkrip cloud tugas ini secara permanen? Draf lokal di editor tidak ikut terhapus.": {
+    "id": "Hapus audio dan transkrip cloud tugas ini secara permanen? Draf lokal di editor tidak ikut terhapus.",
+    "en": "Permanently delete this job audio and cloud transcript? Your local editor draft will remain intact."
+  },
+  "Hasil pratinjau 3 menit sudah terbuka. Siap memproses seluruh rekaman?": {
+    "id": "Hasil pratinjau 3 menit sudah terbuka. Siap memproses seluruh rekaman?",
+    "en": "Your 3-minute preview result is unlocked. Ready to process the full recording?"
+  },
+  "Hasil transkripsi cloud baru tersedia. Suntingan manualmu tetap aman.": {
+    "id": "Hasil transkripsi cloud baru tersedia. Suntingan manualmu tetap aman.",
+    "en": "A new cloud transcription result is available. Your manual edits remain safe."
+  },
+  "Hasil transkripsi cloud diterapkan.": {
+    "id": "Hasil transkripsi cloud diterapkan.",
+    "en": "Cloud transcription result applied."
+  },
+  "Jatah 1x pratinjau gratis sudah digunakan pada akun ini.": {
+    "id": "Jatah 1x pratinjau gratis sudah digunakan pada akun ini.",
+    "en": "The 1x free preview allowance has already been used on this account."
+  },
+  "Kamu sudah masuk. Konfirmasi dan klik tombol mulai untuk memulai transkripsi.": {
+    "id": "Kamu sudah masuk. Konfirmasi dan klik tombol mulai untuk memulai transkripsi.",
+    "en": "You are signed in. Review and click the start button to begin transcription."
+  },
+  "Kamu sudah masuk. Pilih berkas audio untuk melanjutkan transkripsi.": {
+    "id": "Kamu sudah masuk. Pilih berkas audio untuk melanjutkan transkripsi.",
+    "en": "You are signed in. Select an audio file to continue transcription."
+  },
+  "Kamu sudah masuk. Pilih ulang \"{file}\" untuk melanjutkan transkripsi.": {
+    "id": "Kamu sudah masuk. Pilih ulang \"{file}\" untuk melanjutkan transkripsi.",
+    "en": "You are signed in. Re-select \"{file}\" to continue transcription."
+  },
+  "Kebijakan privasi": {
+    "id": "Kebijakan privasi",
+    "en": "Privacy policy"
+  },
+  "Kelompokkan rekaman dengan label kata kunci.": {
+    "id": "Kelompokkan rekaman dengan label kata kunci.",
+    "en": "Group recordings with keyword labels."
+  },
+  "Keluar dari akun": {
+    "id": "Keluar dari akun",
+    "en": "Sign out of account"
+  },
+  "Keluar hanya mengakhiri sesi akun di peramban ini. Rekaman, transkrip, dan project di perangkat Anda tetap tersimpan aman di penyimpanan lokal.": {
+    "id": "Keluar hanya mengakhiri sesi akun di peramban ini. Rekaman, transkrip, dan project di perangkat Anda tetap tersimpan aman di penyimpanan lokal.",
+    "en": "Signing out only ends your account session in this browser. Recordings, transcripts, and projects on this device remain safe locally."
+  },
+  "Kembali ke Dashboard": {
+    "id": "Kembali ke Dashboard",
+    "en": "Back to Dashboard"
+  },
+  "Kembali ke rekaman di Studio": {
+    "id": "Kembali ke rekaman di Studio",
+    "en": "Back to recording in Studio"
+  },
+  "Klik teks untuk mengedit": {
+    "id": "Klik teks untuk mengedit",
+    "en": "Click text to edit"
+  },
+  "Koneksi terputus saat memeriksa status. Transkripsi tetap diproses di server.": {
+    "id": "Koneksi terputus saat memeriksa status. Transkripsi tetap diproses di server.",
+    "en": "Connection dropped while checking status. Transcription is still processing on the server."
+  },
+  "Konfirmasi hapus dari cloud": {
+    "id": "Konfirmasi hapus dari cloud",
+    "en": "Confirm delete from cloud"
+  },
+  "Konfirmasi keluar": {
+    "id": "Konfirmasi keluar",
+    "en": "Confirm sign out"
+  },
+  "Konteks tidak aman": {
+    "id": "Konteks tidak aman",
+    "en": "Insecure context"
+  },
+  "Lihat demo Studio": {
+    "id": "Lihat demo Studio",
+    "en": "View Studio demo"
+  },
+  "Masuk dengan Google untuk memulai": {
+    "id": "Masuk dengan Google untuk memulai",
+    "en": "Sign in with Google to start"
+  },
+  "Memproses...": {
+    "id": "Memproses...",
+    "en": "Processing..."
+  },
+  "Memverifikasi pembayaran di server...": {
+    "id": "Memverifikasi pembayaran di server...",
+    "en": "Verifying payment on the server..."
+  },
+  "Mengunggah": {
+    "id": "Mengunggah",
+    "en": "Uploading"
+  },
+  "Menyimpan audio ke penyimpanan lokal...": {
+    "id": "Menyimpan audio ke penyimpanan lokal...",
+    "en": "Saving audio to local storage..."
+  },
+  "Mohon tunggu...": {
+    "id": "Mohon tunggu...",
+    "en": "Please wait..."
+  },
+  "Mulai pratinjau 3 menit": {
+    "id": "Mulai pratinjau 3 menit",
+    "en": "Start 3-minute preview"
+  },
+  "Mulai transkripsi cloud otomatis dari rekaman ini atau tambahkan segmen secara manual.": {
+    "id": "Mulai transkripsi cloud otomatis dari rekaman ini atau tambahkan segmen secara manual.",
+    "en": "Start automatic cloud transcription for this recording or add segments manually."
+  },
+  "Naskah cloud belum siap dibuka.": {
+    "id": "Naskah cloud belum siap dibuka.",
+    "en": "Cloud transcript is not ready to open yet."
+  },
+  "Naskah sudah mencapai akhir rekaman. Edit segmen yang ada.": {
+    "id": "Naskah sudah mencapai akhir rekaman. Edit segmen yang ada.",
+    "en": "The transcript has reached the end of the recording. Edit existing segments."
+  },
+  "Pastikan mikrofon dan tujuan penyimpanan sudah sesuai sebelum mulai merekam.": {
+    "id": "Pastikan mikrofon dan tujuan penyimpanan sudah sesuai sebelum mulai merekam.",
+    "en": "Confirm the microphone and save destination before starting recording."
+  },
+  "Pembayaran masih menunggu konfirmasi dari penyedia pembayaran.": {
+    "id": "Pembayaran masih menunggu konfirmasi dari penyedia pembayaran.",
+    "en": "Payment is still awaiting confirmation from the payment provider."
+  },
+  "Pembayaran terverifikasi. Kuota aktif dan hasil pratinjau telah dibuka.": {
+    "id": "Pembayaran terverifikasi. Kuota aktif dan hasil pratinjau telah dibuka.",
+    "en": "Payment verified. Quota is active and the preview result has been unlocked."
+  },
+  "Pembayaran tidak selesai atau dibatalkan ({status}). Kamu dapat mencoba lagi kapan saja.": {
+    "id": "Pembayaran tidak selesai atau dibatalkan ({status}). Kamu dapat mencoba lagi kapan saja.",
+    "en": "Payment was not completed or was cancelled ({status}). You can try again anytime."
+  },
+  "Penyimpanan lokal siap": {
+    "id": "Penyimpanan lokal siap",
+    "en": "Local storage ready"
+  },
+  "Peramban belum didukung": {
+    "id": "Peramban belum didukung",
+    "en": "Browser not supported"
+  },
+  "Periksa status": {
+    "id": "Periksa status",
+    "en": "Check status"
+  },
+  "Perkiraan durasi: {required} menit. Saldo tersedia: {available} menit.": {
+    "id": "Perkiraan durasi: {required} menit. Saldo tersedia: {available} menit.",
+    "en": "Estimated duration: {required} minutes. Available balance: {available} minutes."
+  },
+  "Perlu tindakan": {
+    "id": "Perlu tindakan",
+    "en": "Action needed"
+  },
+  "Pertahankan suntingan": {
+    "id": "Pertahankan suntingan",
+    "en": "Keep my edits"
+  },
+  "Pilih berkas audio, tentukan mode transkripsi, lalu mulai saat kamu siap.": {
+    "id": "Pilih berkas audio, tentukan mode transkripsi, lalu mulai saat kamu siap.",
+    "en": "Choose an audio file, pick a transcription mode, then start when you are ready."
+  },
+  "Pilih dari tag yang sudah ada:": {
+    "id": "Pilih dari tag yang sudah ada:",
+    "en": "Choose from existing tags:"
+  },
+  "Pilih folder tujuan untuk rekaman ini.": {
+    "id": "Pilih folder tujuan untuk rekaman ini.",
+    "en": "Select a destination folder for this recording."
+  },
+  "Pilih jenis transkripsi": {
+    "id": "Pilih jenis transkripsi",
+    "en": "Choose transcription type"
+  },
+  "Pratinjau": {
+    "id": "Pratinjau",
+    "en": "Preview"
+  },
+  "Pratinjau cloud 3 menit": {
+    "id": "Pratinjau cloud 3 menit",
+    "en": "3-minute cloud preview"
+  },
+  "Pratinjau gratis": {
+    "id": "Pratinjau gratis",
+    "en": "Free preview"
+  },
+  "Pratinjau gratis sementara tidak tersedia. Gunakan mode Transkripsi penuh.": {
+    "id": "Pratinjau gratis sementara tidak tersedia. Gunakan mode Transkripsi penuh.",
+    "en": "Free preview is temporarily unavailable. Use Full transcription mode."
+  },
+  "Pratinjau terkunci": {
+    "id": "Pratinjau terkunci",
+    "en": "Preview locked"
+  },
+  "Proses seluruh rekaman dengan pemisahan pembicara otomatis dan ekspor penuh. Durasi tagihan diverifikasi oleh server.": {
+    "id": "Proses seluruh rekaman dengan pemisahan pembicara otomatis dan ekspor penuh. Durasi tagihan diverifikasi oleh server.",
+    "en": "Process the full recording with automatic speaker diarization and full exports. Billable duration is verified by the server."
+  },
+  "Rekaman Rapat": {
+    "id": "Rekaman Rapat",
+    "en": "Meeting Recording"
+  },
+  "Rekaman saya (Project default)": {
+    "id": "Rekaman saya (Project default)",
+    "en": "My recordings (Default project)"
+  },
+  "Ruang tersedia:": {
+    "id": "Ruang tersedia:",
+    "en": "Available space:"
+  },
+  "Saldo kuota berbayar masih 0 menit. Top-up Coba Rp10.000 untuk mulai transkripsi penuh.": {
+    "id": "Saldo kuota berbayar masih 0 menit. Top-up Coba Rp10.000 untuk mulai transkripsi penuh.",
+    "en": "Paid quota balance is still 0 minutes. Top up Coba Rp10,000 to start full transcription."
+  },
+  "Saldo kuota kurang sekitar {shortfall} menit untuk rekaman ini ({required} mnt dibutuhkan, {available} mnt tersedia).": {
+    "id": "Saldo kuota kurang sekitar {shortfall} menit untuk rekaman ini ({required} mnt dibutuhkan, {available} mnt tersedia).",
+    "en": "Quota balance is short by about {shortfall} minutes for this recording ({required} min needed, {available} min available)."
+  },
+  "Saldo kurang sekitar {shortfall} menit untuk rekaman ini.": {
+    "id": "Saldo kurang sekitar {shortfall} menit untuk rekaman ini.",
+    "en": "Balance is short by about {shortfall} minutes for this recording."
+  },
+  "Selesaikan top-up untuk membuka hasil pratinjau atau menambah kuota bagi \"{title}\".": {
+    "id": "Selesaikan top-up untuk membuka hasil pratinjau atau menambah kuota bagi \"{title}\".",
+    "en": "Complete a top-up to unlock the preview result or add quota for \"{title}\"."
+  },
+  "Selesaikan top-up untuk membuka hasil pratinjau atau menambah kuota transkripsi.": {
+    "id": "Selesaikan top-up untuk membuka hasil pratinjau atau menambah kuota transkripsi.",
+    "en": "Complete a top-up to unlock the preview result or add transcription quota."
+  },
+  "Simpan ke project (opsional)": {
+    "id": "Simpan ke project (opsional)",
+    "en": "Save to project (optional)"
+  },
+  "Status pembayaran belum dapat diverifikasi.": {
+    "id": "Status pembayaran belum dapat diverifikasi.",
+    "en": "Payment status could not be verified yet."
+  },
+  "Suntingan manualmu tetap dipertahankan.": {
+    "id": "Suntingan manualmu tetap dipertahankan.",
+    "en": "Your manual edits were kept."
+  },
+  "Terapkan hasil cloud": {
+    "id": "Terapkan hasil cloud",
+    "en": "Apply cloud result"
+  },
+  "Transkrip cloud": {
+    "id": "Transkrip cloud",
+    "en": "Cloud transcript"
+  },
+  "Transkripsi cloud otomatis belum dibuka. Saat ini kamu sudah bisa memutar audio, mencatat segmen, dan mengekspor naskah di Studio.": {
+    "id": "Transkripsi cloud otomatis belum dibuka. Saat ini kamu sudah bisa memutar audio, mencatat segmen, dan mengekspor naskah di Studio.",
+    "en": "Automatic cloud transcription is not open yet. Today you can play audio, add segments, and export transcripts in Studio."
+  },
+  "Transkripsi cloud selesai dan siap diedit.": {
+    "id": "Transkripsi cloud selesai dan siap diedit.",
+    "en": "Cloud transcription complete and ready to edit."
+  },
+  "Transkripsi otomatis di server pemrosesan audio terenkripsi dengan pemisahan pembicara sedang disiapkan. Saat ini Anda dapat memutar rekaman, menambah segmen, mengedit naskah, dan mengekspor hasilnya.": {
+    "id": "Transkripsi otomatis di server pemrosesan audio terenkripsi dengan pemisahan pembicara sedang disiapkan. Saat ini Anda dapat memutar rekaman, menambah segmen, mengedit naskah, dan mengekspor hasilnya.",
+    "en": "Automatic transcription on encrypted cloud audio processing servers with speaker diarization is being prepared. Today you can play recordings, add segments, edit scripts, and export results."
+  },
+  "Transkripsi penuh": {
+    "id": "Transkripsi penuh",
+    "en": "Full transcription"
+  },
+  "Transkripsi sedang diproses. Kamu bisa melanjutkan pekerjaan lain.": {
+    "id": "Transkripsi sedang diproses. Kamu bisa melanjutkan pekerjaan lain.",
+    "en": "Transcription is processing. You can continue working on other things."
+  },
+  "Transkripsikan": {
+    "id": "Transkripsikan",
+    "en": "Transcribe"
+  },
+  "Transkripsikan 3 menit pertama untuk menguji kualitas. Menit pertama terbaca penuh; menit 2 dan 3 serta ekspor terbuka setelah top-up Coba.": {
+    "id": "Transkripsikan 3 menit pertama untuk menguji kualitas. Menit pertama terbaca penuh; menit 2 dan 3 serta ekspor terbuka setelah top-up Coba.",
+    "en": "Transcribe the first 3 minutes to test quality. Minute 1 is fully readable; minutes 2 and 3 plus exports unlock after a Coba top-up."
+  },
+  "Transkripsikan rekaman": {
+    "id": "Transkripsikan rekaman",
+    "en": "Transcribe recording"
+  },
+  "Transkripsikan rekaman penuh": {
+    "id": "Transkripsikan rekaman penuh",
+    "en": "Transcribe full recording"
+  },
+  "Ubah nama folder ini tanpa memengaruhi rekaman di dalamnya.": {
+    "id": "Ubah nama folder ini tanpa memengaruhi rekaman di dalamnya.",
+    "en": "Rename this folder without affecting the recordings inside."
+  },
+  "Ubah rekaman panjang menjadi transkrip yang siap diedit.": {
+    "id": "Ubah rekaman panjang menjadi transkrip yang siap diedit.",
+    "en": "Turn long recordings into transcripts ready to edit."
+  },
+  "Waktu aktif dijeda": {
+    "id": "Waktu aktif dijeda",
+    "en": "Active time paused"
+  },
+  "Workspace belum memiliki project terpisah. Rekaman akan disimpan di project utama.": {
+    "id": "Workspace belum memiliki project terpisah. Rekaman akan disimpan di project utama.",
+    "en": "The workspace has no separate project yet. The recording will be saved in the main project."
+  },
+  "Ya, hapus": {
+    "id": "Ya, hapus",
+    "en": "Yes, delete"
   }
 }
