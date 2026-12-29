@@ -13,54 +13,68 @@ import {
   purgeExpiredTranscriptionJobs,
 } from './transcription/deletion-service.ts';
 
+export function applySecurityHeaders(response: Response, isApi: boolean): Response {
+  const headers = new Headers(response.headers);
+  if (!headers.has('X-Content-Type-Options')) {
+    headers.set('X-Content-Type-Options', 'nosniff');
+  }
+  if (!headers.has('X-Frame-Options')) {
+    headers.set('X-Frame-Options', 'DENY');
+  }
+  if (!headers.has('Referrer-Policy')) {
+    headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+  }
+  if (!headers.has('Permissions-Policy')) {
+    headers.set('Permissions-Policy', 'camera=(), geolocation=(), microphone=(self)');
+  }
+  if (isApi && !headers.has('Cache-Control')) {
+    headers.set('Cache-Control', 'no-store');
+  }
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
+
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
+    const isApi = url.pathname === '/api' || url.pathname.startsWith('/api/');
 
+    let response: Response;
     if (url.pathname === '/api/health') {
-      return new Response(JSON.stringify({ ok: true }), {
+      response = new Response(JSON.stringify({ ok: true }), {
         status: 200,
         headers: {
           'Content-Type': 'application/json',
           'Cache-Control': 'no-store',
         },
       });
-    }
-
-    if (url.pathname === '/api/auth' || url.pathname.startsWith('/api/auth/')) {
-      return handleAuthRequest(request, env);
-    }
-
-    if (url.pathname === '/api/account' || url.pathname.startsWith('/api/account/')) {
-      return handleAccountRequest(request, env);
-    }
-
-    if (url.pathname === '/api/workspaces' || url.pathname.startsWith('/api/workspaces/')) {
-      return handleWorkspaceRequest(request, env);
-    }
-
-    if (url.pathname === '/api/transcription' || url.pathname.startsWith('/api/transcription/')) {
-      return handleTranscriptionRequest(request, env);
-    }
-
-    if (url.pathname === '/api/uploads' || url.pathname.startsWith('/api/uploads/')) {
-      return handleUploadRequest(request, env);
-    }
-
-    if (url.pathname === '/api/billing' || url.pathname.startsWith('/api/billing/')) {
-      return handleBillingRequest(request, env);
-    }
-
-    if (url.pathname.startsWith('/api/')) {
-      return new Response(JSON.stringify({ error: 'not_found' }), {
+    } else if (url.pathname === '/api/auth' || url.pathname.startsWith('/api/auth/')) {
+      response = await handleAuthRequest(request, env);
+    } else if (url.pathname === '/api/account' || url.pathname.startsWith('/api/account/')) {
+      response = await handleAccountRequest(request, env);
+    } else if (url.pathname === '/api/workspaces' || url.pathname.startsWith('/api/workspaces/')) {
+      response = await handleWorkspaceRequest(request, env);
+    } else if (url.pathname === '/api/transcription' || url.pathname.startsWith('/api/transcription/')) {
+      response = await handleTranscriptionRequest(request, env);
+    } else if (url.pathname === '/api/uploads' || url.pathname.startsWith('/api/uploads/')) {
+      response = await handleUploadRequest(request, env);
+    } else if (url.pathname === '/api/billing' || url.pathname.startsWith('/api/billing/')) {
+      response = await handleBillingRequest(request, env);
+    } else if (url.pathname.startsWith('/api/')) {
+      response = new Response(JSON.stringify({ error: 'not_found' }), {
         status: 404,
         headers: {
           'Content-Type': 'application/json',
         },
       });
+    } else {
+      response = await env.ASSETS.fetch(request);
     }
 
-    return env.ASSETS.fetch(request);
+    return applySecurityHeaders(response, isApi);
   },
 
   async scheduled(

@@ -4382,5 +4382,9 @@
   "Tag yang ada:": {
     "id": "Tag yang ada:",
     "en": "Existing tags:"
+  },
+  "Memuat tampilan...": {
+    "id": "Memuat tampilan...",
+    "en": "Loading view..."
   }
 }

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import worker from '../../worker/index.ts';
+import worker, { applySecurityHeaders } from '../../worker/index.ts';
 import type { Env } from '../../worker/env.ts';
 
 function createMockEnv(overrides?: Partial<Env>): Env {
@@ -24,6 +24,13 @@ function createMockEnv(overrides?: Partial<Env>): Env {
   };
 }
 
+function assertStandardSecurityHeaders(res: Response) {
+  assert.equal(res.headers.get('x-content-type-options'), 'nosniff');
+  assert.equal(res.headers.get('x-frame-options'), 'DENY');
+  assert.equal(res.headers.get('referrer-policy'), 'strict-origin-when-cross-origin');
+  assert.ok(res.headers.get('permissions-policy')?.includes('microphone=(self)'));
+}
+
 test('GET /api/health mengembalikan 200 { ok: true } tanpa membocorkan env/secret', async () => {
   const env = createMockEnv();
   const req = new Request('http://localhost:3000/api/health', { method: 'GET' });
@@ -31,6 +38,8 @@ test('GET /api/health mengembalikan 200 { ok: true } tanpa membocorkan env/secre
 
   assert.equal(res.status, 200);
   assert.equal(res.headers.get('content-type'), 'application/json');
+  assert.equal(res.headers.get('cache-control'), 'no-store');
+  assertStandardSecurityHeaders(res);
   const body = await res.json();
   assert.deepEqual(body, { ok: true });
   const text = JSON.stringify(body);
@@ -45,6 +54,8 @@ test('unknown /api/* mengembalikan status 404 dengan response JSON yang aman', a
 
   assert.equal(res.status, 404);
   assert.equal(res.headers.get('content-type'), 'application/json');
+  assert.equal(res.headers.get('cache-control'), 'no-store');
+  assertStandardSecurityHeaders(res);
   const body = await res.json();
   assert.equal(typeof body.error, 'string');
 });
@@ -68,7 +79,22 @@ test('request non-api dialihkan ke env.ASSETS.fetch untuk SPA dan aset statis', 
   const res = await worker.fetch(req, env, {} as any);
 
   assert.equal(res.status, 200);
+  assertStandardSecurityHeaders(res);
   assert.equal(assetFetchCount, 1);
   assert.equal(requestedUrl, 'http://localhost:3000/studio');
+});
+
+test('applySecurityHeaders mempertahankan multiple Set-Cookie headers', () => {
+  const headers = new Headers();
+  headers.append('Set-Cookie', 'session=abc; Path=/; HttpOnly');
+  headers.append('Set-Cookie', 'csrf=xyz; Path=/; SameSite=Lax');
+  const wrapped = applySecurityHeaders(new Response('ok', { status: 200, headers }), true);
+
+  assertStandardSecurityHeaders(wrapped);
+  assert.equal(wrapped.headers.get('cache-control'), 'no-store');
+  const cookies = wrapped.headers.getSetCookie();
+  assert.equal(cookies.length, 2);
+  assert.ok(cookies.some(c => c.startsWith('session=abc')));
+  assert.ok(cookies.some(c => c.startsWith('csrf=xyz')));
 });
 

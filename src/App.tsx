@@ -1,28 +1,47 @@
 import { LanguageSelect } from '@/components/LanguageSelect';
 import { AccountControl } from '@/components/account/AccountControl';
-import { AccountCenter } from '@/components/account/AccountCenter';
 import { useAccountSession } from '@/features/account/use-account-session';
 import { recordUsageEvent } from '@/features/account/account-api';
 import { t, useLanguage } from '@/lib/i18n';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, FileAudio, Info, Plus, Quote, Upload, X } from 'lucide-react';
 import { LandingPage, questions } from '@/components/LandingPage';
-import { PricingPage, type PricingPendingContext } from '@/components/pricing/PricingPage';
-import { PrivacyPolicyPage, TermsOfServicePage } from '@/components/legal/LegalPages';
+import type { PricingPendingContext } from '@/components/pricing/PricingPage';
 import { WorkspaceHeader, type WorkspaceCloudBadge, type WorkspaceSaveStatus } from '@/components/workspace/WorkspaceHeader';
 import { ContinuousTranscriptEditor } from '@/components/workspace/ContinuousTranscriptEditor';
 import { ContextualUtilityPanel, type CloudPanelState } from '@/components/workspace/ContextualUtilityPanel';
 import { AudioDock } from '@/components/workspace/AudioDock';
-import { WorkspaceDashboard } from '@/components/dashboard/WorkspaceDashboard';
 import { NewProjectDialog } from '@/components/dashboard/NewProjectDialog';
 import { FolderDialog } from '@/components/dashboard/FolderDialog';
 import { ManageTagsDialog } from '@/components/dashboard/ManageTagsDialog';
 import { MoveFolderDialog } from '@/components/dashboard/MoveFolderDialog';
-import { ExportDialog } from '@/components/dashboard/ExportDialog';
-import { ImportDialog } from '@/components/dashboard/ImportDialog';
 import { SaveQuoteDialog } from '@/components/quotes/SaveQuoteDialog';
-import { QuoteWorkspaceView } from '@/components/quotes/QuoteWorkspaceView';
 import { StartTranscriptionDialog } from '@/components/transcription/StartTranscriptionDialog';
+
+const AccountCenter = lazy(() =>
+  import('@/components/account/AccountCenter').then(m => ({ default: m.AccountCenter }))
+);
+const PricingPage = lazy(() =>
+  import('@/components/pricing/PricingPage').then(m => ({ default: m.PricingPage }))
+);
+const PrivacyPolicyPage = lazy(() =>
+  import('@/components/legal/LegalPages').then(m => ({ default: m.PrivacyPolicyPage }))
+);
+const TermsOfServicePage = lazy(() =>
+  import('@/components/legal/LegalPages').then(m => ({ default: m.TermsOfServicePage }))
+);
+const WorkspaceDashboard = lazy(() =>
+  import('@/components/dashboard/WorkspaceDashboard').then(m => ({ default: m.WorkspaceDashboard }))
+);
+const QuoteWorkspaceView = lazy(() =>
+  import('@/components/quotes/QuoteWorkspaceView').then(m => ({ default: m.QuoteWorkspaceView }))
+);
+const ExportDialog = lazy(() =>
+  import('@/components/dashboard/ExportDialog').then(m => ({ default: m.ExportDialog }))
+);
+const ImportDialog = lazy(() =>
+  import('@/components/dashboard/ImportDialog').then(m => ({ default: m.ImportDialog }))
+);
 import { useLocalRecording } from '@/features/recording/use-local-recording';
 import { RecordingConsentDialog } from '@/components/recording/RecordingConsentDialog';
 import { RecordingSetupDialog } from '@/components/recording/RecordingSetupDialog';
@@ -2146,7 +2165,7 @@ export default function App() {
             <ArrowLeft className="size-4" aria-hidden="true" />
             {t("Studio")}
           </Button>
-          <Button variant="ghost" onClick={openPricing}>
+          <Button variant="ghost" className="mobile-nav-hide" onClick={openPricing}>
             {t("Harga")}
           </Button>
           <Button variant="ghost" onClick={goHome}>
@@ -2172,10 +2191,17 @@ export default function App() {
             </Button>
           )}
           <span>{t("Studio transkrip")}</span>
-          <Button variant="ghost" onClick={openPricing}>
+          <Button variant="ghost" className="mobile-nav-hide" onClick={openPricing}>
             {t("Harga")}
           </Button>
-          <Button variant="ghost" onClick={goHome}><ArrowLeft aria-hidden="true" />{t("Beranda")}</Button>
+          <Button
+            variant="ghost"
+            className={studioView === 'editor' ? 'mobile-nav-hide' : undefined}
+            onClick={goHome}
+          >
+            <ArrowLeft aria-hidden="true" />
+            {t("Beranda")}
+          </Button>
         </div>
       )}
       <div className="header-actions">
@@ -2185,49 +2211,57 @@ export default function App() {
     </div></header>
 
     {page === 'account' ? (
-      <AccountCenter
-        onBack={() => {
-          if (activeProjectId || availableRecordings.length > 0) {
-            openStudio();
-          } else {
-            goHome();
-          }
-        }}
-        onOpenPricing={openPricing}
-        onOpenCloudJob={job => {
-          void handleOpenCloudJobFromAccount(job);
-        }}
-        localStats={dashboardStats}
-        session={session}
-      />
+      <Suspense fallback={<div className="p-8 text-center text-sm text-[var(--muted-foreground)]" role="status">{t('Memuat tampilan...')}</div>}>
+        <AccountCenter
+          onBack={() => {
+            if (activeProjectId || availableRecordings.length > 0) {
+              openStudio();
+            } else {
+              goHome();
+            }
+          }}
+          onOpenPricing={openPricing}
+          onOpenCloudJob={job => {
+            void handleOpenCloudJobFromAccount(job);
+          }}
+          localStats={dashboardStats}
+          session={session}
+        />
+      </Suspense>
     ) : page === 'pricing' ? (
-      <PricingPage
-        onOpenStudio={openStudio}
-        onGoHome={goHome}
-        isAuthenticated={session.status === 'authenticated'}
-        onSignIn={() => {
-          void session.signInWithGoogle();
-        }}
-        returnOrderId={returnOrderId}
-        pendingContext={checkoutContext}
-        onCheckoutStarted={orderId => {
-          const saved = loadPendingCheckoutContext();
-          savePendingCheckoutContext({
-            recordingId: saved?.recordingId ?? checkoutContext?.contextId,
-            jobId: saved?.jobId ?? checkoutContext?.jobId,
-            recordingTitle: saved?.recordingTitle ?? checkoutContext?.title,
-            orderId,
-          });
-        }}
-        onPaymentVerified={handlePaymentVerified}
-        onReturnToRecording={() => {
-          void handleReturnToCheckoutRecording();
-        }}
-      />
+      <Suspense fallback={<div className="p-8 text-center text-sm text-[var(--muted-foreground)]" role="status">{t('Memuat tampilan...')}</div>}>
+        <PricingPage
+          onOpenStudio={openStudio}
+          onGoHome={goHome}
+          isAuthenticated={session.status === 'authenticated'}
+          onSignIn={() => {
+            void session.signInWithGoogle();
+          }}
+          returnOrderId={returnOrderId}
+          pendingContext={checkoutContext}
+          onCheckoutStarted={orderId => {
+            const saved = loadPendingCheckoutContext();
+            savePendingCheckoutContext({
+              recordingId: saved?.recordingId ?? checkoutContext?.contextId,
+              jobId: saved?.jobId ?? checkoutContext?.jobId,
+              recordingTitle: saved?.recordingTitle ?? checkoutContext?.title,
+              orderId,
+            });
+          }}
+          onPaymentVerified={handlePaymentVerified}
+          onReturnToRecording={() => {
+            void handleReturnToCheckoutRecording();
+          }}
+        />
+      </Suspense>
     ) : page === 'privacy' ? (
-      <PrivacyPolicyPage onBack={goHome} onOpenPricing={openPricing} />
+      <Suspense fallback={<div className="p-8 text-center text-sm text-[var(--muted-foreground)]" role="status">{t('Memuat tampilan...')}</div>}>
+        <PrivacyPolicyPage onBack={goHome} onOpenPricing={openPricing} />
+      </Suspense>
     ) : page === 'terms' ? (
-      <TermsOfServicePage onBack={goHome} onOpenPricing={openPricing} />
+      <Suspense fallback={<div className="p-8 text-center text-sm text-[var(--muted-foreground)]" role="status">{t('Memuat tampilan...')}</div>}>
+        <TermsOfServicePage onBack={goHome} onOpenPricing={openPricing} />
+      </Suspense>
     ) : page === 'landing' ? (
       <LandingPage
         onOpenStudio={openStudio}
@@ -2236,6 +2270,7 @@ export default function App() {
       />
     ) : studioView === 'dashboard' ? (
       <main id="main-content" className="workspace-main" tabIndex={-1}>
+        <Suspense fallback={<div className="p-8 text-center text-sm text-[var(--muted-foreground)]" role="status">{t('Memuat tampilan...')}</div>}>
         <WorkspaceDashboard
           projects={dashboardProjects}
           folders={folders}
@@ -2290,6 +2325,7 @@ export default function App() {
           onUpdateQuote={handleUpdateQuote}
           onDeleteQuote={handleDeleteQuote}
         />
+        </Suspense>
       </main>
     ) : (
       <main id="main-content" className="workspace-main" tabIndex={-1}>
@@ -2475,24 +2511,26 @@ export default function App() {
 
           {studioView === 'quotes' ? (
             <div className="studio-content p-4 sm:p-6 lg:p-8 overflow-y-auto">
-              <QuoteWorkspaceView
-                projects={dashboardProjects}
-                activeProjectId={activeProjectId}
-                onSelectProjectId={setActiveProjectId}
-                quotes={quotes}
-                recordings={availableRecordings.filter(r => !isDemoRecordingId(r.id))}
-                drafts={drafts}
-                speakerNamesByRecording={speakerNamesByRecording}
-                audioSources={audioSources}
-                onJumpToSource={handleJumpToQuoteSource}
-                onUpdateQuote={handleUpdateQuote}
-                onDeleteQuote={handleDeleteQuote}
-                onOpenStudioRecording={projectId => {
-                  if (projectId) handleOpenProject(projectId);
-                  else setStudioView('editor');
-                }}
-                onCreateProjectClick={() => setNewProjectOpen(true)}
-              />
+              <Suspense fallback={<div className="p-8 text-center text-sm text-[var(--muted-foreground)]" role="status">{t('Memuat tampilan...')}</div>}>
+                <QuoteWorkspaceView
+                  projects={dashboardProjects}
+                  activeProjectId={activeProjectId}
+                  onSelectProjectId={setActiveProjectId}
+                  quotes={quotes}
+                  recordings={availableRecordings.filter(r => !isDemoRecordingId(r.id))}
+                  drafts={drafts}
+                  speakerNamesByRecording={speakerNamesByRecording}
+                  audioSources={audioSources}
+                  onJumpToSource={handleJumpToQuoteSource}
+                  onUpdateQuote={handleUpdateQuote}
+                  onDeleteQuote={handleDeleteQuote}
+                  onOpenStudioRecording={projectId => {
+                    if (projectId) handleOpenProject(projectId);
+                    else setStudioView('editor');
+                  }}
+                  onCreateProjectClick={() => setNewProjectOpen(true)}
+                />
+              </Suspense>
             </div>
           ) : baseProjectRecordings.length === 0 ? (
             <div className="studio-content flex items-center justify-center min-h-[400px]">
@@ -2728,20 +2766,28 @@ export default function App() {
       onSelectFolder={handleMoveFolderAction}
     />
 
-    <ExportDialog
-      isOpen={exportDialogOpen}
-      onClose={() => setExportDialogOpen(false)}
-      scope={exportScope}
-      projectId={exportProjectId}
-      projectTitle={exportProjectId ? dashboardProjects.find(p => p.id === exportProjectId)?.title : undefined}
-      isUserAuthenticated={session.status === 'authenticated'}
-    />
+    {exportDialogOpen && (
+      <Suspense fallback={null}>
+        <ExportDialog
+          isOpen={exportDialogOpen}
+          onClose={() => setExportDialogOpen(false)}
+          scope={exportScope}
+          projectId={exportProjectId}
+          projectTitle={exportProjectId ? dashboardProjects.find(p => p.id === exportProjectId)?.title : undefined}
+          isUserAuthenticated={session.status === 'authenticated'}
+        />
+      </Suspense>
+    )}
 
-    <ImportDialog
-      isOpen={importDialogOpen}
-      onClose={() => setImportDialogOpen(false)}
-      onImportSuccess={handleImportSuccess}
-    />
+    {importDialogOpen && (
+      <Suspense fallback={null}>
+        <ImportDialog
+          isOpen={importDialogOpen}
+          onClose={() => setImportDialogOpen(false)}
+          onImportSuccess={handleImportSuccess}
+        />
+      </Suspense>
+    )}
 
     <RecordingConsentDialog
       open={recording.isConsentOpen}
