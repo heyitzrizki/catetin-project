@@ -1,3 +1,5 @@
+import { PLAN_MEDIA_CAPS, type PlanTier } from '../../config/pricing-config.ts';
+
 export type PreparationRoute = 'pcm-wav-slice' | 'whole-file-decode';
 
 export type AudioValidationErrorCode =
@@ -270,4 +272,177 @@ export async function computeInputFingerprint(file: Blob & { name?: string }): P
   let hash = 2166136261;
   for (const byte of head) hash = Math.imul(hash ^ byte, 16777619) >>> 0;
   return `${file.name ?? 'blob'}:${file.size}:${hash.toString(16)}`;
+}
+
+export interface CloudAudioInspectionResult {
+  valid: boolean;
+  errorCode: 'empty-file' | 'unsupported-format' | 'corrupt-wav' | 'exceeds-cloud-limit' | null;
+  mimeType: string;
+  sizeBytes: number;
+  durationSeconds: number | null;
+  durationVerified: boolean;
+  maxAllowedBytes: number;
+  maxAllowedDurationSeconds: number;
+}
+
+function normalizeCloudMime(name: string, rawMime: string): string {
+  const base = rawMime.split(';')[0].trim().toLowerCase();
+  if (base === 'audio/mp3') return 'audio/mpeg';
+  if (base === 'audio/x-m4a' || base === 'audio/m4a') return 'audio/mp4';
+  if (base === 'audio/x-wav' || base === 'audio/wave') return 'audio/wav';
+  if (base === 'video/webm') return 'audio/webm';
+  if (base) return base;
+  if (/\.wav$/i.test(name)) return 'audio/wav';
+  if (/\.m4a$/i.test(name)) return 'audio/mp4';
+  if (/\.webm$/i.test(name)) return 'audio/webm';
+  return 'audio/mpeg';
+}
+
+/**
+ * Validates an audio file against cloud plan caps (100 MB to 2 GiB, up to 4 hours).
+ * Unlike local-decode inspectAudioFile, compressed files with unreadable client duration
+ * remain valid with durationVerified=false so the server verifies duration authoritatively.
+ */
+export async function inspectCloudAudioFile(
+  file: Blob & { name?: string; type?: string },
+  options: {
+    planTier?: PlanTier;
+    mode?: 'preview' | 'paid';
+    knownDurationSeconds?: number;
+    probeDuration?: (file: Blob) => Promise<number | null>;
+  } = {}
+): Promise<CloudAudioInspectionResult> {
+  const name = file?.name ?? 'recording';
+  const rawMime = file?.type ?? '';
+  const capKey = options.mode === 'preview' ? 'preview' : (options.planTier ?? 'free');
+  const cap = PLAN_MEDIA_CAPS[capKey] ?? PLAN_MEDIA_CAPS.preview;
+  const mimeType = normalizeCloudMime(name, rawMime);
+
+  if (!file || file.size <= 0) {
+    return {
+      valid: false,
+      errorCode: 'empty-file',
+      mimeType,
+      sizeBytes: 0,
+      durationSeconds: null,
+      durationVerified: false,
+      maxAllowedBytes: cap.maxFileBytes,
+      maxAllowedDurationSeconds: cap.maxDurationSeconds,
+    };
+  }
+
+  if (!isSupportedMediaFormat(name, rawMime)) {
+    return {
+      valid: false,
+      errorCode: 'unsupported-format',
+      mimeType,
+      sizeBytes: file.size,
+      durationSeconds: null,
+      durationVerified: false,
+      maxAllowedBytes: cap.maxFileBytes,
+      maxAllowedDurationSeconds: cap.maxDurationSeconds,
+    };
+  }
+
+  if (file.size > cap.maxFileBytes) {
+    return {
+      valid: false,
+      errorCode: 'exceeds-cloud-limit',
+      mimeType,
+      sizeBytes: file.size,
+      durationSeconds: null,
+      durationVerified: false,
+      maxAllowedBytes: cap.maxFileBytes,
+      maxAllowedDurationSeconds: cap.maxDurationSeconds,
+    };
+  }
+
+  if (/\.wav$/i.test(name) || /wav/i.test(rawMime)) {
+    const header = parseWavHeader(
+      await file.slice(0, Math.min(file.size, 4096)).arrayBuffer(),
+      file.size
+    );
+    if (!header) {
+      return {
+        valid: false,
+        errorCode: 'corrupt-wav',
+        mimeType,
+        sizeBytes: file.size,
+        durationSeconds: null,
+        durationVerified: false,
+        maxAllowedBytes: cap.maxFileBytes,
+        maxAllowedDurationSeconds: cap.maxDurationSeconds,
+      };
+    }
+    if (header.durationSeconds > cap.maxDurationSeconds) {
+      return {
+        valid: false,
+        errorCode: 'exceeds-cloud-limit',
+        mimeType,
+        sizeBytes: file.size,
+        durationSeconds: header.durationSeconds,
+        durationVerified: true,
+        maxAllowedBytes: cap.maxFileBytes,
+        maxAllowedDurationSeconds: cap.maxDurationSeconds,
+      };
+    }
+    return {
+      valid: true,
+      errorCode: null,
+      mimeType,
+      sizeBytes: file.size,
+      durationSeconds: header.durationSeconds,
+      durationVerified: true,
+      maxAllowedBytes: cap.maxFileBytes,
+      maxAllowedDurationSeconds: cap.maxDurationSeconds,
+    };
+  }
+
+  let duration =
+    typeof options.knownDurationSeconds === 'number' &&
+    Number.isFinite(options.knownDurationSeconds) &&
+    options.knownDurationSeconds > 0
+      ? options.knownDurationSeconds
+      : null;
+
+  if (duration === null) {
+    const prober = options.probeDuration ?? probeCompressedDurationSeconds;
+    duration = await prober(file);
+  }
+
+  if (duration !== null && Number.isFinite(duration) && duration > 0) {
+    if (duration > cap.maxDurationSeconds) {
+      return {
+        valid: false,
+        errorCode: 'exceeds-cloud-limit',
+        mimeType,
+        sizeBytes: file.size,
+        durationSeconds: duration,
+        durationVerified: true,
+        maxAllowedBytes: cap.maxFileBytes,
+        maxAllowedDurationSeconds: cap.maxDurationSeconds,
+      };
+    }
+    return {
+      valid: true,
+      errorCode: null,
+      mimeType,
+      sizeBytes: file.size,
+      durationSeconds: duration,
+      durationVerified: true,
+      maxAllowedBytes: cap.maxFileBytes,
+      maxAllowedDurationSeconds: cap.maxDurationSeconds,
+    };
+  }
+
+  return {
+    valid: true,
+    errorCode: null,
+    mimeType,
+    sizeBytes: file.size,
+    durationSeconds: null,
+    durationVerified: false,
+    maxAllowedBytes: cap.maxFileBytes,
+    maxAllowedDurationSeconds: cap.maxDurationSeconds,
+  };
 }

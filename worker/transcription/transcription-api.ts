@@ -129,6 +129,8 @@ function parseJobResponse(job: TranscriptionJobRow) {
 
   return {
     id: job.id,
+    workspaceId: job.workspace_id ?? null,
+    recordingId: job.recording_id ?? null,
     mode: job.mode,
     status: job.status,
     provider: job.provider,
@@ -256,7 +258,7 @@ export async function handleTranscriptionRequest(
     if (pathname === '/api/transcription/jobs') {
       if (request.method === 'GET') {
         const listRes = await env.DB.prepare(
-          `SELECT id, user_id, mode, status, provider, fallback_used, mime_type, size_bytes,
+          `SELECT id, user_id, workspace_id, recording_id, mode, status, provider, fallback_used, mime_type, size_bytes,
                   probed_duration_seconds, reserved_seconds, settled_seconds, preview_unlocked,
                   error_code, retention_expires_at, provider_deleted_at, provider_deletion_note,
                   created_at, updated_at, completed_at, deleted_at

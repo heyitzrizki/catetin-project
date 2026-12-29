@@ -23,6 +23,30 @@ export interface DialogSegment {
   locked?: boolean;
 }
 
+export type RecordingCloudJobStatus =
+  | 'preparing'
+  | 'uploading'
+  | 'queued'
+  | 'transcribing'
+  | 'ready'
+  | 'failed'
+  | 'expired'
+  | 'deleted';
+
+export interface RecordingCloudJob {
+  jobId: string;
+  mode: 'preview' | 'paid';
+  status: RecordingCloudJobStatus;
+  uploadPercent?: number;
+  previewUnlocked?: boolean;
+  errorCode?: string | null;
+  errorMessage?: string | null;
+  probedDurationSeconds?: number;
+  settledSeconds?: number;
+  updatedAt: number;
+  lastAppliedJobId?: string;
+}
+
 export interface Recording {
   id: string;
   title: string;
@@ -36,6 +60,7 @@ export interface Recording {
   createdAt?: number;
   updatedAt?: number;
   transcriptMeta?: TranscriptMetadata;
+  cloudJob?: RecordingCloudJob;
 }
 
 // Written examples, not transcripts or testimonials from real people.

@@ -25,6 +25,8 @@ export interface CloudQuotaSummary {
 
 export interface CloudJobDto {
   id: string;
+  workspaceId: string | null;
+  recordingId: string | null;
   mode: 'preview' | 'paid';
   status: 'queued' | 'uploading' | 'transcribing' | 'ready' | 'failed' | 'expired' | 'deleted';
   provider: string | null;
@@ -42,6 +44,60 @@ export interface CloudJobDto {
   createdAt: number;
   completedAt: number | null;
   transcript: CloudTranscript | null;
+}
+
+export interface BillingOrderDto {
+  id: string;
+  orderId: string;
+  planTier: Exclude<PlanTier, 'free'>;
+  amountIdr: number;
+  minutesGranted: number;
+  paymentMethod: PaymentMethod;
+  status: 'pending' | 'paid' | 'failed' | 'expired' | 'cancelled';
+  snapToken: string | null;
+  redirectUrl: string | null;
+  paidAt: number | null;
+  createdAt: number;
+}
+
+export interface PaidQuotaPreflight {
+  sufficient: boolean;
+  requiredMinutes: number | null;
+  availableMinutes: number;
+  shortfallMinutes: number;
+  durationUncertain: boolean;
+}
+
+export function evaluatePaidQuotaPreflight(input: {
+  durationSeconds: number | null | undefined;
+  remainingSpendableSeconds: number;
+}): PaidQuotaPreflight {
+  const safeRemaining = Math.max(0, Math.floor(input.remainingSpendableSeconds || 0));
+  const availableMinutes = Math.floor(safeRemaining / 60);
+  if (
+    typeof input.durationSeconds !== 'number' ||
+    !Number.isFinite(input.durationSeconds) ||
+    input.durationSeconds <= 0
+  ) {
+    return {
+      sufficient: safeRemaining > 0,
+      requiredMinutes: null,
+      availableMinutes,
+      shortfallMinutes: 0,
+      durationUncertain: true,
+    };
+  }
+  const requiredSeconds = Math.ceil(input.durationSeconds);
+  const requiredMinutes = Math.ceil(requiredSeconds / 60);
+  const sufficient = safeRemaining >= requiredSeconds;
+  const shortfallMinutes = sufficient ? 0 : Math.ceil((requiredSeconds - safeRemaining) / 60);
+  return {
+    sufficient,
+    requiredMinutes,
+    availableMinutes,
+    shortfallMinutes,
+    durationUncertain: false,
+  };
 }
 
 export interface BillingStatusResponse {
@@ -184,6 +240,8 @@ export async function submitCloudTranscriptionJob(
         mode: 'preview' | 'paid';
         idempotencyKey: string;
         uploadSessionId: string;
+        recordingId?: string | null;
+        workspaceId?: string | null;
         language?: string;
         turnstileToken?: string | null;
         async?: boolean;
@@ -195,6 +253,8 @@ export async function submitCloudTranscriptionJob(
         filename?: string;
         mimeType?: string;
         durationSeconds?: number;
+        recordingId?: string | null;
+        workspaceId?: string | null;
         language?: string;
         turnstileToken?: string | null;
       },
@@ -211,6 +271,8 @@ export async function submitCloudTranscriptionJob(
           mode: input.mode,
           idempotencyKey: input.idempotencyKey,
           uploadSessionId: input.uploadSessionId,
+          recordingId: input.recordingId ?? undefined,
+          workspaceId: input.workspaceId ?? undefined,
           language: input.language ?? 'id',
           turnstileToken: input.turnstileToken ?? undefined,
           async: input.async ?? false,
@@ -221,6 +283,8 @@ export async function submitCloudTranscriptionJob(
       form.append('mode', input.mode);
       form.append('idempotencyKey', input.idempotencyKey);
       form.append('language', input.language ?? 'id');
+      if (input.recordingId) form.append('recordingId', input.recordingId);
+      if (input.workspaceId) form.append('workspaceId', input.workspaceId);
       if (input.mimeType) form.append('mimeType', input.mimeType);
       if (typeof input.durationSeconds === 'number' && input.durationSeconds > 0) {
         form.append('durationSeconds', String(input.durationSeconds));
@@ -391,6 +455,72 @@ export async function createBillingCheckout(
       status: 'error',
       code: 'network_error',
       message: 'Koneksi terputus saat menghubungi layanan pembayaran.',
+      httpStatus: 0,
+    };
+  }
+}
+
+export async function fetchBillingOrderStatus(
+  orderId: string,
+  fetchImpl: typeof fetch = fetch
+): Promise<CloudApiResult<{ order: BillingOrderDto; quota: CloudQuotaSummary }>> {
+  try {
+    const res = await fetchImpl(`/api/billing/orders/${encodeURIComponent(orderId)}`, {
+      method: 'GET',
+      credentials: 'include',
+    });
+    const body = (await res.json().catch(() => ({}))) as {
+      order?: BillingOrderDto;
+      quota?: CloudQuotaSummary;
+      error?: string;
+      message?: string;
+    };
+    if (!res.ok || !body.order || !body.quota) {
+      return {
+        status: 'error',
+        code: body.error || 'order_fetch_failed',
+        message: body.message || 'Status pembayaran belum dapat diverifikasi.',
+        httpStatus: res.status,
+      };
+    }
+    return { status: 'success', data: { order: body.order, quota: body.quota } };
+  } catch {
+    return {
+      status: 'error',
+      code: 'network_error',
+      message: 'Koneksi terputus saat memverifikasi pembayaran.',
+      httpStatus: 0,
+    };
+  }
+}
+
+export async function fetchBillingOrders(
+  fetchImpl: typeof fetch = fetch
+): Promise<CloudApiResult<BillingOrderDto[]>> {
+  try {
+    const res = await fetchImpl('/api/billing/orders', {
+      method: 'GET',
+      credentials: 'include',
+    });
+    const body = (await res.json().catch(() => ({}))) as {
+      orders?: BillingOrderDto[];
+      error?: string;
+      message?: string;
+    };
+    if (!res.ok || !Array.isArray(body.orders)) {
+      return {
+        status: 'error',
+        code: body.error || 'orders_fetch_failed',
+        message: body.message || 'Gagal memuat riwayat pesanan.',
+        httpStatus: res.status,
+      };
+    }
+    return { status: 'success', data: body.orders };
+  } catch {
+    return {
+      status: 'error',
+      code: 'network_error',
+      message: 'Koneksi terputus saat memuat riwayat pesanan.',
       httpStatus: 0,
     };
   }

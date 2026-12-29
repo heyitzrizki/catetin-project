@@ -1,4 +1,4 @@
-import { normalizeDialogSegment, type DialogSegment, type Recording } from '../../lib/transcript';
+import { normalizeDialogSegment, type DialogSegment, type Recording, type RecordingCloudJob } from '../../lib/transcript';
 import type { TranscriptMetadata } from '../../lib/cloud-transcript';
 
 export const WORKSPACE_DATABASE = 'catetin-local';
@@ -64,6 +64,7 @@ export interface RecordingRecord {
   sortIndex: number;
   createdAt: number;
   updatedAt: number;
+  cloudJob?: RecordingCloudJob;
 }
 
 export interface TranscriptRecord {
@@ -254,6 +255,7 @@ async function applySnapshot(tx: IDBTransaction, ws: SavedWorkspace, now: number
       transcripts.put(nextTranscript);
     }
 
+    const resolvedCloudJob = 'cloudJob' in recording ? recording.cloudJob : previous?.cloudJob;
     const next: RecordingRecord = {
       id: recording.id,
       projectId,
@@ -266,6 +268,7 @@ async function applySnapshot(tx: IDBTransaction, ws: SavedWorkspace, now: number
       sortIndex: index,
       createdAt: previous?.createdAt ?? recording.createdAt ?? now,
       updatedAt: previous?.updatedAt ?? recording.updatedAt ?? now,
+      ...(resolvedCloudJob ? { cloudJob: resolvedCloudJob } : {}),
     };
     const contentChanged = !previous || transcriptChanged || !sameJson(
       { ...previous, sortIndex: 0, updatedAt: 0 },
@@ -853,6 +856,7 @@ export async function loadWorkspace(): Promise<SavedWorkspace | null> {
           createdAt: record.createdAt,
           updatedAt: record.updatedAt,
           ...(transcript?.metadata ? { transcriptMeta: transcript.metadata } : {}),
+          ...(record.cloudJob ? { cloudJob: record.cloudJob } : {}),
         });
         if (transcript) {
           result.drafts[record.id] = segments;

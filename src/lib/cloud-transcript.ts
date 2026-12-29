@@ -42,6 +42,7 @@ export interface TranscriptMetadata {
   readableUntilSeconds?: number;
   previewDurationSeconds?: number;
   lockedSegmentCount?: number;
+  userEdited?: boolean;
 }
 
 export function isAllowedTranscriptProvider(val: unknown): val is TranscriptSourceProvider {

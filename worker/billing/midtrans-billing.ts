@@ -9,7 +9,7 @@ import {
   PaymentMethodNotAllowedError,
   type PaymentMethod,
 } from '../transcription/payment-boundary.ts';
-import { grantPaidCredits } from '../transcription/quota-ledger.ts';
+import { getQuotaSummary, grantPaidCredits } from '../transcription/quota-ledger.ts';
 
 export const MIDTRANS_ENABLED_PAYMENTS_BY_METHOD: Record<PaymentMethod, readonly string[]> = {
   qris: ['other_qris', 'gopay', 'shopeepay'],
@@ -205,34 +205,33 @@ export async function handleBillingRequest(
       (transactionStatus === 'capture' && (!fraudStatus || fraudStatus === 'accept'));
 
     if (isSettled) {
-      if (order.status === 'paid') {
+      const creditIdempotencyKey = `midtrans:${order.order_id}`;
+      const existingLedgerRes = await env.DB.prepare(
+        `SELECT id FROM transcription_quota_ledger WHERE idempotency_key = ?`
+      )
+        .bind(creditIdempotencyKey)
+        .all<{ id: string }>();
+      const alreadyCredited = existingLedgerRes.results.length > 0;
+
+      if (order.status === 'paid' && alreadyCredited) {
         return apiJson({ ok: true, idempotent: true, status: 'paid' });
       }
 
+      const wasAlreadyPaid = order.status === 'paid';
       const priorRes = await env.DB.prepare(
-        `SELECT COUNT(*) AS cnt FROM payment_order WHERE user_id = ? AND status = 'paid'`
+        `SELECT COUNT(*) AS cnt FROM payment_order WHERE user_id = ? AND status = 'paid' AND order_id != ?`
       )
-        .bind(order.user_id)
+        .bind(order.user_id, order.order_id)
         .all<{ cnt: number }>();
       const priorPaidCount = Number(priorRes.results[0]?.cnt ?? 0);
 
-      await env.DB.prepare(
-        `UPDATE payment_order
-         SET status = 'paid',
-             midtrans_transaction_id = ?,
-             midtrans_payment_type = ?,
-             paid_at = ?,
-             updated_at = ?
-         WHERE order_id = ? AND status != 'paid'`
-      )
-        .bind(transactionId, paymentType, nowMs, nowMs, order.order_id)
-        .run();
-
+      // Grant credits and upsert entitlement BEFORE marking order paid so a mid-flight failure
+      // can always be safely reconciled on webhook retry without leaving paid-without-credit.
       await grantPaidCredits(env.DB, {
         userId: order.user_id,
         planTier: order.plan_tier,
         addSeconds: order.minutes_granted * 60,
-        idempotencyKey: `midtrans:${order.order_id}`,
+        idempotencyKey: creditIdempotencyKey,
         nowMs,
       });
 
@@ -257,30 +256,45 @@ export async function handleBillingRequest(
         .bind(order.user_id, order.plan_tier, isoNow, isoEndsAt, isoNow, isoNow)
         .run();
 
-      await recordFunnelEvent(env.DB, {
-        userId: order.user_id,
-        eventName: 'payment_completed',
-        planTier: order.plan_tier,
-        nowMs,
-      });
-      if (order.plan_tier === 'plus' || order.plan_tier === 'pro') {
+      if (!wasAlreadyPaid) {
+        await env.DB.prepare(
+          `UPDATE payment_order
+           SET status = 'paid',
+               midtrans_transaction_id = COALESCE(?, midtrans_transaction_id),
+               midtrans_payment_type = COALESCE(?, midtrans_payment_type),
+               paid_at = COALESCE(paid_at, ?),
+               updated_at = ?
+           WHERE order_id = ? AND status != 'paid'`
+        )
+          .bind(transactionId, paymentType, nowMs, nowMs, order.order_id)
+          .run();
+
         await recordFunnelEvent(env.DB, {
           userId: order.user_id,
-          eventName: 'subscription_started',
+          eventName: 'payment_completed',
           planTier: order.plan_tier,
           nowMs,
         });
-      }
-      if (priorPaidCount > 0) {
-        await recordFunnelEvent(env.DB, {
-          userId: order.user_id,
-          eventName: 'repeat_purchase',
-          planTier: order.plan_tier,
-          nowMs,
-        });
+        if (order.plan_tier === 'plus' || order.plan_tier === 'pro') {
+          await recordFunnelEvent(env.DB, {
+            userId: order.user_id,
+            eventName: 'subscription_started',
+            planTier: order.plan_tier,
+            nowMs,
+          });
+        }
+        if (priorPaidCount > 0) {
+          await recordFunnelEvent(env.DB, {
+            userId: order.user_id,
+            eventName: 'repeat_purchase',
+            planTier: order.plan_tier,
+            nowMs,
+          });
+        }
+        return apiJson({ ok: true, status: 'paid' });
       }
 
-      return apiJson({ ok: true, status: 'paid' });
+      return apiJson({ ok: true, idempotent: true, reconciled: true, status: 'paid' });
     }
 
     if (
@@ -351,6 +365,24 @@ export async function handleBillingRequest(
       .bind(userId)
       .all<PaymentOrderRow>();
     return apiJson({ orders: res.results.map(serializeOrder) });
+  }
+
+  // 3b. GET /api/billing/orders/:orderId (server-authoritative return verification)
+  const orderMatch = pathname.match(/^\/api\/billing\/orders\/([^/]+)$/);
+  if (orderMatch) {
+    if (request.method !== 'GET') return apiJson({ error: 'method_not_allowed' }, 405);
+    const requestedOrderId = decodeURIComponent(orderMatch[1]);
+    const res = await env.DB.prepare(
+      `SELECT * FROM payment_order WHERE order_id = ? AND user_id = ?`
+    )
+      .bind(requestedOrderId, userId)
+      .all<PaymentOrderRow>();
+    const foundOrder = res.results[0];
+    if (!foundOrder) {
+      return apiJson({ error: 'ORDER_NOT_FOUND' }, 404);
+    }
+    const quota = await getQuotaSummary(env.DB, userId, nowMs);
+    return apiJson({ order: serializeOrder(foundOrder), quota });
   }
 
   // 4. POST /api/billing/checkout
@@ -457,6 +489,9 @@ export async function handleBillingRequest(
             ...(userEmail ? { email: userEmail } : {}),
           },
           enabled_payments: enabledPayments,
+          callbacks: {
+            finish: `${canonical}/#pricing?payment_return=1&order_id=${encodeURIComponent(orderId)}`,
+          },
         }),
       });
       if (!snapRes.ok) {
