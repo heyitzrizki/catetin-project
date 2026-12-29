@@ -21,6 +21,8 @@ export interface DialogSegment {
   words?: TranscriptWord[];
   provider?: TranscriptSourceProvider;
   locked?: boolean;
+  sourceSegmentIds?: number[];
+  timestampApproximate?: boolean;
 }
 
 export type RecordingCloudJobStatus =
@@ -175,6 +177,15 @@ export function normalizeDialogSegment(raw: unknown, fallbackId: number): Dialog
   const words = sanitizeTranscriptWords(obj.words);
   if (words) {
     segment.words = words;
+  }
+
+  if (Array.isArray(obj.sourceSegmentIds)) {
+    const validIds = [...new Set(obj.sourceSegmentIds.filter((v): v is number => typeof v === 'number' && Number.isFinite(v) && v > 0))];
+    if (validIds.length > 0) segment.sourceSegmentIds = validIds;
+  }
+
+  if (obj.timestampApproximate === true) {
+    segment.timestampApproximate = true;
   }
 
   if (obj.locked === true) {
