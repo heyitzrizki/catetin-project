@@ -188,7 +188,7 @@ export function WorkspaceHeader({
         </div>
         <div className="file-actions">
           {(onUndo || onRedo) && (
-            <div className="hidden sm:inline-flex items-center gap-1" role="group" aria-label={t('Riwayat edit')}>
+            <div className="inline-flex items-center gap-1" role="group" aria-label={t('Riwayat edit')}>
               {onUndo && (
                 <Button
                   type="button"
@@ -224,7 +224,7 @@ export function WorkspaceHeader({
               type="button"
               variant="ghost"
               size="icon"
-              className="hidden lg:inline-flex min-h-[44px] min-w-[44px]"
+              className="inline-flex min-h-[44px] min-w-[44px]"
               onClick={onOpenShortcutsHelp}
               aria-label={t('Pintasan keyboard')}
               title={t('Pintasan keyboard')}

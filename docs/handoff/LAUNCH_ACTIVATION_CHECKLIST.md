@@ -1,13 +1,16 @@
 # Checklist Aktivasi Peluncuran Catetin Cloud
 
-Dokumen ini merangkum **hanya langkah eksternal** yang memerlukan akun, kredensial, atau persetujuan Rizki agar jalur transkripsi cloud dan pembayaran Catetin dapat aktif di produksi. Seluruh kode backend, migrasi lokal `0006`, R3B multipart upload, cron cleanup, billing Midtrans (default OFF), UI Studio/Account/Pricing, serta halaman Kebijakan Privasi & Syarat Ketentuan sudah selesai dibangun dan lulus pengujian lokal.
+Dokumen ini merangkum **hanya langkah eksternal** yang memerlukan akun, kredensial, atau persetujuan Rizki agar jalur transkripsi cloud dan pembayaran Catetin dapat aktif di produksi. Seluruh kode backend, migrasi lokal `0006`, R3B multipart upload, cron cleanup, billing Midtrans (default OFF), P0 (Commercial Readiness), P1 (Professional Studio), P2 (Evidence & Quote Workspace), HTTP security headers di Worker, pipeline GitHub Actions CI, audit kualitas otomatis (`npm run audit:gates`), code-splitting frontend, UI Studio/Account/Pricing, serta halaman Kebijakan Privasi & Syarat Ketentuan sudah selesai dibangun dan lulus pengujian lokal.
 
 ---
 
 ## 1. Uji Akurasi & Persetujuan Privasi Server Pemrosesan Audio
 
 1. Siapkan sampel audio Bahasa Indonesia berdurasi pendek (campuran istilah teknis, beberapa pembicara, ada sedikit bising ruangan).
-2. Bandingkan hasil transkripsi dan pemisahan pembicara antara dua jalur API berbayar yang sudah disiapkan adapter-nya di backend.
+2. Bandingkan hasil transkripsi dan pemisahan pembicara antara dua jalur API berbayar dengan skrip siap pakai (kunci dibaca hanya dari environment lokal Anda):
+   ```bash
+   ELEVENLABS_API_KEY=... ASSEMBLYAI_API_KEY=... node scripts/eval-transcription-sample.mjs ./sample.wav
+   ```
 3. Aktifkan opsi **Zero Data Retention / Opt-out Training** pada dashboard akun API komersial yang dipilih sebelum trafik pengguna nyata masuk.
 4. Simpan kunci API hanya melalui `wrangler secret put` (bukan di kode sumber):
    ```bash
@@ -91,9 +94,11 @@ Dokumen ini merangkum **hanya langkah eksternal** yang memerlukan akun, kredensi
 ## 6. Custom Domain & Pemeriksaan Akhir Produksi
 
 1. Hubungkan `catetin.com` ke Cloudflare Worker dan perbarui Google OAuth **Authorized JavaScript origins** & **Authorized redirect URIs**.
-2. Jalankan pemeriksaan asap:
-   - `GET /api/health` -> `200 { ok: true }`
-   - `GET /api/transcription/config` -> nilai flag sesuai, tanpa kunci rahasia
-   - `GET /api/billing/status` -> `enabled` sesuai, tanpa `MIDTRANS_SERVER_KEY`
+2. Jalankan skrip pemeriksaan asap otomatis:
+   ```bash
+   node scripts/smoke-check.mjs https://catetin.com
+   ```
+   Skrip ini memverifikasi `GET /api/health`, `GET /api/transcription/config`, `GET /api/billing/status`, halaman utama `/`, seluruh HTTP security headers, `Cache-Control: no-store` pada API, dan ketiadaan kebocoran nama secret.
+3. Lanjutkan pemeriksaan manual:
    - Uji 1x pratinjau 3 menit, pastikan menit 2 dan 3 terkunci, lalu uji 1x hapus permanen dari Cloud.
-   - Uji buka `#privacy` dan `#terms` di mode ID dan EN.
+   - Uji buka `#privacy`, `#terms`, `#pricing`, `#studio`, dan `#studio/quotes` di mode ID dan EN.

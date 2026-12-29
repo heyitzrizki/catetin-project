@@ -1683,6 +1683,12 @@ mark { color: var(--primary); background: #e5ecfa; padding: 1px 3px; border-radi
   border-color: #172f49;
 }
 .studio-shell .file-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.studio-shell .toolbar-upload-btn {
   display: none;
 }
 
@@ -1697,9 +1703,6 @@ mark { color: var(--primary); background: #e5ecfa; padding: 1px 3px; border-radi
   }
   .studio-shell .file-actions {
     display: flex;
-  }
-  .studio-shell .toolbar-upload-btn {
-    display: none;
   }
 }
 
@@ -2308,4 +2311,179 @@ mark { color: var(--primary); background: #e5ecfa; padding: 1px 3px; border-radi
 .studio-project-nav button:focus-visible {
   outline: 2px solid #172f49;
   outline-offset: 2px;
+}
+
+/* Browser QA Fixes: Dark landing header contrast for offline/retry/loading account controls */
+.site-header-landing .account-unavailable-badge {
+  color: #e2ecf6;
+  border-color: rgba(226, 236, 246, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+}
+.site-header-landing .account-btn-retry {
+  color: #f8fafc !important;
+  border-color: rgba(248, 250, 252, 0.42) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+.site-header-landing .account-btn-retry:hover {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-color: rgba(248, 250, 252, 0.7) !important;
+  color: #ffffff !important;
+}
+.site-header-landing .account-btn-retry:focus-visible {
+  outline: 2px solid #9cc4e4;
+  outline-offset: 2px;
+}
+.site-header-landing .account-btn-loading {
+  color: #e2ecf6 !important;
+  border-color: rgba(226, 236, 246, 0.32) !important;
+}
+
+/* Browser QA Fixes: Mobile <= 640px header, AudioDock 3-row stack, file actions, and footer nav */
+@media (max-width: 640px) {
+  .site-header .header-inner {
+    width: calc(100% - 20px);
+    gap: 6px;
+    padding-inline: 0;
+  }
+  .site-header .header-inner > .brand {
+    min-width: 0;
+    flex-shrink: 0;
+  }
+  .site-header .site-nav,
+  .site-header .studio-nav {
+    gap: 2px;
+    min-width: 0;
+    flex-shrink: 1;
+  }
+  .site-header .studio-nav > span {
+    display: none;
+  }
+  .site-header .studio-nav > button.mobile-nav-hide {
+    display: none;
+  }
+  .site-header .studio-nav > button {
+    min-width: 0;
+    padding-inline: 7px;
+    font-size: 11px;
+    gap: 3px;
+    white-space: nowrap;
+  }
+  .site-header .studio-nav > button svg {
+    width: 14px;
+    height: 14px;
+  }
+  .site-header .site-nav > a,
+  .site-header .site-nav > button:not([data-slot]):not(:last-child) {
+    display: none;
+  }
+  .site-header .site-nav > button:last-child {
+    padding-inline: 10px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .site-header .site-nav > button:last-child > svg {
+    display: none;
+  }
+  .site-header .header-actions {
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .site-header .account-control {
+    gap: 4px;
+  }
+  .site-header .account-unavailable-text,
+  .site-header .account-btn-retry .account-btn-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .site-header .account-unavailable-badge,
+  .site-header .account-btn-retry {
+    min-width: 36px;
+    padding: 0 8px;
+    justify-content: center;
+  }
+  .site-header .account-btn-signin,
+  .site-header .account-btn-signout,
+  .site-header .account-btn-loading {
+    padding: 0 8px;
+    font-size: 11px;
+  }
+  .site-header .language-trigger {
+    min-width: 52px;
+    padding: 0 7px;
+    gap: 4px;
+    font-size: 11px;
+  }
+  .site-header .language-trigger > svg:last-child {
+    display: none;
+  }
+  .site-footer nav {
+    flex-wrap: wrap;
+    gap: 6px 20px;
+  }
+  .site-footer nav > * {
+    min-width: auto;
+    white-space: nowrap;
+  }
+  .studio-shell .file-actions {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .studio-shell .audio-dock {
+    padding: 10px 12px 10px;
+  }
+  .studio-shell .audio-dock-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px 0;
+    align-items: center;
+  }
+  .studio-shell .transport-main {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    min-width: 0;
+  }
+  .studio-shell .transport-main > button {
+    min-width: 44px;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+  }
+  .studio-shell .transport-time {
+    margin-left: auto;
+    font-size: 11px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .studio-shell .transport-timeline {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+  }
+  .studio-shell .transport-options {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    width: 100%;
+  }
+  .studio-shell .transport-options > button {
+    min-width: 44px;
+    width: 44px;
+    height: 44px;
+  }
 }
