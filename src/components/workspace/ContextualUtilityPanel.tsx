@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { t } from '@/lib/i18n';
-import { AlignLeft, Cloud, Download, Copy, List, Loader2, Trash2, AlertCircle, RotateCw } from 'lucide-react';
+import { AlignLeft, Cloud, Download, Copy, Keyboard, List, Loader2, Trash2, AlertCircle, RotateCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import type { ExportActions } from '@/components/ui/export-menu';
@@ -56,6 +56,7 @@ interface Props extends ExportActions {
   onOpenCloudCheckout?: () => void;
   onDeleteCloudJob?: (jobId: string) => void;
   onSignIn?: () => void;
+  onOpenShortcutsHelp?: () => void;
 }
 
 export function ContextualUtilityPanel({
@@ -86,6 +87,7 @@ export function ContextualUtilityPanel({
   onOpenCloudCheckout,
   onDeleteCloudJob,
   onSignIn,
+  onOpenShortcutsHelp,
 }: Props) {
   const [confirmDeleteJobId, setConfirmDeleteJobId] = useState<string | null>(null);
   const speakers = [...new Set(segments.map(s => s.speaker))];
@@ -335,5 +337,19 @@ export function ContextualUtilityPanel({
         )}
       </div>
     )}</section>
+    {onOpenShortcutsHelp && (
+      <section>
+        <Button
+          type="button"
+          size="sm"
+          variant="outline"
+          className="min-h-[44px] w-full justify-start gap-2 bg-white text-[#172f49]"
+          onClick={onOpenShortcutsHelp}
+        >
+          <Keyboard className="size-4" aria-hidden="true" />
+          <span>{t("Pintasan keyboard")}</span>
+        </Button>
+      </section>
+    )}
   </div>;
 }

@@ -3834,5 +3834,293 @@
   "Ya, hapus": {
     "id": "Ya, hapus",
     "en": "Yes, delete"
+  },
+  "Perubahan diurungkan.": {
+    "id": "Perubahan diurungkan.",
+    "en": "Changes undone."
+  },
+  "Perubahan diulangi.": {
+    "id": "Perubahan diulangi.",
+    "en": "Changes redone."
+  },
+  "Pembicara segmen ini diperbarui.": {
+    "id": "Pembicara segmen ini diperbarui.",
+    "en": "Speaker updated for this segment."
+  },
+  "Segmen yang terkunci tidak dapat dibagi.": {
+    "id": "Segmen yang terkunci tidak dapat dibagi.",
+    "en": "Locked segments cannot be split."
+  },
+  "Kedua bagian teks tidak boleh kosong.": {
+    "id": "Kedua bagian teks tidak boleh kosong.",
+    "en": "Both text sections must not be empty."
+  },
+  "Waktu pemisahan harus berada dalam rentang segmen.": {
+    "id": "Waktu pemisahan harus berada dalam rentang segmen.",
+    "en": "Split time must be within the segment range."
+  },
+  "Segmen tidak ditemukan.": {
+    "id": "Segmen tidak ditemukan.",
+    "en": "Segment not found."
+  },
+  "Segmen berhasil dibagi menjadi dua.": {
+    "id": "Segmen berhasil dibagi menjadi dua.",
+    "en": "Segment split into two."
+  },
+  "Segmen yang terkunci tidak dapat digabung.": {
+    "id": "Segmen yang terkunci tidak dapat digabung.",
+    "en": "Locked segments cannot be merged."
+  },
+  "Tidak ada segmen berikutnya untuk digabung.": {
+    "id": "Tidak ada segmen berikutnya untuk digabung.",
+    "en": "No following segment available to merge."
+  },
+  "Pilih pembicara untuk hasil penggabungan.": {
+    "id": "Pilih pembicara untuk hasil penggabungan.",
+    "en": "Choose a speaker for the merged segment."
+  },
+  "Dua segmen berhasil digabung.": {
+    "id": "Dua segmen berhasil digabung.",
+    "en": "Two segments merged."
+  },
+  "1 kecocokan diganti.": {
+    "id": "1 kecocokan diganti.",
+    "en": "1 match replaced."
+  },
+  "Tidak ada kecocokan untuk diganti.": {
+    "id": "Tidak ada kecocokan untuk diganti.",
+    "en": "No matches to replace."
+  },
+  "{count} kecocokan diganti.": {
+    "id": "{count} kecocokan diganti.",
+    "en": "{count} matches replaced."
+  },
+  "Pintasan keyboard": {
+    "id": "Pintasan keyboard",
+    "en": "Keyboard shortcuts"
+  },
+  "Pintasan aktif saat berada di editor Studio dan tidak sedang mengetik di kolom teks.": {
+    "id": "Pintasan aktif saat berada di editor Studio dan tidak sedang mengetik di kolom teks.",
+    "en": "Shortcuts are active in the Studio editor when you are not typing in a text field."
+  },
+  "Putar atau jeda audio": {
+    "id": "Putar atau jeda audio",
+    "en": "Play or pause audio"
+  },
+  "Mundur atau maju 5 detik": {
+    "id": "Mundur atau maju 5 detik",
+    "en": "Skip back or forward 5 seconds"
+  },
+  "Pindah ke segmen sebelumnya atau berikutnya": {
+    "id": "Pindah ke segmen sebelumnya atau berikutnya",
+    "en": "Jump to previous or next segment"
+  },
+  "Urungkan perubahan naskah": {
+    "id": "Urungkan perubahan naskah",
+    "en": "Undo transcript change"
+  },
+  "Ulangi perubahan naskah": {
+    "id": "Ulangi perubahan naskah",
+    "en": "Redo transcript change"
+  },
+  "Buka pencarian di naskah": {
+    "id": "Buka pencarian di naskah",
+    "en": "Open transcript search"
+  },
+  "Buka cari & ganti teks": {
+    "id": "Buka cari & ganti teks",
+    "en": "Open find & replace"
+  },
+  "Mundur 5 detik": {
+    "id": "Mundur 5 detik",
+    "en": "Back 5 seconds"
+  },
+  "Maju 5 detik": {
+    "id": "Maju 5 detik",
+    "en": "Forward 5 seconds"
+  },
+  "Ikuti audio": {
+    "id": "Ikuti audio",
+    "en": "Follow audio"
+  },
+  "Audio siap": {
+    "id": "Audio siap",
+    "en": "Audio ready"
+  },
+  "Cari & ganti": {
+    "id": "Cari & ganti",
+    "en": "Find & replace"
+  },
+  "Ikuti audio dijeda karena kamu sedang membaca atau mengedit.": {
+    "id": "Ikuti audio dijeda karena kamu sedang membaca atau mengedit.",
+    "en": "Follow audio is paused while you read or edit."
+  },
+  "Lanjutkan ikuti": {
+    "id": "Lanjutkan ikuti",
+    "en": "Resume following"
+  },
+  "Cari di transkrip": {
+    "id": "Cari di transkrip",
+    "en": "Find in transcript"
+  },
+  "Cari di transkrip…": {
+    "id": "Cari di transkrip…",
+    "en": "Find in transcript…"
+  },
+  "Ganti dengan": {
+    "id": "Ganti dengan",
+    "en": "Replace with"
+  },
+  "Ganti dengan…": {
+    "id": "Ganti dengan…",
+    "en": "Replace with…"
+  },
+  "Sensitif huruf besar/kecil": {
+    "id": "Sensitif huruf besar/kecil",
+    "en": "Case sensitive"
+  },
+  "Tutup cari & ganti": {
+    "id": "Tutup cari & ganti",
+    "en": "Close find & replace"
+  },
+  "{current} / {total} cocok": {
+    "id": "{current} / {total} cocok",
+    "en": "{current} / {total} matches"
+  },
+  "0 cocok": {
+    "id": "0 cocok",
+    "en": "0 matches"
+  },
+  "Ketik kata untuk mencari di naskah.": {
+    "id": "Ketik kata untuk mencari di naskah.",
+    "en": "Type a word to search the transcript."
+  },
+  "Kecocokan sebelumnya": {
+    "id": "Kecocokan sebelumnya",
+    "en": "Previous match"
+  },
+  "Kecocokan berikutnya": {
+    "id": "Kecocokan berikutnya",
+    "en": "Next match"
+  },
+  "Ganti": {
+    "id": "Ganti",
+    "en": "Replace"
+  },
+  "Ganti semua": {
+    "id": "Ganti semua",
+    "en": "Replace all"
+  },
+  "Konfirmasi ganti semua": {
+    "id": "Konfirmasi ganti semua",
+    "en": "Confirm replace all"
+  },
+  "Ganti {count} kecocokan di naskah ini?": {
+    "id": "Ganti {count} kecocokan di naskah ini?",
+    "en": "Replace {count} matches in this transcript?"
+  },
+  "Ya, ganti semua": {
+    "id": "Ya, ganti semua",
+    "en": "Yes, replace all"
+  },
+  "Ganti nama di seluruh naskah": {
+    "id": "Ganti nama di seluruh naskah",
+    "en": "Rename across entire transcript"
+  },
+  "Perkiraan waktu": {
+    "id": "Perkiraan waktu",
+    "en": "Approximate time"
+  },
+  "Aksi segmen": {
+    "id": "Aksi segmen",
+    "en": "Segment actions"
+  },
+  "Bagi": {
+    "id": "Bagi",
+    "en": "Split"
+  },
+  "Gabung": {
+    "id": "Gabung",
+    "en": "Merge"
+  },
+  "Ubah pembicara": {
+    "id": "Ubah pembicara",
+    "en": "Change speaker"
+  },
+  "Ubah pembicara segmen": {
+    "id": "Ubah pembicara segmen",
+    "en": "Change segment speaker"
+  },
+  "Hanya mengubah segmen ini": {
+    "id": "Hanya mengubah segmen ini",
+    "en": "Only changes this segment"
+  },
+  "Nama pembicara baru…": {
+    "id": "Nama pembicara baru…",
+    "en": "New speaker name…"
+  },
+  "Terapkan": {
+    "id": "Terapkan",
+    "en": "Apply"
+  },
+  "Bagi segmen": {
+    "id": "Bagi segmen",
+    "en": "Split segment"
+  },
+  "Waktu potong dari stempel kata: {time}": {
+    "id": "Waktu potong dari stempel kata: {time}",
+    "en": "Split time from word timestamp: {time}"
+  },
+  "Perkiraan waktu potong (tanpa stempel kata)": {
+    "id": "Perkiraan waktu potong (tanpa stempel kata)",
+    "en": "Approximate split time (no word timestamps)"
+  },
+  "Geser batas potong teks": {
+    "id": "Geser batas potong teks",
+    "en": "Adjust text split boundary"
+  },
+  "Bagian 1": {
+    "id": "Bagian 1",
+    "en": "Part 1"
+  },
+  "Bagian 2": {
+    "id": "Bagian 2",
+    "en": "Part 2"
+  },
+  "Detik mulai bagian 2": {
+    "id": "Detik mulai bagian 2",
+    "en": "Part 2 start second"
+  },
+  "Konfirmasi gabung pembicara berbeda": {
+    "id": "Konfirmasi gabung pembicara berbeda",
+    "en": "Confirm merge with different speakers"
+  },
+  "Dua segmen ini memiliki pembicara berbeda. Pilih pembicara hasil gabungan:": {
+    "id": "Dua segmen ini memiliki pembicara berbeda. Pilih pembicara hasil gabungan:",
+    "en": "These two segments have different speakers. Choose the speaker for the merged result:"
+  },
+  "Menyimpan…": {
+    "id": "Menyimpan…",
+    "en": "Saving…"
+  },
+  "Tersimpan": {
+    "id": "Tersimpan",
+    "en": "Saved"
+  },
+  "Gagal disimpan": {
+    "id": "Gagal disimpan",
+    "en": "Save failed"
+  },
+  "Riwayat edit": {
+    "id": "Riwayat edit",
+    "en": "Edit history"
+  },
+  "Urungkan": {
+    "id": "Urungkan",
+    "en": "Undo"
+  },
+  "Ulangi": {
+    "id": "Ulangi",
+    "en": "Redo"
   }
 }

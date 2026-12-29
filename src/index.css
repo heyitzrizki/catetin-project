@@ -2222,3 +2222,71 @@ mark { color: var(--primary); background: #e5ecfa; padding: 1px 3px; border-radi
     transform: none !important;
   }
 }
+
+/* P1 Professional Studio Editor & Real Waveform */
+.studio-shell .transcript-document {
+  padding-bottom: 56px;
+}
+.transcript-segment.segment-selected {
+  border-left-color: #172f49;
+  background: #f8fbfe;
+  border-radius: 0 6px 6px 0;
+}
+.transcript-segment.segment-match-active {
+  box-shadow: inset 0 0 0 1px #b8cee5;
+  background: #f0f6fc;
+  border-radius: 0 6px 6px 0;
+}
+.segment-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid #d5dee8;
+  background: #ffffff;
+  color: #172f49;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+.segment-action-btn:hover {
+  background: #eaf1f8;
+  border-color: #9bb5cf;
+}
+.segment-action-btn:focus-visible {
+  outline: 2px solid #172f49;
+  outline-offset: 2px;
+}
+.transport-timeline.has-real-waveform {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 36px;
+}
+.real-waveform-svg {
+  position: absolute;
+  inset: 2px 0;
+  width: 100%;
+  height: 32px;
+  pointer-events: none;
+}
+.transport-timeline.has-real-waveform input[type="range"] {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+  width: 100%;
+  height: 36px;
+  cursor: pointer;
+}
+@media (max-width: 640px) {
+  .segment-action-btn {
+    min-height: 40px;
+    padding: 0 10px;
+  }
+  .studio-shell .transport-main {
+    gap: 4px;
+  }
+}

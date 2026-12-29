@@ -1,15 +1,32 @@
 import { t } from '@/lib/i18n';
 import * as Dropdown from '@radix-ui/react-dropdown-menu';
-import { ChevronDown, Check, Cloud, FileAudio, Folder, Search, Upload, SlidersHorizontal, Tag } from 'lucide-react';
+import {
+  ChevronDown,
+  Check,
+  Cloud,
+  FileAudio,
+  Folder,
+  Keyboard,
+  Loader2,
+  Redo2,
+  Search,
+  Undo2,
+  Upload,
+  SlidersHorizontal,
+  Tag,
+  AlertCircle,
+} from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ExportMenu, type ExportActions } from '@/components/ui/export-menu';
-import type { Recording } from '@/lib/transcript';
+import { formatSeconds, type Recording } from '@/lib/transcript';
 
 export interface WorkspaceCloudBadge {
   tone: 'processing' | 'preview' | 'ready' | 'failed';
   label: string;
 }
+
+export type WorkspaceSaveStatus = 'idle' | 'saving' | 'saved' | 'error';
 
 interface WorkspaceHeaderProps extends ExportActions {
   activeSample: Recording;
@@ -29,6 +46,14 @@ interface WorkspaceHeaderProps extends ExportActions {
   cloudStatusBadge?: WorkspaceCloudBadge | null;
   onOpenCloudStart?: () => void;
   showPrimaryTranscribeCta?: boolean;
+  durationSec?: number;
+  speakerCount?: number;
+  saveStatus?: WorkspaceSaveStatus;
+  canUndo?: boolean;
+  canRedo?: boolean;
+  onUndo?: () => void;
+  onRedo?: () => void;
+  onOpenShortcutsHelp?: () => void;
 }
 
 export function WorkspaceHeader({
@@ -49,6 +74,14 @@ export function WorkspaceHeader({
   cloudStatusBadge = null,
   onOpenCloudStart,
   showPrimaryTranscribeCta = false,
+  durationSec,
+  speakerCount,
+  saveStatus = 'idle',
+  canUndo = false,
+  canRedo = false,
+  onUndo,
+  onRedo,
+  onOpenShortcutsHelp,
   ...exports
 }: WorkspaceHeaderProps) {
   const badgeToneClass = cloudStatusBadge
@@ -60,6 +93,9 @@ export function WorkspaceHeader({
           ? 'bg-amber-50 text-amber-900 border-amber-200'
           : 'bg-blue-50 text-[#172f49] border-blue-200'
     : '';
+
+  const effectiveDuration = typeof durationSec === 'number' ? durationSec : activeSample.durationSec;
+  const showMetaLine = (effectiveDuration > 0) || (typeof speakerCount === 'number' && speakerCount > 0);
 
   return (
     <header className="workspace-toolbar">
@@ -75,7 +111,32 @@ export function WorkspaceHeader({
                   {cloudStatusBadge.label}
                 </span>
               )}
+              {saveStatus === 'saving' && (
+                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-stone-600" role="status" aria-live="polite">
+                  <Loader2 className="size-3 animate-spin" aria-hidden="true" />
+                  <span>{t('Menyimpan…')}</span>
+                </span>
+              )}
+              {saveStatus === 'saved' && (
+                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-800" role="status" aria-live="polite">
+                  <Check className="size-3" aria-hidden="true" />
+                  <span>{t('Tersimpan')}</span>
+                </span>
+              )}
+              {saveStatus === 'error' && (
+                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-rose-800" role="alert">
+                  <AlertCircle className="size-3" aria-hidden="true" />
+                  <span>{t('Gagal disimpan')}</span>
+                </span>
+              )}
             </div>
+            {showMetaLine && (
+              <p className="mt-0.5 text-[11px] font-medium text-stone-600 tabular-nums">
+                {effectiveDuration > 0 ? formatSeconds(effectiveDuration) : ''}
+                {effectiveDuration > 0 && typeof speakerCount === 'number' && speakerCount > 0 ? ' · ' : ''}
+                {typeof speakerCount === 'number' && speakerCount > 0 ? `${speakerCount} ${t('pembicara')}` : ''}
+              </p>
+            )}
             {isCustom && (
               <div className="flex items-center gap-1.5 flex-wrap mt-1">
                 {folderName ? (
@@ -126,6 +187,51 @@ export function WorkspaceHeader({
           <Input id="transcript-search" type="search" aria-label={t('Cari dalam naskah')} placeholder={t('Cari dalam naskah…')} value={searchQuery} onChange={event => onSearchChange(event.target.value)} />
         </div>
         <div className="file-actions">
+          {(onUndo || onRedo) && (
+            <div className="hidden sm:inline-flex items-center gap-1" role="group" aria-label={t('Riwayat edit')}>
+              {onUndo && (
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  className="min-h-[44px] min-w-[44px]"
+                  disabled={!canUndo}
+                  onClick={onUndo}
+                  aria-label={t('Urungkan')}
+                  title={t('Urungkan')}
+                >
+                  <Undo2 className="size-4" aria-hidden="true" />
+                </Button>
+              )}
+              {onRedo && (
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  className="min-h-[44px] min-w-[44px]"
+                  disabled={!canRedo}
+                  onClick={onRedo}
+                  aria-label={t('Ulangi')}
+                  title={t('Ulangi')}
+                >
+                  <Redo2 className="size-4" aria-hidden="true" />
+                </Button>
+              )}
+            </div>
+          )}
+          {onOpenShortcutsHelp && (
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              className="hidden lg:inline-flex min-h-[44px] min-w-[44px]"
+              onClick={onOpenShortcutsHelp}
+              aria-label={t('Pintasan keyboard')}
+              title={t('Pintasan keyboard')}
+            >
+              <Keyboard className="size-4" aria-hidden="true" />
+            </Button>
+          )}
           {showPrimaryTranscribeCta && onOpenCloudStart && (
             <Button className="min-h-[44px] bg-[#172f49] text-white hover:bg-[#102236]" onClick={onOpenCloudStart}>
               <Cloud className="size-4" aria-hidden="true" />

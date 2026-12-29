@@ -9,7 +9,7 @@ import { ArrowLeft, ArrowRight, Check, FileAudio, Info, Plus, Upload, X } from '
 import { LandingPage, questions } from '@/components/LandingPage';
 import { PricingPage, type PricingPendingContext } from '@/components/pricing/PricingPage';
 import { PrivacyPolicyPage, TermsOfServicePage } from '@/components/legal/LegalPages';
-import { WorkspaceHeader, type WorkspaceCloudBadge } from '@/components/workspace/WorkspaceHeader';
+import { WorkspaceHeader, type WorkspaceCloudBadge, type WorkspaceSaveStatus } from '@/components/workspace/WorkspaceHeader';
 import { ContinuousTranscriptEditor } from '@/components/workspace/ContinuousTranscriptEditor';
 import { ContextualUtilityPanel, type CloudPanelState } from '@/components/workspace/ContextualUtilityPanel';
 import { AudioDock } from '@/components/workspace/AudioDock';
@@ -31,6 +31,7 @@ import { formatDocumentTitle } from '@/config/product-identity';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@/components/ui/accordion';
+import type { TranscriptWord } from '@/lib/cloud-transcript';
 import {
   cloudTranscriptToDialogSegments,
   downloadTranscript,
@@ -87,6 +88,18 @@ import {
   savePendingCheckoutContext,
   savePendingCloudIntent,
 } from '@/features/transcription/cloud-job-reconciler';
+import {
+  mergeWithNextSegment,
+  pushEditorHistory,
+  reassignSegmentSpeaker,
+  redoEditorHistory,
+  replaceTranscriptMatch,
+  splitSegment,
+  undoEditorHistory,
+  type RecordingEditorHistory,
+} from '@/features/studio/transcript-editor-ops';
+import { extractRealAudioWaveformPeaks } from '@/features/studio/audio-waveform';
+import { isEditableDomTarget, resolveStudioShortcut } from '@/features/studio/studio-shortcuts';
 import { uploadFileToR2Multipart } from '@/features/transcription/r2-multipart-uploader';
 
 type InfoPage = 'about' | 'faq' | 'pricing' | null;
@@ -185,8 +198,17 @@ export default function App() {
   const [conflictSegmentsByRecording, setConflictSegmentsByRecording] = useState<
     Record<string, DialogSegment[]>
   >({});
+  const [saveStatus, setSaveStatus] = useState<WorkspaceSaveStatus>('idle');
+  const [historyByRecording, setHistoryByRecording] = useState<Record<string, RecordingEditorHistory>>({});
+  const [selectedSegmentId, setSelectedSegmentId] = useState<number | null>(null);
+  const [findReplaceOpen, setFindReplaceOpen] = useState(false);
+  const [shortcutsOpen, setShortcutsOpen] = useState(false);
+  const [followPlayback, setFollowPlayback] = useState(true);
+  const [followPausedByUser, setFollowPausedByUser] = useState(false);
+  const [waveformPeaks, setWaveformPeaks] = useState<number[] | null>(null);
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
+  const findInputRef = useRef<HTMLInputElement | null>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const objectUrls = useRef<string[]>([]);
   const audioFiles = useRef<Record<string, Blob>>({});
@@ -196,9 +218,25 @@ export default function App() {
   availableRecordingsRef.current = availableRecordings;
   const draftsRef = useRef(drafts);
   draftsRef.current = drafts;
+  const speakerNamesRef = useRef(speakerNamesByRecording);
+  speakerNamesRef.current = speakerNamesByRecording;
   const pollAttemptRef = useRef<Record<string, number>>({});
   const inFlightPollRef = useRef<Set<string>>(new Set());
   const handledAuthIntentRef = useRef(false);
+  const hasSavedOnceRef = useRef(false);
+  const historyByRecordingRef = useRef(historyByRecording);
+  historyByRecordingRef.current = historyByRecording;
+  const restoredPlaybackIdRef = useRef<string | null>(null);
+  const lastPersistedTimeRef = useRef<number>(-1);
+  const shortcutHandlersRef = useRef<{
+    hasOpenModal: boolean;
+    togglePlay: () => void;
+    skip: (deltaSec: number) => void;
+    jumpSegment: (direction: -1 | 1) => void;
+    undo: () => void;
+    redo: () => void;
+    openFindReplace: () => void;
+  } | null>(null);
 
   const active = availableRecordings.find(item => item.id === activeId) ?? availableRecordings[0] ?? recordings[0];
   const effectiveId = active?.id ?? '';
@@ -286,7 +324,12 @@ export default function App() {
 
   useEffect(() => {
     if (!workspaceReady) return;
+    const trackStatus = activeProjectId !== 'demo' && !isDemoRecordingId(effectiveId);
+    if (!trackStatus) {
+      setSaveStatus('idle');
+    }
     const timer = window.setTimeout(() => {
+      if (trackStatus) setSaveStatus('saving');
       saveWorkspace({
         recordings: availableRecordings,
         drafts,
@@ -294,10 +337,100 @@ export default function App() {
         audioFiles: audioFiles.current,
         activeId: effectiveId || undefined,
         selectedModel: 'tiny',
-      }).catch(() => notify(t('Draf lokal tidak dapat disimpan. Periksa ruang penyimpanan browser.')));
+      })
+        .then(() => {
+          if (trackStatus) {
+            hasSavedOnceRef.current = true;
+            setSaveStatus('saved');
+          }
+        })
+        .catch(() => {
+          if (trackStatus) setSaveStatus('error');
+          notify(t('Draf lokal tidak dapat disimpan. Periksa ruang penyimpanan browser.'));
+        });
     }, 500);
     return () => clearTimeout(timer);
-  }, [workspaceReady, availableRecordings, drafts, speakerNamesByRecording, effectiveId]);
+  }, [workspaceReady, activeProjectId, availableRecordings, drafts, speakerNamesByRecording, effectiveId]);
+
+  useEffect(() => {
+    if (page !== 'studio' || studioView !== 'editor' || !isCustom || !effectiveId) {
+      setWaveformPeaks(null);
+      return;
+    }
+    const blob = audioFiles.current[effectiveId];
+    if (!blob) {
+      setWaveformPeaks(null);
+      return;
+    }
+    let cancelled = false;
+    void extractRealAudioWaveformPeaks(blob).then(peaks => {
+      if (!cancelled) setWaveformPeaks(peaks);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [page, studioView, isCustom, effectiveId, audioSrc]);
+
+  useEffect(() => {
+    if (!effectiveId) return;
+    const duration = active?.durationSec ?? 0;
+    if (duration <= 0) return;
+    if (restoredPlaybackIdRef.current === effectiveId) return;
+    restoredPlaybackIdRef.current = effectiveId;
+    try {
+      const raw = sessionStorage.getItem(`catetin-playback-pos:${effectiveId}`);
+      if (!raw) return;
+      const parsed = Number(raw);
+      if (Number.isFinite(parsed) && parsed > 0) {
+        const clamped = Math.max(0, Math.min(parsed, duration));
+        setCurrentTime(clamped);
+        if (audioRef.current && isCustom) {
+          audioRef.current.currentTime = clamped;
+        }
+      }
+    } catch {
+      // Ignore sessionStorage errors.
+    }
+  }, [effectiveId, active?.durationSec, isCustom]);
+
+  useEffect(() => {
+    if (!effectiveId || restoredPlaybackIdRef.current !== effectiveId) return;
+    if (Math.abs(currentTime - lastPersistedTimeRef.current) < 1 && currentTime !== 0) return;
+    lastPersistedTimeRef.current = currentTime;
+    try {
+      if (currentTime > 0) {
+        sessionStorage.setItem(`catetin-playback-pos:${effectiveId}`, String(Math.floor(currentTime)));
+      } else {
+        sessionStorage.removeItem(`catetin-playback-pos:${effectiveId}`);
+      }
+    } catch {
+      // Ignore sessionStorage errors.
+    }
+  }, [effectiveId, currentTime]);
+
+  useEffect(() => {
+    if (page !== 'studio' || studioView !== 'editor') return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      const handlers = shortcutHandlersRef.current;
+      if (!handlers) return;
+      const action = resolveStudioShortcut(event, {
+        isEditableTarget: isEditableDomTarget(event.target),
+        hasOpenModal: handlers.hasOpenModal,
+      });
+      if (!action) return;
+      event.preventDefault();
+      if (action === 'toggle-play') handlers.togglePlay();
+      else if (action === 'skip-back') handlers.skip(-5);
+      else if (action === 'skip-forward') handlers.skip(5);
+      else if (action === 'prev-segment') handlers.jumpSegment(-1);
+      else if (action === 'next-segment') handlers.jumpSegment(1);
+      else if (action === 'undo') handlers.undo();
+      else if (action === 'redo') handlers.redo();
+      else if (action === 'open-find' || action === 'open-replace') handlers.openFindReplace();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [page, studioView]);
 
   useEffect(() => {
     const syncPage = () => {
@@ -399,6 +532,10 @@ export default function App() {
     setIsPlaying(false);
     setSearchQuery('');
     setSpeakerFilter(null);
+    setSelectedSegmentId(null);
+    setFollowPausedByUser(false);
+    lastPersistedTimeRef.current = -1;
+    restoredPlaybackIdRef.current = null;
     setAudioError('');
     setAudioLoading(Boolean(audioSources[id]));
   };
@@ -534,6 +671,10 @@ export default function App() {
     if (audioRef.current && isCustom) audioRef.current.currentTime = time;
   };
 
+  const handleSkip = (deltaSec: number) => {
+    seek(currentTime + deltaSec);
+  };
+
   const togglePlay = async () => {
     if (audioLoading || !active.durationSec) return;
     if (currentTime >= active.durationSec) seek(0);
@@ -557,7 +698,74 @@ export default function App() {
     );
   };
 
+  const pushCurrentHistory = (recordingId: string) => {
+    if (!recordingId) return;
+    const rec = availableRecordingsRef.current.find(r => r.id === recordingId) ?? active;
+    const currentSegments = draftsRef.current[recordingId] ?? rec?.segments ?? [];
+    const currentSpeakers = speakerNamesRef.current[recordingId] ?? {};
+    setHistoryByRecording(prev => ({
+      ...prev,
+      [recordingId]: pushEditorHistory(prev[recordingId], {
+        segments: currentSegments,
+        speakerNames: currentSpeakers,
+      }),
+    }));
+  };
+
+  const applyHistorySnapshot = (
+    recordingId: string,
+    nextSegments: DialogSegment[],
+    nextSpeakerNames: Record<string, string>
+  ) => {
+    setDrafts(prev => ({ ...prev, [recordingId]: nextSegments }));
+    setSpeakerNames(prev => ({ ...prev, [recordingId]: nextSpeakerNames }));
+    setAvailableRecordings(prev =>
+      prev.map(rec =>
+        rec.id === recordingId
+          ? {
+              ...rec,
+              segments: nextSegments,
+              updatedAt: Date.now(),
+              transcriptMeta: { ...rec.transcriptMeta, userEdited: true },
+            }
+          : rec
+      )
+    );
+  };
+
+  const handleUndo = () => {
+    if (!effectiveId) return;
+    const currentSegments = draftsRef.current[effectiveId] ?? active.segments;
+    const currentSpeakers = speakerNamesRef.current[effectiveId] ?? {};
+    const undone = undoEditorHistory(historyByRecordingRef.current[effectiveId], {
+      segments: currentSegments,
+      speakerNames: currentSpeakers,
+    });
+    if (!undone) return;
+    setHistoryByRecording(prev => ({ ...prev, [effectiveId]: undone.history }));
+    applyHistorySnapshot(effectiveId, undone.snapshot.segments, undone.snapshot.speakerNames);
+    notify(t('Perubahan diurungkan.'));
+  };
+
+  const handleRedo = () => {
+    if (!effectiveId) return;
+    const currentSegments = draftsRef.current[effectiveId] ?? active.segments;
+    const currentSpeakers = speakerNamesRef.current[effectiveId] ?? {};
+    const redone = redoEditorHistory(historyByRecordingRef.current[effectiveId], {
+      segments: currentSegments,
+      speakerNames: currentSpeakers,
+    });
+    if (!redone) return;
+    setHistoryByRecording(prev => ({ ...prev, [effectiveId]: redone.history }));
+    applyHistorySnapshot(effectiveId, redone.snapshot.segments, redone.snapshot.speakerNames);
+    notify(t('Perubahan diulangi.'));
+  };
+
   const updateText = (id: number, text: string) => {
+    const currentSegments = draftsRef.current[effectiveId] ?? active.segments;
+    const existing = currentSegments.find(s => s.id === id);
+    if (!existing || existing.text === text) return;
+    pushCurrentHistory(effectiveId);
     setDrafts(previous => ({
       ...previous,
       [effectiveId]: (previous[effectiveId] ?? active.segments).map(s => (s.id === id ? { ...s, text } : s)),
@@ -569,12 +777,137 @@ export default function App() {
     const lastTime = segments.at(-1)?.seconds ?? -1;
     const seconds = Math.floor(Math.max(currentTime, lastTime + 1));
     if (active.durationSec && seconds >= active.durationSec) { notify(t("Naskah sudah mencapai akhir rekaman. Edit segmen yang ada.")); return; }
+    pushCurrentHistory(effectiveId);
     const id = Math.max(0, ...segments.map(s => s.id)) + 1;
-    setDrafts(previous => ({ ...previous, [effectiveId]: [...segments, { id, seconds, time: formatSeconds(seconds), speaker: 'Pembicara', text: '' }] }));
+    setDrafts(previous => ({ ...previous, [effectiveId]: [...(previous[effectiveId] ?? active.segments), { id, seconds, time: formatSeconds(seconds), speaker: 'Pembicara', text: '' }] }));
     markRecordingEdited(effectiveId);
     requestAnimationFrame(() => {
       const fields = document.querySelectorAll<HTMLElement>('.segment-text');
       fields[fields.length - 1]?.focus();
+    });
+  };
+
+  const handleReassignSegmentSpeaker = (segmentId: number, newSpeaker: string) => {
+    const currentSegments = draftsRef.current[effectiveId] ?? active.segments;
+    const result = reassignSegmentSpeaker(currentSegments, segmentId, newSpeaker);
+    if (!result.changed) return;
+    pushCurrentHistory(effectiveId);
+    setDrafts(previous => ({ ...previous, [effectiveId]: result.segments }));
+    markRecordingEdited(effectiveId);
+    notify(t('Pembicara segmen ini diperbarui.'));
+  };
+
+  const handleSplitSegment = (input: {
+    segmentId: number;
+    leftText: string;
+    rightText: string;
+    splitSeconds: number;
+    leftWords?: TranscriptWord[];
+    rightWords?: TranscriptWord[];
+    timestampApproximate?: boolean;
+  }) => {
+    const currentSegments = draftsRef.current[effectiveId] ?? active.segments;
+    const result = splitSegment(currentSegments, {
+      ...input,
+      recordingDurationSec: active.durationSec,
+    });
+    if (!result.ok) {
+      if (result.error === 'LOCKED_SEGMENT') notify(t('Segmen yang terkunci tidak dapat dibagi.'));
+      else if (result.error === 'EMPTY_SPLIT_TEXT') notify(t('Kedua bagian teks tidak boleh kosong.'));
+      else if (result.error === 'INVALID_SPLIT_TIME') notify(t('Waktu pemisahan harus berada dalam rentang segmen.'));
+      else notify(t('Segmen tidak ditemukan.'));
+      return;
+    }
+    pushCurrentHistory(effectiveId);
+    setDrafts(previous => ({ ...previous, [effectiveId]: result.segments }));
+    setSelectedSegmentId(result.newSegmentId);
+    markRecordingEdited(effectiveId);
+    notify(t('Segmen berhasil dibagi menjadi dua.'));
+  };
+
+  const handleMergeWithNext = (segmentId: number, chosenSpeaker?: string) => {
+    const currentSegments = draftsRef.current[effectiveId] ?? active.segments;
+    const result = mergeWithNextSegment(currentSegments, segmentId, chosenSpeaker);
+    if (!result.ok) {
+      if (result.error === 'LOCKED_SEGMENT') notify(t('Segmen yang terkunci tidak dapat digabung.'));
+      else if (result.error === 'NO_NEXT_SEGMENT') notify(t('Tidak ada segmen berikutnya untuk digabung.'));
+      else if (result.error === 'SPEAKER_CONFIRMATION_REQUIRED') notify(t('Pilih pembicara untuk hasil penggabungan.'));
+      else notify(t('Segmen tidak ditemukan.'));
+      return;
+    }
+    pushCurrentHistory(effectiveId);
+    setDrafts(previous => ({ ...previous, [effectiveId]: result.segments }));
+    setSelectedSegmentId(result.mergedSegmentId);
+    markRecordingEdited(effectiveId);
+    notify(t('Dua segmen berhasil digabung.'));
+  };
+
+  const handleReplaceOne = (input: {
+    query: string;
+    replacement: string;
+    caseSensitive: boolean;
+    segmentId: number;
+    matchIndex: number;
+  }) => {
+    const currentSegments = draftsRef.current[effectiveId] ?? active.segments;
+    const result = replaceTranscriptMatch(currentSegments, {
+      query: input.query,
+      replacement: input.replacement,
+      caseSensitive: input.caseSensitive,
+      target: { segmentId: input.segmentId, matchIndex: input.matchIndex },
+    });
+    if (result.replacedCount === 0) return;
+    pushCurrentHistory(effectiveId);
+    setDrafts(previous => ({ ...previous, [effectiveId]: result.segments }));
+    setSelectedSegmentId(input.segmentId);
+    markRecordingEdited(effectiveId);
+    notify(t('1 kecocokan diganti.'));
+  };
+
+  const handleReplaceAll = (input: {
+    query: string;
+    replacement: string;
+    caseSensitive: boolean;
+  }) => {
+    const currentSegments = draftsRef.current[effectiveId] ?? active.segments;
+    const result = replaceTranscriptMatch(currentSegments, {
+      query: input.query,
+      replacement: input.replacement,
+      caseSensitive: input.caseSensitive,
+      target: 'all',
+    });
+    if (result.replacedCount === 0) {
+      notify(t('Tidak ada kecocokan untuk diganti.'));
+      return;
+    }
+    pushCurrentHistory(effectiveId);
+    setDrafts(previous => ({ ...previous, [effectiveId]: result.segments }));
+    markRecordingEdited(effectiveId);
+    notify(t('{count} kecocokan diganti.', { count: result.replacedCount }));
+  };
+
+  const handleJumpSegment = (direction: -1 | 1) => {
+    const unlocked = segments.filter(s => !s.locked);
+    if (unlocked.length === 0) return;
+    const currentIdx = selectedSegmentId !== null
+      ? unlocked.findIndex(s => s.id === selectedSegmentId)
+      : unlocked.findIndex(s => s.seconds >= currentTime - 0.5);
+    let targetIdx: number;
+    if (currentIdx < 0) {
+      targetIdx = direction === 1 ? 0 : unlocked.length - 1;
+    } else {
+      targetIdx = Math.max(0, Math.min(unlocked.length - 1, currentIdx + direction));
+    }
+    const target = unlocked[targetIdx];
+    if (!target) return;
+    setSelectedSegmentId(target.id);
+    seek(target.seconds);
+  };
+
+  const handleOpenFindReplace = () => {
+    setFindReplaceOpen(true);
+    requestAnimationFrame(() => {
+      findInputRef.current?.focus();
     });
   };
 
@@ -1578,6 +1911,38 @@ export default function App() {
   );
 
   const activeConflictSegments = conflictSegmentsByRecording[effectiveId] ?? null;
+  const activeHistory = historyByRecording[effectiveId];
+  const canUndo = Boolean(activeHistory && activeHistory.past.length > 0);
+  const canRedo = Boolean(activeHistory && activeHistory.future.length > 0);
+  const activeSpeakerCount = new Set(segments.map(s => s.speaker).filter(Boolean)).size;
+  const hasOpenStudioModal = Boolean(
+    uploadOpen ||
+      newProjectOpen ||
+      folderDialogOpen ||
+      tagDialogOpen ||
+      moveFolderDialogOpen ||
+      exportDialogOpen ||
+      importDialogOpen ||
+      toolsOpen ||
+      shortcutsOpen ||
+      infoPage !== null ||
+      recording.isConsentOpen ||
+      recording.isSetupOpen ||
+      recording.isRecordingOpen ||
+      recording.isDiscardOpen
+  );
+
+  shortcutHandlersRef.current = {
+    hasOpenModal: hasOpenStudioModal,
+    togglePlay: () => {
+      void togglePlay();
+    },
+    skip: handleSkip,
+    jumpSegment: handleJumpSegment,
+    undo: handleUndo,
+    redo: handleRedo,
+    openFindReplace: handleOpenFindReplace,
+  };
 
   const exportActions = { onExportWord: () => exportAs('doc'), onExportTxt: () => exportAs('txt'), onExportSrt: () => exportAs('srt'), onCopyAll: copyAll };
   const utilityProps = {
@@ -1616,6 +1981,7 @@ export default function App() {
     onSignIn: () => {
       void session.signInWithGoogle();
     },
+    onOpenShortcutsHelp: () => setShortcutsOpen(true),
   };
 
   return <div className={`app-shell ${page === 'studio' ? 'studio-shell' : page === 'account' ? 'account-shell' : page === 'pricing' || page === 'privacy' || page === 'terms' ? 'pricing-shell' : 'landing-shell'}`}>
@@ -1954,6 +2320,14 @@ export default function App() {
                   setTagDialogTargetRecording(active);
                   setTagDialogOpen(true);
                 }}
+                durationSec={active.durationSec}
+                speakerCount={activeSpeakerCount}
+                saveStatus={activeProjectId === 'demo' || isDemoRecordingId(effectiveId) ? 'idle' : saveStatus}
+                canUndo={canUndo}
+                canRedo={canRedo}
+                onUndo={handleUndo}
+                onRedo={handleRedo}
+                onOpenShortcutsHelp={() => setShortcutsOpen(true)}
                 {...exportActions}
               />
               {audioError && <div className="audio-error" role="alert"><Info aria-hidden="true" /><p>{t(audioError)}{t(" Anda tetap dapat menulis naskah secara manual.")}</p><Button variant="ghost" onClick={() => handleOpenUpload(activeProjectId ?? undefined)}>{t("Pilih berkas lain")}</Button></div>}
@@ -1965,12 +2339,16 @@ export default function App() {
                   currentTime={currentTime}
                   onSeek={seek}
                   onRenameSpeaker={(oldName, newName) => {
+                    const currentLabel = speakerNamesRef.current[effectiveId]?.[oldName] ?? oldName;
+                    if (currentLabel === newName) return;
+                    pushCurrentHistory(effectiveId);
                     setSpeakerNames(previous => ({ ...previous, [effectiveId]: { ...previous[effectiveId], [oldName]: newName } }));
                     markRecordingEdited(effectiveId);
                     notify(t("Nama pembicara diperbarui di seluruh naskah."));
                   }}
                   onUpdateText={updateText}
                   searchQuery={searchQuery}
+                  onSearchQueryChange={setSearchQuery}
                   activeSpeakerFilter={speakerFilter}
                   viewMode={viewMode}
                   onClearFilters={() => { setSearchQuery(''); setSpeakerFilter(null); }}
@@ -1984,6 +2362,21 @@ export default function App() {
                   onStartFullTranscription={() => handleOpenCloudStartForActive('paid')}
                   onStartCloudFromEmpty={() => handleOpenCloudStartForActive()}
                   pendingConflictSegments={activeConflictSegments}
+                  recordingDurationSec={active.durationSec}
+                  selectedSegmentId={selectedSegmentId}
+                  onSelectSegment={setSelectedSegmentId}
+                  onReassignSegmentSpeaker={handleReassignSegmentSpeaker}
+                  onSplitSegment={handleSplitSegment}
+                  onMergeWithNext={handleMergeWithNext}
+                  findReplaceOpen={findReplaceOpen}
+                  onToggleFindReplace={setFindReplaceOpen}
+                  onReplaceOne={handleReplaceOne}
+                  onReplaceAll={handleReplaceAll}
+                  followPlayback={followPlayback}
+                  followPausedByUser={followPausedByUser}
+                  onResumeFollowPlayback={() => setFollowPausedByUser(false)}
+                  onSuspendFollowPlayback={() => setFollowPausedByUser(true)}
+                  searchInputRef={findInputRef}
                   onApplyReconciledTranscript={() => {
                     if (!activeConflictSegments) return;
                     setDrafts(prev => ({ ...prev, [effectiveId]: activeConflictSegments }));
@@ -2027,7 +2420,25 @@ export default function App() {
                 />
                 <aside className="desktop-utilities" aria-label={t("Alat naskah")}><ContextualUtilityPanel {...utilityProps} /></aside>
               </div>
-              <AudioDock currentTime={currentTime} durationSec={active.durationSec} isPlaying={isPlaying} playbackSpeed={playbackSpeed} onTogglePlay={togglePlay} onSeek={seek} onReset={() => { seek(0); audioRef.current?.pause(); setIsPlaying(false); }} onChangeSpeed={setPlaybackSpeed} isDemo={!isCustom} isLoading={audioLoading} />
+              <AudioDock
+                currentTime={currentTime}
+                durationSec={active.durationSec}
+                isPlaying={isPlaying}
+                playbackSpeed={playbackSpeed}
+                onTogglePlay={togglePlay}
+                onSeek={seek}
+                onSkip={handleSkip}
+                onReset={() => { seek(0); audioRef.current?.pause(); setIsPlaying(false); }}
+                onChangeSpeed={setPlaybackSpeed}
+                isDemo={!isCustom}
+                isLoading={audioLoading}
+                followPlayback={followPlayback}
+                onToggleFollowPlayback={() => {
+                  setFollowPlayback(prev => !prev);
+                  setFollowPausedByUser(false);
+                }}
+                waveformPeaks={isCustom ? waveformPeaks : null}
+              />
             </div>
           )}
         </div>
@@ -2166,6 +2577,35 @@ export default function App() {
     />
 
     <Dialog open={toolsOpen} onOpenChange={setToolsOpen}><DialogContent className="tools-dialog"><DialogHeader><DialogTitle>{t("Alat naskah")}</DialogTitle><DialogDescription>{t("Atur tampilan, pilih pembicara, dan ekspor naskah.")}</DialogDescription></DialogHeader><ContextualUtilityPanel {...utilityProps} /></DialogContent></Dialog>
+
+    <Dialog open={shortcutsOpen} onOpenChange={setShortcutsOpen}>
+      <DialogContent className="max-w-md">
+        <DialogHeader>
+          <DialogTitle>{t("Pintasan keyboard")}</DialogTitle>
+          <DialogDescription>{t("Pintasan aktif saat berada di editor Studio dan tidak sedang mengetik di kolom teks.")}</DialogDescription>
+        </DialogHeader>
+        <dl className="divide-y divide-[var(--border)] text-sm">
+          {[
+            ['Space / Alt + Space', t('Putar atau jeda audio')],
+            ['Alt + ← / Alt + →', t('Mundur atau maju 5 detik')],
+            ['Alt + ↑ / Alt + ↓', t('Pindah ke segmen sebelumnya atau berikutnya')],
+            ['Ctrl / Cmd + Z', t('Urungkan perubahan naskah')],
+            ['Ctrl / Cmd + Shift + Z', t('Ulangi perubahan naskah')],
+            ['Ctrl / Cmd + F', t('Buka pencarian di naskah')],
+            ['Ctrl / Cmd + H', t('Buka cari & ganti teks')],
+          ].map(([keys, label]) => (
+            <div key={keys} className="flex items-center justify-between gap-4 py-2.5">
+              <dt className="text-[var(--foreground)]">{label}</dt>
+              <dd className="shrink-0">
+                <kbd className="rounded border border-[var(--border)] bg-[var(--muted)] px-2 py-0.5 font-mono text-xs text-[var(--foreground)]">
+                  {keys}
+                </kbd>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </DialogContent>
+    </Dialog>
 
     <Dialog open={infoPage !== null} onOpenChange={open => { if (!open) setInfoPage(null); }}><DialogContent><DialogHeader><DialogTitle>{infoPage === 'about' ? t("Setiap cerita layak dicatat.") : infoPage === 'pricing' ? t("Harga & lisensi") : t("Pertanyaan tentang Catetin")}</DialogTitle><DialogDescription>{infoPage === 'about' ? t("Catetin adalah ruang kerja transkripsi cloud privat untuk mengolah, menyunting, dan mengekspor naskah percakapan.") : infoPage === 'pricing' ? t("Mulai dari pratinjau gratis 3 menit, lanjut ke top-up Coba atau paket bulanan saat jalur cloud dibuka.") : t("Yang perlu diketahui sebelum mulai.")}</DialogDescription></DialogHeader>{infoPage === 'about' ? <div className="about-copy"><p>{t("Catetin dirancang untuk transkripsi cloud dengan pemisahan pembicara otomatis tanpa membaca, menjual, atau melatih AI Catetin dari rekaman Anda.")}</p><p>{t("Naskah dapat disunting langsung di Studio dan diekspor kapan saja sebagai TXT, SRT, dokumen kompatibel Word (.doc), atau arsip .catetin.")}</p><Button onClick={() => { setInfoPage(null); openStudio(); }}>{t("Coba Studio")} <ArrowRight aria-hidden="true" /></Button></div> : infoPage === 'pricing' ? <div className="about-copy"><p>{t("Arah harga cloud: Pratinjau Gratis 3 menit (1x/akun), Coba Rp10.000 (sekitar 100 menit, Rp99/menit), Plus Rp59.000/bulan (10 jam), dan Pro Rp119.000/bulan (25 jam). Pembelian belum dibuka pada tahap ini.")}</p><div className="flex flex-wrap gap-2"><Button onClick={() => { setInfoPage(null); location.hash = '#pricing'; }}>{t("Lihat halaman harga")}</Button><Button variant="outline" onClick={() => { setInfoPage(null); openStudio(); }}>{t("Buka Studio")} <ArrowRight aria-hidden="true" /></Button></div></div> : <Accordion type="single" collapsible>{questions.map(([question, answer], index) => <AccordionItem key={t(question)} value={String(index)}><AccordionTrigger>{t(question)}</AccordionTrigger><AccordionContent>{t(answer)}</AccordionContent></AccordionItem>)}</Accordion>}</DialogContent></Dialog>
 
