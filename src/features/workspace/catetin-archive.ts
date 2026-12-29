@@ -9,6 +9,7 @@ import {
   type RecordingRecord,
   type TranscriptRecord,
 } from './workspace-store';
+import type { QuoteRecord } from '../quotes/quote-types';
 import { formatBytes } from './storage-adapter';
 import { normalizeDialogSegment } from '../../lib/transcript';
 
@@ -37,6 +38,7 @@ export interface ArchiveCounts {
   recordings: number;
   transcripts: number;
   audio: number;
+  quotes?: number;
 }
 
 export interface CatetinManifest {
@@ -68,6 +70,7 @@ export interface CatetinArchiveData {
   folders: FolderRecord[];
   recordings: RecordingRecord[];
   transcripts: TranscriptRecord[];
+  quotes?: QuoteRecord[];
   audioMeta?: AudioMeta[];
 }
 
@@ -100,6 +103,7 @@ const S = {
   transcripts: 'transcripts',
   audio: 'audio',
   folders: 'folders',
+  quotes: 'quotes',
   meta: 'meta',
 } as const;
 
@@ -317,15 +321,16 @@ export async function exportArchive(options: {
 
   try {
     const tx = db.transaction(
-      [S.projects, S.folders, S.recordings, S.transcripts, S.audio],
+      [S.projects, S.folders, S.recordings, S.transcripts, S.quotes, S.audio],
       'readonly'
     );
 
-    const [allProjects, allFolders, allRecordings, allTranscripts] = await Promise.all([
+    const [allProjects, allFolders, allRecordings, allTranscripts, allQuotes] = await Promise.all([
       idbRequest(tx.objectStore(S.projects).getAll() as IDBRequest<ProjectRecord[]>),
       idbRequest(tx.objectStore(S.folders).getAll() as IDBRequest<FolderRecord[]>),
       idbRequest(tx.objectStore(S.recordings).getAll() as IDBRequest<RecordingRecord[]>),
       idbRequest(tx.objectStore(S.transcripts).getAll() as IDBRequest<TranscriptRecord[]>),
+      idbRequest(tx.objectStore(S.quotes).getAll() as IDBRequest<QuoteRecord[]>),
     ]);
 
     let targetProjects: ProjectRecord[];
@@ -361,7 +366,13 @@ export async function exportArchive(options: {
     }
 
     const recIds = new Set(targetRecordings.map(r => r.id));
+    const projIds = new Set(targetProjects.map(p => p.id));
     const targetTranscripts = allTranscripts.filter(t => recIds.has(t.recordingId));
+    const targetQuotes = allQuotes.filter(
+      q =>
+        !isDemoRecordingId(q.recordingId) &&
+        (recIds.has(q.recordingId) || (options.scope === 'workspace' ? true : projIds.has(q.projectId)))
+    );
 
     // Audio collection with individual SHA-256 checksums and preflight size checks
     const audioStore = tx.objectStore(S.audio);
@@ -426,6 +437,7 @@ export async function exportArchive(options: {
       folders: targetFolders,
       recordings: targetRecordings,
       transcripts: targetTranscripts,
+      ...(targetQuotes.length > 0 ? { quotes: targetQuotes } : {}),
       audioMeta: audioMetaList.length > 0 ? audioMetaList : undefined,
     };
 
@@ -462,6 +474,7 @@ export async function exportArchive(options: {
         recordings: targetRecordings.length,
         transcripts: targetTranscripts.length,
         audio: audioMetaList.length,
+        ...(targetQuotes.length > 0 ? { quotes: targetQuotes.length } : {}),
       },
       missingAudioCount: missingAudioRecordings.length,
       missingAudioRecordings: missingAudioRecordings.length > 0 ? missingAudioRecordings : undefined,
@@ -743,7 +756,7 @@ export async function importArchive(
 
   try {
     tx = db.transaction(
-      [S.projects, S.folders, S.recordings, S.transcripts, S.audio],
+      [S.projects, S.folders, S.recordings, S.transcripts, S.quotes, S.audio],
       'readwrite'
     );
 
@@ -751,6 +764,7 @@ export async function importArchive(
     const folderStore = tx.objectStore(S.folders);
     const recordingStore = tx.objectStore(S.recordings);
     const transcriptStore = tx.objectStore(S.transcripts);
+    const quoteStore = tx.objectStore(S.quotes);
     const audioStore = tx.objectStore(S.audio);
 
     const existingRecordings = await idbRequest(recordingStore.getAll() as IDBRequest<RecordingRecord[]>);
@@ -859,7 +873,30 @@ export async function importArchive(
       }
     }
 
-    // 5. Audio blobs
+    // 5. Quotes (optional P2 Evidence & Quote Workspace records)
+    const importedQuotes: QuoteRecord[] = [];
+    if (data.quotes && Array.isArray(data.quotes)) {
+      for (const q of data.quotes) {
+        if (!q || typeof q.quoteText !== 'string' || !q.quoteText.trim()) continue;
+        if (isDemoRecordingId(q.recordingId)) continue;
+        const mappedProjectId =
+          projectIdMap.get(q.projectId) || importedProjects[0]?.id || DEFAULT_PROJECT_ID;
+        const mappedRecordingId = recordingIdMap.get(q.recordingId) ?? q.recordingId;
+        importedQuotes.push({
+          ...q,
+          id: generateUniqueId('quote'),
+          projectId: mappedProjectId,
+          recordingId: mappedRecordingId,
+          quoteText: q.quoteText.trim(),
+          annotation: typeof q.annotation === 'string' ? q.annotation.trim() : '',
+          tags: cleanTags(Array.isArray(q.tags) ? q.tags : []),
+          createdAt: typeof q.createdAt === 'number' ? q.createdAt : now,
+          updatedAt: now,
+        });
+      }
+    }
+
+    // 6. Audio blobs
     const audioImportedCount = { val: 0 };
     if (data.audioMeta && audioBinaries) {
       for (const meta of data.audioMeta) {
@@ -886,6 +923,9 @@ export async function importArchive(
     for (const t of importedTranscripts) {
       transcriptStore.put(t);
     }
+    for (const q of importedQuotes) {
+      quoteStore.put(q);
+    }
 
     // Optional test hook for failure simulation
     if (options?.onBeforeCommit) {
@@ -908,6 +948,7 @@ export async function importArchive(
         recordings: importedRecordings.length,
         transcripts: importedTranscripts.length,
         audio: audioImportedCount.val,
+        ...(importedQuotes.length > 0 ? { quotes: importedQuotes.length } : {}),
       },
       warnings: validation.warnings,
     };

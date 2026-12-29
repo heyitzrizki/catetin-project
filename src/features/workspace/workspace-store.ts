@@ -1,8 +1,9 @@
 import { normalizeDialogSegment, type DialogSegment, type Recording, type RecordingCloudJob } from '../../lib/transcript';
 import type { TranscriptMetadata } from '../../lib/cloud-transcript';
+import type { QuoteRecord } from '../quotes/quote-types';
 
 export const WORKSPACE_DATABASE = 'catetin-local';
-export const WORKSPACE_DB_VERSION = 2;
+export const WORKSPACE_DB_VERSION = 3;
 export const DEFAULT_PROJECT_ID = 'project-default';
 
 export const DEMO_RECORDING_IDS = new Set(['wawancara', 'rapat', 'kuliah']);
@@ -19,13 +20,15 @@ const S = {
   transcripts: 'transcripts',
   audio: 'audio',
   folders: 'folders',
+  quotes: 'quotes',
   meta: 'meta',
 } as const;
-const ALL_STORES = [LEGACY_STORE, S.projects, S.recordings, S.transcripts, S.audio, S.folders, S.meta];
+const ALL_STORES = [LEGACY_STORE, S.projects, S.recordings, S.transcripts, S.audio, S.folders, S.quotes, S.meta];
 
 export interface SavedWorkspace {
   projects?: ProjectRecord[];
   folders?: FolderRecord[];
+  quotes?: QuoteRecord[];
   recordings: Recording[];
   drafts: Record<string, DialogSegment[]>;
   speakerNames: Record<string, Record<string, string>>;
@@ -137,6 +140,11 @@ export function openWorkspaceDatabase(): Promise<IDBDatabase> {
       }
       if (!db.objectStoreNames.contains(S.transcripts)) db.createObjectStore(S.transcripts, { keyPath: 'recordingId' });
       if (!db.objectStoreNames.contains(S.audio)) db.createObjectStore(S.audio);
+      if (!db.objectStoreNames.contains(S.quotes)) {
+        const quoteStore = db.createObjectStore(S.quotes, { keyPath: 'id' });
+        quoteStore.createIndex('projectId', 'projectId');
+        quoteStore.createIndex('recordingId', 'recordingId');
+      }
       if (!db.objectStoreNames.contains(S.meta)) db.createObjectStore(S.meta);
     };
     request.onsuccess = () => {
@@ -226,6 +234,15 @@ async function applySnapshot(tx: IDBTransaction, ws: SavedWorkspace, now: number
   if (ws.folders) {
     for (const f of ws.folders) {
       folders.put(f);
+    }
+  }
+
+  if (ws.quotes !== undefined) {
+    const quoteStore = tx.objectStore(S.quotes);
+    for (const q of ws.quotes) {
+      if (!isDemoRecordingId(q.recordingId)) {
+        quoteStore.put(q);
+      }
     }
   }
 
@@ -813,8 +830,8 @@ export async function loadWorkspace(): Promise<SavedWorkspace | null> {
   const db = await openWorkspaceDatabase();
   try {
     await migrateLegacyWorkspace(db);
-    return await inTransaction(db, [S.recordings, S.transcripts, S.audio, S.meta, S.projects, S.folders], 'readonly', async tx => {
-      const [records, transcriptList, audioKeys, audioValues, activeId, selectedModel, projects, folders] = await Promise.all([
+    return await inTransaction(db, [S.recordings, S.transcripts, S.audio, S.meta, S.projects, S.folders, S.quotes], 'readonly', async tx => {
+      const [records, transcriptList, audioKeys, audioValues, activeId, selectedModel, projects, folders, quoteList] = await Promise.all([
         request(tx.objectStore(S.recordings).getAll() as IDBRequest<RecordingRecord[]>),
         request(tx.objectStore(S.transcripts).getAll() as IDBRequest<TranscriptRecord[]>),
         request(tx.objectStore(S.audio).getAllKeys() as IDBRequest<IDBValidKey[]>),
@@ -823,14 +840,19 @@ export async function loadWorkspace(): Promise<SavedWorkspace | null> {
         request(tx.objectStore(S.meta).get('selectedModel') as IDBRequest<SavedWorkspace['selectedModel']>),
         request(tx.objectStore(S.projects).getAll() as IDBRequest<ProjectRecord[]>),
         request(tx.objectStore(S.folders).getAll() as IDBRequest<FolderRecord[]>),
+        request(tx.objectStore(S.quotes).getAll() as IDBRequest<QuoteRecord[]>),
       ]);
       const userRecords = records.filter(r => !isDemoRecordingId(r.id));
-      if (!userRecords.length && !projects.length) return null;
+      const userQuotes = (quoteList ?? [])
+        .filter(q => !isDemoRecordingId(q.recordingId))
+        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      if (!userRecords.length && !projects.length && !userQuotes.length) return null;
 
       const transcripts = new Map(transcriptList.map(item => [item.recordingId, item]));
       const result: SavedWorkspace = {
         projects,
         folders,
+        quotes: userQuotes,
         recordings: [],
         drafts: {},
         speakerNames: {},
@@ -914,6 +936,106 @@ export async function saveWorkspace(value: SavedWorkspace) {
   try {
     await migrateLegacyWorkspace(db);
     await inTransaction(db, ALL_STORES, 'readwrite', tx => applySnapshot(tx, value, Date.now()));
+  } finally {
+    db.close();
+  }
+}
+
+/* ========================================================================= */
+/* QUOTE CRUD (P2 Evidence & Quote Workspace)                                */
+/* ========================================================================= */
+
+export async function saveQuote(
+  quote: Omit<QuoteRecord, 'id' | 'createdAt' | 'updatedAt'> &
+    Partial<Pick<QuoteRecord, 'id' | 'createdAt' | 'updatedAt'>>
+): Promise<QuoteRecord> {
+  if (typeof indexedDB === 'undefined') {
+    throw new Error('Penyimpanan lokal tidak tersedia.');
+  }
+  if (isDemoRecordingId(quote.recordingId)) {
+    throw new Error('Kutipan dari rekaman contoh tidak disimpan ke project.');
+  }
+  const cleanQuoteText = quote.quoteText.trim();
+  if (!cleanQuoteText) {
+    throw new Error('Teks kutipan tidak boleh kosong.');
+  }
+
+  const db = await openWorkspaceDatabase();
+  try {
+    await migrateLegacyWorkspace(db);
+    const now = Date.now();
+    const record: QuoteRecord = {
+      ...quote,
+      id: quote.id?.trim() || `quote-${now}-${Math.random().toString(36).slice(2, 8)}`,
+      quoteText: cleanQuoteText,
+      annotation: (quote.annotation ?? '').trim(),
+      tags: cleanTags(quote.tags ?? []),
+      createdAt: quote.createdAt ?? now,
+      updatedAt: quote.updatedAt ?? now,
+    };
+    await inTransaction(db, [S.quotes], 'readwrite', async tx => {
+      tx.objectStore(S.quotes).put(record);
+    });
+    return record;
+  } finally {
+    db.close();
+  }
+}
+
+export async function updateQuote(
+  quoteId: string,
+  patch: Partial<Omit<QuoteRecord, 'id' | 'projectId' | 'recordingId' | 'createdAt'>>
+): Promise<QuoteRecord> {
+  if (typeof indexedDB === 'undefined') {
+    throw new Error('Penyimpanan lokal tidak tersedia.');
+  }
+  const db = await openWorkspaceDatabase();
+  try {
+    await migrateLegacyWorkspace(db);
+    return await inTransaction(db, [S.quotes], 'readwrite', async tx => {
+      const store = tx.objectStore(S.quotes);
+      const existing = await request(store.get(quoteId) as IDBRequest<QuoteRecord | undefined>);
+      if (!existing) throw new Error('Kutipan tidak ditemukan.');
+      const updated: QuoteRecord = {
+        ...existing,
+        ...patch,
+        quoteText: patch.quoteText !== undefined ? patch.quoteText.trim() || existing.quoteText : existing.quoteText,
+        annotation: patch.annotation !== undefined ? patch.annotation.trim() : existing.annotation,
+        tags: patch.tags !== undefined ? cleanTags(patch.tags) : existing.tags,
+        updatedAt: Date.now(),
+      };
+      store.put(updated);
+      return updated;
+    });
+  } finally {
+    db.close();
+  }
+}
+
+export async function deleteQuote(quoteId: string): Promise<void> {
+  if (typeof indexedDB === 'undefined') return;
+  const db = await openWorkspaceDatabase();
+  try {
+    await migrateLegacyWorkspace(db);
+    await inTransaction(db, [S.quotes], 'readwrite', async tx => {
+      tx.objectStore(S.quotes).delete(quoteId);
+    });
+  } finally {
+    db.close();
+  }
+}
+
+export async function listQuotes(projectId?: string): Promise<QuoteRecord[]> {
+  if (typeof indexedDB === 'undefined') return [];
+  const db = await openWorkspaceDatabase();
+  try {
+    await migrateLegacyWorkspace(db);
+    return await inTransaction(db, [S.quotes], 'readonly', async tx => {
+      const all = await request(tx.objectStore(S.quotes).getAll() as IDBRequest<QuoteRecord[]>);
+      return (all ?? [])
+        .filter(q => !isDemoRecordingId(q.recordingId) && (!projectId || q.projectId === projectId))
+        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    });
   } finally {
     db.close();
   }
