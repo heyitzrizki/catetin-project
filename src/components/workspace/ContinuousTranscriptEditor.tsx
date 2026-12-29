@@ -10,6 +10,7 @@ import {
   Merge,
   PencilLine,
   Plus,
+  Quote,
   RotateCcw,
   Scissors,
   Search,
@@ -85,6 +86,14 @@ interface Props {
   onResumeFollowPlayback?: () => void;
   onSuspendFollowPlayback?: () => void;
   searchInputRef?: React.RefObject<HTMLInputElement | null>;
+  // P2 Evidence & Quote Workspace prop (optional; zero quote UI rendered when omitted)
+  onRequestSaveQuote?: (draft: {
+    segment: DialogSegment;
+    speakerLabel: string;
+    selectedText: string;
+    selectionStart?: number;
+    selectionEnd?: number;
+  }) => void;
 }
 
 function EditableSegment({
@@ -93,6 +102,7 @@ function EditableSegment({
   onUpdate,
   onFocusSegment,
   onCaretPosition,
+  onSelectionRange,
   contentLanguage,
 }: {
   segment: DialogSegment;
@@ -101,6 +111,7 @@ function EditableSegment({
   onUpdate: Props['onUpdateText'];
   onFocusSegment?: () => void;
   onCaretPosition?: (offset: number) => void;
+  onSelectionRange?: (range: { text: string; start: number; end: number } | null) => void;
 }) {
   const ref = useRef<HTMLParagraphElement>(null);
   // Keep the DOM stable while typing, including when a search filter changes.
@@ -111,15 +122,40 @@ function EditableSegment({
   }, [segment.id, segment.text]);
 
   const captureCaret = () => {
-    if (!onCaretPosition || !ref.current || typeof window === 'undefined') return;
+    if (!ref.current || typeof window === 'undefined') return;
     const selection = window.getSelection();
-    if (!selection || selection.rangeCount === 0) return;
+    if (!selection || selection.rangeCount === 0) {
+      onSelectionRange?.(null);
+      return;
+    }
     const range = selection.getRangeAt(0);
     if (!ref.current.contains(range.startContainer)) return;
-    const preRange = range.cloneRange();
-    preRange.selectNodeContents(ref.current);
-    preRange.setEnd(range.startContainer, range.startOffset);
-    onCaretPosition(preRange.toString().length);
+
+    if (onCaretPosition) {
+      const preRange = range.cloneRange();
+      preRange.selectNodeContents(ref.current);
+      preRange.setEnd(range.startContainer, range.startOffset);
+      onCaretPosition(preRange.toString().length);
+    }
+
+    if (onSelectionRange) {
+      if (!selection.isCollapsed && ref.current.contains(range.endContainer)) {
+        const selectedRaw = selection.toString();
+        if (selectedRaw.trim().length > 0) {
+          const preStart = range.cloneRange();
+          preStart.selectNodeContents(ref.current);
+          preStart.setEnd(range.startContainer, range.startOffset);
+          const start = preStart.toString().length;
+          onSelectionRange({
+            text: selectedRaw,
+            start,
+            end: start + selectedRaw.length,
+          });
+          return;
+        }
+      }
+      onSelectionRange(null);
+    }
   };
 
   return (
@@ -139,7 +175,9 @@ function EditableSegment({
         captureCaret();
       }}
       onClick={captureCaret}
+      onMouseUp={captureCaret}
       onKeyUp={captureCaret}
+      onSelect={captureCaret}
       onBlur={event => onUpdate(segment.id, event.currentTarget.textContent || '')}
       onPaste={event => {
         event.preventDefault();
@@ -199,11 +237,15 @@ export function ContinuousTranscriptEditor({
   onResumeFollowPlayback,
   onSuspendFollowPlayback,
   searchInputRef,
+  onRequestSaveQuote,
 }: Props) {
   const [editing, setEditing] = useState<number | null>(null);
   const [draftName, setDraftName] = useState('');
   const [internalSelectedId, setInternalSelectedId] = useState<number | null>(null);
   const [caretBySegment, setCaretBySegment] = useState<Record<number, number>>({});
+  const [selectionBySegment, setSelectionBySegment] = useState<
+    Record<number, { text: string; start: number; end: number } | null>
+  >({});
   const [reassigningId, setReassigningId] = useState<number | null>(null);
   const [customSpeakerDraft, setCustomSpeakerDraft] = useState('');
   const [splittingId, setSplittingId] = useState<number | null>(null);
@@ -309,7 +351,9 @@ export function ContinuousTranscriptEditor({
     setSplittingId(segment.id);
   };
 
-  const hasAnyP1Editing = Boolean(onReassignSegmentSpeaker || onSplitSegment || onMergeWithNext);
+  const hasAnyP1Editing = Boolean(
+    onReassignSegmentSpeaker || onSplitSegment || onMergeWithNext || onRequestSaveQuote
+  );
   const showFindReplaceControls = Boolean(onToggleFindReplace || onReplaceOne || onReplaceAll);
 
   const handleFindInputChange = (val: string) => {
@@ -777,6 +821,28 @@ export function ContinuousTranscriptEditor({
                             <span>{t("Ubah pembicara")}</span>
                           </button>
                         )}
+                        {onRequestSaveQuote && segment.text.trim().length > 0 && (
+                          <button
+                            type="button"
+                            onClick={e => {
+                              e.stopPropagation();
+                              const sel = selectionBySegment[segment.id];
+                              const selectedText = sel?.text?.trim() ? sel.text : segment.text;
+                              onRequestSaveQuote({
+                                segment,
+                                speakerLabel: name,
+                                selectedText,
+                                ...(sel?.text?.trim()
+                                  ? { selectionStart: sel.start, selectionEnd: sel.end }
+                                  : {}),
+                              });
+                            }}
+                            className="segment-action-btn"
+                          >
+                            <Quote className="size-3" aria-hidden="true" />
+                            <span>{t("Simpan kutipan")}</span>
+                          </button>
+                        )}
                       </div>
                     )}
                   </div>
@@ -982,6 +1048,11 @@ export function ContinuousTranscriptEditor({
                       }}
                       onCaretPosition={offset =>
                         setCaretBySegment(prev => ({ ...prev, [segment.id]: offset }))
+                      }
+                      onSelectionRange={
+                        onRequestSaveQuote
+                          ? range => setSelectionBySegment(prev => ({ ...prev, [segment.id]: range }))
+                          : undefined
                       }
                       contentLanguage={isCustom ? undefined : "id"}
                     />

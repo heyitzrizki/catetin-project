@@ -5,7 +5,7 @@ import { useAccountSession } from '@/features/account/use-account-session';
 import { recordUsageEvent } from '@/features/account/account-api';
 import { t, useLanguage } from '@/lib/i18n';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, FileAudio, Info, Plus, Upload, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, FileAudio, Info, Plus, Quote, Upload, X } from 'lucide-react';
 import { LandingPage, questions } from '@/components/LandingPage';
 import { PricingPage, type PricingPendingContext } from '@/components/pricing/PricingPage';
 import { PrivacyPolicyPage, TermsOfServicePage } from '@/components/legal/LegalPages';
@@ -20,6 +20,8 @@ import { ManageTagsDialog } from '@/components/dashboard/ManageTagsDialog';
 import { MoveFolderDialog } from '@/components/dashboard/MoveFolderDialog';
 import { ExportDialog } from '@/components/dashboard/ExportDialog';
 import { ImportDialog } from '@/components/dashboard/ImportDialog';
+import { SaveQuoteDialog } from '@/components/quotes/SaveQuoteDialog';
+import { QuoteWorkspaceView } from '@/components/quotes/QuoteWorkspaceView';
 import { StartTranscriptionDialog } from '@/components/transcription/StartTranscriptionDialog';
 import { useLocalRecording } from '@/features/recording/use-local-recording';
 import { RecordingConsentDialog } from '@/components/recording/RecordingConsentDialog';
@@ -46,22 +48,28 @@ import {
   createFolder,
   createProject,
   deleteFolder,
+  deleteQuote,
   getWorkspaceStats,
   isDemoRecordingId,
   listAllTags,
   listFolders,
   listProjectSummaries,
+  listQuotes,
   listRecentRecordings,
   loadWorkspace,
   renameFolder,
+  saveQuote,
   saveWorkspace,
   setRecordingFolder,
   setRecordingTags,
+  updateQuote,
   type FolderRecord,
   type ProjectSummary,
   type RecentRecording,
   type WorkspaceStats,
 } from '@/features/workspace/workspace-store';
+import { createQuoteDraftFromSegment } from '@/features/quotes/quote-ops';
+import type { QuoteDraftInput, QuoteRecord } from '@/features/quotes/quote-types';
 import {
   inspectAudioFile,
   inspectCloudAudioFile,
@@ -133,7 +141,7 @@ export default function App() {
     const saved = loadPendingCheckoutContext();
     return saved ? { contextId: saved.recordingId, jobId: saved.jobId, title: saved.recordingTitle } : null;
   });
-  const [studioView, setStudioView] = useState<'dashboard' | 'editor'>('dashboard');
+  const [studioView, setStudioView] = useState<'dashboard' | 'editor' | 'quotes'>('dashboard');
   const [activeProjectId, setActiveProjectId] = useState<string | null>(null);
   const [dashboardProjects, setDashboardProjects] = useState<ProjectSummary[]>([]);
   const [dashboardRecents, setDashboardRecents] = useState<RecentRecording[]>([]);
@@ -145,6 +153,9 @@ export default function App() {
   });
   const [folders, setFolders] = useState<FolderRecord[]>([]);
   const [allTags, setAllTags] = useState<string[]>([]);
+  const [quotes, setQuotes] = useState<QuoteRecord[]>([]);
+  const [saveQuoteDraft, setSaveQuoteDraft] = useState<QuoteDraftInput | null>(null);
+  const [saveQuoteBusy, setSaveQuoteBusy] = useState(false);
 
   // Dialog states
   const [newProjectOpen, setNewProjectOpen] = useState(false);
@@ -228,6 +239,7 @@ export default function App() {
   historyByRecordingRef.current = historyByRecording;
   const restoredPlaybackIdRef = useRef<string | null>(null);
   const lastPersistedTimeRef = useRef<number>(-1);
+  const quoteJumpTargetRef = useRef<{ recordingId: string; seconds: number; autoplay: boolean } | null>(null);
   const shortcutHandlersRef = useRef<{
     hasOpenModal: boolean;
     togglePlay: () => void;
@@ -268,18 +280,20 @@ export default function App() {
 
   const refreshDashboardData = async () => {
     try {
-      const [summaries, recents, stats, folderList, tagList] = await Promise.all([
+      const [summaries, recents, stats, folderList, tagList, quoteList] = await Promise.all([
         listProjectSummaries(),
         listRecentRecordings(6),
         getWorkspaceStats(),
         listFolders(),
         listAllTags(),
+        listQuotes(),
       ]);
       setDashboardProjects(summaries);
       setDashboardRecents(recents);
       setDashboardStats(stats);
       setFolders(folderList);
       setAllTags(tagList);
+      setQuotes(quoteList);
       return summaries;
     } catch {
       return [];
@@ -312,6 +326,9 @@ export default function App() {
         }
         if (saved.folders?.length) {
           setFolders(saved.folders);
+        }
+        if (saved.quotes) {
+          setQuotes(saved.quotes);
         }
         setDrafts(saved.drafts ?? {});
         setSpeakerNames(saved.speakerNames ?? {});
@@ -479,7 +496,9 @@ export default function App() {
       : page === 'studio'
       ? (studioView === 'dashboard'
           ? formatDocumentTitle('Dashboard', { isStudio: true })
-          : formatDocumentTitle(t(active.title), { isStudio: true }))
+          : studioView === 'quotes'
+            ? formatDocumentTitle(t('Kutipan'), { isStudio: true })
+            : formatDocumentTitle(t(active.title), { isStudio: true }))
       : t('Page title');
     window.scrollTo({ top: 0, behavior: 'instant' });
     requestAnimationFrame(() => document.getElementById('main-content')?.focus({ preventScroll: true }));
@@ -497,7 +516,9 @@ export default function App() {
       : page === 'studio'
       ? (studioView === 'dashboard'
           ? formatDocumentTitle('Dashboard', { isStudio: true })
-          : formatDocumentTitle(t(active.title), { isStudio: true }))
+          : studioView === 'quotes'
+            ? formatDocumentTitle(t('Kutipan'), { isStudio: true })
+            : formatDocumentTitle(t(active.title), { isStudio: true }))
       : t('Page title');
   }, [language, page, studioView, active?.title]);
 
@@ -911,6 +932,125 @@ export default function App() {
     });
   };
 
+  const handleRequestSaveQuote = (input: {
+    segment: DialogSegment;
+    speakerLabel: string;
+    selectedText: string;
+    selectionStart?: number;
+    selectionEnd?: number;
+  }) => {
+    if (!active || activeProjectId === 'demo' || isDemoRecordingId(active.id)) {
+      notify(t('Simpan kutipan hanya tersedia di project rekaman milikmu.'));
+      return;
+    }
+    const targetProject = active.projectId || activeProjectId || 'project-default';
+    const segIdx = segments.findIndex(s => s.id === input.segment.id);
+    const nextSegmentStartSec = segIdx >= 0 ? segments[segIdx + 1]?.seconds : undefined;
+    const draft = createQuoteDraftFromSegment({
+      projectId: targetProject,
+      recording: active,
+      segment: input.segment,
+      speakerLabel: input.speakerLabel,
+      selectedText: input.selectedText,
+      selectionStart: input.selectionStart,
+      selectionEnd: input.selectionEnd,
+      nextSegmentStartSec,
+    });
+    if (!draft) {
+      notify(t('Segmen ini tidak dapat disimpan sebagai kutipan.'));
+      return;
+    }
+    setSaveQuoteDraft(draft);
+  };
+
+  const handleConfirmSaveQuote = async (payload: { annotation: string; tags: string[] }) => {
+    if (!saveQuoteDraft) return;
+    setSaveQuoteBusy(true);
+    try {
+      const saved = await saveQuote({
+        ...saveQuoteDraft,
+        annotation: payload.annotation,
+        tags: payload.tags,
+      });
+      setQuotes(prev => [saved, ...prev.filter(q => q.id !== saved.id)]);
+      setSaveQuoteDraft(null);
+      notify(t('Kutipan tersimpan di project ini.'));
+    } catch {
+      notify(t('Kutipan gagal disimpan. Periksa ruang penyimpanan browser.'));
+    } finally {
+      setSaveQuoteBusy(false);
+    }
+  };
+
+  const handleUpdateQuote = async (quoteId: string, patch: Partial<QuoteRecord>) => {
+    try {
+      const updated = await updateQuote(quoteId, patch);
+      setQuotes(prev => prev.map(q => (q.id === quoteId ? updated : q)));
+      notify(t('Kutipan diperbarui.'));
+    } catch {
+      notify(t('Kutipan gagal diperbarui.'));
+    }
+  };
+
+  const handleDeleteQuote = async (quoteId: string) => {
+    try {
+      await deleteQuote(quoteId);
+      setQuotes(prev => prev.filter(q => q.id !== quoteId));
+      notify(t('Kutipan dihapus.'));
+    } catch {
+      notify(t('Kutipan gagal dihapus.'));
+    }
+  };
+
+  const handleJumpToQuoteSource = (target: {
+    recordingId: string;
+    projectId: string;
+    seconds: number;
+    segmentId: number | null;
+    autoplay?: boolean;
+  }) => {
+    const rec = availableRecordingsRef.current.find(r => r.id === target.recordingId);
+    if (!rec) {
+      notify(t('Sumber tidak tersedia.'));
+      return;
+    }
+    const targetProject = target.projectId || rec.projectId || activeProjectId;
+    if (targetProject) setActiveProjectId(targetProject);
+    setSidebarFolderFilter('all');
+    setPage('studio');
+    setStudioView('editor');
+    if (location.hash !== '#studio') location.hash = 'studio';
+
+    const switchingRecording = target.recordingId !== activeId;
+    if (switchingRecording) {
+      loadRecording(target.recordingId);
+    }
+    setSelectedSegmentId(target.segmentId);
+    setCurrentTime(Math.max(0, Math.min(target.seconds, rec.durationSec || target.seconds)));
+
+    const hasAudio = Boolean(audioSources[target.recordingId]);
+    if (hasAudio && audioRef.current && !switchingRecording) {
+      try {
+        audioRef.current.currentTime = Math.max(0, Math.min(target.seconds, rec.durationSec || target.seconds));
+        if (target.autoplay) {
+          void audioRef.current.play().catch(() => {});
+        }
+      } catch {
+        quoteJumpTargetRef.current = {
+          recordingId: target.recordingId,
+          seconds: target.seconds,
+          autoplay: Boolean(target.autoplay),
+        };
+      }
+    } else {
+      quoteJumpTargetRef.current = {
+        recordingId: target.recordingId,
+        seconds: target.seconds,
+        autoplay: Boolean(target.autoplay && hasAudio),
+      };
+    }
+  };
+
   const reloadWorkspaceState = async () => {
     const saved = await loadWorkspace();
     if (saved) {
@@ -930,6 +1070,9 @@ export default function App() {
       }
       if (saved.folders?.length) {
         setFolders(saved.folders);
+      }
+      if (saved.quotes) {
+        setQuotes(saved.quotes);
       }
       setDrafts(saved.drafts ?? {});
       setSpeakerNames(saved.speakerNames ?? {});
@@ -1925,6 +2068,7 @@ export default function App() {
       importDialogOpen ||
       toolsOpen ||
       shortcutsOpen ||
+      Boolean(saveQuoteDraft) ||
       infoPage !== null ||
       recording.isConsentOpen ||
       recording.isSetupOpen ||
@@ -2136,6 +2280,15 @@ export default function App() {
           onRecoverSession={recording.recoverDraftSession}
           onDiscardSession={recording.requestDiscardDraft}
           isRecoveringSession={recording.isRecovering}
+          quotes={quotes}
+          drafts={drafts}
+          speakerNamesByRecording={speakerNamesByRecording}
+          audioSources={audioSources}
+          activeProjectId={activeProjectId}
+          onSelectProjectId={setActiveProjectId}
+          onJumpToQuoteSource={handleJumpToQuoteSource}
+          onUpdateQuote={handleUpdateQuote}
+          onDeleteQuote={handleDeleteQuote}
         />
       </main>
     ) : (
@@ -2162,6 +2315,43 @@ export default function App() {
               <span>{activeProjectTitle.toUpperCase()}</span>
               <h2>{t("Ruang rekamanmu.")}</h2>
             </div>
+
+            {activeProjectId !== 'demo' && (
+              <nav className="studio-project-nav my-3 grid grid-cols-2 gap-1 rounded-lg border border-[var(--border)] bg-[var(--background)] p-1" aria-label={t("Navigasi project")}>
+                <button
+                  type="button"
+                  onClick={() => setStudioView('editor')}
+                  aria-current={studioView === 'editor' ? 'page' : undefined}
+                  className={`inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-md px-2 text-xs font-semibold transition-colors ${
+                    studioView === 'editor'
+                      ? 'bg-[#172F49] text-white'
+                      : 'text-[#152B41] hover:bg-[var(--accent)]'
+                  }`}
+                >
+                  <FileAudio className="size-3.5 shrink-0" aria-hidden="true" />
+                  <span>{t("Rekaman")}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setStudioView('quotes')}
+                  aria-current={studioView === 'quotes' ? 'page' : undefined}
+                  className={`inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-md px-2 text-xs font-semibold transition-colors ${
+                    studioView === 'quotes'
+                      ? 'bg-[#172F49] text-white'
+                      : 'text-[#152B41] hover:bg-[var(--accent)]'
+                  }`}
+                >
+                  <Quote className="size-3.5 shrink-0" aria-hidden="true" />
+                  <span>
+                    {t("Kutipan")}
+                    {activeProjectId && quotes.some(q => q.projectId === activeProjectId)
+                      ? ` (${quotes.filter(q => q.projectId === activeProjectId).length})`
+                      : ''}
+                  </span>
+                </button>
+              </nav>
+            )}
+
             <Button variant="outline" onClick={() => handleOpenUpload(activeProjectId ?? undefined)}>
               <Upload aria-hidden="true" />{t("Buka rekaman")}
             </Button>
@@ -2242,8 +2432,11 @@ export default function App() {
                   >
                     <button
                       type="button"
-                      aria-current={activeId === item.id ? 'true' : undefined}
-                      onClick={() => loadRecording(item.id)}
+                      aria-current={studioView === 'editor' && activeId === item.id ? 'true' : undefined}
+                      onClick={() => {
+                        loadRecording(item.id);
+                        setStudioView('editor');
+                      }}
                       className="w-full text-left p-2 flex items-start gap-2.5 min-w-0"
                     >
                       <FileAudio className="size-4 text-[var(--primary)] mt-1 flex-shrink-0" aria-hidden="true" />
@@ -2280,7 +2473,28 @@ export default function App() {
             </div>
           </aside>
 
-          {baseProjectRecordings.length === 0 ? (
+          {studioView === 'quotes' ? (
+            <div className="studio-content p-4 sm:p-6 lg:p-8 overflow-y-auto">
+              <QuoteWorkspaceView
+                projects={dashboardProjects}
+                activeProjectId={activeProjectId}
+                onSelectProjectId={setActiveProjectId}
+                quotes={quotes}
+                recordings={availableRecordings.filter(r => !isDemoRecordingId(r.id))}
+                drafts={drafts}
+                speakerNamesByRecording={speakerNamesByRecording}
+                audioSources={audioSources}
+                onJumpToSource={handleJumpToQuoteSource}
+                onUpdateQuote={handleUpdateQuote}
+                onDeleteQuote={handleDeleteQuote}
+                onOpenStudioRecording={projectId => {
+                  if (projectId) handleOpenProject(projectId);
+                  else setStudioView('editor');
+                }}
+                onCreateProjectClick={() => setNewProjectOpen(true)}
+              />
+            </div>
+          ) : baseProjectRecordings.length === 0 ? (
             <div className="studio-content flex items-center justify-center min-h-[400px]">
               <div className="p-8 text-center bg-[var(--card)] border border-[var(--border)] rounded-xl max-w-md mx-auto shadow-sm">
                 <FileAudio className="size-12 mx-auto text-[var(--muted-foreground)] mb-3" aria-hidden="true" />
@@ -2377,6 +2591,11 @@ export default function App() {
                   onResumeFollowPlayback={() => setFollowPausedByUser(false)}
                   onSuspendFollowPlayback={() => setFollowPausedByUser(true)}
                   searchInputRef={findInputRef}
+                  onRequestSaveQuote={
+                    activeProjectId !== 'demo' && !isDemoRecordingId(effectiveId)
+                      ? handleRequestSaveQuote
+                      : undefined
+                  }
                   onApplyReconciledTranscript={() => {
                     if (!activeConflictSegments) return;
                     setDrafts(prev => ({ ...prev, [effectiveId]: activeConflictSegments }));
@@ -2607,9 +2826,20 @@ export default function App() {
       </DialogContent>
     </Dialog>
 
+    <SaveQuoteDialog
+      open={Boolean(saveQuoteDraft)}
+      draft={saveQuoteDraft}
+      existingTags={allTags}
+      busy={saveQuoteBusy}
+      onOpenChange={open => {
+        if (!open) setSaveQuoteDraft(null);
+      }}
+      onConfirm={handleConfirmSaveQuote}
+    />
+
     <Dialog open={infoPage !== null} onOpenChange={open => { if (!open) setInfoPage(null); }}><DialogContent><DialogHeader><DialogTitle>{infoPage === 'about' ? t("Setiap cerita layak dicatat.") : infoPage === 'pricing' ? t("Harga & lisensi") : t("Pertanyaan tentang Catetin")}</DialogTitle><DialogDescription>{infoPage === 'about' ? t("Catetin adalah ruang kerja transkripsi cloud privat untuk mengolah, menyunting, dan mengekspor naskah percakapan.") : infoPage === 'pricing' ? t("Mulai dari pratinjau gratis 3 menit, lanjut ke top-up Coba atau paket bulanan saat jalur cloud dibuka.") : t("Yang perlu diketahui sebelum mulai.")}</DialogDescription></DialogHeader>{infoPage === 'about' ? <div className="about-copy"><p>{t("Catetin dirancang untuk transkripsi cloud dengan pemisahan pembicara otomatis tanpa membaca, menjual, atau melatih AI Catetin dari rekaman Anda.")}</p><p>{t("Naskah dapat disunting langsung di Studio dan diekspor kapan saja sebagai TXT, SRT, dokumen kompatibel Word (.doc), atau arsip .catetin.")}</p><Button onClick={() => { setInfoPage(null); openStudio(); }}>{t("Coba Studio")} <ArrowRight aria-hidden="true" /></Button></div> : infoPage === 'pricing' ? <div className="about-copy"><p>{t("Arah harga cloud: Pratinjau Gratis 3 menit (1x/akun), Coba Rp10.000 (sekitar 100 menit, Rp99/menit), Plus Rp59.000/bulan (10 jam), dan Pro Rp119.000/bulan (25 jam). Pembelian belum dibuka pada tahap ini.")}</p><div className="flex flex-wrap gap-2"><Button onClick={() => { setInfoPage(null); location.hash = '#pricing'; }}>{t("Lihat halaman harga")}</Button><Button variant="outline" onClick={() => { setInfoPage(null); openStudio(); }}>{t("Buka Studio")} <ArrowRight aria-hidden="true" /></Button></div></div> : <Accordion type="single" collapsible>{questions.map(([question, answer], index) => <AccordionItem key={t(question)} value={String(index)}><AccordionTrigger>{t(question)}</AccordionTrigger><AccordionContent>{t(answer)}</AccordionContent></AccordionItem>)}</Accordion>}</DialogContent></Dialog>
 
-    <audio ref={audioRef} src={audioSrc} preload="metadata" onLoadedMetadata={event => { const duration = event.currentTarget.duration; if (Number.isFinite(duration)) setAvailableRecordings(previous => previous.map(item => item.id === effectiveId ? { ...item, durationSec: duration } : item)); setAudioLoading(false); }} onCanPlay={() => setAudioLoading(false)} onTimeUpdate={event => { if (audioSrc) setCurrentTime(event.currentTarget.currentTime); }} onPlay={() => setIsPlaying(true)} onPause={() => setIsPlaying(false)} onEnded={() => setIsPlaying(false)} onError={() => { if (audioSrc) { setAudioLoading(false); setIsPlaying(false); setAudioError(t("Format rekaman ini tidak dapat dibaca oleh peramban.")); } }} />
+    <audio ref={audioRef} src={audioSrc} preload="metadata" onLoadedMetadata={event => { const duration = event.currentTarget.duration; if (Number.isFinite(duration)) setAvailableRecordings(previous => previous.map(item => item.id === effectiveId ? { ...item, durationSec: duration } : item)); const pendingJump = quoteJumpTargetRef.current; if (pendingJump && pendingJump.recordingId === effectiveId) { const clamped = Math.max(0, Math.min(pendingJump.seconds, Number.isFinite(duration) ? duration : pendingJump.seconds)); event.currentTarget.currentTime = clamped; setCurrentTime(clamped); quoteJumpTargetRef.current = null; if (pendingJump.autoplay) void event.currentTarget.play().catch(() => {}); } setAudioLoading(false); }} onCanPlay={() => setAudioLoading(false)} onTimeUpdate={event => { if (audioSrc) setCurrentTime(event.currentTarget.currentTime); }} onPlay={() => setIsPlaying(true)} onPause={() => setIsPlaying(false)} onEnded={() => setIsPlaying(false)} onError={() => { if (audioSrc) { setAudioLoading(false); setIsPlaying(false); setAudioError(t("Format rekaman ini tidak dapat dibaca oleh peramban.")); } }} />
     <div className="toast-region" role="status" aria-live="polite" aria-atomic="true">{toast && <div className="app-toast"><Check className="size-4" aria-hidden="true" /><p>{t(toast)}</p><button onClick={() => setToast('')} aria-label={t("Tutup pemberitahuan")}><X className="size-4" aria-hidden="true" /></button></div>}</div>
   </div>;
 }

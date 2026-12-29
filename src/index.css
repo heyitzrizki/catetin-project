@@ -2289,4 +2289,23 @@ mark { color: var(--primary); background: #e5ecfa; padding: 1px 3px; border-radi
   .studio-shell .transport-main {
     gap: 4px;
   }
+  .studio-project-nav button {
+    min-height: 44px;
+  }
+}
+
+/* P2 Evidence & Quote Workspace */
+.quote-workspace {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+.quote-workspace select:focus-visible,
+.quote-workspace input:focus-visible,
+.quote-workspace textarea:focus-visible {
+  outline: 2px solid #172f49;
+  outline-offset: 2px;
+}
+.studio-project-nav button:focus-visible {
+  outline: 2px solid #172f49;
+  outline-offset: 2px;
 }

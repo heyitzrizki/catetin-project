@@ -4122,5 +4122,265 @@
   "Ulangi": {
     "id": "Ulangi",
     "en": "Redo"
+  },
+  "Kutipan": {
+    "id": "Kutipan",
+    "en": "Quotes"
+  },
+  "Simpan kutipan hanya tersedia di project rekaman milikmu.": {
+    "id": "Simpan kutipan hanya tersedia di project rekaman milikmu.",
+    "en": "Saving quotes is only available inside your own recording projects."
+  },
+  "Segmen ini tidak dapat disimpan sebagai kutipan.": {
+    "id": "Segmen ini tidak dapat disimpan sebagai kutipan.",
+    "en": "This segment cannot be saved as a quote."
+  },
+  "Kutipan tersimpan di project ini.": {
+    "id": "Kutipan tersimpan di project ini.",
+    "en": "Quote saved to this project."
+  },
+  "Kutipan gagal disimpan. Periksa ruang penyimpanan browser.": {
+    "id": "Kutipan gagal disimpan. Periksa ruang penyimpanan browser.",
+    "en": "Quote could not be saved. Check browser storage space."
+  },
+  "Kutipan diperbarui.": {
+    "id": "Kutipan diperbarui.",
+    "en": "Quote updated."
+  },
+  "Kutipan gagal diperbarui.": {
+    "id": "Kutipan gagal diperbarui.",
+    "en": "Quote could not be updated."
+  },
+  "Kutipan dihapus.": {
+    "id": "Kutipan dihapus.",
+    "en": "Quote deleted."
+  },
+  "Kutipan gagal dihapus.": {
+    "id": "Kutipan gagal dihapus.",
+    "en": "Quote could not be deleted."
+  },
+  "Sumber tidak tersedia.": {
+    "id": "Sumber tidak tersedia.",
+    "en": "Source unavailable."
+  },
+  "Navigasi project": {
+    "id": "Navigasi project",
+    "en": "Project navigation"
+  },
+  "Stempel kata": {
+    "id": "Stempel kata",
+    "en": "Word timestamp"
+  },
+  "Waktu segmen": {
+    "id": "Waktu segmen",
+    "en": "Segment timestamp"
+  },
+  "Sumber berubah": {
+    "id": "Sumber berubah",
+    "en": "Source changed"
+  },
+  "Segmen berubah": {
+    "id": "Segmen berubah",
+    "en": "Segment changed"
+  },
+  "Sumber tidak tersedia": {
+    "id": "Sumber tidak tersedia",
+    "en": "Source unavailable"
+  },
+  "Jeda cuplikan": {
+    "id": "Jeda cuplikan",
+    "en": "Pause clip"
+  },
+  "Putar cuplikan": {
+    "id": "Putar cuplikan",
+    "en": "Play clip"
+  },
+  "Posisi cuplikan audio": {
+    "id": "Posisi cuplikan audio",
+    "en": "Audio clip position"
+  },
+  "{count} kutipan diekspor sebagai {format}.": {
+    "id": "{count} kutipan diekspor sebagai {format}.",
+    "en": "{count} quotes exported as {format}."
+  },
+  "Kutipan tersimpan": {
+    "id": "Kutipan tersimpan",
+    "en": "Saved quotes"
+  },
+  "Temukan kembali bukti dari seluruh rekaman dalam project ini.": {
+    "id": "Temukan kembali bukti dari seluruh rekaman dalam project ini.",
+    "en": "Find evidence across all recordings in this project."
+  },
+  "Pilih project untuk kutipan": {
+    "id": "Pilih project untuk kutipan",
+    "en": "Select project for quotes"
+  },
+  "Belum ada project untuk menyimpan kutipan.": {
+    "id": "Belum ada project untuk menyimpan kutipan.",
+    "en": "No project yet for saving quotes."
+  },
+  "Buat project terlebih dahulu, lalu buka rekaman di Studio untuk memilih segmen atau kalimat penting sebagai kutipan.": {
+    "id": "Buat project terlebih dahulu, lalu buka rekaman di Studio untuk memilih segmen atau kalimat penting sebagai kutipan.",
+    "en": "Create a project first, then open a recording in Studio to select key segments or lines as quotes."
+  },
+  "Belum ada kutipan tersimpan di project ini.": {
+    "id": "Belum ada kutipan tersimpan di project ini.",
+    "en": "No saved quotes in this project yet."
+  },
+  "Buka rekaman di Studio, pilih segmen atau blok teks yang ingin disimpan, lalu klik Simpan kutipan. Catatan dan tagmu akan terkumpul rapi di sini.": {
+    "id": "Buka rekaman di Studio, pilih segmen atau blok teks yang ingin disimpan, lalu klik Simpan kutipan. Catatan dan tagmu akan terkumpul rapi di sini.",
+    "en": "Open a recording in Studio, select a segment or text range to keep, and click Save quote. Your notes and tags will collect here."
+  },
+  "Cari kutipan, pembicara, atau tag": {
+    "id": "Cari kutipan, pembicara, atau tag",
+    "en": "Search quotes, speakers, or tags"
+  },
+  "Ekspor TSV": {
+    "id": "Ekspor TSV",
+    "en": "Export TSV"
+  },
+  "Ekspor CSV": {
+    "id": "Ekspor CSV",
+    "en": "Export CSV"
+  },
+  "Semua rekaman": {
+    "id": "Semua rekaman",
+    "en": "All recordings"
+  },
+  "{count} kutipan": {
+    "id": "{count} kutipan",
+    "en": "{count} quotes"
+  },
+  "{count} dipilih": {
+    "id": "{count} dipilih",
+    "en": "{count} selected"
+  },
+  "Batal pilih": {
+    "id": "Batal pilih",
+    "en": "Clear selection"
+  },
+  "Pilih semua": {
+    "id": "Pilih semua",
+    "en": "Select all"
+  },
+  "Tidak ada kutipan yang cocok dengan filter ini.": {
+    "id": "Tidak ada kutipan yang cocok dengan filter ini.",
+    "en": "No quotes match the current filters."
+  },
+  "Pilih kutipan untuk ekspor": {
+    "id": "Pilih kutipan untuk ekspor",
+    "en": "Select quote for export"
+  },
+  "Detail kutipan terpilih": {
+    "id": "Detail kutipan terpilih",
+    "en": "Selected quote details"
+  },
+  "Sumber kutipan": {
+    "id": "Sumber kutipan",
+    "en": "Quote source"
+  },
+  "Kutipan verbatim": {
+    "id": "Kutipan verbatim",
+    "en": "Verbatim quote"
+  },
+  "Segmen sumber telah dibagi, digabung, atau dihapus.": {
+    "id": "Segmen sumber telah dibagi, digabung, atau dihapus.",
+    "en": "The source segment was split, merged, or removed."
+  },
+  "Teks transkrip sumber telah diubah setelah kutipan disimpan.": {
+    "id": "Teks transkrip sumber telah diubah setelah kutipan disimpan.",
+    "en": "The source transcript text was edited after this quote was saved."
+  },
+  "Teks sumber saat ini:": {
+    "id": "Teks sumber saat ini:",
+    "en": "Current source text:"
+  },
+  "Perbarui dari sumber": {
+    "id": "Perbarui dari sumber",
+    "en": "Update from source"
+  },
+  "Pertahankan kutipan asli": {
+    "id": "Pertahankan kutipan asli",
+    "en": "Keep original quote"
+  },
+  "Catatan saya": {
+    "id": "Catatan saya",
+    "en": "My note"
+  },
+  "Edit catatan & tag": {
+    "id": "Edit catatan & tag",
+    "en": "Edit note & tags"
+  },
+  "Tulis catatan pribadimu…": {
+    "id": "Tulis catatan pribadimu…",
+    "en": "Write your own note…"
+  },
+  "Tambah tag…": {
+    "id": "Tambah tag…",
+    "en": "Add tag…"
+  },
+  "Tambah": {
+    "id": "Tambah",
+    "en": "Add"
+  },
+  "Hapus tag {tag}": {
+    "id": "Hapus tag {tag}",
+    "en": "Remove tag {tag}"
+  },
+  "Belum ada catatan.": {
+    "id": "Belum ada catatan.",
+    "en": "No note yet."
+  },
+  "Akses sumber": {
+    "id": "Akses sumber",
+    "en": "Source access"
+  },
+  "Buka pada {time}": {
+    "id": "Buka pada {time}",
+    "en": "Open at {time}"
+  },
+  "Audio lokal tidak tersedia di sesi ini.": {
+    "id": "Audio lokal tidak tersedia di sesi ini.",
+    "en": "Local audio is unavailable in this session."
+  },
+  "Rekaman sumber telah dihapus, kedaluwarsa, atau belum dibuka kembali di perangkat ini.": {
+    "id": "Rekaman sumber telah dihapus, kedaluwarsa, atau belum dibuka kembali di perangkat ini.",
+    "en": "The source recording was deleted, expired, or has not been reopened on this device."
+  },
+  "Hapus kutipan ini secara permanen?": {
+    "id": "Hapus kutipan ini secara permanen?",
+    "en": "Permanently delete this quote?"
+  },
+  "Hapus kutipan": {
+    "id": "Hapus kutipan",
+    "en": "Delete quote"
+  },
+  "Simpan kutipan": {
+    "id": "Simpan kutipan",
+    "en": "Save quote"
+  },
+  "Periksa teks verbatim, lalu tambahkan catatan atau tag bila perlu.": {
+    "id": "Periksa teks verbatim, lalu tambahkan catatan atau tag bila perlu.",
+    "en": "Review the verbatim text, then add an optional note or tags."
+  },
+  "Catatan saya (opsional)": {
+    "id": "Catatan saya (opsional)",
+    "en": "My note (optional)"
+  },
+  "Tulis konteks atau catatan pribadimu terpisah dari kutipan asli…": {
+    "id": "Tulis konteks atau catatan pribadimu terpisah dari kutipan asli…",
+    "en": "Add context or personal notes separate from the verbatim quote…"
+  },
+  "Tag (opsional)": {
+    "id": "Tag (opsional)",
+    "en": "Tags (optional)"
+  },
+  "Tambah tag lalu tekan Enter…": {
+    "id": "Tambah tag lalu tekan Enter…",
+    "en": "Add a tag and press Enter…"
+  },
+  "Tag yang ada:": {
+    "id": "Tag yang ada:",
+    "en": "Existing tags:"
   }
 }

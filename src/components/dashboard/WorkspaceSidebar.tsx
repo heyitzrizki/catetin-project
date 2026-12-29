@@ -9,6 +9,7 @@ import {
   Home,
   PanelLeftClose,
   PanelLeftOpen,
+  Quote,
   Tags,
   UploadCloud,
   UserRound,
@@ -18,7 +19,7 @@ import { t } from '@/lib/i18n';
 import { PRODUCT_IDENTITY } from '@/config/product-identity';
 import type { StorageEstimateInfo, StoragePersistenceStatus } from '@/features/workspace/storage-adapter';
 
-export type WorkspaceSectionId = 'workspace' | 'projects' | 'recordings' | 'folders-tags' | 'storage';
+export type WorkspaceSectionId = 'workspace' | 'projects' | 'recordings' | 'quotes' | 'folders-tags' | 'storage';
 export type WorkspaceSidebarSection = WorkspaceSectionId;
 
 export interface WorkspaceSidebarProps {
@@ -61,6 +62,7 @@ export const WorkspaceSidebar: React.FC<WorkspaceSidebarProps> = ({
     { id: 'workspace', label: t('Workspace'), icon: Home },
     { id: 'projects', label: t('Projects'), icon: Folder },
     { id: 'recordings', label: t('Rekaman'), icon: AudioLines },
+    { id: 'quotes', label: t('Kutipan'), icon: Quote },
     { id: 'folders-tags', label: t('Folder & tag'), icon: Tags },
     { id: 'storage', label: t('Penyimpanan'), icon: Database },
   ];

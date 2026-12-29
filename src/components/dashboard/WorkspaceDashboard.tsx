@@ -35,9 +35,11 @@ import type {
   WorkspaceStats,
 } from '@/features/workspace/workspace-store';
 import { searchLocalWorkspace } from '@/features/workspace/workspace-store';
-import { isTranscriptPreviewLocked, type Recording } from '@/lib/transcript';
+import { isTranscriptPreviewLocked, type DialogSegment, type Recording } from '@/lib/transcript';
 import { RecordingRecoveryPanel } from '../recording/RecordingRecoveryPanel';
 import type { RecordingSession } from '@/features/recording/recording-types';
+import { QuoteWorkspaceView } from '../quotes/QuoteWorkspaceView';
+import type { QuoteRecord } from '@/features/quotes/quote-types';
 
 export interface WorkspaceDashboardProps {
   projects: ProjectSummary[];
@@ -67,6 +69,22 @@ export interface WorkspaceDashboardProps {
   onRecoverSession?: (session: RecordingSession) => void;
   onDiscardSession?: (session: RecordingSession) => void;
   isRecoveringSession?: boolean;
+  // P2 Evidence & Quote Workspace props (optional)
+  quotes?: QuoteRecord[];
+  drafts?: Record<string, DialogSegment[]>;
+  speakerNamesByRecording?: Record<string, Record<string, string>>;
+  audioSources?: Record<string, string>;
+  activeProjectId?: string | null;
+  onSelectProjectId?: (projectId: string) => void;
+  onJumpToQuoteSource?: (target: {
+    recordingId: string;
+    projectId: string;
+    seconds: number;
+    segmentId: number | null;
+    autoplay?: boolean;
+  }) => void;
+  onUpdateQuote?: (quoteId: string, patch: Partial<QuoteRecord>) => Promise<void> | void;
+  onDeleteQuote?: (quoteId: string) => Promise<void> | void;
 }
 
 function formatDurationHuman(seconds: number, lang: 'id' | 'en'): string {
@@ -100,6 +118,7 @@ const getSectionFromHash = (): WorkspaceSectionId => {
   const h = window.location.hash;
   if (h === '#studio/projects') return 'projects';
   if (h === '#studio/recordings') return 'recordings';
+  if (h === '#studio/quotes') return 'quotes';
   if (h === '#studio/folders-tags') return 'folders-tags';
   if (h === '#studio/storage') return 'storage';
   return 'workspace';
@@ -133,6 +152,15 @@ export function WorkspaceDashboard({
   onRecoverSession,
   onDiscardSession,
   isRecoveringSession = false,
+  quotes = [],
+  drafts = {},
+  speakerNamesByRecording = {},
+  audioSources = {},
+  activeProjectId = null,
+  onSelectProjectId,
+  onJumpToQuoteSource,
+  onUpdateQuote,
+  onDeleteQuote,
 }: WorkspaceDashboardProps) {
   const language = useLanguage() as 'id' | 'en';
   const hasProjects = projects.length > 0;
@@ -388,7 +416,7 @@ export function WorkspaceDashboard({
             <Menu className="size-5" aria-hidden="true" />
           </button>
           <span className="text-sm font-bold text-[#172F49] capitalize">
-            {t(activeSection === 'folders-tags' ? 'Folder & tag' : activeSection === 'storage' ? 'Penyimpanan' : activeSection)}
+            {t(activeSection === 'folders-tags' ? 'Folder & tag' : activeSection === 'storage' ? 'Penyimpanan' : activeSection === 'quotes' ? 'Kutipan' : activeSection)}
           </span>
         </div>
 
@@ -1335,6 +1363,42 @@ export function WorkspaceDashboard({
                     </div>
                   )}
                 </section>
+              </div>
+            )}
+
+            {/* ========================================================================= */}
+            {/* VIEW 4B: KUTIPAN (P2 Evidence & Quote Workspace)                          */}
+            {/* ========================================================================= */}
+            {activeSection === 'quotes' && (
+              <div className="workspace-quotes-view">
+                <QuoteWorkspaceView
+                  projects={projects}
+                  activeProjectId={activeProjectId}
+                  onSelectProjectId={onSelectProjectId}
+                  quotes={quotes}
+                  recordings={allRecordings}
+                  drafts={drafts}
+                  speakerNamesByRecording={speakerNamesByRecording}
+                  audioSources={audioSources}
+                  onJumpToSource={target => {
+                    if (onJumpToQuoteSource) {
+                      onJumpToQuoteSource(target);
+                    } else {
+                      onOpenRecording(target.recordingId, target.projectId);
+                    }
+                  }}
+                  onUpdateQuote={(quoteId, patch) => {
+                    if (onUpdateQuote) return onUpdateQuote(quoteId, patch);
+                  }}
+                  onDeleteQuote={quoteId => {
+                    if (onDeleteQuote) return onDeleteQuote(quoteId);
+                  }}
+                  onOpenStudioRecording={projectId => {
+                    if (projectId) onOpenProject(projectId);
+                    else onOpenRecordingClick();
+                  }}
+                  onCreateProjectClick={onCreateProjectClick}
+                />
               </div>
             )}
 
