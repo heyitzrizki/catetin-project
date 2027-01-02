@@ -1,127 +1,70 @@
-import { useRef, useEffect } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import { t } from '@/lib/i18n';
 import type { Recording } from '@/lib/transcript';
+import type { AuthGateContext, AuthGateMode } from '@/components/account/AuthGateDialog';
+
+export interface ClosingCTAProps {
+  recording: Recording;
+  onOpenStudio: (sampleId: string) => void;
+  isAuthenticated?: boolean;
+  onRequireAuth?: (mode?: AuthGateMode, context?: AuthGateContext) => void;
+}
 
 export function ClosingCTA({
   recording,
   onOpenStudio,
-}: {
-  recording: Recording;
-  onOpenStudio: (sampleId: string) => void;
-}) {
-  const sectionRef = useRef<HTMLElement | null>(null);
-
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section || typeof window === 'undefined') return;
-
-    // Only enable parallax for fine pointer (desktop mouse), disabled on touch & reduced motion
-    const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (!isFinePointer || isReducedMotion) return;
-
-    const img = section.querySelector('.closing-illustration img') as HTMLElement | null;
-    if (!img) return;
-
-    let rafId: number | null = null;
-    let targetX = 0;
-    let targetY = 0;
-
-    const handlePointerMove = (e: PointerEvent) => {
-      // Do not update transform when tab is hidden
-      if (typeof document !== 'undefined' && document.hidden) return;
-
-      const rect = section.getBoundingClientRect();
-      const relativeX = (e.clientX - rect.left) / rect.width - 0.5;
-      const relativeY = (e.clientY - rect.top) / rect.height - 0.5;
-
-      // Max subtle depth/parallax 10-12px
-      targetX = Math.round(Math.max(-10, Math.min(10, relativeX * 20)));
-      targetY = Math.round(Math.max(-8, Math.min(8, relativeY * 16)));
-
-      if (rafId === null) {
-        rafId = requestAnimationFrame(() => {
-          rafId = null;
-          if (typeof document !== 'undefined' && document.hidden) return;
-          if (img) {
-            img.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
-          }
-        });
-      }
-    };
-
-    const handlePointerLeave = () => {
-      if (rafId !== null) {
-        cancelAnimationFrame(rafId);
-        rafId = null;
-      }
-      if (img) {
-        img.style.transform = 'translate3d(0, 0, 0)';
-      }
-    };
-
-    section.addEventListener('pointermove', handlePointerMove, { passive: true });
-    section.addEventListener('pointerleave', handlePointerLeave, { passive: true });
-
-    return () => {
-      section.removeEventListener('pointermove', handlePointerMove);
-      section.removeEventListener('pointerleave', handlePointerLeave);
-      if (rafId !== null) {
-        cancelAnimationFrame(rafId);
-        rafId = null;
-      }
-    };
-  }, []);
+  isAuthenticated = false,
+  onRequireAuth,
+}: ClosingCTAProps) {
+  const handlePrimary = () => {
+    if (isAuthenticated || !onRequireAuth) {
+      onOpenStudio(recording.id);
+    } else {
+      onRequireAuth('signup', 'default');
+    }
+  };
 
   return (
     <section
-      ref={sectionRef}
       id="mulai"
-      className="lp-closing page-container scroll-reveal"
+      className="max-w-6xl mx-auto px-4 sm:px-6 pb-16 scroll-reveal"
       aria-labelledby="closing-title"
     >
-      <div className="closing-copy scroll-reveal-child-copy">
-        <p className="eyebrow">{t('COBA EDITOR SALININ')}</p>
-        <h2 id="closing-title">
-          {t('Lihat cara Salinin')}
-          <br />
-          {t('merapikan transkrip.')}
-        </h2>
-        <p>
-          {t(
-            'Mulai dari contoh, kenali alurnya, lalu gunakan rekamanmu sendiri saat siap.'
-          )}
-        </p>
-        <div className="flex flex-wrap items-center gap-3">
-          <Button
+      <div className="lp-closing salinin-closing-v4">
+        <div className="space-y-3 max-w-xl">
+          <div className="inline-flex items-center gap-1.5 mb-1" aria-hidden="true">
+            <span className="w-1.5 h-4 rounded-full bg-[#14B8A6]" />
+            <span className="w-1.5 h-6 rounded-full bg-[#14B8A6]" />
+            <span className="w-1.5 h-8 rounded-full bg-[#0E9F6E]" />
+            <span className="w-1.5 h-5 rounded-full bg-[#F59E0B]" />
+            <span className="w-1.5 h-3 rounded-full bg-[#F59E0B]" />
+          </div>
+          <h2 id="closing-title" className="salinin-display text-3xl sm:text-4xl text-white">
+            {t('Siap merapikan rekaman pertamamu?')}
+          </h2>
+          <p className="text-sm sm:text-base text-[#9FB3C8] leading-relaxed">
+            {t('Buat akun gratis dalam hitungan detik untuk mencoba pratinjau 3 menit pertama lengkap dengan label pembicara.')}
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3 shrink-0">
+          <button
+            type="button"
             data-primary-cta="true"
-            size="lg"
-            onClick={() => onOpenStudio(recording.id)}
+            onClick={handlePrimary}
+            className="salinin-btn-motion px-6 py-3 rounded-full text-sm font-semibold bg-white text-[#0F1B2D] hover:bg-[#F4F4F5] min-h-[44px] inline-flex items-center gap-2"
           >
-            {t('Buka contoh di Studio')}{' '}
-            <ArrowRight size={16} aria-hidden="true" />
-          </Button>
+            {isAuthenticated ? t('Buka Studio') : t('Daftar gratis')}
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </button>
           <a
             href="#pricing"
-            className="inline-flex items-center justify-center min-h-[48px] px-5 rounded-md border border-[#4a6b8a] text-[#f6f1e6] hover:bg-[#1f3a52] text-sm font-medium transition-colors"
+            className="salinin-btn-motion px-6 py-3 rounded-full text-sm font-medium border border-white/20 text-white hover:bg-white/10 min-h-[44px] inline-flex items-center justify-center"
           >
-            {t('Lihat paket & arah harga')}
+            {t('Lihat harga')}
           </a>
         </div>
       </div>
-      <figure className="closing-illustration scroll-reveal-child-illustration">
-        <img
-          src="/illustrations/closing-cta-editorial-transparent.png"
-          alt={t('Pratinjau transkrip Salinin yang sedang diedit')}
-          width={1734}
-          height={907}
-          loading="lazy"
-          decoding="async"
-        />
-      </figure>
     </section>
   );
 }

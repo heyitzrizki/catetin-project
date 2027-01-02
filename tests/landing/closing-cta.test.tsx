@@ -8,37 +8,48 @@ import { ClosingCTA } from '../../src/components/landing/ClosingCTA';
 import { recordings } from '../../src/lib/transcript';
 import { setLanguage } from '../../src/lib/i18n.ts';
 
-test('closing CTA uses the approved copy, secondary pricing link, and editorial illustration', () => {
+test('closing CTA uses v4 copy, waveform motif, and secondary pricing link without legacy PNG', () => {
   setLanguage('id');
   const recording = recordings[0];
-  const html = renderToStaticMarkup(<ClosingCTA recording={recording} onOpenStudio={() => {}} />);
-  assert.match(html, /COBA EDITOR SALININ/);
-  assert.match(html, /Lihat cara Salinin/);
-  assert.match(html, /merapikan transkrip/);
-  assert.match(html, /Mulai dari contoh, kenali alurnya/);
-  assert.match(html, /Buka contoh di Studio/);
-  assert.match(html, /href="#pricing"/);
-  assert.ok(html.includes('Lihat paket &amp; arah harga'));
-  assert.match(html, /src="\/illustrations\/closing-cta-editorial-transparent\.png"/);
-  assert.match(html, /width="1734"/);
-  assert.match(html, /height="907"/);
-  assert.match(html, /alt="Pratinjau transkrip Salinin yang sedang diedit"/);
-  assert.equal((html.match(/data-primary-cta="true"/g) ?? []).length, 1);
-  assert.doesNotMatch(html, /closing-product-bar|closing-segment-card|closing-export/);
+  const guestHtml = renderToStaticMarkup(
+    <ClosingCTA recording={recording} onOpenStudio={() => {}} onRequireAuth={() => {}} isAuthenticated={false} />
+  );
+  assert.match(guestHtml, /Siap merapikan rekaman pertamamu\?/);
+  assert.match(guestHtml, /Buat akun gratis dalam hitungan detik/);
+  assert.match(guestHtml, /Daftar gratis/);
+  assert.match(guestHtml, /Lihat harga/);
+  assert.match(guestHtml, /href="#pricing"/);
+  assert.match(guestHtml, /salinin-closing-v4/);
+  assert.match(guestHtml, /#14B8A6/);
+  assert.match(guestHtml, /#F59E0B/);
+  assert.doesNotMatch(guestHtml, /closing-cta-editorial-transparent\.png|catetin/i);
+  assert.equal((guestHtml.match(/data-primary-cta="true"/g) ?? []).length, 1);
+  assert.equal(guestHtml.includes('\u2014'), false);
+
+  const authHtml = renderToStaticMarkup(
+    <ClosingCTA recording={recording} onOpenStudio={() => {}} isAuthenticated={true} />
+  );
+  assert.match(authHtml, /Buka Studio/);
 
   setLanguage('en');
   try {
-    const enHtml = renderToStaticMarkup(<ClosingCTA recording={recording} onOpenStudio={() => {}} />);
-    assert.ok(enHtml.includes('View plans &amp; pricing'));
-    assert.equal(enHtml.includes('—'), false);
+    const enHtml = renderToStaticMarkup(
+      <ClosingCTA recording={recording} onOpenStudio={() => {}} onRequireAuth={() => {}} isAuthenticated={false} />
+    );
+    assert.ok(enHtml.includes('Ready to clean up your first recording?'));
+    assert.ok(enHtml.includes('Sign up free'));
+    assert.ok(enHtml.includes('View pricing'));
+    assert.equal(enHtml.includes('\u2014'), false);
+    assert.doesNotMatch(enHtml, /catetin/i);
   } finally {
     setLanguage('id');
   }
 });
 
-test('closing CTA binds the represented recording id to its action', async () => {
+test('closing CTA opens recording id when authenticated and triggers auth gate for guests', async () => {
   const recording = recordings[1];
   let opened = '';
+  let authCall = '';
 
   const rootEl = win.document.createElement('div');
   win.document.body.appendChild(rootEl);
@@ -48,6 +59,7 @@ test('closing CTA binds the represented recording id to its action', async () =>
     root.render(
       <ClosingCTA
         recording={recording}
+        isAuthenticated={true}
         onOpenStudio={(id) => {
           opened = id;
         }}
@@ -63,6 +75,31 @@ test('closing CTA binds the represented recording id to its action', async () =>
   });
 
   assert.equal(opened, recording.id);
+
+  opened = '';
+  await act(async () => {
+    root.render(
+      <ClosingCTA
+        recording={recording}
+        isAuthenticated={false}
+        onOpenStudio={(id) => {
+          opened = id;
+        }}
+        onRequireAuth={(mode, context) => {
+          authCall = `${mode}:${context}`;
+        }}
+      />
+    );
+  });
+
+  const guestBtn = rootEl.querySelector('[data-primary-cta="true"]') as HTMLButtonElement | null;
+  assert.ok(guestBtn);
+  await act(async () => {
+    guestBtn.click();
+  });
+
+  assert.equal(opened, '');
+  assert.equal(authCall, 'signup:default');
 
   root.unmount();
   win.document.body.innerHTML = '';

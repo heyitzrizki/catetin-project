@@ -1,56 +1,124 @@
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Check, Minus } from 'lucide-react';
 import { t } from '@/lib/i18n';
 
 const rows = [
-  ['Berkas & isi percakapan', 'Diproses di server pemrosesan audio terenkripsi; tidak dibaca tim, tidak dijual, dan tidak dipakai melatih AI Salinin', 'Banyak layanan mewajibkan opt-out manual agar audio tidak dipakai untuk peningkatan model'],
-  ['Log & analitik', 'Bebas isi percakapan: teks transkrip, judul, nama berkas, dan pembicara tidak dicatat ke log atau analitik', 'Kerap menyimpan metadata berkas atau log telemetri secara luas'],
-  ['Pemisahan pembicara', 'Sudah termasuk dalam kuota menit tanpa pengali 1,5x atau biaya tambahan', 'Sering dihitung terpisah atau menambah pengali biaya per menit'],
-  ['Retensi & hapus data', 'Otomatis kedaluwarsa 30 hari (90 hari untuk Pro) dengan tombol hapus permanen kapan saja', 'Masa simpan sering tidak jelas atau menunggu permintaan dukungan manual'],
-  ['Struktur biaya', 'Transparan mulai Coba Rp10.000 (Rp99/menit), Plus Rp59.000/10 jam, Pro Rp119.000/25 jam', 'Umumnya menuntut langganan bulanan sejak awal atau kartu kredit internasional'],
-  ['Kepemilikan hasil', 'Ekspor penuh ke TXT, SRT bertimestamp, Word (.doc), dan arsip cadangan .salinin', 'Sebagian layanan membatasi format ekspor pada paket tertentu'],
+  ['Pemisahan pembicara', 'Otomatis & bisa ganti nama massal', 'Diketik satu per satu sambil memutar ulang'],
+  ['Verifikasi kutipan asli', 'Klik kalimat langsung memutar detik audio terkait', 'Mencari manual di garis waktu pemutar audio'],
+  ['Privasi & pelatihan model', 'Tidak dibaca, dijual, atau dipakai melatih model kami', 'Tersebar di berbagai aplikasi catatan dan chat'],
+  ['Format ekspor siap pakai', 'TXT, SRT, Word (.doc), dan arsip .salinin', 'Harus format ulang manual ke dokumen atau subtitle'],
+  ['Kontrol retensi data', 'Hapus permanen 1 klik atau otomatis 30/90 hari', 'Tersimpan manual di banyak folder perangkat'],
+  ['Struktur biaya', 'Pratinjau 3 menit gratis, lanjut mulai Rp10.000', 'Menyita jam kerja editing tanpa alat sinkronisasi'],
 ] as const;
 
 export function ComparisonSection() {
-  return <section className="lp-compare comparison-section page-container scroll-reveal" aria-labelledby="compare-title">
-    <div className="lp-section-head">
-      <div><p className="eyebrow">{t('KENAPA SALININ CLOUD')}</p><h2 id="compare-title">{t('Cepat di cloud,')}<br/>{t('tetap menjaga privasimu.')}</h2></div>
-      <p>{t('Lihat perbedaan nyata antara standar penanganan data di Salinin Cloud dengan layanan transkripsi cloud pada umumnya.')}</p>
-    </div>
-    <div className="comparison-surface">
-      <table className="comparison-matrix">
-        <caption>{t('Perbandingan standar privasi dan fitur Salinin Cloud dengan layanan transkripsi cloud pada umumnya.')}</caption>
-        <thead><tr>
-          <th scope="col" className="comparison-criterion">{t('Kriteria')}</th>
-          <th scope="col" className="comparison-local">
-            <span>{t('PRIVASI TERKENDALI')}</span>
-            <strong>{t('Salinin Cloud')}</strong>
-            <small>{t('Pratinjau 3 menit · Mulai Rp10.000')}</small>
-            <figure className="comparison-scene comparison-image" aria-hidden="true">
-              <img src="/illustrations/comparison-local.jpg" alt="" width="960" height="540" loading="lazy" decoding="async"/>
-            </figure>
-          </th>
-          <th scope="col" className="comparison-cloud">
-            <span>{t('STANDAR UMUM')}</span>
-            <strong>{t('Layanan Cloud Umum')}</strong>
-            <small>{t('Kebijakan berbeda tiap layanan')}</small>
-            <figure className="comparison-scene comparison-image" aria-hidden="true">
-              <img src="/illustrations/comparison-cloud.jpg" alt="" width="960" height="540" loading="lazy" decoding="async"/>
-            </figure>
-          </th>
-        </tr></thead>
-        <tbody>{rows.map(([label, salinin, general]) => <tr key={label}>
-          <th scope="row" className="comparison-criterion">{t(label)}</th>
-          <td className="comparison-local" data-column={t('Salinin Cloud')} aria-label={`${t('Salinin Cloud')}: ${t(salinin)}`}>{t(salinin)}</td>
-          <td className="comparison-cloud" data-column={t('Layanan Cloud Umum')} aria-label={`${t('Layanan Cloud Umum')}: ${t(general)}`}>{t(general)}</td>
-        </tr>)}</tbody>
-      </table>
-    </div>
-    <p className="lp-fine">{t('Catatan: Ringkasan kolom kanan menggambarkan pola umum industri transkripsi dan dapat berbeda di setiap layanan. Jalur transkripsi cloud Salinin sedang disiapkan untuk dibuka secara bertahap.')}</p>
-    <div className="mt-4">
-      <a href="#pricing" className="inline-flex items-center gap-1.5 min-h-[44px] text-sm font-semibold text-[#172f49] hover:underline">
-        {t('Lihat rincian paket & arah harga')}
-        <ArrowRight className="size-4" aria-hidden="true" />
-      </a>
-    </div>
-  </section>;
+  return (
+    <section
+      className="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-24 scroll-reveal"
+      aria-labelledby="compare-title"
+    >
+      <div className="mb-8 space-y-2">
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#0F766E]">
+          {t('PERBANDINGAN PRAKTIS')}
+        </p>
+        <h2 id="compare-title" className="salinin-display text-3xl text-[#0F1B2D]">
+          {t('Kenapa beralih dari ketik manual?')}
+        </h2>
+      </div>
+
+      <div
+        className="rounded-3xl border border-[#D4D4D8] overflow-x-auto bg-white"
+        style={{ boxShadow: '0 20px 50px -30px rgba(15, 27, 45, 0.22)' }}
+      >
+        <table className="w-full text-left border-collapse min-w-[580px]">
+          <caption className="sr-only">
+            {t('Perbandingan alur kerja dan privasi antara Salinin dan transkrip manual.')}
+          </caption>
+          <thead>
+            <tr>
+              <th
+                scope="col"
+                className="py-5 px-6 text-xs font-semibold uppercase tracking-wider border-b border-[#E4E4E7] bg-[#FAFAFA] text-[#475569] w-[28%]"
+              >
+                {t('Kriteria')}
+              </th>
+              <th
+                scope="col"
+                className="py-5 px-6 w-[38%] border-b border-[#14B8A6]/30 bg-[#0F1B2D] text-white"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-base font-bold tracking-tight">{t('Salinin')}</span>
+                  <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F59E0B] text-[#0F1B2D]">
+                    {t('Lebih cepat & rapi')}
+                  </span>
+                </div>
+              </th>
+              <th
+                scope="col"
+                className="py-5 px-6 text-sm font-semibold border-b border-[#E4E4E7] bg-[#F4F4F5] text-[#475569] w-[34%]"
+              >
+                {t('Transkrip Manual')}
+              </th>
+            </tr>
+          </thead>
+          <tbody className="text-sm">
+            {rows.map(([label, salinin, manual], idx) => {
+              const isLast = idx === rows.length - 1;
+              return (
+                <tr key={label} className="salinin-cmp-row">
+                  <th
+                    scope="row"
+                    className={`py-5 px-6 font-semibold text-[#0F172A] ${isLast ? '' : 'border-b border-[#E4E4E7]'}`}
+                  >
+                    {t(label)}
+                  </th>
+                  <td
+                    className={`salinin-cmp-salinin py-5 px-6 bg-[#0F1B2D] text-white transition-colors ${
+                      isLast ? '' : 'border-b border-white/10'
+                    }`}
+                    aria-label={`${t('Salinin')}: ${t(salinin)}`}
+                  >
+                    <div className="flex items-start gap-3">
+                      <span
+                        className="w-5 h-5 rounded-full shrink-0 mt-0.5 inline-flex items-center justify-center bg-[#14B8A6] text-[#0F1B2D]"
+                        aria-hidden="true"
+                      >
+                        <Check className="size-3 stroke-[3]" />
+                      </span>
+                      <span className="font-medium leading-relaxed">{t(salinin)}</span>
+                    </div>
+                  </td>
+                  <td
+                    className={`salinin-cmp-manual py-5 px-6 bg-white text-[#475569] transition-colors ${
+                      isLast ? '' : 'border-b border-[#E4E4E7]'
+                    }`}
+                    aria-label={`${t('Transkrip Manual')}: ${t(manual)}`}
+                  >
+                    <div className="flex items-start gap-3">
+                      <span
+                        className="w-5 h-5 rounded-full shrink-0 mt-0.5 inline-flex items-center justify-center bg-[#FEE2E2] text-[#991B1B]"
+                        aria-hidden="true"
+                      >
+                        <Minus className="size-3 stroke-[3]" />
+                      </span>
+                      <span className="leading-relaxed">{t(manual)}</span>
+                    </div>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+
+      <div className="mt-5">
+        <a
+          href="#pricing"
+          className="inline-flex items-center gap-1.5 min-h-[44px] text-sm font-semibold text-[#0F1B2D] hover:text-[#0F766E] transition-colors"
+        >
+          {t('Lihat rincian paket & harga')}
+          <ArrowRight className="size-4" aria-hidden="true" />
+        </a>
+      </div>
+    </section>
+  );
 }

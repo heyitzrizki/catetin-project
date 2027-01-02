@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Check, Clock, HardDrive, Loader2, RotateCw, ShieldCheck, AlertCircle } from 'lucide-react';
+import { Check, Clock, HardDrive, Loader2, Mail, RotateCw, ShieldCheck, AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { t } from '@/lib/i18n';
 import {
@@ -15,6 +15,7 @@ import {
   type BillingOrderDto,
   type BillingStatusResponse,
 } from '@/features/transcription/cloud-transcription-api';
+import { PRODUCT_IDENTITY } from '@/config/product-identity';
 import type { PaymentMethod } from '../../../worker/transcription/payment-boundary.ts';
 
 export interface PricingPendingContext {
@@ -81,6 +82,7 @@ export function PricingPage({
   const [orderCheckState, setOrderCheckState] = useState<'idle' | 'checking' | 'paid' | 'pending' | 'failed' | 'error'>('idle');
   const [verifiedOrder, setVerifiedOrder] = useState<BillingOrderDto | null>(null);
   const [orderCheckError, setOrderCheckError] = useState<string | null>(null);
+  const [remindPlan, setRemindPlan] = useState<string | null>(null);
 
   useEffect(() => {
     if (initialBillingStatus) return;
@@ -93,11 +95,6 @@ export function PricingPage({
     };
   }, [initialBillingStatus]);
 
-  const freePlan = PLAN_CATALOG.find(plan => plan.id === 'free')!;
-  const cobaPlan = PLAN_CATALOG.find(plan => plan.id === 'coba')!;
-  const plusPlan = PLAN_CATALOG.find(plan => plan.id === 'plus')!;
-  const proPlan = PLAN_CATALOG.find(plan => plan.id === 'pro')!;
-  const cloudPaidPlans = [plusPlan, proPlan];
   const billingEnabled = billingStatus.enabled;
 
   const verifyOrder = useCallback(async (orderId: string) => {
@@ -150,26 +147,42 @@ export function PricingPage({
     }
   };
 
+  const handleFreeAction = () => {
+    if (isAuthenticated || !onSignIn) {
+      onOpenStudio();
+    } else {
+      onSignIn();
+    }
+  };
+
+  const mailtoSubject = encodeURIComponent(`Pengingat pembukaan paket ${remindPlan ?? 'Salinin'}`);
+  const mailtoBody = encodeURIComponent(
+    `Halo tim Salinin, mohon kabari saya saat pembayaran untuk paket ${remindPlan ?? 'Salinin'} sudah dibuka.`
+  );
+
   return (
-    <div className="pricing-page min-h-screen bg-[#fcfbf7] text-stone-900">
-      <main id="main-content" tabIndex={-1} className="page-container py-12 sm:py-16 px-4 sm:px-6 max-w-6xl mx-auto">
+    <div className="pricing-page min-h-screen bg-white text-[#0F172A]">
+      <main id="main-content" tabIndex={-1} className="max-w-6xl mx-auto py-12 sm:py-16 px-4 sm:px-6 space-y-10">
         {/* Header */}
-        <div className="max-w-3xl mx-auto text-center mb-10 sm:mb-12">
-          <p className="eyebrow text-xs font-semibold tracking-widest uppercase text-stone-600 mb-2">
-            {t('PILIHAN PAKET')}
-          </p>
-          <h1 className="text-3xl sm:text-4xl font-serif text-stone-900 tracking-tight mb-3">
-            {t('Harga transparan untuk transkripsi cloud privat.')}
+        <div className="max-w-2xl space-y-3">
+          {!billingEnabled && (
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-900 border border-amber-200">
+              <Clock className="size-3" aria-hidden="true" />
+              {t('Pembayaran segera dibuka')}
+            </span>
+          )}
+          <h1 className="salinin-display text-3xl sm:text-5xl text-[#0F1B2D]">
+            {t('Bayar sesuai kebutuhan rekamanmu.')}
           </h1>
-          <p className="text-base text-stone-700 leading-relaxed">
-            {t('Mulai dari pratinjau gratis 3 menit, lanjut ke top-up Coba Rp10.000 tanpa langganan, atau pilih paket bulanan saat jalur cloud dibuka.')}
+          <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
+            {t('Pemisahan pembicara otomatis sudah termasuk di semua paket. Daftar akun gratis untuk mencoba 3 menit pertama sebelum memilih paket.')}
           </p>
         </div>
 
         {billingEnabled && pendingContext && !returnOrderId && (
           <div
             role="status"
-            className="mb-6 rounded-xl border border-blue-200 bg-blue-50/80 p-4 text-sm text-[#172f49] flex flex-col sm:flex-row sm:items-center justify-between gap-3 max-w-3xl mx-auto"
+            className="rounded-xl border border-[#0D9488]/30 bg-[#F0FDFA] p-4 text-sm text-[#0F1B2D] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
           >
             <p className="leading-relaxed">
               {pendingContext.title
@@ -181,7 +194,7 @@ export function PricingPage({
                 type="button"
                 size="sm"
                 variant="outline"
-                className="min-h-[44px] shrink-0 bg-white border-blue-200 text-[#172f49]"
+                className="min-h-[44px] shrink-0 bg-white border-[#0D9488]/30 text-[#0F1B2D] rounded-full"
                 onClick={onReturnToRecording}
               >
                 {t('Kembali ke rekaman di Studio')}
@@ -193,12 +206,12 @@ export function PricingPage({
         {billingEnabled && returnOrderId && (
           <div
             role="status"
-            className={`mb-6 rounded-xl border p-4 text-sm max-w-3xl mx-auto space-y-3 ${
+            className={`rounded-xl border p-4 text-sm space-y-3 ${
               orderCheckState === 'paid'
                 ? 'border-emerald-200 bg-emerald-50 text-emerald-950'
                 : orderCheckState === 'failed' || orderCheckState === 'error'
                   ? 'border-rose-200 bg-rose-50 text-rose-900'
-                  : 'border-blue-200 bg-blue-50 text-[#172f49]'
+                  : 'border-[#E4E4E7] bg-[#FAFAFA] text-[#0F1B2D]'
             }`}
           >
             <div className="flex items-start gap-2.5">
@@ -228,7 +241,7 @@ export function PricingPage({
                 <Button
                   type="button"
                   size="sm"
-                  className="min-h-[44px] bg-[#172f49] text-white hover:bg-[#102236]"
+                  className="min-h-[44px] rounded-full bg-[#0F1B2D] text-white hover:bg-[#16283F]"
                   onClick={onReturnToRecording ?? onOpenStudio}
                 >
                   {t('Kembali ke rekaman di Studio')}
@@ -238,7 +251,7 @@ export function PricingPage({
                   type="button"
                   size="sm"
                   variant="outline"
-                  className="min-h-[44px] bg-white"
+                  className="min-h-[44px] rounded-full bg-white"
                   disabled={orderCheckState === 'checking'}
                   onClick={() => void verifyOrder(returnOrderId)}
                 >
@@ -253,278 +266,189 @@ export function PricingPage({
         {errorMessage && billingEnabled && (
           <div
             role="alert"
-            className="mb-6 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800 flex items-center gap-2.5 max-w-3xl mx-auto"
+            className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800 flex items-center gap-2.5"
           >
             <AlertCircle className="size-4 shrink-0" aria-hidden="true" />
             <span>{errorMessage}</span>
           </div>
         )}
 
-        {/* Primary row: Pratinjau Gratis + Coba Top-up */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch mb-8">
-          {/* Free 3-minute preview card */}
-          <section className="pricing-card rounded-2xl border border-stone-200 bg-white p-6 sm:p-8 flex flex-col justify-between shadow-sm">
-            <div>
-              <div className="flex items-center justify-between gap-3 mb-4">
-                <span className="text-xs font-semibold uppercase tracking-wider text-stone-600">
-                  {t('UJI COBA AKURASI')}
-                </span>
-                <span className="text-xs font-medium text-stone-700 bg-stone-100 px-2.5 py-1 rounded">
-                  {t(freePlan.quotaLabel)}
-                </span>
-              </div>
-              <h2 className="text-2xl font-serif text-stone-900 mb-1">{t(freePlan.name)}</h2>
-              <p className="text-sm text-stone-700 mb-6 leading-relaxed">
-                {t(freePlan.description)}
-              </p>
+        {/* Compact 4-Card Grid: Free -> Coba (highlighted) -> Plus -> Pro */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+          {PLAN_CATALOG.map(plan => {
+            const isFree = plan.id === 'free';
+            const isCoba = plan.id === 'coba';
+            const paidTier = !isFree ? (plan.id as Exclude<PlanTier, 'free'>) : null;
+            const methods = paidTier ? billingStatus.methodsByTier[paidTier] : [];
+            const kicker =
+              plan.id === 'free'
+                ? t('Uji coba akurasi')
+                : plan.id === 'coba'
+                  ? t('Sekali bayar')
+                  : plan.id === 'plus'
+                    ? t('Rutin mingguan')
+                    : t('Produksi intensif');
 
-              <div className="mb-6 pb-6 border-b border-stone-100">
-                <div className="flex items-baseline gap-1.5">
-                  <span className="text-3xl sm:text-4xl font-bold text-stone-900">{formatRupiah(freePlan.priceIdr)}</span>
-                  <span className="text-sm text-stone-600">{t(freePlan.billingLabel)}</span>
-                </div>
-                <p className="text-xs text-stone-600 mt-1 leading-relaxed">
-                  {t('Tanpa kartu kredit. Berlaku 1x per akun untuk {minutes} menit pertama dengan batas wajar per perangkat dan jaringan. Tidak ada paket cloud gratis permanen.', { minutes: PREVIEW_POLICY.transcribeSeconds / 60 })}
-                </p>
-              </div>
-
-              <div className="space-y-3 mb-8">
-                <p className="text-xs font-semibold text-stone-800 uppercase tracking-wider">
-                  {t('Yang termasuk di Pratinjau Gratis:')}
-                </p>
-                <ul className="space-y-2.5 text-sm text-stone-700">
-                  {freePlan.highlights.map(item => (
-                    <li key={item} className="flex items-start gap-2.5">
-                      <Check className="size-4 shrink-0 text-emerald-700 mt-0.5" aria-hidden="true" />
-                      <span>{t(item)}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-            <Button
-              size="lg"
-              onClick={onOpenStudio}
-              className="w-full min-h-[44px] bg-stone-900 hover:bg-stone-800 text-white font-medium py-3 rounded-xl"
-            >
-              {t(freePlan.ctaLabel)}
-            </Button>
-          </section>
-
-          {/* Coba Top-up card */}
-          <section className="pricing-card rounded-2xl border-2 border-[#172f49] bg-white p-6 sm:p-8 flex flex-col justify-between shadow-md">
-            <div>
-              <div className="flex items-center justify-between gap-3 mb-4">
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#172f49]">
-                  {t('PEMBELIAN PERTAMA')}
-                </span>
-                <span className={`text-xs font-semibold px-2.5 py-1 rounded ${
-                  billingEnabled
-                    ? 'text-emerald-900 bg-emerald-100'
-                    : 'text-amber-900 bg-amber-100'
-                }`}>
-                  {billingEnabled ? t('Tersedia') : t('Segera dibuka')}
-                </span>
-              </div>
-              <h2 className="text-2xl font-serif text-stone-900 mb-1">{t(cobaPlan.name)}</h2>
-              <p className="text-sm text-stone-700 mb-6 leading-relaxed">
-                {t(cobaPlan.description)}
-              </p>
-
-              <div className="mb-6 pb-6 border-b border-stone-100">
-                <div className="flex items-baseline gap-2">
-                  <span className="text-3xl sm:text-4xl font-bold text-stone-900">{formatRupiah(cobaPlan.priceIdr)}</span>
-                  <span className="text-sm text-stone-600">{t(cobaPlan.billingLabel)}</span>
-                </div>
-                <p className="text-xs font-medium text-[#172f49] mt-1">
-                  {t('Rp99/menit, sekitar 100 menit audio termasuk pemisahan pembicara.')}
-                </p>
-                <p className="text-xs text-stone-600 mt-1">
-                  {t('Arah pembayaran QRIS dan e-wallet, tanpa kartu kredit.')}
-                </p>
-              </div>
-
-              <div className="space-y-3 mb-8">
-                <p className="text-xs font-semibold text-stone-800 uppercase tracking-wider">
-                  {t('Yang terbuka dengan Coba:')}
-                </p>
-                <ul className="space-y-2.5 text-sm text-stone-700">
-                  {cobaPlan.highlights.map(item => (
-                    <li key={item} className="flex items-start gap-2.5">
-                      <Check className="size-4 shrink-0 text-[#172f49] mt-0.5" aria-hidden="true" />
-                      <span>{t(item)}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-            {billingEnabled ? (
-              <div className="space-y-3">
-                <fieldset className="flex flex-wrap gap-2" aria-label={t('Pilih metode pembayaran Coba')}>
-                  {billingStatus.methodsByTier.coba.map(method => (
-                    <button
-                      key={method}
-                      type="button"
-                      aria-pressed={selectedMethods.coba === method}
-                      onClick={() => setSelectedMethods(prev => ({ ...prev, coba: method }))}
-                      className={`min-h-[44px] px-3 rounded-lg text-xs font-medium border transition-colors ${
-                        selectedMethods.coba === method
-                          ? 'bg-[#172f49] text-white border-[#172f49]'
-                          : 'bg-white text-stone-700 border-stone-300 hover:bg-stone-50'
-                      }`}
-                    >
-                      {paymentMethodLabel(method)}
-                    </button>
-                  ))}
-                </fieldset>
-                <Button
-                  size="lg"
-                  disabled={busyTier !== null}
-                  onClick={() => void handlePurchase('coba')}
-                  className="w-full min-h-[44px] bg-[#172f49] hover:bg-[#102236] text-white font-medium py-3 rounded-xl"
-                >
-                  {busyTier === 'coba' && <Loader2 className="size-4 animate-spin mr-2" aria-hidden="true" />}
-                  {isAuthenticated ? t('Beli Coba Rp10.000') : t('Masuk untuk beli Coba')}
-                </Button>
-              </div>
-            ) : (
-              <div>
-                <Button
-                  size="lg"
-                  disabled
-                  aria-disabled="true"
-                  className="w-full min-h-[44px] bg-stone-200 text-stone-600 font-medium py-3 rounded-xl cursor-not-allowed border border-stone-300"
-                >
-                  {t(cobaPlan.ctaLabel)}
-                </Button>
-                <p className="text-xs text-stone-600 text-center mt-2 leading-relaxed">
-                  {t('Pembelian cloud belum dibuka pada tahap ini. Anda belum perlu membayar atau memasukkan data pembayaran.')}
-                </p>
-              </div>
-            )}
-          </section>
-        </div>
-
-        {/* Subscription row: Plus BELOW Pro */}
-        <section aria-labelledby="monthly-plans-heading" className="mb-12">
-          <div className="mb-5">
-            <h2 id="monthly-plans-heading" className="text-xl font-serif text-stone-900">
-              {t('Paket Bulanan Cloud (Arah Harga)')}
-            </h2>
-            <p className="text-sm text-stone-700 mt-1">
-              {t('Tidak ada kuota tak terbatas. Pemisahan pembicara sudah termasuk dalam seluruh hitungan menit tanpa pengali 1,5x.')}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
-            {cloudPaidPlans.map(plan => {
-              const tier = plan.id as 'plus' | 'pro';
-              const isPro = tier === 'pro';
-              const methods = billingStatus.methodsByTier[tier];
-              return (
-                <article
-                  key={plan.id}
-                  className={`pricing-card rounded-2xl border bg-white p-6 sm:p-7 flex flex-col justify-between ${
-                    isPro ? 'border-[#172f49] shadow-sm' : 'border-stone-200'
-                  }`}
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-3">
-                      <span className="text-xs font-semibold uppercase tracking-wider text-stone-600">
-                        {isPro ? t('TIM & VOLUME TINGGI') : t('INDIVIDU RUTIN')}
+            return (
+              <article
+                key={plan.id}
+                className={`pricing-card salinin-card-lift rounded-2xl bg-white p-5 flex flex-col justify-between gap-5 ${
+                  isCoba
+                    ? 'border-2 border-[#0F1B2D]'
+                    : 'border border-[#E4E4E7]'
+                }`}
+                style={isCoba ? { boxShadow: '0 14px 30px -20px rgba(15, 27, 45, 0.28)' } : undefined}
+              >
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-1.5 flex-wrap min-h-[24px]">
+                    <p className={`text-[11px] font-semibold uppercase tracking-wide whitespace-nowrap ${isCoba ? 'text-[#0F766E]' : 'text-[#64748B]'}`}>
+                      {kicker}
+                    </p>
+                    {isCoba && (
+                      <span className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#F0FDFA] text-[#0F766E] whitespace-nowrap">
+                        {t('Mulai ringan')}
                       </span>
-                      <span className={`inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded ${
-                        billingEnabled
-                          ? 'text-emerald-900 bg-emerald-100'
-                          : 'text-amber-900 bg-amber-100'
-                      }`}>
-                        {!billingEnabled && <Clock className="size-3" aria-hidden="true" />}
-                        {billingEnabled ? t('Tersedia') : t('Belum dibuka')}
+                    )}
+                    {!isFree && !isCoba && !billingEnabled && (
+                      <span className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-50 text-amber-900 whitespace-nowrap">
+                        {t('Belum dibuka')}
                       </span>
-                    </div>
-
-                    <h3 className="text-2xl font-serif text-stone-900 mb-1">{t(plan.name)}</h3>
-                    <p className="text-sm text-stone-700 mb-5 leading-relaxed">{t(plan.description)}</p>
-
-                    <div className="mb-5 pb-5 border-b border-stone-100">
-                      <div className="flex items-baseline gap-1.5">
-                        <span className="text-3xl font-bold text-stone-900">{formatRupiah(plan.priceIdr)}</span>
-                        <span className="text-sm text-stone-600">{t(plan.billingLabel)}</span>
-                      </div>
-                      <p className="text-xs font-medium text-[#172f49] mt-1">{t(plan.quotaLabel)}</p>
-                      <p className="text-xs text-stone-600 mt-1">{t('Arah pembayaran QRIS, e-wallet, dan transfer Virtual Account.')}</p>
-                    </div>
-
-                    <ul className="space-y-2.5 text-sm text-stone-700 mb-7">
-                      {plan.highlights.map(item => (
-                        <li key={item} className="flex items-start gap-2.5">
-                          <Check className="size-4 shrink-0 text-[#172f49] mt-0.5" aria-hidden="true" />
-                          <span>{t(item)}</span>
-                        </li>
-                      ))}
-                    </ul>
+                    )}
                   </div>
 
-                  {billingEnabled ? (
-                    <div className="space-y-3">
-                      <fieldset className="flex flex-wrap gap-2" aria-label={t('Pilih metode pembayaran {plan}', { plan: plan.name })}>
-                        {methods.map(method => (
-                          <button
-                            key={method}
-                            type="button"
-                            aria-pressed={selectedMethods[tier] === method}
-                            onClick={() => setSelectedMethods(prev => ({ ...prev, [tier]: method }))}
-                            className={`min-h-[44px] px-3 rounded-lg text-xs font-medium border transition-colors ${
-                              selectedMethods[tier] === method
-                                ? 'bg-[#172f49] text-white border-[#172f49]'
-                                : 'bg-white text-stone-700 border-stone-300 hover:bg-stone-50'
-                            }`}
-                          >
-                            {paymentMethodLabel(method)}
-                          </button>
-                        ))}
-                      </fieldset>
-                      <Button
-                        size="lg"
-                        disabled={busyTier !== null}
-                        onClick={() => void handlePurchase(tier)}
-                        className="w-full min-h-[44px] bg-[#172f49] hover:bg-[#102236] text-white font-medium py-3 rounded-xl"
-                      >
-                        {busyTier === tier && <Loader2 className="size-4 animate-spin mr-2" aria-hidden="true" />}
-                        {isAuthenticated
+                  <div>
+                    <h2 className="text-lg font-semibold text-[#0F172A]">{t(plan.name)}</h2>
+                    <div className="flex items-baseline gap-1.5 mt-1">
+                      <span className="text-3xl font-semibold tracking-tight text-[#0F172A]">
+                        {formatRupiah(plan.priceIdr)}
+                      </span>
+                      {!isFree && !isCoba && (
+                        <span className="text-xs text-[#64748B]">{t(plan.billingLabel)}</span>
+                      )}
+                    </div>
+                    <p className="text-xs text-[#64748B] mt-1">{t(plan.quotaLabel)}</p>
+                  </div>
+
+                  <ul className="space-y-2 text-xs leading-relaxed pt-3 border-t border-[#E4E4E7] text-[#475569]">
+                    {plan.highlights.map(item => (
+                      <li key={item} className="flex items-start gap-2">
+                        <Check className="size-3.5 shrink-0 text-[#0D9488] mt-0.5" aria-hidden="true" />
+                        <span>{t(item)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {isFree ? (
+                  <Button
+                    type="button"
+                    size="lg"
+                    variant="outline"
+                    onClick={handleFreeAction}
+                    className="salinin-btn-motion w-full min-h-[44px] rounded-full border-[#D4D4D8] bg-white hover:bg-[#F4F4F5] text-[#0F172A] text-xs font-medium"
+                  >
+                    {isAuthenticated ? t('Buka Studio') : t('Daftar gratis')}
+                  </Button>
+                ) : billingEnabled && paidTier ? (
+                  <div className="space-y-2.5">
+                    <fieldset className="flex flex-wrap gap-1.5" aria-label={t('Pilih metode pembayaran {plan}', { plan: isCoba ? 'Coba' : plan.name })}>
+                      {methods.map(method => (
+                        <button
+                          key={method}
+                          type="button"
+                          aria-pressed={selectedMethods[paidTier] === method}
+                          onClick={() => setSelectedMethods(prev => ({ ...prev, [paidTier]: method }))}
+                          className={`min-h-[36px] px-2.5 rounded-full text-xs font-medium border transition-colors ${
+                            selectedMethods[paidTier] === method
+                              ? 'bg-[#0F1B2D] text-white border-[#0F1B2D]'
+                              : 'bg-white text-[#475569] border-[#D4D4D8] hover:bg-[#F4F4F5]'
+                          }`}
+                        >
+                          {paymentMethodLabel(method)}
+                        </button>
+                      ))}
+                    </fieldset>
+                    <Button
+                      type="button"
+                      size="lg"
+                      disabled={busyTier !== null}
+                      onClick={() => void handlePurchase(paidTier)}
+                      className="salinin-btn-motion w-full min-h-[44px] rounded-full bg-[#0F1B2D] hover:bg-[#16283F] text-white text-xs font-medium"
+                    >
+                      {busyTier === paidTier && <Loader2 className="size-4 animate-spin mr-1.5" aria-hidden="true" />}
+                      {isCoba
+                        ? isAuthenticated
+                          ? t('Beli Coba Rp10.000')
+                          : t('Masuk untuk beli Coba')
+                        : isAuthenticated
                           ? t('Pilih {plan}', { plan: plan.name })
                           : t('Masuk untuk pilih {plan}', { plan: plan.name })}
-                      </Button>
-                    </div>
-                  ) : (
-                    <Button
-                      size="lg"
-                      disabled
-                      aria-disabled="true"
-                      className="w-full min-h-[44px] bg-stone-200 text-stone-600 font-medium py-3 rounded-xl cursor-not-allowed border border-stone-300"
-                    >
-                      {t(plan.ctaLabel)}
                     </Button>
-                  )}
-                </article>
-              );
-            })}
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setRemindPlan(prev => (prev === plan.name ? null : plan.name))}
+                    className={`salinin-btn-motion w-full min-h-[44px] rounded-full text-xs font-semibold transition-colors ${
+                      isCoba
+                        ? 'bg-[#0F1B2D] text-white hover:bg-[#16283F]'
+                        : 'border border-[#D4D4D8] bg-white text-[#0F172A] hover:bg-[#F4F4F5]'
+                    }`}
+                  >
+                    {t('Ingatkan saat dibuka')}
+                  </button>
+                )}
+              </article>
+            );
+          })}
+        </div>
+
+        {/* Smoothly Animated Honest Reminder Panel (Real mailto link, zero fake form) */}
+        {!billingEnabled && (
+          <div className={`salinin-collapse ${remindPlan ? 'is-open' : ''}`}>
+            <div className="salinin-collapse-inner">
+              <div
+                role="status"
+                className="rounded-2xl border border-[#D4D4D8] bg-[#FAFAFA] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+              >
+                <div className="space-y-1">
+                  <p className="text-sm font-semibold text-[#0F172A]">
+                    {t('Pengingat pembukaan untuk {plan}', { plan: remindPlan ?? 'Salinin' })}
+                  </p>
+                  <p className="text-xs text-[#475569] leading-relaxed">
+                    {t('Pembayaran belum dibuka pada tahap ini. Kirim email singkat ke tim kami agar kamu masuk daftar pemberitahuan awal.')}
+                  </p>
+                </div>
+                <a
+                  href={`mailto:${PRODUCT_IDENTITY.supportEmail}?subject=${mailtoSubject}&body=${mailtoBody}`}
+                  className="salinin-btn-motion shrink-0 inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-full bg-[#0F1B2D] text-white text-xs font-semibold hover:bg-[#16283F]"
+                >
+                  <Mail className="size-4" aria-hidden="true" />
+                  {t('Kirim email pengingat')}
+                </a>
+              </div>
+            </div>
           </div>
-        </section>
+        )}
+
+        {/* Honest Summary Line */}
+        <p className="text-xs text-[#64748B] leading-relaxed">
+          {t('Tidak ada kuota tak terbatas. Pemisahan pembicara sudah termasuk dalam seluruh hitungan menit tanpa pengali 1,5x. Berlaku batas wajar per perangkat dan jaringan untuk pratinjau {minutes} menit (menit 1 terbaca, menit 2 dan 3 terbuka setelah top-up).', {
+            minutes: PREVIEW_POLICY.transcribeSeconds / 60,
+          })}
+        </p>
 
         {/* Honest Privacy & Retention disclosure */}
         <section
           aria-labelledby="cloud-privacy-heading"
-          className="rounded-2xl bg-amber-50/80 border border-amber-200 p-6 sm:p-8 text-stone-900"
+          className="rounded-2xl bg-[#FAFAFA] border border-[#E4E4E7] p-6 sm:p-8 text-[#0F172A]"
         >
           <div className="flex items-start gap-3.5">
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-900">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#0F1B2D] text-[#14B8A6]">
               <ShieldCheck className="size-5" aria-hidden="true" />
             </span>
-            <div className="space-y-3 text-sm text-stone-700 leading-relaxed">
-              <h2 id="cloud-privacy-heading" className="text-base font-semibold text-stone-900">
+            <div className="space-y-3 text-sm text-[#475569] leading-relaxed">
+              <h2 id="cloud-privacy-heading" className="text-base font-semibold text-[#0F172A]">
                 {t('Jaminan Privasi & Retensi Data Cloud')}
               </h2>
               <p>
@@ -540,8 +464,8 @@ export function PricingPage({
                   grace: CLOUD_PRIVACY_POLICY.paidGracePeriodDays,
                 })}
               </p>
-              <p className="text-xs text-stone-700 flex items-start gap-2">
-                <HardDrive className="size-4 shrink-0 mt-0.5 text-stone-600" aria-hidden="true" />
+              <p className="text-xs text-[#64748B] flex items-start gap-2">
+                <HardDrive className="size-4 shrink-0 mt-0.5 text-[#64748B]" aria-hidden="true" />
                 <span>{t(CLOUD_PRIVACY_POLICY.providerDeletionNote)}</span>
               </p>
             </div>

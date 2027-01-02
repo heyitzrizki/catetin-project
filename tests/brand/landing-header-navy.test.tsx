@@ -19,7 +19,7 @@ async function flushAsync() {
   });
 }
 
-test('1. Landing memakai reversed lockup dan navy header (#172f49)', async () => {
+test('1. Landing memakai header putih solid (#ffffff), lockup ink, scroll progress, menu mobile, dan auth gate di #studio', async () => {
   cleanBody();
   win.location.hash = '';
 
@@ -32,28 +32,48 @@ test('1. Landing memakai reversed lockup dan navy header (#172f49)', async () =>
   });
   await flushAsync();
 
-  // Landing header has site-header-landing class
   const header = win.document.querySelector('header.site-header') as HTMLElement | null;
   assert.ok(header, 'Header harus ada');
   assert.ok(header.classList.contains('site-header-landing'), 'Landing header harus memiliki kelas site-header-landing');
 
-  // Verify CSS defines background #172f49 for .site-header-landing
   const cssPath = path.resolve(process.cwd(), 'src/index.css');
   const css = fs.readFileSync(cssPath, 'utf8');
   assert.ok(
-    css.includes('.site-header-landing') && css.includes('background-color: #172f49'),
-    'CSS harus mendefinisikan background navy #172f49 untuk .site-header-landing'
+    css.includes('.site-header-landing') && css.includes('background-color: #ffffff !important'),
+    'CSS harus mendefinisikan background putih solid #ffffff untuk .site-header-landing'
   );
 
-  // Check reversed lockup inside brand button
   const brandImg = header.querySelector('.brand-lockup-img') as HTMLImageElement | null;
   assert.ok(brandImg, 'Gambar brand lockup harus ada di landing header');
   assert.ok(
-    brandImg.src.includes('salinin-lockup-reversed.svg'),
-    'Landing header harus memakai salinin-lockup-reversed.svg untuk kontras di atas navy'
+    brandImg.src.includes('salinin-lockup.svg') && !brandImg.src.includes('salinin-lockup-reversed.svg'),
+    'Landing header v4 harus memakai salinin-lockup.svg (ink) di atas header putih'
+  );
+
+  assert.ok(header.querySelector('.scroll-progress-bar'), 'Scroll progress bar harus ada di header landing');
+  assert.ok(header.querySelector('.mobile-menu-trigger'), 'Tombol menu mobile harus ada di header landing');
+
+  // Navigating to #studio while unauthenticated shows the Auth Gate card
+  win.location.hash = '#studio';
+  await act(async () => {
+    win.dispatchEvent(new (win.Event as any)('hashchange'));
+  });
+  await flushAsync();
+
+  const bodyText = win.document.body.textContent ?? '';
+  assert.ok(
+    bodyText.includes('Masuk atau daftar gratis untuk membuka Salinin Studio') ||
+      bodyText.includes('Memeriksa sesi akun...'),
+    'Akses #studio tanpa login harus menampilkan Auth Gate, bukan langsung editor Studio'
+  );
+  assert.equal(
+    win.document.querySelector('.workspace-toolbar'),
+    null,
+    'Toolbar editor Studio tidak boleh terbuka untuk guest'
   );
 
   root.unmount();
+  win.location.hash = '';
 });
 
 test('2. Studio dan Account Center tidak memakai reversed landing treatment', async () => {

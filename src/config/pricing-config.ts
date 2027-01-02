@@ -57,13 +57,13 @@ export const PLAN_CATALOG: readonly PlanPricingEntry[] = [
     diarizationIncluded: true,
     retentionSummary: 'Diproses di server pemrosesan audio terenkripsi dengan retensi otomatis 30 hari dan dapat dihapus kapan saja.',
     availability: 'active',
-    ctaLabel: 'Coba Editor Studio',
+    ctaLabel: 'Daftar gratis',
     description: 'Uji akurasi transkripsi cloud dan pemisahan pembicara pada 3 menit pertama dari satu rekamanmu sebelum top-up.',
     highlights: [
       '1x pratinjau cloud untuk 3 menit pertama per akun',
       'Label pemisahan pembicara langsung terlihat',
       'Menit pertama terbaca penuh; menit 2 dan 3 terbuka setelah top-up Coba',
-      'Akses penuh editor naskah dan contoh interaktif di Studio sekarang',
+      'Akses penuh editor naskah dan contoh interaktif di Studio setelah daftar gratis',
     ],
   },
   {

@@ -93,8 +93,9 @@ test('PricingPage: menampilkan Pratinjau Gratis Rp0, Coba Rp10.000, Plus Rp59.00
   // Harga baru dan hierarki Plus di bawah Pro
   assert.ok(html.includes('Pratinjau Gratis'));
   assert.ok(html.includes('Rp0'));
-  assert.ok(html.includes('Coba Editor Studio'));
+  assert.ok(html.includes('Daftar gratis'));
   assert.ok(html.includes('Coba Top-up'));
+  assert.ok(html.includes('Mulai ringan'));
   assert.ok(html.includes('Rp10.000'));
   assert.ok(html.includes('Rp99/menit'));
   assert.ok(html.includes('Salinin Plus'));
@@ -106,6 +107,11 @@ test('PricingPage: menampilkan Pratinjau Gratis Rp0, Coba Rp10.000, Plus Rp59.00
   assert.ok(html.includes('90 hari'));
 
   assert.ok(html.indexOf('Salinin Plus') < html.indexOf('Salinin Pro'), 'Plus harus berada di bawah Pro dalam urutan tampil');
+
+  const authHtml = renderToString(
+    <PricingPage onOpenStudio={() => {}} onGoHome={() => {}} isAuthenticated={true} />
+  );
+  assert.ok(authHtml.includes('Buka Studio'));
 });
 
 test('PricingPage: menjelaskan pratinjau 3 menit, jaminan privasi tanpa nama vendor, dan tanpa checkout palsu', () => {
@@ -115,7 +121,7 @@ test('PricingPage: menjelaskan pratinjau 3 menit, jaminan privasi tanpa nama ven
   // Pratinjau 3 menit jujur
   assert.ok(html.includes('3 menit pertama'));
   assert.ok(html.includes('menit 2 dan 3'));
-  assert.ok(html.includes('Tidak ada paket cloud gratis permanen.'));
+  assert.ok(html.includes('Tidak ada kuota tak terbatas.'));
   assert.ok(html.includes('batas wajar per perangkat dan jaringan'));
 
   // Jaminan privasi vendor-neutral
@@ -124,15 +130,14 @@ test('PricingPage: menjelaskan pratinjau 3 menit, jaminan privasi tanpa nama ven
   assert.ok(html.includes('Salinin tidak membaca, menjual, membagikan untuk iklan, atau melatih AI Salinin'));
   assert.ok(html.includes('30 hari'));
   assert.ok(html.includes('90 hari'));
-  assert.ok(html.includes('Arah pembayaran QRIS, e-wallet, dan transfer Virtual Account.'));
 
   // Bebas nama vendor dan klaim lokal gimmick
   assert.doesNotMatch(html, /ElevenLabs|AssemblyAI|Scribe|Whisper|Gratis Lokal|Catetin/i);
 
   // Tidak ada checkout/midtrans palsu atau klaim pembayaran aktif
-  assert.ok(html.includes('Pembayaran belum dibuka'));
-  assert.ok(html.includes('Plus belum dibuka'));
-  assert.ok(html.includes('Pro belum dibuka'));
+  assert.ok(html.includes('Pembayaran segera dibuka'));
+  assert.ok(html.includes('Ingatkan saat dibuka'));
+  assert.ok(html.includes('mailto:'));
   assert.equal(html.includes('midtrans'), false);
   assert.equal(html.includes('checkout'), false);
   assert.equal(html.includes('cart'), false);
@@ -268,16 +273,20 @@ test('bilingual pricing dan account center: teks utama diterjemahkan ke English 
   try {
     const enHtml = renderToString(<PricingPage onOpenStudio={() => {}} onGoHome={() => {}} />);
     assert.ok(enHtml.includes('Free Preview'));
-    assert.ok(enHtml.includes('Try Studio Editor'));
+    assert.ok(enHtml.includes('Sign up free'));
+    assert.ok(enHtml.includes('Start light'));
     assert.ok(enHtml.includes('Cloud Privacy Guarantee &amp; Data Retention'));
     assert.ok(enHtml.includes('encrypted cloud audio processing servers'));
-    assert.ok(enHtml.includes('Payments not open yet'));
-    assert.ok(enHtml.includes('Plus not open yet'));
-    assert.ok(enHtml.includes('Pro not open yet'));
-    assert.ok(enHtml.includes('Planned payment options: QRIS, e-wallet, and Virtual Account transfer.'));
-    assert.ok(enHtml.includes('fair per-device and per-network limits'));
+    assert.ok(enHtml.includes('Payments opening soon'));
+    assert.ok(enHtml.includes('Remind me when open'));
+    assert.ok(enHtml.includes('Fair per-device and per-network limits'));
     assert.doesNotMatch(enHtml, /ElevenLabs|AssemblyAI|Scribe|Whisper|Free Local/i);
     assert.equal(enHtml.includes('\u2014'), false);
+
+    const enAuthHtml = renderToString(
+      <PricingPage onOpenStudio={() => {}} onGoHome={() => {}} isAuthenticated={true} />
+    );
+    assert.ok(enAuthHtml.includes('Open Studio'));
 
     const enAccountHtml = renderToString(
       <AccountCenterView
@@ -306,7 +315,7 @@ test('bilingual pricing dan account center: teks utama diterjemahkan ke English 
 
   const idHtml = renderToString(<PricingPage onOpenStudio={() => {}} onGoHome={() => {}} />);
   assert.ok(idHtml.includes('Pratinjau Gratis'));
-  assert.ok(idHtml.includes('Coba Editor Studio'));
-  assert.ok(idHtml.includes('Pembayaran belum dibuka'));
+  assert.ok(idHtml.includes('Daftar gratis'));
+  assert.ok(idHtml.includes('Pembayaran segera dibuka'));
   assert.ok(FEATURE_CATALOG.local_workspace.name.includes('Studio'));
 });

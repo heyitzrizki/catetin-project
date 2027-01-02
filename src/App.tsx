@@ -4,7 +4,8 @@ import { useAccountSession } from '@/features/account/use-account-session';
 import { recordUsageEvent } from '@/features/account/account-api';
 import { t, useLanguage } from '@/lib/i18n';
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, FileAudio, Info, Plus, Quote, Upload, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, FileAudio, Info, Loader2, LogIn, Menu, Plus, Quote, RotateCw, Upload, X } from 'lucide-react';
+import { AuthGateDialog, type AuthGateContext, type AuthGateMode } from '@/components/account/AuthGateDialog';
 import { LandingPage, questions } from '@/components/LandingPage';
 import type { PricingPendingContext } from '@/components/pricing/PricingPage';
 import { WorkspaceHeader, type WorkspaceCloudBadge, type WorkspaceSaveStatus } from '@/components/workspace/WorkspaceHeader';
@@ -219,7 +220,18 @@ export default function App() {
   const [toolsOpen, setToolsOpen] = useState(false);
   const [workspaceReady, setWorkspaceReady] = useState(false);
   const [infoPage, setInfoPage] = useState<InfoPage>(null);
+  const [authGateOpen, setAuthGateOpen] = useState(false);
+  const [authGateMode, setAuthGateMode] = useState<AuthGateMode>('signup');
+  const [authGateContext, setAuthGateContext] = useState<AuthGateContext>('default');
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [toast, setToast] = useState('');
+  const openAuthGate = useCallback((mode: AuthGateMode = 'signup', context: AuthGateContext = 'default') => {
+    setAuthGateMode(mode);
+    setAuthGateContext(context);
+    setAuthGateOpen(true);
+    setMobileNavOpen(false);
+  }, []);
   const [cloudConfig, setCloudConfig] = useState<CloudRuntimeConfig | null>(null);
   const [cloudQuota, setCloudQuota] = useState<CloudQuotaSummary | null>(null);
   const [cloudPanelMetaByRecording, setCloudPanelMetaByRecording] = useState<
@@ -602,18 +614,44 @@ export default function App() {
   const goHome = () => {
     setPage('landing');
     setStudioView('dashboard');
+    setMobileNavOpen(false);
     history.pushState(null, '', location.pathname + location.search);
   };
 
   const openAccount = () => {
     setPage('account');
+    setMobileNavOpen(false);
     if (location.hash !== '#account') location.hash = 'account';
   };
 
   const openPricing = () => {
     setPage('pricing');
+    setMobileNavOpen(false);
     if (location.hash !== '#pricing') location.hash = 'pricing';
   };
+
+  useEffect(() => {
+    if (page !== 'landing' && page !== 'pricing') {
+      setScrollProgress(0);
+      return;
+    }
+    let raf: number | null = null;
+    const update = () => {
+      raf = null;
+      const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const pct = Math.min(100, Math.max(0, ((window.scrollY || 0) / docH) * 100));
+      setScrollProgress(pct);
+    };
+    const onScroll = () => {
+      if (raf === null) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (raf !== null) cancelAnimationFrame(raf);
+    };
+  }, [page]);
 
   const handleOpenProject = (projectId: string) => {
     setActiveProjectId(projectId);
@@ -2149,66 +2187,168 @@ export default function App() {
 
   return <div className={`app-shell ${page === 'studio' ? 'studio-shell' : page === 'account' ? 'account-shell' : page === 'pricing' || page === 'privacy' || page === 'terms' ? 'pricing-shell' : 'landing-shell'}`}>
     <a className="skip-link" href="#main-content">{t("Langsung ke konten")}</a>
-    <header className={`site-header ${page === 'landing' ? 'site-header-landing' : ''}`}><div className="page-container header-inner"><button className="brand" aria-label={t("Salinin, beranda")} onClick={goHome}><CatetinBrand hasAccessibleParent reversed={page === 'landing'} /></button>
-      {page === 'landing' ? (
-        <nav aria-label={t("Navigasi utama")} className="site-nav">
-          <a href="#cara-kerja" className="nav-how">{t("Cara kerja")}</a>
-          <a href="#privasi" className="nav-privacy">{t("Privasi")}</a>
-          <a href="#contoh" className="nav-examples">{t("Contoh")}</a>
-          <a href="#pricing" className="nav-pricing">{t("Harga")}</a>
-          <button onClick={() => setInfoPage('about')}>{t("Tentang")}</button>
-          <Button onClick={() => openStudio()}>{t("Buka Studio")} <ArrowRight aria-hidden="true" /></Button>
-        </nav>
-      ) : page === 'account' ? (
-        <div className="studio-nav">
-          <Button variant="ghost" onClick={() => openStudio()}>
-            <ArrowLeft className="size-4" aria-hidden="true" />
-            {t("Studio")}
-          </Button>
-          <Button variant="ghost" className="mobile-nav-hide" onClick={openPricing}>
-            {t("Harga")}
-          </Button>
-          <Button variant="ghost" onClick={goHome}>
-            {t("Beranda")}
-          </Button>
-        </div>
-      ) : page === 'pricing' || page === 'privacy' || page === 'terms' ? (
-        <div className="studio-nav">
-          <Button variant="ghost" onClick={goHome}>
-            <ArrowLeft className="size-4" aria-hidden="true" />
-            {t("Beranda")}
-          </Button>
-          <Button variant="ghost" onClick={() => openStudio()}>
-            {t("Studio")}
-          </Button>
-        </div>
-      ) : (
-        <div className="studio-nav">
-          {studioView === 'editor' && (
-            <Button variant="ghost" onClick={() => { setStudioView('dashboard'); void refreshDashboardData(); }}>
-              <ArrowLeft className="size-4" aria-hidden="true" />
-              {t("Dashboard")}
+    <header className={`site-header ${page === 'landing' ? 'site-header-landing' : ''}`}>
+      <div className="page-container header-inner">
+        <button className="brand" aria-label={t("Salinin, beranda")} onClick={goHome}>
+          <CatetinBrand hasAccessibleParent reversed={false} />
+        </button>
+        {page === 'landing' ? (
+          <nav aria-label={t("Navigasi utama")} className="site-nav">
+            <a href="#cara-kerja" className="nav-how">{t("Cara kerja")}</a>
+            <a href="#privasi" className="nav-privacy">{t("Privasi")}</a>
+            <a href="#contoh" className="nav-examples">{t("Contoh")}</a>
+            <a href="#pricing" className="nav-pricing">{t("Harga")}</a>
+            <button onClick={() => setInfoPage('about')}>{t("Tentang")}</button>
+            <Button onClick={() => { if (session.status === 'authenticated') openStudio(); else openAuthGate('signup', 'default'); }}>
+              {session.status === 'authenticated' ? t("Buka Studio") : t("Daftar gratis")} <ArrowRight aria-hidden="true" />
             </Button>
+          </nav>
+        ) : page === 'account' ? (
+          <div className="studio-nav">
+            <Button variant="ghost" onClick={() => openStudio()}>
+              <ArrowLeft className="size-4" aria-hidden="true" />
+              {t("Studio")}
+            </Button>
+            <Button variant="ghost" className="mobile-nav-hide" onClick={openPricing}>
+              {t("Harga")}
+            </Button>
+            <Button variant="ghost" onClick={goHome}>
+              {t("Beranda")}
+            </Button>
+          </div>
+        ) : page === 'pricing' || page === 'privacy' || page === 'terms' ? (
+          <div className="studio-nav">
+            <Button variant="ghost" onClick={goHome}>
+              <ArrowLeft className="size-4" aria-hidden="true" />
+              {t("Beranda")}
+            </Button>
+            <Button variant="ghost" onClick={() => { if (session.status === 'authenticated') openStudio(); else openAuthGate('signup', 'studio'); }}>
+              {session.status === 'authenticated' ? t("Studio") : t("Daftar gratis")}
+            </Button>
+          </div>
+        ) : (
+          <div className="studio-nav">
+            {studioView === 'editor' && (
+              <Button variant="ghost" onClick={() => { setStudioView('dashboard'); void refreshDashboardData(); }}>
+                <ArrowLeft className="size-4" aria-hidden="true" />
+                {t("Dashboard")}
+              </Button>
+            )}
+            <span>{t("Studio transkrip")}</span>
+            <Button variant="ghost" className="mobile-nav-hide" onClick={openPricing}>
+              {t("Harga")}
+            </Button>
+            <Button
+              variant="ghost"
+              className={studioView === 'editor' ? 'mobile-nav-hide' : undefined}
+              onClick={goHome}
+            >
+              <ArrowLeft aria-hidden="true" />
+              {t("Beranda")}
+            </Button>
+          </div>
+        )}
+        <div className="header-actions">
+          <AccountControl onOpenAccount={openAccount} session={session} />
+          <LanguageSelect />
+          {page === 'landing' && (
+            <button
+              type="button"
+              className="mobile-menu-trigger"
+              aria-expanded={mobileNavOpen}
+              aria-controls="mobile-nav-drawer"
+              aria-label={mobileNavOpen ? t("Tutup menu navigasi") : t("Buka menu navigasi")}
+              onClick={() => setMobileNavOpen(prev => !prev)}
+            >
+              {mobileNavOpen ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
+            </button>
           )}
-          <span>{t("Studio transkrip")}</span>
-          <Button variant="ghost" className="mobile-nav-hide" onClick={openPricing}>
-            {t("Harga")}
-          </Button>
-          <Button
-            variant="ghost"
-            className={studioView === 'editor' ? 'mobile-nav-hide' : undefined}
-            onClick={goHome}
-          >
-            <ArrowLeft aria-hidden="true" />
-            {t("Beranda")}
-          </Button>
+        </div>
+      </div>
+
+      {page === 'landing' && (
+        <div
+          id="mobile-nav-drawer"
+          className={`mobile-nav-drawer-wrap salinin-collapse bg-white ${mobileNavOpen ? 'is-open' : ''}`}
+        >
+          <div className="salinin-collapse-inner border-t border-[#E4E4E7]">
+            <nav aria-label={t("Navigasi seluler")} className="px-4 py-4 space-y-1.5">
+              <a
+                href="#cara-kerja"
+                onClick={() => setMobileNavOpen(false)}
+                className="flex items-center min-h-[44px] px-3 rounded-lg text-sm font-medium text-[#0F172A] hover:bg-[#F4F4F5]"
+              >
+                {t("Cara kerja")}
+              </a>
+              <a
+                href="#privasi"
+                onClick={() => setMobileNavOpen(false)}
+                className="flex items-center min-h-[44px] px-3 rounded-lg text-sm font-medium text-[#0F172A] hover:bg-[#F4F4F5]"
+              >
+                {t("Privasi")}
+              </a>
+              <a
+                href="#pricing"
+                onClick={() => setMobileNavOpen(false)}
+                className="flex items-center min-h-[44px] px-3 rounded-lg text-sm font-medium text-[#0F172A] hover:bg-[#F4F4F5]"
+              >
+                {t("Harga")}
+              </a>
+              <button
+                type="button"
+                onClick={() => { setMobileNavOpen(false); setInfoPage('about'); }}
+                className="flex items-center w-full text-left min-h-[44px] px-3 rounded-lg text-sm font-medium text-[#0F172A] hover:bg-[#F4F4F5]"
+              >
+                {t("Tentang")}
+              </button>
+              <div className="pt-3 mt-2 border-t border-[#E4E4E7] flex items-center gap-2">
+                {session.status === 'authenticated' ? (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => { setMobileNavOpen(false); openAccount(); }}
+                      className="flex-1 min-h-[44px] rounded-full text-sm font-medium border border-[#D4D4D8] text-[#0F172A]"
+                    >
+                      {t("Akun")}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => { setMobileNavOpen(false); openStudio(); }}
+                      className="flex-1 min-h-[44px] rounded-full text-sm font-medium bg-[#0F1B2D] text-white"
+                    >
+                      {t("Buka Studio")}
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => openAuthGate('login', 'default')}
+                      className="flex-1 min-h-[44px] rounded-full text-sm font-medium border border-[#D4D4D8] text-[#0F172A]"
+                    >
+                      {t("Masuk")}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => openAuthGate('signup', 'default')}
+                      className="flex-1 min-h-[44px] rounded-full text-sm font-medium bg-[#0F1B2D] text-white"
+                    >
+                      {t("Daftar gratis")}
+                    </button>
+                  </>
+                )}
+              </div>
+            </nav>
+          </div>
         </div>
       )}
-      <div className="header-actions">
-        <AccountControl onOpenAccount={openAccount} session={session} />
-        <LanguageSelect />
-      </div>
-    </div></header>
+
+      {(page === 'landing' || page === 'pricing') && (
+        <div className="scroll-progress-track" aria-hidden="true">
+          <div className="scroll-progress-bar" style={{ width: `${scrollProgress}%` }} />
+        </div>
+      )}
+    </header>
 
     {page === 'account' ? (
       <Suspense fallback={<div className="p-8 text-center text-sm text-[var(--muted-foreground)]" role="status">{t('Memuat tampilan...')}</div>}>
@@ -2234,9 +2374,7 @@ export default function App() {
           onOpenStudio={openStudio}
           onGoHome={goHome}
           isAuthenticated={session.status === 'authenticated'}
-          onSignIn={() => {
-            void session.signInWithGoogle();
-          }}
+          onSignIn={() => openAuthGate('signup', 'default')}
           returnOrderId={returnOrderId}
           pendingContext={checkoutContext}
           onCheckoutStarted={orderId => {
@@ -2266,8 +2404,80 @@ export default function App() {
       <LandingPage
         onOpenStudio={openStudio}
         onOpenRecording={() => handleOpenUpload()}
+        onRequireAuth={openAuthGate}
+        isAuthenticated={session.status === 'authenticated'}
         cloudEnabled={Boolean(cloudConfig?.cloudEnabled)}
       />
+    ) : session.status !== 'authenticated' ? (
+      <main id="main-content" className="min-h-[calc(100dvh-65px)] bg-[#FAFAFA] flex items-center justify-center px-4 py-12" tabIndex={-1}>
+        <div className="w-full max-w-md rounded-3xl border border-[#E4E4E7] bg-white p-7 sm:p-9 space-y-6 text-center" style={{ boxShadow: '0 20px 48px -28px rgba(15, 27, 45, 0.2)' }}>
+          <div className="w-12 h-12 rounded-2xl mx-auto inline-flex items-center justify-center bg-[#0F1B2D]" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 512 512">
+              <rect x="90.9" y="195.7" width="43.5" height="120.6" rx="21.8" fill="#14B8A6" />
+              <rect x="162.6" y="157.6" width="43.5" height="196.8" rx="21.8" fill="#14B8A6" />
+              <rect x="234.2" y="110.0" width="43.5" height="292.0" rx="21.8" fill="#0E9F6E" />
+              <rect x="305.9" y="168.7" width="43.5" height="174.6" rx="21.8" fill="#F59E0B" />
+              <rect x="377.6" y="208.4" width="43.5" height="95.2" rx="21.8" fill="#F59E0B" />
+            </svg>
+          </div>
+          {session.status === 'loading' ? (
+            <div className="space-y-3" role="status">
+              <Loader2 className="size-5 animate-spin mx-auto text-[#0F766E]" aria-hidden="true" />
+              <p className="text-sm text-[#475569]">{t('Memeriksa sesi akun...')}</p>
+            </div>
+          ) : (
+            <>
+              <div className="space-y-2">
+                <h1 className="salinin-display text-2xl sm:text-3xl text-[#0F1B2D]">
+                  {t('Masuk atau daftar gratis untuk membuka Salinin Studio')}
+                </h1>
+                <p className="text-sm leading-relaxed text-[#475569]">
+                  {t('Buat akun gratis terlebih dulu agar proyek, naskah, dan pratinjau 3 menit pertamamu tersimpan rapi di ruang kerja.')}
+                </p>
+              </div>
+              <ul className="text-left text-xs text-[#475569] space-y-2 rounded-2xl bg-[#FAFAFA] border border-[#E4E4E7] p-4">
+                <li className="flex items-center gap-2.5"><Check className="size-4 text-[#0D9488] shrink-0" aria-hidden="true" /><span>{t('Gratis 3 menit pertama lengkap dengan nama pembicara')}</span></li>
+                <li className="flex items-center gap-2.5"><Check className="size-4 text-[#0D9488] shrink-0" aria-hidden="true" /><span>{t('Editor naskah sinkron audio & ganti nama pembicara massal')}</span></li>
+                <li className="flex items-center gap-2.5"><Check className="size-4 text-[#0D9488] shrink-0" aria-hidden="true" /><span>{t('Audio tidak dibaca, dijual, atau dipakai melatih model kami')}</span></li>
+              </ul>
+              {session.status === 'unavailable' && (
+                <p className="text-xs text-amber-900 bg-amber-50 border border-amber-200 rounded-xl p-3" role="status">
+                  {t('Layanan autentikasi akun sedang tidak tersedia. Silakan coba beberapa saat lagi.')}
+                </p>
+              )}
+              <div className="space-y-2.5">
+                {session.status === 'unavailable' ? (
+                  <Button
+                    type="button"
+                    onClick={() => void session.refresh()}
+                    className="w-full min-h-[44px] rounded-full bg-[#0F1B2D] hover:bg-[#16283F] text-white gap-2"
+                  >
+                    <RotateCw className="size-4" aria-hidden="true" />
+                    {t('Coba lagi')}
+                  </Button>
+                ) : (
+                  <Button
+                    type="button"
+                    onClick={() => void session.signInWithGoogle()}
+                    className="w-full min-h-[44px] rounded-full bg-[#0F1B2D] hover:bg-[#16283F] text-white gap-2"
+                  >
+                    <LogIn className="size-4" aria-hidden="true" />
+                    {t('Daftar / Masuk dengan Google')}
+                  </Button>
+                )}
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={goHome}
+                  className="w-full min-h-[44px] rounded-full border-[#D4D4D8] text-[#0F172A] hover:bg-[#F4F4F5]"
+                >
+                  {t('Kembali ke Beranda')}
+                </Button>
+              </div>
+            </>
+          )}
+        </div>
+      </main>
     ) : studioView === 'dashboard' ? (
       <main id="main-content" className="workspace-main" tabIndex={-1}>
         <Suspense fallback={<div className="p-8 text-center text-sm text-[var(--muted-foreground)]" role="status">{t('Memuat tampilan...')}</div>}>
@@ -2331,15 +2541,6 @@ export default function App() {
       <main id="main-content" className="workspace-main" tabIndex={-1}>
         <div className="studio-frame">
           <aside className="recording-sidebar" aria-label={t("Rekaman dalam sesi")}>
-            <Button
-              variant="ghost"
-              onClick={() => { setStudioView('dashboard'); void refreshDashboardData(); }}
-              className="mb-4 justify-start gap-2 min-h-[44px] text-xs font-semibold w-full"
-            >
-              <ArrowLeft className="size-4" aria-hidden="true" />
-              {t("Kembali ke dashboard")}
-            </Button>
-
             {activeProjectId === 'demo' && (
               <div className="demo-notice bg-[var(--accent)] text-[var(--primary)] text-xs p-3 rounded-md mb-4 border border-[var(--border)]">
                 <span className="font-semibold block mb-1">{t("Mode contoh")}</span>
@@ -2883,7 +3084,18 @@ export default function App() {
       onConfirm={handleConfirmSaveQuote}
     />
 
-    <Dialog open={infoPage !== null} onOpenChange={open => { if (!open) setInfoPage(null); }}><DialogContent><DialogHeader><DialogTitle>{infoPage === 'about' ? t("Salinin rekamanmu jadi teks.") : infoPage === 'pricing' ? t("Harga & lisensi") : t("Pertanyaan tentang Salinin")}</DialogTitle><DialogDescription>{infoPage === 'about' ? t("Salinin adalah ruang kerja transkripsi cloud privat untuk mengolah, mengedit, dan mengekspor naskah percakapan.") : infoPage === 'pricing' ? t("Mulai dari pratinjau gratis 3 menit, lanjut ke top-up Coba atau paket bulanan saat jalur cloud dibuka.") : t("Yang perlu diketahui sebelum mulai.")}</DialogDescription></DialogHeader>{infoPage === 'about' ? <div className="about-copy"><p>{t("Salinin dirancang untuk transkripsi cloud dengan pemisahan pembicara otomatis tanpa membaca, menjual, atau melatih AI Salinin dari rekaman Anda.")}</p><p>{t("Naskah dapat diedit langsung di Studio dan diekspor kapan saja sebagai TXT, SRT, dokumen kompatibel Word (.doc), atau arsip .salinin (impor arsip lama .catetin tetap didukung).")}</p><Button onClick={() => { setInfoPage(null); openStudio(); }}>{t("Coba Studio")} <ArrowRight aria-hidden="true" /></Button></div> : infoPage === 'pricing' ? <div className="about-copy"><p>{t("Arah harga cloud: Pratinjau Gratis 3 menit (1x/akun), Coba Rp10.000 (sekitar 100 menit, Rp99/menit), Plus Rp59.000/bulan (10 jam), dan Pro Rp119.000/bulan (25 jam). Pembelian belum dibuka pada tahap ini.")}</p><div className="flex flex-wrap gap-2"><Button onClick={() => { setInfoPage(null); location.hash = '#pricing'; }}>{t("Lihat halaman harga")}</Button><Button variant="outline" onClick={() => { setInfoPage(null); openStudio(); }}>{t("Buka Studio")} <ArrowRight aria-hidden="true" /></Button></div></div> : <Accordion type="single" collapsible>{questions.map(([question, answer], index) => <AccordionItem key={t(question)} value={String(index)}><AccordionTrigger>{t(question)}</AccordionTrigger><AccordionContent>{t(answer)}</AccordionContent></AccordionItem>)}</Accordion>}</DialogContent></Dialog>
+    <Dialog open={infoPage !== null} onOpenChange={open => { if (!open) setInfoPage(null); }}><DialogContent><DialogHeader><DialogTitle>{infoPage === 'about' ? t("Salinin rekamanmu jadi teks.") : infoPage === 'pricing' ? t("Harga & lisensi") : t("Pertanyaan tentang Salinin")}</DialogTitle><DialogDescription>{infoPage === 'about' ? t("Salinin adalah ruang kerja transkripsi cloud privat untuk mengolah, mengedit, dan mengekspor naskah percakapan.") : infoPage === 'pricing' ? t("Mulai dari pratinjau gratis 3 menit, lanjut ke top-up Coba atau paket bulanan.") : t("Yang perlu diketahui sebelum mulai.")}</DialogDescription></DialogHeader>{infoPage === 'about' ? <div className="about-copy"><p>{t("Salinin dirancang untuk transkripsi cloud dengan pemisahan pembicara otomatis tanpa membaca, menjual, atau melatih AI Salinin dari rekaman Anda.")}</p><p>{t("Naskah dapat diedit langsung di Studio dan diekspor kapan saja sebagai TXT, SRT, dokumen kompatibel Word (.doc), atau arsip .salinin.")}</p><Button onClick={() => { setInfoPage(null); if (session.status === 'authenticated') openStudio(); else openAuthGate('signup', 'studio'); }}>{session.status === 'authenticated' ? t("Buka Studio") : t("Daftar gratis")} <ArrowRight aria-hidden="true" /></Button></div> : infoPage === 'pricing' ? <div className="about-copy"><p>{t("Arah harga cloud: Pratinjau Gratis 3 menit (1x/akun), Coba Rp10.000 (sekitar 100 menit, Rp99/menit), Plus Rp59.000/bulan (10 jam), dan Pro Rp119.000/bulan (25 jam). Pembelian belum dibuka pada tahap ini.")}</p><div className="flex flex-wrap gap-2"><Button onClick={() => { setInfoPage(null); location.hash = '#pricing'; }}>{t("Lihat halaman harga")}</Button><Button variant="outline" onClick={() => { setInfoPage(null); if (session.status === 'authenticated') openStudio(); else openAuthGate('signup', 'studio'); }}>{session.status === 'authenticated' ? t("Buka Studio") : t("Daftar gratis")} <ArrowRight aria-hidden="true" /></Button></div></div> : <Accordion type="single" collapsible>{questions.map(([question, answer], index) => <AccordionItem key={t(question)} value={String(index)}><AccordionTrigger>{t(question)}</AccordionTrigger><AccordionContent>{t(answer)}</AccordionContent></AccordionItem>)}</Accordion>}</DialogContent></Dialog>
+
+    <AuthGateDialog
+      open={authGateOpen}
+      onOpenChange={setAuthGateOpen}
+      mode={authGateMode}
+      onModeChange={setAuthGateMode}
+      context={authGateContext}
+      authStatus={session.status}
+      onSignIn={() => session.signInWithGoogle()}
+      onRetry={() => session.refresh()}
+    />
 
     <audio ref={audioRef} src={audioSrc} preload="metadata" onLoadedMetadata={event => { const duration = event.currentTarget.duration; if (Number.isFinite(duration)) setAvailableRecordings(previous => previous.map(item => item.id === effectiveId ? { ...item, durationSec: duration } : item)); const pendingJump = quoteJumpTargetRef.current; if (pendingJump && pendingJump.recordingId === effectiveId) { const clamped = Math.max(0, Math.min(pendingJump.seconds, Number.isFinite(duration) ? duration : pendingJump.seconds)); event.currentTarget.currentTime = clamped; setCurrentTime(clamped); quoteJumpTargetRef.current = null; if (pendingJump.autoplay) void event.currentTarget.play().catch(() => {}); } setAudioLoading(false); }} onCanPlay={() => setAudioLoading(false)} onTimeUpdate={event => { if (audioSrc) setCurrentTime(event.currentTarget.currentTime); }} onPlay={() => setIsPlaying(true)} onPause={() => setIsPlaying(false)} onEnded={() => setIsPlaying(false)} onError={() => { if (audioSrc) { setAudioLoading(false); setIsPlaying(false); setAudioError(t("Format rekaman ini tidak dapat dibaca oleh peramban.")); } }} />
     <div className="toast-region" role="status" aria-live="polite" aria-atomic="true">{toast && <div className="app-toast"><Check className="size-4" aria-hidden="true" /><p>{t(toast)}</p><button onClick={() => setToast('')} aria-label={t("Tutup pemberitahuan")}><X className="size-4" aria-hidden="true" /></button></div>}</div>

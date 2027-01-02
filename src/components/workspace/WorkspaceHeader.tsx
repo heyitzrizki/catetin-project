@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { t } from '@/lib/i18n';
 import * as Dropdown from '@radix-ui/react-dropdown-menu';
 import {
@@ -84,6 +85,7 @@ export function WorkspaceHeader({
   onOpenShortcutsHelp,
   ...exports
 }: WorkspaceHeaderProps) {
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const badgeToneClass = cloudStatusBadge
     ? cloudStatusBadge.tone === 'ready'
       ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
@@ -91,7 +93,7 @@ export function WorkspaceHeader({
         ? 'bg-rose-50 text-rose-800 border-rose-200'
         : cloudStatusBadge.tone === 'preview'
           ? 'bg-amber-50 text-amber-900 border-amber-200'
-          : 'bg-blue-50 text-[#172f49] border-blue-200'
+          : 'bg-teal-50 text-[#0F766E] border-teal-200'
     : '';
 
   const effectiveDuration = typeof durationSec === 'number' ? durationSec : activeSample.durationSec;
@@ -182,11 +184,24 @@ export function WorkspaceHeader({
             )}
           </div>
         </div>
-        <div className="workspace-search">
+        <div className={`workspace-search ${mobileSearchOpen ? 'is-mobile-open' : 'is-mobile-collapsed'}`}>
           <Search className="size-4" aria-hidden="true" />
           <Input id="transcript-search" type="search" aria-label={t('Cari dalam naskah')} placeholder={t('Cari dalam naskah…')} value={searchQuery} onChange={event => onSearchChange(event.target.value)} />
         </div>
         <div className="file-actions">
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            className="md:hidden min-h-[44px] min-w-[44px]"
+            aria-expanded={mobileSearchOpen}
+            aria-controls="transcript-search"
+            aria-label={t('Cari dalam naskah')}
+            title={t('Cari dalam naskah')}
+            onClick={() => setMobileSearchOpen(prev => !prev)}
+          >
+            <Search className="size-4" aria-hidden="true" />
+          </Button>
           {(onUndo || onRedo) && (
             <div className="inline-flex items-center gap-1" role="group" aria-label={t('Riwayat edit')}>
               {onUndo && (

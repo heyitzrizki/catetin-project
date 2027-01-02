@@ -48,7 +48,7 @@ export function AudioDock({
               type="button"
               size="icon"
               variant="ghost"
-              className="min-h-[44px] min-w-[44px]"
+              className="transport-skip-btn min-h-[44px] min-w-[44px]"
               onClick={() => onSkip(-5)}
               disabled={isLoading || !durationSec}
               aria-label={t("Mundur 5 detik")}
@@ -71,7 +71,7 @@ export function AudioDock({
               type="button"
               size="icon"
               variant="ghost"
-              className="min-h-[44px] min-w-[44px]"
+              className="transport-skip-btn min-h-[44px] min-w-[44px]"
               onClick={() => onSkip(5)}
               disabled={isLoading || !durationSec}
               aria-label={t("Maju 5 detik")}
@@ -108,7 +108,7 @@ export function AudioDock({
                     width={2.5}
                     height={barHeight}
                     rx={1.25}
-                    fill={played ? '#172f49' : '#c9d4e0'}
+                    fill={played ? '#0D9488' : '#D4D4D8'}
                   />
                 );
               })}
@@ -136,7 +136,7 @@ export function AudioDock({
               variant={followPlayback ? 'secondary' : 'ghost'}
               aria-pressed={Boolean(followPlayback)}
               onClick={onToggleFollowPlayback}
-              className="min-h-[44px] px-2.5 text-xs gap-1.5"
+              className="transport-follow-btn min-h-[44px] px-2.5 text-xs gap-1.5"
               title={t("Ikuti audio")}
             >
               <LocateFixed className="size-3.5" aria-hidden="true" />
@@ -147,7 +147,7 @@ export function AudioDock({
             type="button"
             size="icon"
             variant="ghost"
-            className="min-h-[44px] min-w-[44px]"
+            className="transport-reset-btn min-h-[44px] min-w-[44px]"
             aria-label={t("Kembali ke awal")}
             onClick={onReset}
             disabled={isLoading}

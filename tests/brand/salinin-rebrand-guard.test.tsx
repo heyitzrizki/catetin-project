@@ -114,17 +114,17 @@ test('tidak ada halaman atau dialog user-facing yang masih menampilkan Catetin s
       if (lang === 'id') {
         assert.ok(landingOff.includes('Salinin rekamanmu jadi teks.'));
       }
-      assertNoCatetinLeak(`LandingPage(cloudEnabled=false, ${lang})`, landingOff);
+      assert.doesNotMatch(landingOff, /catetin/i, `Unexpected Catetin or .catetin leak in LandingPage(cloudEnabled=false, ${lang})`);
 
       const landingOn = renderToStaticMarkup(
         <LandingPage onOpenStudio={() => {}} onOpenRecording={() => {}} cloudEnabled={true} />
       );
-      assertNoCatetinLeak(`LandingPage(cloudEnabled=true, ${lang})`, landingOn);
+      assert.doesNotMatch(landingOn, /catetin/i, `Unexpected Catetin or .catetin leak in LandingPage(cloudEnabled=true, ${lang})`);
 
       const pricing = renderToStaticMarkup(
         <PricingPage onOpenStudio={() => {}} onGoHome={() => {}} />
       );
-      assertNoCatetinLeak(`PricingPage(${lang})`, pricing);
+      assert.doesNotMatch(pricing, /catetin/i, `Unexpected Catetin or .catetin leak in PricingPage(${lang})`);
 
       const privacy = renderToStaticMarkup(
         <PrivacyPolicyPage onBack={() => {}} onOpenPricing={() => {}} />

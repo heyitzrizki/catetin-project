@@ -4430,5 +4430,561 @@
   "Naskah dapat diedit langsung di Studio dan diekspor kapan saja sebagai TXT, SRT, dokumen kompatibel Word (.doc), atau arsip .salinin (impor arsip lama .catetin tetap didukung).": {
     "id": "Naskah dapat diedit langsung di Studio dan diekspor kapan saja sebagai TXT, SRT, dokumen kompatibel Word (.doc), atau arsip .salinin (impor arsip lama .catetin tetap didukung).",
     "en": "Transcripts can be edited directly in Studio and exported anytime as TXT, SRT, Word-compatible documents (.doc), or .salinin archives (legacy .catetin archive import remains supported)."
+  },
+  "Daftar gratis": {
+    "id": "Daftar gratis",
+    "en": "Sign up free"
+  },
+  "Tutup menu navigasi": {
+    "id": "Tutup menu navigasi",
+    "en": "Close navigation menu"
+  },
+  "Buka menu navigasi": {
+    "id": "Buka menu navigasi",
+    "en": "Open navigation menu"
+  },
+  "Navigasi seluler": {
+    "id": "Navigasi seluler",
+    "en": "Mobile navigation"
+  },
+  "Memeriksa sesi akun...": {
+    "id": "Memeriksa sesi akun...",
+    "en": "Checking account session..."
+  },
+  "Masuk atau daftar gratis untuk membuka Salinin Studio": {
+    "id": "Masuk atau daftar gratis untuk membuka Salinin Studio",
+    "en": "Sign in or sign up free to open Salinin Studio"
+  },
+  "Buat akun gratis terlebih dulu agar proyek, naskah, dan pratinjau 3 menit pertamamu tersimpan rapi di ruang kerja.": {
+    "id": "Buat akun gratis terlebih dulu agar proyek, naskah, dan pratinjau 3 menit pertamamu tersimpan rapi di ruang kerja.",
+    "en": "Create a free account first so your projects, transcripts, and first 3-minute preview stay organized in your workspace."
+  },
+  "Gratis 3 menit pertama lengkap dengan nama pembicara": {
+    "id": "Gratis 3 menit pertama lengkap dengan nama pembicara",
+    "en": "Free first 3 minutes with automatic speaker labels"
+  },
+  "Editor naskah sinkron audio & ganti nama pembicara massal": {
+    "id": "Editor naskah sinkron audio & ganti nama pembicara massal",
+    "en": "Audio-synced transcript editor & bulk speaker renaming"
+  },
+  "Audio tidak dibaca, dijual, atau dipakai melatih model kami": {
+    "id": "Audio tidak dibaca, dijual, atau dipakai melatih model kami",
+    "en": "Audio is never read, sold, or used to train our models"
+  },
+  "Layanan autentikasi akun sedang tidak tersedia. Silakan coba beberapa saat lagi.": {
+    "id": "Layanan autentikasi akun sedang tidak tersedia. Silakan coba beberapa saat lagi.",
+    "en": "Account authentication service is currently unavailable. Please try again in a moment."
+  },
+  "Daftar / Masuk dengan Google": {
+    "id": "Daftar / Masuk dengan Google",
+    "en": "Sign up / Sign in with Google"
+  },
+  "Mulai dari pratinjau gratis 3 menit, lanjut ke top-up Coba atau paket bulanan.": {
+    "id": "Mulai dari pratinjau gratis 3 menit, lanjut ke top-up Coba atau paket bulanan.",
+    "en": "Start with a free 3-minute preview, then continue with a Coba top-up or monthly plan."
+  },
+  "Naskah dapat diedit langsung di Studio dan diekspor kapan saja sebagai TXT, SRT, dokumen kompatibel Word (.doc), atau arsip .salinin.": {
+    "id": "Naskah dapat diedit langsung di Studio dan diekspor kapan saja sebagai TXT, SRT, dokumen kompatibel Word (.doc), atau arsip .salinin.",
+    "en": "Transcripts can be edited directly in Studio and exported anytime as TXT, SRT, Word-compatible documents (.doc), or .salinin archives."
+  },
+  "Dengarkan rekamannya, rapikan pembicaranya, lalu ekspor ke Word, SRT, atau arsip kerja. Diproses terenkripsi tanpa membaca, menjual, atau melatih model dari rekamanmu.": {
+    "id": "Dengarkan rekamannya, rapikan pembicaranya, lalu ekspor ke Word, SRT, atau arsip kerja. Diproses terenkripsi tanpa membaca, menjual, atau melatih model dari rekamanmu.",
+    "en": "Listen back, organize speakers, then export to Word, SRT, or project archive. Processed encrypted without reading, selling, or training models on your recordings."
+  },
+  "Coba contoh suara": {
+    "id": "Coba contoh suara",
+    "en": "Try audio sample"
+  },
+  "Tiga langkah kerja yang tenang.": {
+    "id": "Tiga langkah kerja yang tenang.",
+    "en": "Three calm steps from audio to draft."
+  },
+  "Salinin dirancang agar kamu mendapat hasil transkrip yang rapi tanpa mengorbankan kendali atas rekaman pribadi maupun narasumber.": {
+    "id": "Salinin dirancang agar kamu mendapat hasil transkrip yang rapi tanpa mengorbankan kendali atas rekaman pribadi maupun narasumber.",
+    "en": "Salinin is designed to give you clean transcripts without giving up control over personal or interview recordings."
+  },
+  "Kami tidak mengklaim sertifikasi keamanan yang belum kami miliki. Setiap batasan penyimpanan dan retensi ditulis terbuka.": {
+    "id": "Kami tidak mengklaim sertifikasi keamanan yang belum kami miliki. Setiap batasan penyimpanan dan retensi ditulis terbuka.",
+    "en": "We do not claim security certifications we do not hold. Every storage and retention limit is stated openly."
+  },
+  "Buat akun gratis terlebih dulu untuk membuka Studio dan mengedit naskah. Gratis 3 menit pertama.": {
+    "id": "Buat akun gratis terlebih dulu untuk membuka Studio dan mengedit naskah. Gratis 3 menit pertama.",
+    "en": "Create a free account first to open Studio and edit transcripts. First 3 minutes are free."
+  },
+  "Daftar gratis untuk memproses 3 menit pertama rekamanmu lengkap dengan nama pembicara.": {
+    "id": "Daftar gratis untuk memproses 3 menit pertama rekamanmu lengkap dengan nama pembicara.",
+    "en": "Sign up free to process the first 3 minutes of your recording with speaker labels."
+  },
+  "Gratis 3 menit pertama untuk rekaman pertamamu. Tanpa kartu kredit.": {
+    "id": "Gratis 3 menit pertama untuk rekaman pertamamu. Tanpa kartu kredit.",
+    "en": "First 3 minutes free for your first recording. No credit card required."
+  },
+  "Lanjutkan mengedit naskah dan rekaman di ruang kerja Studio.": {
+    "id": "Lanjutkan mengedit naskah dan rekaman di ruang kerja Studio.",
+    "en": "Continue editing transcripts and recordings in the Studio workspace."
+  },
+  "Buat akun Salinin": {
+    "id": "Buat akun Salinin",
+    "en": "Create a Salinin account"
+  },
+  "Masuk ke Salinin": {
+    "id": "Masuk ke Salinin",
+    "en": "Sign in to Salinin"
+  },
+  "Pilih mode akun": {
+    "id": "Pilih mode akun",
+    "en": "Choose account mode"
+  },
+  "Daftar dengan Google": {
+    "id": "Daftar dengan Google",
+    "en": "Sign up with Google"
+  },
+  "Dengan melanjutkan, kamu menyetujui": {
+    "id": "Dengan melanjutkan, kamu menyetujui",
+    "en": "By continuing, you agree to the"
+  },
+  "dan": {
+    "id": "dan",
+    "en": "and"
+  },
+  "Siap merapikan rekaman pertamamu?": {
+    "id": "Siap merapikan rekaman pertamamu?",
+    "en": "Ready to clean up your first recording?"
+  },
+  "Buat akun gratis dalam hitungan detik untuk mencoba pratinjau 3 menit pertama lengkap dengan label pembicara.": {
+    "id": "Buat akun gratis dalam hitungan detik untuk mencoba pratinjau 3 menit pertama lengkap dengan label pembicara.",
+    "en": "Create a free account in seconds to try the first 3-minute preview complete with speaker labels."
+  },
+  "Lihat harga": {
+    "id": "Lihat harga",
+    "en": "View pricing"
+  },
+  "PERBANDINGAN PRAKTIS": {
+    "id": "PERBANDINGAN PRAKTIS",
+    "en": "PRACTICAL COMPARISON"
+  },
+  "Kenapa beralih dari ketik manual?": {
+    "id": "Kenapa beralih dari ketik manual?",
+    "en": "Why switch from manual typing?"
+  },
+  "Perbandingan alur kerja dan privasi antara Salinin dan transkrip manual.": {
+    "id": "Perbandingan alur kerja dan privasi antara Salinin dan transkrip manual.",
+    "en": "Workflow and privacy comparison between Salinin and manual transcription."
+  },
+  "Salinin": {
+    "id": "Salinin",
+    "en": "Salinin"
+  },
+  "Lebih cepat & rapi": {
+    "id": "Lebih cepat & rapi",
+    "en": "Faster & cleaner"
+  },
+  "Transkrip Manual": {
+    "id": "Transkrip Manual",
+    "en": "Manual Transcription"
+  },
+  "Lihat rincian paket & harga": {
+    "id": "Lihat rincian paket & harga",
+    "en": "View plan & pricing details"
+  },
+  "Dokumen Kompatibel Word (.doc)": {
+    "id": "Dokumen Kompatibel Word (.doc)",
+    "en": "Word-Compatible Document (.doc)"
+  },
+  "Mode pratinjau Salinin": {
+    "id": "Mode pratinjau Salinin",
+    "en": "Salinin preview modes"
+  },
+  "Pratinjau Transkrip": {
+    "id": "Pratinjau Transkrip",
+    "en": "Transcript Preview"
+  },
+  "Unggah & Rekam": {
+    "id": "Unggah & Rekam",
+    "en": "Upload & Record"
+  },
+  "Kutip & Ekspor": {
+    "id": "Kutip & Ekspor",
+    "en": "Quote & Export"
+  },
+  "Contoh suara interaktif": {
+    "id": "Contoh suara interaktif",
+    "en": "Interactive audio sample"
+  },
+  "Jeda pratinjau transkrip": {
+    "id": "Jeda pratinjau transkrip",
+    "en": "Pause transcript preview"
+  },
+  "Putar pratinjau transkrip": {
+    "id": "Putar pratinjau transkrip",
+    "en": "Play transcript preview"
+  },
+  "Posisi putar rekaman": {
+    "id": "Posisi putar rekaman",
+    "en": "Recording playback position"
+  },
+  "Klik gelombang suara atau kalimat untuk melompat": {
+    "id": "Klik gelombang suara atau kalimat untuk melompat",
+    "en": "Click the waveform or any sentence to jump"
+  },
+  "Kecepatan putar": {
+    "id": "Kecepatan putar",
+    "en": "Playback speed"
+  },
+  "Edit naskah ini di Studio": {
+    "id": "Edit naskah ini di Studio",
+    "en": "Edit this transcript in Studio"
+  },
+  "Daftar gratis untuk edit di Studio": {
+    "id": "Daftar gratis untuk edit di Studio",
+    "en": "Sign up free to edit in Studio"
+  },
+  "Mulai dari rekamanmu sendiri": {
+    "id": "Mulai dari rekamanmu sendiri",
+    "en": "Start with your own recording"
+  },
+  "Pilih berkas MP3, WAV, M4A, atau WebM, atau rekam langsung dari mikrofon. Buat akun gratis untuk mencoba 3 menit pertama lengkap dengan pemisahan pembicara.": {
+    "id": "Pilih berkas MP3, WAV, M4A, atau WebM, atau rekam langsung dari mikrofon. Buat akun gratis untuk mencoba 3 menit pertama lengkap dengan pemisahan pembicara.",
+    "en": "Choose an MP3, WAV, M4A, or WebM file, or record straight from your microphone. Create a free account to try the first 3 minutes with speaker separation."
+  },
+  "Pilih berkas audio": {
+    "id": "Pilih berkas audio",
+    "en": "Choose audio file"
+  },
+  "Daftar & pilih audio": {
+    "id": "Daftar & pilih audio",
+    "en": "Sign up & choose audio"
+  },
+  "Rekam di Studio": {
+    "id": "Rekam di Studio",
+    "en": "Record in Studio"
+  },
+  "Daftar & rekam suara": {
+    "id": "Daftar & rekam suara",
+    "en": "Sign up & record audio"
+  },
+  "MP3, WAV, M4A, WebM · Gratis 3 menit pertama · pemisahan pembicara otomatis": {
+    "id": "MP3, WAV, M4A, WebM · Gratis 3 menit pertama · pemisahan pembicara otomatis",
+    "en": "MP3, WAV, M4A, WebM · Free first 3 minutes · automatic speaker separation"
+  },
+  "Kutipan bukti pilihan": {
+    "id": "Kutipan bukti pilihan",
+    "en": "Selected evidence quotes"
+  },
+  "Siap dikutip": {
+    "id": "Siap dikutip",
+    "en": "Ready to cite"
+  },
+  "Pilih format ekspor": {
+    "id": "Pilih format ekspor",
+    "en": "Choose export format"
+  },
+  "Seluruh audio, naskah, dan kutipan dapat dicadangkan dalam satu arsip proyek .salinin.": {
+    "id": "Seluruh audio, naskah, dan kutipan dapat dicadangkan dalam satu arsip proyek .salinin.",
+    "en": "All audio, transcripts, and quotes can be backed up in a single .salinin project archive."
+  },
+  "Diagram gelombang audio terhubung langsung ke baris transkrip bertimestamp": {
+    "id": "Diagram gelombang audio terhubung langsung ke baris transkrip bertimestamp",
+    "en": "Diagram of audio waveform linked directly to timestamped transcript lines"
+  },
+  "01 / SINKRONISASI AUDIO": {
+    "id": "01 / SINKRONISASI AUDIO",
+    "en": "01 / AUDIO SYNC"
+  },
+  "Diagram ubah label pembicara massal di seluruh naskah": {
+    "id": "Diagram ubah label pembicara massal di seluruh naskah",
+    "en": "Diagram of bulk speaker label renaming across the transcript"
+  },
+  "02 / GANTI NAMA PEMBICARA MASSAL": {
+    "id": "02 / GANTI NAMA PEMBICARA MASSAL",
+    "en": "02 / BULK SPEAKER RENAME"
+  },
+  "Label otomatis": {
+    "id": "Label otomatis",
+    "en": "Auto label"
+  },
+  "Pembicara 1": {
+    "id": "Pembicara 1",
+    "en": "Speaker 1"
+  },
+  "Diganti menjadi: Nadia": {
+    "id": "Diganti menjadi: Nadia",
+    "en": "Renamed to: Nadia"
+  },
+  "Otomatis tersimpan": {
+    "id": "Otomatis tersimpan",
+    "en": "Auto-saved"
+  },
+  "Semua baris terkait": {
+    "id": "Semua baris terkait",
+    "en": "All linked lines"
+  },
+  "diperbarui sekaligus.": {
+    "id": "diperbarui sekaligus.",
+    "en": "updated at once."
+  },
+  "Diagram format ekspor dokumen TXT, SRT, DOC, dan arsip .salinin": {
+    "id": "Diagram format ekspor dokumen TXT, SRT, DOC, dan arsip .salinin",
+    "en": "Diagram of export formats for TXT, SRT, DOC, and .salinin archive"
+  },
+  "03 / FORMAT HASIL KERJA": {
+    "id": "03 / FORMAT HASIL KERJA",
+    "en": "03 / WORK OUTPUT FORMATS"
+  },
+  "Arsip": {
+    "id": "Arsip",
+    "en": "Archive"
+  },
+  "Audio, naskah, dan": {
+    "id": "Audio, naskah, dan",
+    "en": "Audio, transcript, and"
+  },
+  "kutipan dalam 1 berkas.": {
+    "id": "kutipan dalam 1 berkas.",
+    "en": "quotes in 1 file."
+  },
+  "Siap dibuka kembali": {
+    "id": "Siap dibuka kembali",
+    "en": "Ready to reopen"
+  },
+  "Ilustrasi arsitektur privasi Salinin: audio terenkripsi melewati prisma privasi menuju naskah Studio dengan penghalang log bebas isi": {
+    "id": "Ilustrasi arsitektur privasi Salinin: audio terenkripsi melewati prisma privasi menuju naskah Studio dengan penghalang log bebas isi",
+    "en": "Illustration of Salinin privacy architecture: encrypted audio passing through a privacy prism to Studio transcripts with a content-free log barrier"
+  },
+  "Log Bebas Isi · Nol Pelatihan": {
+    "id": "Log Bebas Isi · Nol Pelatihan",
+    "en": "Content-Free Logs · Zero Training"
+  },
+  "Perangkatmu": {
+    "id": "Perangkatmu",
+    "en": "Your device"
+  },
+  "Berkas Audio": {
+    "id": "Berkas Audio",
+    "en": "Audio File"
+  },
+  "Ruang Pemrosesan Privat": {
+    "id": "Ruang Pemrosesan Privat",
+    "en": "Private Processing Space"
+  },
+  "Terenkripsi selama transkripsi": {
+    "id": "Terenkripsi selama transkripsi",
+    "en": "Encrypted during transcription"
+  },
+  "Teks": {
+    "id": "Teks",
+    "en": "Text"
+  },
+  "30h / Pro 90h": {
+    "id": "30h / Pro 90h",
+    "en": "30d / Pro 90d"
+  },
+  "Nol pelatihan model": {
+    "id": "Nol pelatihan model",
+    "en": "Zero model training"
+  },
+  "Retensi 30 hari · Pro 90": {
+    "id": "Retensi 30 hari · Pro 90",
+    "en": "30-day retention · Pro 90"
+  },
+  "Hapus permanen 1 klik": {
+    "id": "Hapus permanen 1 klik",
+    "en": "1-click permanent delete"
+  },
+  "Pembayaran segera dibuka": {
+    "id": "Pembayaran segera dibuka",
+    "en": "Payments opening soon"
+  },
+  "Bayar sesuai kebutuhan rekamanmu.": {
+    "id": "Bayar sesuai kebutuhan rekamanmu.",
+    "en": "Pay for the recording time you need."
+  },
+  "Pemisahan pembicara otomatis sudah termasuk di semua paket. Daftar akun gratis untuk mencoba 3 menit pertama sebelum memilih paket.": {
+    "id": "Pemisahan pembicara otomatis sudah termasuk di semua paket. Daftar akun gratis untuk mencoba 3 menit pertama sebelum memilih paket.",
+    "en": "Automatic speaker separation is included in every plan. Sign up free to try the first 3 minutes before choosing a plan."
+  },
+  "Uji coba akurasi": {
+    "id": "Uji coba akurasi",
+    "en": "Accuracy trial"
+  },
+  "Sekali bayar": {
+    "id": "Sekali bayar",
+    "en": "One-time top-up"
+  },
+  "Rutin mingguan": {
+    "id": "Rutin mingguan",
+    "en": "Weekly routine"
+  },
+  "Produksi intensif": {
+    "id": "Produksi intensif",
+    "en": "Heavy production"
+  },
+  "Mulai ringan": {
+    "id": "Mulai ringan",
+    "en": "Start light"
+  },
+  "Ingatkan saat dibuka": {
+    "id": "Ingatkan saat dibuka",
+    "en": "Remind me when open"
+  },
+  "Pengingat pembukaan untuk {plan}": {
+    "id": "Pengingat pembukaan untuk {plan}",
+    "en": "Launch reminder for {plan}"
+  },
+  "Pembayaran belum dibuka pada tahap ini. Kirim email singkat ke tim kami agar kamu masuk daftar pemberitahuan awal.": {
+    "id": "Pembayaran belum dibuka pada tahap ini. Kirim email singkat ke tim kami agar kamu masuk daftar pemberitahuan awal.",
+    "en": "Payments are not open yet at this stage. Send a quick email to our team to join the early notification list."
+  },
+  "Kirim email pengingat": {
+    "id": "Kirim email pengingat",
+    "en": "Send reminder email"
+  },
+  "Tidak ada kuota tak terbatas. Pemisahan pembicara sudah termasuk dalam seluruh hitungan menit tanpa pengali 1,5x. Berlaku batas wajar per perangkat dan jaringan untuk pratinjau {minutes} menit (menit 1 terbaca, menit 2 dan 3 terbuka setelah top-up).": {
+    "id": "Tidak ada kuota tak terbatas. Pemisahan pembicara sudah termasuk dalam seluruh hitungan menit tanpa pengali 1,5x. Berlaku batas wajar per perangkat dan jaringan untuk pratinjau {minutes} menit (menit 1 terbaca, menit 2 dan 3 terbuka setelah top-up).",
+    "en": "There are no unlimited quotas. Speaker separation is included in all minute counts with no 1.5x multiplier. Fair per-device and per-network limits apply to the {minutes}-minute preview (minute 1 is readable, minutes 2 and 3 unlock after top-up)."
+  },
+  "Salin": {
+    "id": "Salin",
+    "en": "Copy"
+  },
+  "Apakah Salinin membaca atau melatih model dari rekaman saya?": {
+    "id": "Apakah Salinin membaca atau melatih model dari rekaman saya?",
+    "en": "Does Salinin read or train models on my recordings?"
+  },
+  "Tidak. Rekaman hanya diproses melalui jalur terenkripsi untuk menghasilkan transkrip. Isi percakapan tidak dibaca, tidak dijual, dan tidak digunakan untuk melatih model kami.": {
+    "id": "Tidak. Rekaman hanya diproses melalui jalur terenkripsi untuk menghasilkan transkrip. Isi percakapan tidak dibaca, tidak dijual, dan tidak digunakan untuk melatih model kami.",
+    "en": "No. Recordings are processed strictly through an encrypted channel to produce your transcript. Conversation contents are never read, sold, or used to train our models."
+  },
+  "Bagaimana cara kerja pratinjau gratis?": {
+    "id": "Bagaimana cara kerja pratinjau gratis?",
+    "en": "How does the free preview work?"
+  },
+  "Buat akun gratis lalu unggah rekamanmu untuk mencoba 3 menit pertama. Menit ke-1 langsung terbaca penuh lengkap dengan nama pembicara; menit ke-2, ke-3, dan ekspor terbuka setelah top-up Coba Rp10.000.": {
+    "id": "Buat akun gratis lalu unggah rekamanmu untuk mencoba 3 menit pertama. Menit ke-1 langsung terbaca penuh lengkap dengan nama pembicara; menit ke-2, ke-3, dan ekspor terbuka setelah top-up Coba Rp10.000.",
+    "en": "Create a free account and upload your recording to try the first 3 minutes. Minute 1 is immediately readable with speaker labels; minutes 2, 3, and exports unlock after a Coba Rp10,000 top-up."
+  },
+  "Format rekaman apa saja yang bisa diunggah dan diekspor?": {
+    "id": "Format rekaman apa saja yang bisa diunggah dan diekspor?",
+    "en": "Which recording formats can I upload and export?"
+  },
+  "Kamu bisa mengunggah MP3, WAV, M4A, atau WebM, atau merekam langsung dari mikrofon. Hasilnya bisa diunduh ke TXT, SRT bertimestamp, dokumen Word (.doc), atau arsip proyek (.salinin).": {
+    "id": "Kamu bisa mengunggah MP3, WAV, M4A, atau WebM, atau merekam langsung dari mikrofon. Hasilnya bisa diunduh ke TXT, SRT bertimestamp, dokumen Word (.doc), atau arsip proyek (.salinin).",
+    "en": "You can upload MP3, WAV, M4A, or WebM, or record directly from your microphone. Results export to TXT, timestamped SRT, Word documents (.doc), or project archives (.salinin)."
+  },
+  "Bisakah saya menghapus rekaman dan transkrip saya kapan saja?": {
+    "id": "Bisakah saya menghapus rekaman dan transkrip saya kapan saja?",
+    "en": "Can I delete my recordings and transcripts anytime?"
+  },
+  "Ya. Kamu bisa menghapus rekaman dan transkrip secara permanen kapan saja dengan satu klik. Jika tidak dihapus manual, audio otomatis kedaluwarsa setelah 30 hari (90 hari untuk Pro).": {
+    "id": "Ya. Kamu bisa menghapus rekaman dan transkrip secara permanen kapan saja dengan satu klik. Jika tidak dihapus manual, audio otomatis kedaluwarsa setelah 30 hari (90 hari untuk Pro).",
+    "en": "Yes. You can permanently delete recordings and transcripts anytime with one click. If not deleted manually, audio automatically expires after 30 days (90 days for Pro)."
+  },
+  "Dengarkan & sinkronkan": {
+    "id": "Dengarkan & sinkronkan",
+    "en": "Listen & sync"
+  },
+  "Atur kecepatan putar, klik kalimat mana pun untuk memutar detik yang tepat, dan cek konteks asli tanpa bolak-balik menggeser audio.": {
+    "id": "Atur kecepatan putar, klik kalimat mana pun untuk memutar detik yang tepat, dan cek konteks asli tanpa bolak-balik menggeser audio.",
+    "en": "Adjust playback speed, click any sentence to jump to the exact second, and check original context without scrubbing back and forth."
+  },
+  "Edit & rapikan pembicara": {
+    "id": "Edit & rapikan pembicara",
+    "en": "Edit & organize speakers"
+  },
+  "Perbaiki istilah langsung di dalam naskah, cari dan ganti kata seketika, serta ubah label Pembicara 1 menjadi nama asli di seluruh dokumen.": {
+    "id": "Perbaiki istilah langsung di dalam naskah, cari dan ganti kata seketika, serta ubah label Pembicara 1 menjadi nama asli di seluruh dokumen.",
+    "en": "Fix terms directly inside the transcript, find and replace words instantly, and rename Speaker 1 to the real name across the entire document."
+  },
+  "Kutip & ekspor": {
+    "id": "Kutip & ekspor",
+    "en": "Quote & export"
+  },
+  "Tandai kutipan penting untuk artikel atau riset, lalu ekspor naskah akhir ke TXT, SRT bertimestamp, dokumen Word (.doc), atau arsip .salinin.": {
+    "id": "Tandai kutipan penting untuk artikel atau riset, lalu ekspor naskah akhir ke TXT, SRT bertimestamp, dokumen Word (.doc), atau arsip .salinin.",
+    "en": "Bookmark key quotes for articles or research, then export the finished transcript to TXT, timestamped SRT, Word documents (.doc), or .salinin archives."
+  },
+  "Tidak diambil, dijual, atau melatih model kami": {
+    "id": "Tidak diambil, dijual, atau melatih model kami",
+    "en": "Never harvested, sold, or used to train our models"
+  },
+  "Audio hanya dipakai untuk menyusun transkripmu. Isi percakapan tidak dibaca, tidak dijual, dan tidak dipakai melatih model kami.": {
+    "id": "Audio hanya dipakai untuk menyusun transkripmu. Isi percakapan tidak dibaca, tidak dijual, dan tidak dipakai melatih model kami.",
+    "en": "Audio is used solely to generate your transcript. Conversation contents are never read, sold, or used to train our models."
+  },
+  "Isi transkrip, judul rekaman, nama berkas, nama pembicara, dan kata kunci pencarian tidak dicatat ke dalam log operasional.": {
+    "id": "Isi transkrip, judul rekaman, nama berkas, nama pembicara, dan kata kunci pencarian tidak dicatat ke dalam log operasional.",
+    "en": "Transcript text, recording titles, filenames, speaker names, and search queries are never recorded in operational logs."
+  },
+  "Audio cloud otomatis terhapus setelah 30 hari (90 hari untuk Pro), atau bisa kamu hapus permanen kapan saja dengan satu klik.": {
+    "id": "Audio cloud otomatis terhapus setelah 30 hari (90 hari untuk Pro), atau bisa kamu hapus permanen kapan saja dengan satu klik.",
+    "en": "Cloud audio is automatically deleted after 30 days (90 days for Pro), or you can permanently delete it anytime with one click."
+  },
+  "Otomatis & bisa ganti nama massal": {
+    "id": "Otomatis & bisa ganti nama massal",
+    "en": "Automatic & bulk-renamable"
+  },
+  "Diketik satu per satu sambil memutar ulang": {
+    "id": "Diketik satu per satu sambil memutar ulang",
+    "en": "Typed one by one while replaying audio"
+  },
+  "Verifikasi kutipan asli": {
+    "id": "Verifikasi kutipan asli",
+    "en": "Verify original quotes"
+  },
+  "Klik kalimat langsung memutar detik audio terkait": {
+    "id": "Klik kalimat langsung memutar detik audio terkait",
+    "en": "Click a sentence to play its exact audio timestamp"
+  },
+  "Mencari manual di garis waktu pemutar audio": {
+    "id": "Mencari manual di garis waktu pemutar audio",
+    "en": "Manually scrubbing the audio player timeline"
+  },
+  "Privasi & pelatihan model": {
+    "id": "Privasi & pelatihan model",
+    "en": "Privacy & model training"
+  },
+  "Tidak dibaca, dijual, atau dipakai melatih model kami": {
+    "id": "Tidak dibaca, dijual, atau dipakai melatih model kami",
+    "en": "Never read, sold, or used to train our models"
+  },
+  "Tersebar di berbagai aplikasi catatan dan chat": {
+    "id": "Tersebar di berbagai aplikasi catatan dan chat",
+    "en": "Scattered across note and chat apps"
+  },
+  "Format ekspor siap pakai": {
+    "id": "Format ekspor siap pakai",
+    "en": "Ready-to-use export formats"
+  },
+  "TXT, SRT, Word (.doc), dan arsip .salinin": {
+    "id": "TXT, SRT, Word (.doc), dan arsip .salinin",
+    "en": "TXT, SRT, Word (.doc), and .salinin archive"
+  },
+  "Harus format ulang manual ke dokumen atau subtitle": {
+    "id": "Harus format ulang manual ke dokumen atau subtitle",
+    "en": "Must be manually reformatted into docs or subtitles"
+  },
+  "Kontrol retensi data": {
+    "id": "Kontrol retensi data",
+    "en": "Data retention control"
+  },
+  "Hapus permanen 1 klik atau otomatis 30/90 hari": {
+    "id": "Hapus permanen 1 klik atau otomatis 30/90 hari",
+    "en": "1-click permanent delete or auto 30/90 days"
+  },
+  "Tersimpan manual di banyak folder perangkat": {
+    "id": "Tersimpan manual di banyak folder perangkat",
+    "en": "Manually left across device folders"
+  },
+  "Pratinjau 3 menit gratis, lanjut mulai Rp10.000": {
+    "id": "Pratinjau 3 menit gratis, lanjut mulai Rp10.000",
+    "en": "Free 3-minute preview, continue from Rp10,000"
+  },
+  "Menyita jam kerja editing tanpa alat sinkronisasi": {
+    "id": "Menyita jam kerja editing tanpa alat sinkronisasi",
+    "en": "Consumes editing hours without sync tools"
+  },
+  "Akses penuh editor naskah dan contoh interaktif di Studio setelah daftar gratis": {
+    "id": "Akses penuh editor naskah dan contoh interaktif di Studio setelah daftar gratis",
+    "en": "Full access to the transcript editor and interactive sample in Studio after free sign-up"
   }
 }

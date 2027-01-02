@@ -9,6 +9,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { LandingPage } from '../../src/components/LandingPage.tsx';
 import { useLandingMotion } from '../../src/hooks/use-scroll-reveal.ts';
 import { ClosingCTA } from '../../src/components/landing/ClosingCTA.tsx';
+import { HeroSilkCanvas } from '../../src/components/landing/HeroSilkCanvas.tsx';
 import { recordings } from '../../src/lib/transcript.ts';
 
 function cleanBody() {
@@ -364,76 +365,79 @@ test('12. visibilitychange event dan cleanup saat unmount', async () => {
   });
 });
 
-test('13. CTA Parallax: listener dibersihkan saat unmount dan tidak mengupdate transform saat document.hidden', async () => {
+test('13. ClosingCTA v4 bebas parallax PNG lama dan HeroSilkCanvas aman pada reduced-motion, hidden tab, dan unmount', async () => {
   cleanBody();
   const rootEl = win.document.createElement('div');
   win.document.body.appendChild(rootEl);
   const root = ReactDOM.createRoot(rootEl as any);
 
-  // Setup fine pointer matchMedia
   const origMatchMedia = win.matchMedia;
+  const origRaf = win.requestAnimationFrame;
+  const origCancelRaf = win.cancelAnimationFrame;
+  let rafCalls = 0;
+
+  (win as any).requestAnimationFrame = () => {
+    rafCalls += 1;
+    return rafCalls;
+  };
+  (win as any).cancelAnimationFrame = () => {};
+
   win.matchMedia = (query: string) => {
-    if (query.includes('pointer: fine')) {
-      return { matches: true, addListener: () => {}, removeListener: () => {}, addEventListener: () => {}, removeEventListener: () => {} } as any;
-    }
     if (query.includes('prefers-reduced-motion: reduce')) {
-      return { matches: false, addListener: () => {}, removeListener: () => {}, addEventListener: () => {}, removeEventListener: () => {} } as any;
+      return { matches: true, addListener: () => {}, removeListener: () => {}, addEventListener: () => {}, removeEventListener: () => {} } as any;
     }
     return { matches: false, addListener: () => {}, removeListener: () => {}, addEventListener: () => {}, removeEventListener: () => {} } as any;
   };
 
+  function SilkCanvasHost() {
+    const containerRef = React.useRef<HTMLDivElement | null>(null);
+    return (
+      <div ref={containerRef} id="silk-host">
+        <HeroSilkCanvas isPlaying={false} containerRef={containerRef} />
+      </div>
+    );
+  }
+
   try {
     await act(async () => {
-      root.render(<ClosingCTA recording={recordings[0]} onOpenStudio={() => {}} />);
-    });
-    await flushAsync();
-
-    const section = win.document.querySelector('.lp-closing') as HTMLElement | null;
-    assert.ok(section, 'Seksi closing CTA harus ada');
-    const img = section.querySelector('.closing-illustration img') as HTMLElement | null;
-    assert.ok(img, 'Gambar ilustrasi harus ada');
-
-    // Case 1: Tab is hidden -> Pointermove must NOT update transform
-    Object.defineProperty(win.document, 'hidden', { value: true, configurable: true, writable: true });
-    await act(async () => {
-      section.dispatchEvent(
-        new (win.CustomEvent as any)('pointermove', {
-          bubbles: true,
-          clientX: 100,
-          clientY: 100,
-        })
+      root.render(
+        <>
+          <SilkCanvasHost />
+          <ClosingCTA recording={recordings[0]} onOpenStudio={() => {}} />
+        </>
       );
     });
     await flushAsync();
 
+    const section = win.document.querySelector('.lp-closing.salinin-closing-v4') as HTMLElement | null;
+    assert.ok(section, 'Seksi ClosingCTA v4 harus ada');
     assert.equal(
-      img.style.transform,
-      '',
-      'Transform tidak boleh diupdate ketika document.hidden adalah true'
+      section.querySelector('.closing-illustration img'),
+      null,
+      'ClosingCTA v4 tidak lagi memakai ilustrasi PNG lama .closing-illustration img'
     );
 
-    // Case 2: Tab is active -> Pointermove updates transform
-    Object.defineProperty(win.document, 'hidden', { value: false, configurable: true, writable: true });
+    const canvas = win.document.querySelector('#silk-host canvas');
+    assert.ok(canvas, 'HeroSilkCanvas harus merender elemen canvas');
+    assert.equal(canvas.getAttribute('aria-hidden'), 'true', 'Canvas dekoratif harus aria-hidden');
+    assert.equal(rafCalls, 0, 'Saat prefers-reduced-motion aktif, loop rAF tidak boleh berjalan terus');
+
+    // Hidden tab visibilitychange does not crash or start rAF
+    Object.defineProperty(win.document, 'hidden', { value: true, configurable: true, writable: true });
     await act(async () => {
-      section.dispatchEvent(
-        new (win.CustomEvent as any)('pointermove', {
-          bubbles: true,
-          clientX: 150,
-          clientY: 150,
-        })
-      );
+      win.document.dispatchEvent(new (win.Event as any)('visibilitychange'));
     });
     await flushAsync();
+    assert.equal(rafCalls, 0);
 
-    // After pointerleave, returns to neutral
-    await act(async () => {
-      section.dispatchEvent(new (win.CustomEvent as any)('pointerleave', { bubbles: true }));
-    });
-    await flushAsync();
-
-    assert.equal(img.style.transform, 'translate3d(0, 0, 0)');
+    // Confirm reduced-motion CSS overrides exist for v4 classes
+    const css = fs.readFileSync(path.resolve(process.cwd(), 'src/index.css'), 'utf8');
+    assert.ok(css.includes('.salinin-collapse') && css.includes('.salinin-flow-line'));
   } finally {
+    Object.defineProperty(win.document, 'hidden', { value: false, configurable: true, writable: true });
     win.matchMedia = origMatchMedia;
+    (win as any).requestAnimationFrame = origRaf;
+    (win as any).cancelAnimationFrame = origCancelRaf;
     root.unmount();
     cleanBody();
   }
