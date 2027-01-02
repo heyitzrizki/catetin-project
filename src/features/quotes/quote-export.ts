@@ -113,7 +113,7 @@ export function downloadQuotesFile(
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement('a');
   anchor.href = url;
-  anchor.download = `catetin-kutipan-${slugifyExportName(projectTitle)}.${format}`;
+  anchor.download = `salinin-kutipan-${slugifyExportName(projectTitle)}.${format}`;
   document.body.appendChild(anchor);
   anchor.click();
   anchor.remove();

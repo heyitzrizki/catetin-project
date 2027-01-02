@@ -1,7 +1,7 @@
 {
-  "Ya. Catetin menjalankan Whisper langsung di perangkatmu. Model perlu diunduh saat pertama kali digunakan, tetapi audio tidak dikirim ke layanan transkripsi.": {
-    "id": "Ya. Catetin menjalankan Whisper langsung di perangkat Anda. Model perlu diunduh saat pertama kali digunakan, tetapi audio tidak dikirim ke layanan transkripsi.",
-    "en": "Yes. Catetin runs Whisper directly on your device. The model must be downloaded the first time, but your audio is never sent to a transcription service."
+  "Ya. Salinin menjalankan Whisper langsung di perangkatmu. Model perlu diunduh saat pertama kali digunakan, tetapi audio tidak dikirim ke layanan transkripsi.": {
+    "id": "Ya. Salinin menjalankan Whisper langsung di perangkat Anda. Model perlu diunduh saat pertama kali digunakan, tetapi audio tidak dikirim ke layanan transkripsi.",
+    "en": "Yes. Salinin runs Whisper directly on your device. The model must be downloaded the first time, but your audio is never sent to a transcription service."
   },
   "Tidak. Audio diputar dan diproses langsung di browser. Koneksi internet hanya diperlukan untuk membuka aplikasi dan mengunduh model pertama kali.": {
     "id": "Tidak. Audio diputar dan diproses langsung di browser. Koneksi internet hanya diperlukan untuk membuka aplikasi dan mengunduh model pertama kali.",
@@ -83,17 +83,17 @@
     "id": "Aplikasi tidak mengunggah rekaman. Berkas dan draf disimpan di browser pada perangkat ini.",
     "en": "The app does not upload your recording. The file and draft are stored in this browser."
   },
-  "Catetin adalah ruang kerja untuk mentranskripsikan, menyunting, dan menyiapkan naskah percakapan.": {
-    "id": "Catetin adalah ruang kerja untuk mentranskripsikan, menyunting, dan menyiapkan naskah percakapan.",
-    "en": "Catetin is a workspace for transcribing, editing, and preparing conversations."
+  "Salinin adalah ruang kerja untuk mentranskripsikan, menyunting, dan menyiapkan naskah percakapan.": {
+    "id": "Salinin adalah ruang kerja untuk mentranskripsikan, menyunting, dan menyiapkan naskah percakapan.",
+    "en": "Salinin is a workspace for transcribing, editing, and preparing conversations."
   },
   "Editor ini dapat dicoba tanpa akun atau pembayaran.": {
     "id": "Editor ini dapat dicoba tanpa akun atau pembayaran.",
     "en": "You can try the editor without an account or payment."
   },
-  "Catetin membantu mengubah rekaman menjadi naskah tanpa mengirim audio ke layanan transkripsi. Whisper berjalan langsung di perangkat Anda.": {
-    "id": "Catetin membantu mengubah rekaman menjadi naskah tanpa mengirim audio ke layanan transkripsi. Whisper berjalan langsung di perangkat Anda.",
-    "en": "Catetin turns recordings into transcripts without sending audio to a transcription service. Whisper runs directly on your device."
+  "Salinin membantu mengubah rekaman menjadi naskah tanpa mengirim audio ke layanan transkripsi. Whisper berjalan langsung di perangkat Anda.": {
+    "id": "Salinin membantu mengubah rekaman menjadi naskah tanpa mengirim audio ke layanan transkripsi. Whisper berjalan langsung di perangkat Anda.",
+    "en": "Salinin turns recordings into transcripts without sending audio to a transcription service. Whisper runs directly on your device."
   },
   "Draf disimpan di browser dan dapat diekspor sebagai TXT, SRT, atau dokumen kompatibel Word.": {
     "id": "Draf disimpan di browser dan dapat diekspor sebagai TXT, SRT, atau dokumen kompatibel Word.",
@@ -347,17 +347,17 @@
     "id": "Kriteria",
     "en": "Criteria"
   },
-  "Pratinjau editor Catetin": {
-    "id": "Pratinjau editor Catetin",
-    "en": "Catetin editor preview"
+  "Pratinjau editor Salinin": {
+    "id": "Pratinjau editor Salinin",
+    "en": "Salinin editor preview"
   },
-  "COBA EDITOR CATETIN": {
-    "id": "COBA EDITOR CATETIN",
-    "en": "TRY THE CATETIN EDITOR"
+  "COBA EDITOR SALININ": {
+    "id": "COBA EDITOR SALININ",
+    "en": "TRY THE SALININ EDITOR"
   },
-  "Lihat cara Catetin": {
-    "id": "Lihat cara Catetin",
-    "en": "See how Catetin"
+  "Lihat cara Salinin": {
+    "id": "Lihat cara Salinin",
+    "en": "See how Salinin"
   },
   "merapikan transkrip.": {
     "id": "merapikan transkrip.",
@@ -367,9 +367,9 @@
     "id": "Mulai dari contoh, kenali alurnya, lalu gunakan rekamanmu sendiri saat siap.",
     "en": "Start with a sample, learn the workflow, then use your own recording when you are ready."
   },
-  "Pratinjau transkrip Catetin yang sedang disunting": {
-    "id": "Pratinjau transkrip Catetin yang sedang disunting",
-    "en": "Preview of a Catetin transcript being edited"
+  "Pratinjau transkrip Salinin yang sedang disunting": {
+    "id": "Pratinjau transkrip Salinin yang sedang disunting",
+    "en": "Preview of a Salinin transcript being edited"
   },
   "Dengarkan tanpa kehilangan konteks.": {
     "id": "Dengarkan tanpa kehilangan konteks.",
@@ -403,25 +403,25 @@
     "id": "DIPROSES DI PERANGKATMU",
     "en": "PROCESSED ON YOUR DEVICE"
   },
-  "Ketahui dengan jelas bagaimana Catetin menangani rekaman dan naskahmu.": {
-    "id": "Ketahui dengan jelas bagaimana Catetin menangani rekaman dan naskahmu.",
-    "en": "See clearly how Catetin handles your recording and transcript."
+  "Ketahui dengan jelas bagaimana Salinin menangani rekaman dan naskahmu.": {
+    "id": "Ketahui dengan jelas bagaimana Salinin menangani rekaman dan naskahmu.",
+    "en": "See clearly how Salinin handles your recording and transcript."
   },
   "Audio tidak diunggah": {
     "id": "Audio tidak diunggah",
     "en": "Audio is not uploaded"
   },
-  "Rekaman dibuka dan diproses langsung di browser, tanpa dikirim ke server Catetin.": {
-    "id": "Rekaman dibuka dan diproses langsung di browser, tanpa dikirim ke server Catetin.",
-    "en": "Recordings are opened and processed directly in your browser, without being sent to Catetin servers."
+  "Rekaman dibuka dan diproses langsung di browser, tanpa dikirim ke server Salinin.": {
+    "id": "Rekaman dibuka dan diproses langsung di browser, tanpa dikirim ke server Salinin.",
+    "en": "Recordings are opened and processed directly in your browser, without being sent to Salinin servers."
   },
   "Kamu menentukan yang dibagikan": {
     "id": "Kamu menentukan yang dibagikan",
     "en": "You decide what to share"
   },
-  "Catetin tidak membagikan atau menyinkronkan naskah ke cloud. Ekspor hasil hanya saat kamu membutuhkannya.": {
-    "id": "Catetin tidak membagikan atau menyinkronkan naskah ke cloud. Ekspor hasil hanya saat kamu membutuhkannya.",
-    "en": "Catetin does not share or sync transcripts to the cloud. Export your work only when you need it."
+  "Salinin tidak membagikan atau menyinkronkan naskah ke cloud. Ekspor hasil hanya saat kamu membutuhkannya.": {
+    "id": "Salinin tidak membagikan atau menyinkronkan naskah ke cloud. Ekspor hasil hanya saat kamu membutuhkannya.",
+    "en": "Salinin does not share or sync transcripts to the cloud. Export your work only when you need it."
   },
   "Koneksi internet diperlukan untuk membuka aplikasi dan mengunduh model Whisper pertama kali. Setelah itu, sebagian aset dapat digunakan kembali dari cache browser.": {
     "id": "Koneksi internet diperlukan untuk membuka aplikasi dan mengunduh model Whisper pertama kali. Setelah itu, sebagian aset dapat digunakan kembali dari cache browser.",
@@ -431,9 +431,9 @@
     "id": "LOKAL ATAU CLOUD",
     "en": "LOCAL OR CLOUD"
   },
-  "Lihat perbedaan cara Catetin dan layanan cloud memproses rekamanmu.": {
-    "id": "Lihat perbedaan cara Catetin dan layanan cloud memproses rekamanmu.",
-    "en": "See how Catetin and cloud services process your recording differently."
+  "Lihat perbedaan cara Salinin dan layanan cloud memproses rekamanmu.": {
+    "id": "Lihat perbedaan cara Salinin dan layanan cloud memproses rekamanmu.",
+    "en": "See how Salinin and cloud services process your recording differently."
   },
   "Gambaran umum pemrosesan lokal dan cloud.": {
     "id": "Gambaran umum pemrosesan lokal dan cloud.",
@@ -959,9 +959,9 @@
     "id": "Pusat Akun",
     "en": "Account Center"
   },
-  "Pusat Akun Catetin": {
-    "id": "Pusat Akun Catetin",
-    "en": "Catetin Account Center"
+  "Pusat Akun Salinin": {
+    "id": "Pusat Akun Salinin",
+    "en": "Salinin Account Center"
   },
   "Buka Pusat Akun": {
     "id": "Buka Pusat Akun",
@@ -1303,9 +1303,9 @@
     "id": "Pembelian paket Pro belum dibuka pada tahap ini. Anda tidak perlu membayar atau memasukkan data apa pun sekarang.",
     "en": "Pro plan purchases are not open yet at this stage. You do not need to pay or enter any information now."
   },
-  "Komitmen Privasi Local-First Catetin": {
-    "id": "Komitmen Privasi Local-First Catetin",
-    "en": "Catetin Local-First Privacy Commitment"
+  "Komitmen Privasi Local-First Salinin": {
+    "id": "Komitmen Privasi Local-First Salinin",
+    "en": "Salinin Local-First Privacy Commitment"
   },
   "Baik Anda menggunakan paket Free maupun Pro di masa depan, rekaman audio, transkrip teks, judul project, dan catatan Anda tetap diproses dan disimpan secara privat di perangkat Anda sendiri.": {
     "id": "Baik Anda menggunakan paket Free maupun Pro di masa depan, rekaman audio, transkrip teks, judul project, dan catatan Anda tetap diproses dan disimpan secara privat di perangkat Anda sendiri.",
@@ -1347,9 +1347,9 @@
     "id": "Rekam pertemuan di perangkat ini",
     "en": "Record meeting on this device"
   },
-  "Catetin menggunakan mikrofon untuk merekam percakapan. Audio dan transkrip tetap tersimpan di perangkat ini dan tidak dikirim ke server.": {
-    "id": "Catetin menggunakan mikrofon untuk merekam percakapan. Audio dan transkrip tetap tersimpan di perangkat ini dan tidak dikirim ke server.",
-    "en": "Catetin uses your microphone to record conversation. Audio and transcripts remain stored on this device and are not sent to any server."
+  "Salinin menggunakan mikrofon untuk merekam percakapan. Audio dan transkrip tetap tersimpan di perangkat ini dan tidak dikirim ke server.": {
+    "id": "Salinin menggunakan mikrofon untuk merekam percakapan. Audio dan transkrip tetap tersimpan di perangkat ini dan tidak dikirim ke server.",
+    "en": "Salinin uses your microphone to record conversation. Audio and transcripts remain stored on this device and are not sent to any server."
   },
   "Pastikan semua peserta mengetahui dan menyetujui perekaman.": {
     "id": "Pastikan semua peserta mengetahui dan menyetujui perekaman.",
@@ -1459,9 +1459,9 @@
     "id": "Rekaman lokal belum selesai",
     "en": "Unfinished local recording"
   },
-  "Catetin akan memulihkan bagian audio yang sudah tersimpan di perangkat.": {
-    "id": "Catetin akan memulihkan bagian audio yang sudah tersimpan di perangkat.",
-    "en": "Catetin will recover audio portions already saved on this device."
+  "Salinin akan memulihkan bagian audio yang sudah tersimpan di perangkat.": {
+    "id": "Salinin akan memulihkan bagian audio yang sudah tersimpan di perangkat.",
+    "en": "Salinin will recover audio portions already saved on this device."
   },
   "Pulihkan rekaman": {
     "id": "Pulihkan rekaman",
@@ -1487,12 +1487,12 @@
     "id": "Ruang penyimpanan browser tidak cukup. Bagian rekaman yang sudah tersimpan tetap dipertahankan.",
     "en": "Not enough browser storage. Already saved recording parts are preserved."
   },
-  "Mikrofon berhenti terhubung. Catetin mempertahankan audio yang sudah tersimpan.": {
-    "id": "Mikrofon berhenti terhubung. Catetin mempertahankan audio yang sudah tersimpan.",
-    "en": "Microphone disconnected. Catetin preserved already saved audio."
+  "Mikrofon berhenti terhubung. Salinin mempertahankan audio yang sudah tersimpan.": {
+    "id": "Mikrofon berhenti terhubung. Salinin mempertahankan audio yang sudah tersimpan.",
+    "en": "Microphone disconnected. Salinin preserved already saved audio."
   },
-  "Catetin belum dapat membaca hasil sementara. Rekaman tetap aman dan dapat dicoba lagi.": {
-    "id": "Catetin belum dapat membaca hasil sementara. Rekaman tetap aman dan dapat dicoba lagi.",
+  "Salinin belum dapat membaca hasil sementara. Rekaman tetap aman dan dapat dicoba lagi.": {
+    "id": "Salinin belum dapat membaca hasil sementara. Rekaman tetap aman dan dapat dicoba lagi.",
     "en": "Unable to read temporary checkpoints. Recording remains safe and can be retried."
   },
   "Mikrofon tidak ditemukan pada perangkat Anda. Hubungkan mikrofon lalu coba lagi.": {
@@ -1871,9 +1871,9 @@
     "id": "Rekam langsung atau buka audio yang sudah ada untuk mulai membuat naskah.",
     "en": "Record live or open existing audio to start creating transcripts."
   },
-  "Rekaman dan naskah tetap tersimpan di browser perangkat ini, bukan di akun Catetin atau cloud.": {
-    "id": "Rekaman dan naskah tetap tersimpan di browser perangkat ini, bukan di akun Catetin atau cloud.",
-    "en": "Recordings and transcripts stay in this device's browser, not in your Catetin account or the cloud."
+  "Rekaman dan naskah tetap tersimpan di browser perangkat ini, bukan di akun Salinin atau cloud.": {
+    "id": "Rekaman dan naskah tetap tersimpan di browser perangkat ini, bukan di akun Salinin atau cloud.",
+    "en": "Recordings and transcripts stay in this device's browser, not in your Salinin account or the cloud."
   },
   "Bagian pratinjau terkunci. Buka transkrip penuh dan ekspor dengan top-up Coba Rp10.000.": {
     "id": "Bagian pratinjau terkunci. Buka transkrip penuh dan ekspor dengan top-up Coba Rp10.000.",
@@ -2007,9 +2007,9 @@
     "id": "Retensi audio cloud bawaan adalah {days} hari dan dapat dihapus pengguna kapan saja. Retensi lebih panjang mengikuti paket berbayar dengan masa tenggang {grace} hari setelah paket berakhir.",
     "en": "Default cloud audio retention is {days} days and can be deleted anytime. Extended retention depends on a paid plan and includes a {grace}-day grace period after plan expiration."
   },
-  "Catetin Plus": {
-    "id": "Catetin Plus",
-    "en": "Catetin Plus"
+  "Salinin Plus": {
+    "id": "Salinin Plus",
+    "en": "Salinin Plus"
   },
   "Lihat halaman harga": {
     "id": "Lihat halaman harga",
@@ -2051,9 +2051,9 @@
     "id": "atau cloud saat perlu.",
     "en": "or use the cloud when needed."
   },
-  "Ketahui dengan jelas bagaimana Catetin menangani rekaman di mode lokal maupun mode cloud.": {
-    "id": "Ketahui dengan jelas bagaimana Catetin menangani rekaman di mode lokal maupun mode cloud.",
-    "en": "See clearly how Catetin handles recordings in both local mode and cloud mode."
+  "Ketahui dengan jelas bagaimana Salinin menangani rekaman di mode lokal maupun mode cloud.": {
+    "id": "Ketahui dengan jelas bagaimana Salinin menangani rekaman di mode lokal maupun mode cloud.",
+    "en": "See clearly how Salinin handles recordings in both local mode and cloud mode."
   },
   "Mode lokal tanpa unggah": {
     "id": "Mode lokal tanpa unggah",
@@ -2111,21 +2111,21 @@
     "id": "Bisakah saya menghapus data cloud saya?",
     "en": "Can I delete my cloud data?"
   },
-  "Ya. Permintaan hapus akan menghapus salinan di server Catetin dan mengirimkan permintaan penghapusan ke AssemblyAI jika tersedia. Endpoint sinkron ElevenLabs memproses inferensi secara sementara tanpa menyimpan transkrip terpisah.": {
-    "id": "Ya. Permintaan hapus akan menghapus salinan di server Catetin dan mengirimkan permintaan penghapusan ke AssemblyAI jika tersedia. Endpoint sinkron ElevenLabs memproses inferensi secara sementara tanpa menyimpan transkrip terpisah.",
-    "en": "Yes. A deletion request wipes copies on Catetin servers and sends a deletion request to AssemblyAI when available. ElevenLabs synchronous endpoints process inference transiently without storing a separate transcript."
+  "Ya. Permintaan hapus akan menghapus salinan di server Salinin dan mengirimkan permintaan penghapusan ke AssemblyAI jika tersedia. Endpoint sinkron ElevenLabs memproses inferensi secara sementara tanpa menyimpan transkrip terpisah.": {
+    "id": "Ya. Permintaan hapus akan menghapus salinan di server Salinin dan mengirimkan permintaan penghapusan ke AssemblyAI jika tersedia. Endpoint sinkron ElevenLabs memproses inferensi secara sementara tanpa menyimpan transkrip terpisah.",
+    "en": "Yes. A deletion request wipes copies on Salinin servers and sends a deletion request to AssemblyAI when available. ElevenLabs synchronous endpoints process inference transiently without storing a separate transcript."
   },
-  "Bandingkan mode lokal gratis yang aktif sekarang dengan mode cloud Catetin yang sedang disiapkan.": {
-    "id": "Bandingkan mode lokal gratis yang aktif sekarang dengan mode cloud Catetin yang sedang disiapkan.",
-    "en": "Compare the free local mode active today with the upcoming Catetin cloud mode."
+  "Bandingkan mode lokal gratis yang aktif sekarang dengan mode cloud Salinin yang sedang disiapkan.": {
+    "id": "Bandingkan mode lokal gratis yang aktif sekarang dengan mode cloud Salinin yang sedang disiapkan.",
+    "en": "Compare the free local mode active today with the upcoming Salinin cloud mode."
   },
-  "Perbandingan Catetin Mode Lokal dan Catetin Mode Cloud.": {
-    "id": "Perbandingan Catetin Mode Lokal dan Catetin Mode Cloud.",
-    "en": "Comparison between Catetin Local Mode and Catetin Cloud Mode."
+  "Perbandingan Salinin Mode Lokal dan Salinin Mode Cloud.": {
+    "id": "Perbandingan Salinin Mode Lokal dan Salinin Mode Cloud.",
+    "en": "Comparison between Salinin Local Mode and Salinin Cloud Mode."
   },
-  "Catetin Lokal": {
-    "id": "Catetin Lokal",
-    "en": "Catetin Local"
+  "Salinin Lokal": {
+    "id": "Salinin Lokal",
+    "en": "Salinin Local"
   },
   "Aktif sekarang · Gratis": {
     "id": "Aktif sekarang · Gratis",
@@ -2135,9 +2135,9 @@
     "id": "DI SERVER CLOUD",
     "en": "ON CLOUD SERVERS"
   },
-  "Catetin Cloud": {
-    "id": "Catetin Cloud",
-    "en": "Catetin Cloud"
+  "Salinin Cloud": {
+    "id": "Salinin Cloud",
+    "en": "Salinin Cloud"
   },
   "Segera hadir · Mulai Rp10.000": {
     "id": "Segera hadir · Mulai Rp10.000",
@@ -2227,9 +2227,9 @@
     "id": "Arah pembayaran QRIS, e-wallet, dan transfer Virtual Account.",
     "en": "Planned payment options: QRIS, e-wallet, and Virtual Account transfer."
   },
-  "Permintaan hapus menghapus salinan di server Catetin dan meminta penghapusan pada AssemblyAI jika tersedia. Endpoint sinkron ElevenLabs memproses inferensi tanpa penyimpanan transkrip yang dapat dihapus terpisah.": {
-    "id": "Permintaan hapus menghapus salinan di server Catetin dan meminta penghapusan pada AssemblyAI jika tersedia. Endpoint sinkron ElevenLabs memproses inferensi tanpa penyimpanan transkrip yang dapat dihapus terpisah.",
-    "en": "Deletion requests remove copies on Catetin servers and ask AssemblyAI to delete artifacts when available. ElevenLabs synchronous endpoints process inference transiently without storing transcripts that can be deleted separately."
+  "Permintaan hapus menghapus salinan di server Salinin dan meminta penghapusan pada AssemblyAI jika tersedia. Endpoint sinkron ElevenLabs memproses inferensi tanpa penyimpanan transkrip yang dapat dihapus terpisah.": {
+    "id": "Permintaan hapus menghapus salinan di server Salinin dan meminta penghapusan pada AssemblyAI jika tersedia. Endpoint sinkron ElevenLabs memproses inferensi tanpa penyimpanan transkrip yang dapat dihapus terpisah.",
+    "en": "Deletion requests remove copies on Salinin servers and ask AssemblyAI to delete artifacts when available. ElevenLabs synchronous endpoints process inference transiently without storing transcripts that can be deleted separately."
   },
   "Menghubungkan ke layanan identitas": {
     "id": "Menghubungkan ke layanan identitas",
@@ -2255,9 +2255,9 @@
     "id": "Gagal memuat status paket akun.",
     "en": "Failed to load account plan status."
   },
-  "Catetin Pro": {
-    "id": "Catetin Pro",
-    "en": "Catetin Pro"
+  "Salinin Pro": {
+    "id": "Salinin Pro",
+    "en": "Salinin Pro"
   },
   "Masa tenggang": {
     "id": "Masa tenggang",
@@ -2279,9 +2279,9 @@
     "id": "Berlaku hingga:",
     "en": "Valid until:"
   },
-  "Catetin Free": {
-    "id": "Catetin Free",
-    "en": "Catetin Free"
+  "Salinin Free": {
+    "id": "Salinin Free",
+    "en": "Salinin Free"
   },
   "Aktif selamanya": {
     "id": "Aktif selamanya",
@@ -2335,9 +2335,9 @@
     "id": "Menghapus akun cloud akan menghapus data profil, sesi aktif, riwayat hitungan, serta data transkripsi cloud (termasuk permintaan hapus ke AssemblyAI jika tersedia; retensi bawaan 30 hari dengan masa tenggang 30 hari setelah paket berakhir). Rekaman audio, transkrip, dan proyek lokal di perangkat ini TIDAK akan dihapus dan tetap aman tersimpan di peramban Anda.",
     "en": "Deleting your cloud account removes your profile, active sessions, usage totals, and cloud transcription data (including deletion requests to AssemblyAI when available; 30-day default retention with a 30-day grace period after plan expiration). Local audio recordings, transcripts, and projects on this device will NOT be deleted and remain safe in your browser."
   },
-  "Tindakan ini akan menghapus data profil akun Google, riwayat hitungan, serta data transkripsi cloud Anda di server Catetin secara permanen.": {
-    "id": "Tindakan ini akan menghapus data profil akun Google, riwayat hitungan, serta data transkripsi cloud Anda di server Catetin secara permanen.",
-    "en": "This action permanently deletes your Google account profile, usage counts, and cloud transcription data from Catetin servers."
+  "Tindakan ini akan menghapus data profil akun Google, riwayat hitungan, serta data transkripsi cloud Anda di server Salinin secara permanen.": {
+    "id": "Tindakan ini akan menghapus data profil akun Google, riwayat hitungan, serta data transkripsi cloud Anda di server Salinin secara permanen.",
+    "en": "This action permanently deletes your Google account profile, usage counts, and cloud transcription data from Salinin servers."
   },
   "Batal": {
     "id": "Batal",
@@ -2423,9 +2423,9 @@
     "id": "Mode lokal dapat digunakan tanpa akun atau pembayaran. Paket cloud segera dibuka.",
     "en": "Local mode works without an account or payment. Cloud plans are opening soon."
   },
-  "Mode lokal Catetin menjalankan Whisper langsung di perangkat Anda tanpa mengirim audio ke server. Jalur cloud dengan pemisahan pembicara (ElevenLabs dan AssemblyAI) sedang disiapkan secara terpisah.": {
-    "id": "Mode lokal Catetin menjalankan Whisper langsung di perangkat Anda tanpa mengirim audio ke server. Jalur cloud dengan pemisahan pembicara (ElevenLabs dan AssemblyAI) sedang disiapkan secara terpisah.",
-    "en": "Catetin local mode runs Whisper directly on your device without sending audio to a server. Cloud transcription with speaker diarization (ElevenLabs and AssemblyAI) is being prepared separately."
+  "Mode lokal Salinin menjalankan Whisper langsung di perangkat Anda tanpa mengirim audio ke server. Jalur cloud dengan pemisahan pembicara (ElevenLabs dan AssemblyAI) sedang disiapkan secara terpisah.": {
+    "id": "Mode lokal Salinin menjalankan Whisper langsung di perangkat Anda tanpa mengirim audio ke server. Jalur cloud dengan pemisahan pembicara (ElevenLabs dan AssemblyAI) sedang disiapkan secara terpisah.",
+    "en": "Salinin local mode runs Whisper directly on your device without sending audio to a server. Cloud transcription with speaker diarization (ElevenLabs and AssemblyAI) is being prepared separately."
   },
   "Draf lokal disimpan di browser dan dapat diekspor sebagai TXT, SRT, atau dokumen kompatibel Word.": {
     "id": "Draf lokal disimpan di browser dan dapat diekspor sebagai TXT, SRT, atau dokumen kompatibel Word.",
@@ -2455,9 +2455,9 @@
     "id": "Draf tersimpan otomatis di browser ini.",
     "en": "Drafts are saved automatically in this browser."
   },
-  "Buka berkas audio untuk diputar, disunting secara manual, dan disiapkan di Studio Catetin.": {
-    "id": "Buka berkas audio untuk diputar, disunting secara manual, dan disiapkan di Studio Catetin.",
-    "en": "Open an audio file to play, edit manually, and prepare inside Catetin Studio."
+  "Buka berkas audio untuk diputar, disunting secara manual, dan disiapkan di Studio Salinin.": {
+    "id": "Buka berkas audio untuk diputar, disunting secara manual, dan disiapkan di Studio Salinin.",
+    "en": "Open an audio file to play, edit manually, and prepare inside Salinin Studio."
   },
   "Transkripsi cloud otomatis dengan pemisahan pembicara segera dibuka. Saat ini Anda sudah dapat memutar audio, mencatat segmen, dan mengekspor naskah di Studio.": {
     "id": "Transkripsi cloud otomatis dengan pemisahan pembicara segera dibuka. Saat ini Anda sudah dapat memutar audio, mencatat segmen, dan mengekspor naskah di Studio.",
@@ -2471,17 +2471,17 @@
     "id": "Berkas saat ini hanya dibuka di pemutar browser untuk penyuntingan manual. Saat transkripsi cloud dibuka, audio hanya dikirim ke server pemrosesan audio terenkripsi atas perintah Anda.",
     "en": "Files currently open in the browser player for manual editing. Once cloud transcription opens, audio is sent to encrypted cloud audio processing servers only when you request it."
   },
-  "Catetin adalah ruang kerja transkripsi cloud privat untuk mengolah, menyunting, dan mengekspor naskah percakapan.": {
-    "id": "Catetin adalah ruang kerja transkripsi cloud privat untuk mengolah, menyunting, dan mengekspor naskah percakapan.",
-    "en": "Catetin is a private cloud transcription workspace for preparing, editing, and exporting conversation transcripts."
+  "Salinin adalah ruang kerja transkripsi cloud privat untuk mengolah, menyunting, dan mengekspor naskah percakapan.": {
+    "id": "Salinin adalah ruang kerja transkripsi cloud privat untuk mengolah, menyunting, dan mengekspor naskah percakapan.",
+    "en": "Salinin is a private cloud transcription workspace for preparing, editing, and exporting conversation transcripts."
   },
   "Mulai dari pratinjau gratis 3 menit, lanjut ke top-up Coba atau paket bulanan saat jalur cloud dibuka.": {
     "id": "Mulai dari pratinjau gratis 3 menit, lanjut ke top-up Coba atau paket bulanan saat jalur cloud dibuka.",
     "en": "Start with a free 3-minute preview, then continue with a Coba top-up or monthly plan once cloud transcription opens."
   },
-  "Catetin dirancang untuk transkripsi cloud dengan pemisahan pembicara otomatis tanpa membaca, menjual, atau melatih AI Catetin dari rekaman Anda.": {
-    "id": "Catetin dirancang untuk transkripsi cloud dengan pemisahan pembicara otomatis tanpa membaca, menjual, atau melatih AI Catetin dari rekaman Anda.",
-    "en": "Catetin is designed for cloud transcription with automatic speaker diarization without reading, selling, or training Catetin AI on your recordings."
+  "Salinin dirancang untuk transkripsi cloud dengan pemisahan pembicara otomatis tanpa membaca, menjual, atau melatih AI Salinin dari rekaman Anda.": {
+    "id": "Salinin dirancang untuk transkripsi cloud dengan pemisahan pembicara otomatis tanpa membaca, menjual, atau melatih AI Salinin dari rekaman Anda.",
+    "en": "Salinin is designed for cloud transcription with automatic speaker diarization without reading, selling, or training Salinin AI on your recordings."
   },
   "Naskah dapat disunting langsung di Studio dan diekspor kapan saja sebagai TXT, SRT, dokumen kompatibel Word (.doc), atau arsip .catetin.": {
     "id": "Naskah dapat disunting langsung di Studio dan diekspor kapan saja sebagai TXT, SRT, dokumen kompatibel Word (.doc), atau arsip .catetin.",
@@ -2495,9 +2495,9 @@
     "id": "Transkripsi cloud dengan pemisahan pembicara otomatis, dirancang tanpa membaca, menjual, atau mengambil data rekamanmu. Jalur unggah cloud segera dibuka; coba editor dan contoh naskah di Studio sekarang.",
     "en": "Cloud transcription with automatic speaker diarization, built without reading, selling, or harvesting your recordings. Cloud upload is opening soon; try the editor and sample transcripts in Studio today."
   },
-  "JAMINAN PRIVASI CATETIN": {
-    "id": "JAMINAN PRIVASI CATETIN",
-    "en": "CATETIN PRIVACY GUARANTEE"
+  "JAMINAN PRIVASI SALININ": {
+    "id": "JAMINAN PRIVASI SALININ",
+    "en": "SALININ PRIVACY GUARANTEE"
   },
   "Diproses di cloud,": {
     "id": "Diproses di cloud,",
@@ -2507,25 +2507,25 @@
     "id": "datamu tetap milikmu.",
     "en": "your data stays yours."
   },
-  "Kami membangun Catetin agar kamu mendapat kecepatan dan akurasi cloud tanpa harus merelakan privasi rekamanmu.": {
-    "id": "Kami membangun Catetin agar kamu mendapat kecepatan dan akurasi cloud tanpa harus merelakan privasi rekamanmu.",
-    "en": "We built Catetin so you get cloud speed and accuracy without giving up the privacy of your recordings."
+  "Kami membangun Salinin agar kamu mendapat kecepatan dan akurasi cloud tanpa harus merelakan privasi rekamanmu.": {
+    "id": "Kami membangun Salinin agar kamu mendapat kecepatan dan akurasi cloud tanpa harus merelakan privasi rekamanmu.",
+    "en": "We built Salinin so you get cloud speed and accuracy without giving up the privacy of your recordings."
   },
-  "Tidak diambil, dijual, atau melatih AI Catetin": {
-    "id": "Tidak diambil, dijual, atau melatih AI Catetin",
-    "en": "Never harvested, sold, or used to train Catetin AI"
+  "Tidak diambil, dijual, atau melatih AI Salinin": {
+    "id": "Tidak diambil, dijual, atau melatih AI Salinin",
+    "en": "Never harvested, sold, or used to train Salinin AI"
   },
-  "Audio diproses secara otomatis di server pemrosesan audio terenkripsi khusus untuk menghasilkan transkripmu. Catetin tidak membaca isi percakapanmu, tidak menjual datamu, dan tidak melatih model AI Catetin dari rekamanmu.": {
-    "id": "Audio diproses secara otomatis di server pemrosesan audio terenkripsi khusus untuk menghasilkan transkripmu. Catetin tidak membaca isi percakapanmu, tidak menjual datamu, dan tidak melatih model AI Catetin dari rekamanmu.",
-    "en": "Audio is processed automatically on encrypted cloud audio processing servers solely to produce your transcript. Catetin does not read your conversations, sell your data, or train Catetin AI models on your recordings."
+  "Audio diproses secara otomatis di server pemrosesan audio terenkripsi khusus untuk menghasilkan transkripmu. Salinin tidak membaca isi percakapanmu, tidak menjual datamu, dan tidak melatih model AI Salinin dari rekamanmu.": {
+    "id": "Audio diproses secara otomatis di server pemrosesan audio terenkripsi khusus untuk menghasilkan transkripmu. Salinin tidak membaca isi percakapanmu, tidak menjual datamu, dan tidak melatih model AI Salinin dari rekamanmu.",
+    "en": "Audio is processed automatically on encrypted cloud audio processing servers solely to produce your transcript. Salinin does not read your conversations, sell your data, or train Salinin AI models on your recordings."
   },
   "Log & analitik tanpa isi percakapan": {
     "id": "Log & analitik tanpa isi percakapan",
     "en": "Content-free logs & analytics"
   },
-  "Sistem Catetin secara teknis tidak mencatat teks transkrip, judul rekaman, nama berkas, nama pembicara, maupun kata kunci pencarian ke dalam log server ataupun analitik.": {
-    "id": "Sistem Catetin secara teknis tidak mencatat teks transkrip, judul rekaman, nama berkas, nama pembicara, maupun kata kunci pencarian ke dalam log server ataupun analitik.",
-    "en": "Catetin systems are designed not to record transcript text, recording titles, filenames, speaker names, or search queries in server logs or analytics."
+  "Sistem Salinin secara teknis tidak mencatat teks transkrip, judul rekaman, nama berkas, nama pembicara, maupun kata kunci pencarian ke dalam log server ataupun analitik.": {
+    "id": "Sistem Salinin secara teknis tidak mencatat teks transkrip, judul rekaman, nama berkas, nama pembicara, maupun kata kunci pencarian ke dalam log server ataupun analitik.",
+    "en": "Salinin systems are designed not to record transcript text, recording titles, filenames, speaker names, or search queries in server logs or analytics."
   },
   "Kedaluwarsa otomatis & hapus permanen": {
     "id": "Kedaluwarsa otomatis & hapus permanen",
@@ -2539,9 +2539,9 @@
     "id": "Kami tidak mengklaim sertifikasi keamanan yang belum kami miliki. Setiap batas privasi dan retensi di atas ditulis transparan agar kamu tahu persis bagaimana datamu ditangani.",
     "en": "We do not claim security certifications we do not hold. Every privacy and retention limit above is stated transparently so you know exactly how your data is handled."
   },
-  "KENAPA CATETIN CLOUD": {
-    "id": "KENAPA CATETIN CLOUD",
-    "en": "WHY CATETIN CLOUD"
+  "KENAPA SALININ CLOUD": {
+    "id": "KENAPA SALININ CLOUD",
+    "en": "WHY SALININ CLOUD"
   },
   "Cepat di cloud,": {
     "id": "Cepat di cloud,",
@@ -2551,13 +2551,13 @@
     "id": "tetap menjaga privasimu.",
     "en": "built around your privacy."
   },
-  "Lihat perbedaan nyata antara standar penanganan data di Catetin Cloud dengan layanan transkripsi cloud pada umumnya.": {
-    "id": "Lihat perbedaan nyata antara standar penanganan data di Catetin Cloud dengan layanan transkripsi cloud pada umumnya.",
-    "en": "See the concrete differences between Catetin Cloud data handling and typical cloud transcription services."
+  "Lihat perbedaan nyata antara standar penanganan data di Salinin Cloud dengan layanan transkripsi cloud pada umumnya.": {
+    "id": "Lihat perbedaan nyata antara standar penanganan data di Salinin Cloud dengan layanan transkripsi cloud pada umumnya.",
+    "en": "See the concrete differences between Salinin Cloud data handling and typical cloud transcription services."
   },
-  "Perbandingan standar privasi dan fitur Catetin Cloud dengan layanan transkripsi cloud pada umumnya.": {
-    "id": "Perbandingan standar privasi dan fitur Catetin Cloud dengan layanan transkripsi cloud pada umumnya.",
-    "en": "Comparison of privacy standards and features between Catetin Cloud and typical cloud transcription services."
+  "Perbandingan standar privasi dan fitur Salinin Cloud dengan layanan transkripsi cloud pada umumnya.": {
+    "id": "Perbandingan standar privasi dan fitur Salinin Cloud dengan layanan transkripsi cloud pada umumnya.",
+    "en": "Comparison of privacy standards and features between Salinin Cloud and typical cloud transcription services."
   },
   "PRIVASI TERKENDALI": {
     "id": "PRIVASI TERKENDALI",
@@ -2579,9 +2579,9 @@
     "id": "Kebijakan berbeda tiap layanan",
     "en": "Policies vary by service"
   },
-  "Catatan: Ringkasan kolom kanan menggambarkan pola umum industri transkripsi dan dapat berbeda di setiap layanan. Jalur transkripsi cloud Catetin sedang disiapkan untuk dibuka secara bertahap.": {
-    "id": "Catatan: Ringkasan kolom kanan menggambarkan pola umum industri transkripsi dan dapat berbeda di setiap layanan. Jalur transkripsi cloud Catetin sedang disiapkan untuk dibuka secara bertahap.",
-    "en": "Note: The right column reflects common industry patterns and may vary by service. Catetin cloud transcription is being prepared for a phased rollout."
+  "Catatan: Ringkasan kolom kanan menggambarkan pola umum industri transkripsi dan dapat berbeda di setiap layanan. Jalur transkripsi cloud Salinin sedang disiapkan untuk dibuka secara bertahap.": {
+    "id": "Catatan: Ringkasan kolom kanan menggambarkan pola umum industri transkripsi dan dapat berbeda di setiap layanan. Jalur transkripsi cloud Salinin sedang disiapkan untuk dibuka secara bertahap.",
+    "en": "Note: The right column reflects common industry patterns and may vary by service. Salinin cloud transcription is being prepared for a phased rollout."
   },
   "Harga transparan untuk transkripsi cloud privat.": {
     "id": "Harga transparan untuk transkripsi cloud privat.",
@@ -2607,13 +2607,13 @@
     "id": "Jaminan Privasi & Retensi Data Cloud",
     "en": "Cloud Privacy Guarantee & Data Retention"
   },
-  "Audio dikirim melalui koneksi terenkripsi dan diproses secara otomatis di server pemrosesan audio terenkripsi khusus untuk menghasilkan transkripmu. Catetin tidak membaca, menjual, membagikan untuk iklan, atau melatih AI Catetin dari rekamanmu.": {
-    "id": "Audio dikirim melalui koneksi terenkripsi dan diproses secara otomatis di server pemrosesan audio terenkripsi khusus untuk menghasilkan transkripmu. Catetin tidak membaca, menjual, membagikan untuk iklan, atau melatih AI Catetin dari rekamanmu.",
-    "en": "Audio is transmitted over an encrypted connection and processed automatically on encrypted cloud audio processing servers solely to produce your transcript. Catetin does not read, sell, share for ads, or train Catetin AI on your recordings."
+  "Audio dikirim melalui koneksi terenkripsi dan diproses secara otomatis di server pemrosesan audio terenkripsi khusus untuk menghasilkan transkripmu. Salinin tidak membaca, menjual, membagikan untuk iklan, atau melatih AI Salinin dari rekamanmu.": {
+    "id": "Audio dikirim melalui koneksi terenkripsi dan diproses secara otomatis di server pemrosesan audio terenkripsi khusus untuk menghasilkan transkripmu. Salinin tidak membaca, menjual, membagikan untuk iklan, atau melatih AI Salinin dari rekamanmu.",
+    "en": "Audio is transmitted over an encrypted connection and processed automatically on encrypted cloud audio processing servers solely to produce your transcript. Salinin does not read, sell, share for ads, or train Salinin AI on your recordings."
   },
-  "Log server dan analitik Catetin tidak mencatat teks transkrip, judul rekaman, nama berkas, pembicara, maupun pencarianmu.": {
-    "id": "Log server dan analitik Catetin tidak mencatat teks transkrip, judul rekaman, nama berkas, pembicara, maupun pencarianmu.",
-    "en": "Catetin server logs and analytics never record transcript text, recording titles, filenames, speaker names, or search queries."
+  "Log server dan analitik Salinin tidak mencatat teks transkrip, judul rekaman, nama berkas, pembicara, maupun pencarianmu.": {
+    "id": "Log server dan analitik Salinin tidak mencatat teks transkrip, judul rekaman, nama berkas, pembicara, maupun pencarianmu.",
+    "en": "Salinin server logs and analytics never record transcript text, recording titles, filenames, speaker names, or search queries."
   },
   "Retensi audio cloud bawaan adalah {days} hari ({proDays} hari untuk Pro) dan dapat dihapus permanen kapan saja, dengan masa tenggang {grace} hari setelah paket berakhir.": {
     "id": "Retensi audio cloud bawaan adalah {days} hari ({proDays} hari untuk Pro) dan dapat dihapus permanen kapan saja, dengan masa tenggang {grace} hari setelah paket berakhir.",
@@ -2631,9 +2631,9 @@
     "id": "Masuk dengan akun Google untuk mengelola sesi, melihat ringkasan aktivitas, dan menyiapkan akses transkripsi cloud privat saat dibuka. Draf sementara di browser ini tetap tersimpan aman di perangkatmu.",
     "en": "Sign in with Google to manage sessions, view activity counts, and prepare access for private cloud transcription when it opens. Temporary browser drafts remain safe on this device."
   },
-  "Akun dan sesi Anda tersimpan di cloud. Audio transkripsi cloud diproses secara privat di server pemrosesan audio terenkripsi, tidak dibaca atau dipakai melatih AI Catetin, dan draf sementara di browser ini tetap terpisah di perangkat Anda.": {
-    "id": "Akun dan sesi Anda tersimpan di cloud. Audio transkripsi cloud diproses secara privat di server pemrosesan audio terenkripsi, tidak dibaca atau dipakai melatih AI Catetin, dan draf sementara di browser ini tetap terpisah di perangkat Anda.",
-    "en": "Your account and sessions are stored in the cloud. Cloud transcription audio is processed privately on encrypted cloud audio processing servers, never read or used to train Catetin AI, and temporary browser drafts remain separate on your device."
+  "Akun dan sesi Anda tersimpan di cloud. Audio transkripsi cloud diproses secara privat di server pemrosesan audio terenkripsi, tidak dibaca atau dipakai melatih AI Salinin, dan draf sementara di browser ini tetap terpisah di perangkat Anda.": {
+    "id": "Akun dan sesi Anda tersimpan di cloud. Audio transkripsi cloud diproses secara privat di server pemrosesan audio terenkripsi, tidak dibaca atau dipakai melatih AI Salinin, dan draf sementara di browser ini tetap terpisah di perangkat Anda.",
+    "en": "Your account and sessions are stored in the cloud. Cloud transcription audio is processed privately on encrypted cloud audio processing servers, never read or used to train Salinin AI, and temporary browser drafts remain separate on your device."
   },
   "Saldo top-up Coba aktif. Transkripsi cloud diproses di server pemrosesan audio terenkripsi dengan pemisahan pembicara otomatis dan retensi bawaan 30 hari.": {
     "id": "Saldo top-up Coba aktif. Transkripsi cloud diproses di server pemrosesan audio terenkripsi dengan pemisahan pembicara otomatis dan retensi bawaan 30 hari.",
@@ -2691,9 +2691,9 @@
     "id": "Memuat workspace...",
     "en": "Loading workspace..."
   },
-  "Kelola project, rekaman, dan draf transkrip Anda di Studio Catetin.": {
-    "id": "Kelola project, rekaman, dan draf transkrip Anda di Studio Catetin.",
-    "en": "Manage your projects, recordings, and draft transcripts in Catetin Studio."
+  "Kelola project, rekaman, dan draf transkrip Anda di Studio Salinin.": {
+    "id": "Kelola project, rekaman, dan draf transkrip Anda di Studio Salinin.",
+    "en": "Manage your projects, recordings, and draft transcripts in Salinin Studio."
   },
   "Buat project, buka rekaman, atau coba contoh naskah. Draf kerja saat ini disimpan sementara di browser ini sebelum sinkronisasi cloud aktif.": {
     "id": "Buat project, buka rekaman, atau coba contoh naskah. Draf kerja saat ini disimpan sementara di browser ini sebelum sinkronisasi cloud aktif.",
@@ -2723,29 +2723,29 @@
     "id": "Lindungi penyimpanan browser",
     "en": "Protect browser storage"
   },
-  "Apakah Catetin mengambil, membaca, atau melatih AI dari rekaman saya?": {
-    "id": "Apakah Catetin mengambil, membaca, atau melatih AI dari rekaman saya?",
-    "en": "Does Catetin harvest, read, or train AI on my recordings?"
+  "Apakah Salinin mengambil, membaca, atau melatih AI dari rekaman saya?": {
+    "id": "Apakah Salinin mengambil, membaca, atau melatih AI dari rekaman saya?",
+    "en": "Does Salinin harvest, read, or train AI on my recordings?"
   },
-  "Tidak. Audio hanya dikirim ke server pemrosesan audio terenkripsi untuk menghasilkan transkripmu. Catetin tidak membaca isi percakapan, tidak menjual data, tidak membagikannya untuk iklan, dan tidak melatih model AI kami dari rekaman atau naskahmu.": {
-    "id": "Tidak. Audio hanya dikirim ke server pemrosesan audio terenkripsi untuk menghasilkan transkripmu. Catetin tidak membaca isi percakapan, tidak menjual data, tidak membagikannya untuk iklan, dan tidak melatih model AI kami dari rekaman atau naskahmu.",
-    "en": "No. Audio is sent only to encrypted cloud audio processing servers to generate your transcript. Catetin does not read your conversations, sell your data, share it for ads, or train our AI models on your recordings or transcripts."
+  "Tidak. Audio hanya dikirim ke server pemrosesan audio terenkripsi untuk menghasilkan transkripmu. Salinin tidak membaca isi percakapan, tidak menjual data, tidak membagikannya untuk iklan, dan tidak melatih model AI kami dari rekaman atau naskahmu.": {
+    "id": "Tidak. Audio hanya dikirim ke server pemrosesan audio terenkripsi untuk menghasilkan transkripmu. Salinin tidak membaca isi percakapan, tidak menjual data, tidak membagikannya untuk iklan, dan tidak melatih model AI kami dari rekaman atau naskahmu.",
+    "en": "No. Audio is sent only to encrypted cloud audio processing servers to generate your transcript. Salinin does not read your conversations, sell your data, share it for ads, or train our AI models on your recordings or transcripts."
   },
-  "Bagaimana Catetin menjaga privasi data saya di cloud?": {
-    "id": "Bagaimana Catetin menjaga privasi data saya di cloud?",
-    "en": "How does Catetin protect my data in the cloud?"
+  "Bagaimana Salinin menjaga privasi data saya di cloud?": {
+    "id": "Bagaimana Salinin menjaga privasi data saya di cloud?",
+    "en": "How does Salinin protect my data privacy in the cloud?"
   },
-  "Sistem Catetin dirancang dengan log dan analitik bebas konten: isi transkrip, judul rekaman, nama berkas, pembicara, dan kata kunci pencarian tidak pernah dicatat. Audio hanya disimpan sementara selama masa retensi (30 hari bawaan, 90 hari untuk Pro) agar kamu bisa memutar ulang dan menyunting naskah.": {
-    "id": "Sistem Catetin dirancang dengan log dan analitik bebas konten: isi transkrip, judul rekaman, nama berkas, pembicara, dan kata kunci pencarian tidak pernah dicatat. Audio hanya disimpan sementara selama masa retensi (30 hari bawaan, 90 hari untuk Pro) agar kamu bisa memutar ulang dan menyunting naskah.",
-    "en": "Catetin systems are built with content-free logs and analytics: transcript text, recording titles, filenames, speaker names, and search queries are never recorded. Audio is retained only temporarily (30 days default, 90 days for Pro) so you can play back and edit your transcript."
+  "Sistem Salinin dirancang dengan log dan analitik bebas konten: isi transkrip, judul rekaman, nama berkas, pembicara, dan kata kunci pencarian tidak pernah dicatat. Audio hanya disimpan sementara selama masa retensi (30 hari bawaan, 90 hari untuk Pro) agar kamu bisa memutar ulang dan menyunting naskah.": {
+    "id": "Sistem Salinin dirancang dengan log dan analitik bebas konten: isi transkrip, judul rekaman, nama berkas, pembicara, dan kata kunci pencarian tidak pernah dicatat. Audio hanya disimpan sementara selama masa retensi (30 hari bawaan, 90 hari untuk Pro) agar kamu bisa memutar ulang dan menyunting naskah.",
+    "en": "Salinin systems are built with content-free logs and analytics: transcript text, recording titles, filenames, speaker names, and search queries are never recorded. Audio is retained only temporarily (30 days default, 90 days for Pro) so you can play back and edit your transcript."
   },
   "Bisakah saya menghapus rekaman dan transkrip cloud saya kapan saja?": {
     "id": "Bisakah saya menghapus rekaman dan transkrip cloud saya kapan saja?",
     "en": "Can I delete my cloud recordings and transcripts anytime?"
   },
-  "Ya. Permintaan hapus akan menghapus audio dan transkrip dari server Catetin secara permanen serta meminta pembersihan artefak pada server pemrosesan audio terenkripsi. Jika tidak dihapus manual, data cloud otomatis kedaluwarsa setelah 30 hari (90 hari untuk Pro).": {
-    "id": "Ya. Permintaan hapus akan menghapus audio dan transkrip dari server Catetin secara permanen serta meminta pembersihan artefak pada server pemrosesan audio terenkripsi. Jika tidak dihapus manual, data cloud otomatis kedaluwarsa setelah 30 hari (90 hari untuk Pro).",
-    "en": "Yes. A deletion request permanently removes audio and transcripts from Catetin servers and requests artifact cleanup on the encrypted cloud audio processing servers. If not deleted manually, cloud data expires automatically after 30 days (90 days for Pro)."
+  "Ya. Permintaan hapus akan menghapus audio dan transkrip dari server Salinin secara permanen serta meminta pembersihan artefak pada server pemrosesan audio terenkripsi. Jika tidak dihapus manual, data cloud otomatis kedaluwarsa setelah 30 hari (90 hari untuk Pro).": {
+    "id": "Ya. Permintaan hapus akan menghapus audio dan transkrip dari server Salinin secara permanen serta meminta pembersihan artefak pada server pemrosesan audio terenkripsi. Jika tidak dihapus manual, data cloud otomatis kedaluwarsa setelah 30 hari (90 hari untuk Pro).",
+    "en": "Yes. A deletion request permanently removes audio and transcripts from Salinin servers and requests artifact cleanup on the encrypted cloud audio processing servers. If not deleted manually, cloud data expires automatically after 30 days (90 days for Pro)."
   },
   "Apakah transkripsi cloud otomatis sudah dibuka sekarang?": {
     "id": "Apakah transkripsi cloud otomatis sudah dibuka sekarang?",
@@ -2783,9 +2783,9 @@
     "id": "Berkas & isi percakapan",
     "en": "Files & conversation content"
   },
-  "Diproses di server pemrosesan audio terenkripsi; tidak dibaca tim, tidak dijual, dan tidak dipakai melatih AI Catetin": {
-    "id": "Diproses di server pemrosesan audio terenkripsi; tidak dibaca tim, tidak dijual, dan tidak dipakai melatih AI Catetin",
-    "en": "Processed on encrypted cloud audio processing servers; not read by our team, never sold, and never used to train Catetin AI"
+  "Diproses di server pemrosesan audio terenkripsi; tidak dibaca tim, tidak dijual, dan tidak dipakai melatih AI Salinin": {
+    "id": "Diproses di server pemrosesan audio terenkripsi; tidak dibaca tim, tidak dijual, dan tidak dipakai melatih AI Salinin",
+    "en": "Processed on encrypted cloud audio processing servers; not read by our team, never sold, and never used to train Salinin AI"
   },
   "Banyak layanan mewajibkan opt-out manual agar audio tidak dipakai untuk peningkatan model": {
     "id": "Banyak layanan mewajibkan opt-out manual agar audio tidak dipakai untuk peningkatan model",
@@ -2967,9 +2967,9 @@
     "id": "Editor & Ruang Kerja Studio",
     "en": "Studio Editor & Workspace"
   },
-  "Sunting naskah, atur project, folder, tag, dan kelola draf percakapan di Studio Catetin.": {
-    "id": "Sunting naskah, atur project, folder, tag, dan kelola draf percakapan di Studio Catetin.",
-    "en": "Edit transcripts, organize projects, folders, and tags, and manage conversation drafts in Catetin Studio."
+  "Sunting naskah, atur project, folder, tag, dan kelola draf percakapan di Studio Salinin.": {
+    "id": "Sunting naskah, atur project, folder, tag, dan kelola draf percakapan di Studio Salinin.",
+    "en": "Edit transcripts, organize projects, folders, and tags, and manage conversation drafts in Salinin Studio."
   },
   "Pemutar Audio & Penanda Waktu": {
     "id": "Pemutar Audio & Penanda Waktu",
@@ -3023,9 +3023,9 @@
     "id": "Antrean proses beberapa berkas audio sekaligus secara otomatis di cloud.",
     "en": "Queue and process multiple audio files automatically in the cloud."
   },
-  "Permintaan hapus menghapus audio dan transkrip dari server Catetin secara permanen serta meminta pembersihan artefak pada server pemrosesan audio terenkripsi tempat berkas diproses.": {
-    "id": "Permintaan hapus menghapus audio dan transkrip dari server Catetin secara permanen serta meminta pembersihan artefak pada server pemrosesan audio terenkripsi tempat berkas diproses.",
-    "en": "Deletion requests permanently remove audio and transcripts from Catetin servers and request artifact cleanup on the encrypted cloud audio processing servers where files were processed."
+  "Permintaan hapus menghapus audio dan transkrip dari server Salinin secara permanen serta meminta pembersihan artefak pada server pemrosesan audio terenkripsi tempat berkas diproses.": {
+    "id": "Permintaan hapus menghapus audio dan transkrip dari server Salinin secara permanen serta meminta pembersihan artefak pada server pemrosesan audio terenkripsi tempat berkas diproses.",
+    "en": "Deletion requests permanently remove audio and transcripts from Salinin servers and request artifact cleanup on the encrypted cloud audio processing servers where files were processed."
   },
   "Semua rekaman dan naskah percakapan di workspace Anda.": {
     "id": "Semua rekaman dan naskah percakapan di workspace Anda.",
@@ -3231,21 +3231,21 @@
     "id": "PRIVASI & PERLINDUNGAN DATA",
     "en": "PRIVACY & DATA PROTECTION"
   },
-  "Kebijakan Privasi Catetin": {
-    "id": "Kebijakan Privasi Catetin",
-    "en": "Catetin Privacy Policy"
+  "Kebijakan Privasi Salinin": {
+    "id": "Kebijakan Privasi Salinin",
+    "en": "Salinin Privacy Policy"
   },
   "Diperbarui: 28 Desember 2026. Mengacu pada prinsip transparansi dan Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP) di Indonesia.": {
     "id": "Diperbarui: 28 Desember 2026. Mengacu pada prinsip transparansi dan Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP) di Indonesia.",
     "en": "Updated: December 28, 2026. Aligned with transparency principles and Indonesia's Personal Data Protection Law (Law No. 27 of 2022, UU PDP)."
   },
-  "1. Jaminan Privasi Catetin": {
-    "id": "1. Jaminan Privasi Catetin",
-    "en": "1. Catetin Privacy Guarantee"
+  "1. Jaminan Privasi Salinin": {
+    "id": "1. Jaminan Privasi Salinin",
+    "en": "1. Salinin Privacy Guarantee"
   },
-  "Catetin dirancang agar rekaman suara dan transkrip Anda tetap menjadi milik Anda. Kami tidak membaca, menjual, membagikan untuk iklan, atau melatih model AI Catetin dari rekaman maupun naskah Anda.": {
-    "id": "Catetin dirancang agar rekaman suara dan transkrip Anda tetap menjadi milik Anda. Kami tidak membaca, menjual, membagikan untuk iklan, atau melatih model AI Catetin dari rekaman maupun naskah Anda.",
-    "en": "Catetin is built so your voice recordings and transcripts remain yours. We do not read, sell, share for advertising, or train Catetin AI models on your recordings or transcripts."
+  "Salinin dirancang agar rekaman suara dan transkrip Anda tetap menjadi milik Anda. Kami tidak membaca, menjual, membagikan untuk iklan, atau melatih model AI Salinin dari rekaman maupun naskah Anda.": {
+    "id": "Salinin dirancang agar rekaman suara dan transkrip Anda tetap menjadi milik Anda. Kami tidak membaca, menjual, membagikan untuk iklan, atau melatih model AI Salinin dari rekaman maupun naskah Anda.",
+    "en": "Salinin is built so your voice recordings and transcripts remain yours. We do not read, sell, share for advertising, or train Salinin AI models on your recordings or transcripts."
   },
   "Audio dikirim melalui koneksi terenkripsi dan diproses secara otomatis di server pemrosesan audio terenkripsi khusus untuk menghasilkan transkrip beserta pemisahan pembicara.": {
     "id": "Audio dikirim melalui koneksi terenkripsi dan diproses secara otomatis di server pemrosesan audio terenkripsi khusus untuk menghasilkan transkrip beserta pemisahan pembicara.",
@@ -3275,9 +3275,9 @@
     "id": "3. Log & Analitik Tanpa Isi Konten",
     "en": "3. Content-Free Logs & Analytics"
   },
-  "Log server dan analitik Catetin tidak mencatat teks transkrip, judul rekaman, nama berkas, nama pembicara, maupun kata kunci pencarian Anda. Kami hanya mencatat peristiwa operasional seperti pratinjau dimulai, selesai, gagal, ekspor dilakukan, atau pembayaran berhasil.": {
-    "id": "Log server dan analitik Catetin tidak mencatat teks transkrip, judul rekaman, nama berkas, nama pembicara, maupun kata kunci pencarian Anda. Kami hanya mencatat peristiwa operasional seperti pratinjau dimulai, selesai, gagal, ekspor dilakukan, atau pembayaran berhasil.",
-    "en": "Catetin server logs and analytics never record transcript text, recording titles, filenames, speaker names, or search queries. We only record operational events such as preview started, completed, failed, export completed, or payment completed."
+  "Log server dan analitik Salinin tidak mencatat teks transkrip, judul rekaman, nama berkas, nama pembicara, maupun kata kunci pencarian Anda. Kami hanya mencatat peristiwa operasional seperti pratinjau dimulai, selesai, gagal, ekspor dilakukan, atau pembayaran berhasil.": {
+    "id": "Log server dan analitik Salinin tidak mencatat teks transkrip, judul rekaman, nama berkas, nama pembicara, maupun kata kunci pencarian Anda. Kami hanya mencatat peristiwa operasional seperti pratinjau dimulai, selesai, gagal, ekspor dilakukan, atau pembayaran berhasil.",
+    "en": "Salinin server logs and analytics never record transcript text, recording titles, filenames, speaker names, or search queries. We only record operational events such as preview started, completed, failed, export completed, or payment completed."
   },
   "4. Retensi Data & Pembersihan Otomatis": {
     "id": "4. Retensi Data & Pembersihan Otomatis",
@@ -3319,9 +3319,9 @@
     "id": "Seluruh lalu lintas menggunakan HTTPS terenkripsi, penyimpanan objek bersifat privat dengan kunci acak tanpa nama berkas atau identitas pribadi, dan setiap permintaan hapus serta pembayaran diverifikasi menggunakan tanda tangan kriptografis.",
     "en": "All traffic uses encrypted HTTPS, object storage is private with opaque random keys containing no filenames or personal identifiers, and deletion and payment requests are verified cryptographically."
   },
-  "Catatan jujur: Catetin tidak mengklaim sertifikasi keamanan pihak ketiga yang belum kami peroleh secara resmi. Apabila di kemudian hari kebijakan ini berubah, tanggal pembaruan di atas akan disesuaikan.": {
-    "id": "Catatan jujur: Catetin tidak mengklaim sertifikasi keamanan pihak ketiga yang belum kami peroleh secara resmi. Apabila di kemudian hari kebijakan ini berubah, tanggal pembaruan di atas akan disesuaikan.",
-    "en": "Honest note: Catetin does not claim third-party security certifications we have not formally obtained. If this policy changes, the update date above will be revised."
+  "Catatan jujur: Salinin tidak mengklaim sertifikasi keamanan pihak ketiga yang belum kami peroleh secara resmi. Apabila di kemudian hari kebijakan ini berubah, tanggal pembaruan di atas akan disesuaikan.": {
+    "id": "Catatan jujur: Salinin tidak mengklaim sertifikasi keamanan pihak ketiga yang belum kami peroleh secara resmi. Apabila di kemudian hari kebijakan ini berubah, tanggal pembaruan di atas akan disesuaikan.",
+    "en": "Honest note: Salinin does not claim third-party security certifications we have not formally obtained. If this policy changes, the update date above will be revised."
   },
   "Baca Syarat & Ketentuan": {
     "id": "Baca Syarat & Ketentuan",
@@ -3331,21 +3331,21 @@
     "id": "KETENTUAN LAYANAN",
     "en": "TERMS OF SERVICE"
   },
-  "Syarat & Ketentuan Catetin": {
-    "id": "Syarat & Ketentuan Catetin",
-    "en": "Catetin Terms & Conditions"
+  "Syarat & Ketentuan Salinin": {
+    "id": "Syarat & Ketentuan Salinin",
+    "en": "Salinin Terms & Conditions"
   },
-  "Diperbarui: 28 Desember 2026. Berlaku bagi seluruh pengguna situs dan Studio Catetin.": {
-    "id": "Diperbarui: 28 Desember 2026. Berlaku bagi seluruh pengguna situs dan Studio Catetin.",
-    "en": "Updated: December 28, 2026. Applies to all users of the Catetin website and Studio."
+  "Diperbarui: 28 Desember 2026. Berlaku bagi seluruh pengguna situs dan Studio Salinin.": {
+    "id": "Diperbarui: 28 Desember 2026. Berlaku bagi seluruh pengguna situs dan Studio Salinin.",
+    "en": "Updated: December 28, 2026. Applies to all users of the Salinin website and Studio."
   },
   "1. Ruang Lingkup Layanan": {
     "id": "1. Ruang Lingkup Layanan",
     "en": "1. Scope of Service"
   },
-  "Catetin menyediakan editor naskah percakapan di peramban serta layanan transkripsi cloud privat dengan pemisahan pembicara otomatis saat jalur cloud diaktifkan.": {
-    "id": "Catetin menyediakan editor naskah percakapan di peramban serta layanan transkripsi cloud privat dengan pemisahan pembicara otomatis saat jalur cloud diaktifkan.",
-    "en": "Catetin provides a browser transcript editor and private cloud transcription with automatic speaker diarization when cloud processing is enabled."
+  "Salinin menyediakan editor naskah percakapan di peramban serta layanan transkripsi cloud privat dengan pemisahan pembicara otomatis saat jalur cloud diaktifkan.": {
+    "id": "Salinin menyediakan editor naskah percakapan di peramban serta layanan transkripsi cloud privat dengan pemisahan pembicara otomatis saat jalur cloud diaktifkan.",
+    "en": "Salinin provides a browser transcript editor and private cloud transcription with automatic speaker diarization when cloud processing is enabled."
   },
   "Seluruh paket berbayar memiliki kuota menit terukur tanpa klaim kuota tak terbatas. Pemisahan pembicara sudah termasuk dalam seluruh hitungan menit.": {
     "id": "Seluruh paket berbayar memiliki kuota menit terukur tanpa klaim kuota tak terbatas. Pemisahan pembicara sudah termasuk dalam seluruh hitungan menit.",
@@ -3387,9 +3387,9 @@
     "id": "4. Konten Pengguna & Penggunaan yang Dilarang",
     "en": "4. User Content & Prohibited Use"
   },
-  "Anda menyatakan memiliki izin atau dasar hukum atas setiap rekaman suara yang diunggah ke Catetin. Dilarang menggunakan layanan untuk melanggar hukum, merekam tanpa izin di wilayah yang melarangnya, atau mencoba melewati pembatasan kuota dan keamanan sistem.": {
-    "id": "Anda menyatakan memiliki izin atau dasar hukum atas setiap rekaman suara yang diunggah ke Catetin. Dilarang menggunakan layanan untuk melanggar hukum, merekam tanpa izin di wilayah yang melarangnya, atau mencoba melewati pembatasan kuota dan keamanan sistem.",
-    "en": "You confirm you have permission or a legal basis for every recording uploaded to Catetin. Illegal use, unauthorized recording where prohibited, or attempting to bypass quota and security controls is forbidden."
+  "Anda menyatakan memiliki izin atau dasar hukum atas setiap rekaman suara yang diunggah ke Salinin. Dilarang menggunakan layanan untuk melanggar hukum, merekam tanpa izin di wilayah yang melarangnya, atau mencoba melewati pembatasan kuota dan keamanan sistem.": {
+    "id": "Anda menyatakan memiliki izin atau dasar hukum atas setiap rekaman suara yang diunggah ke Salinin. Dilarang menggunakan layanan untuk melanggar hukum, merekam tanpa izin di wilayah yang melarangnya, atau mencoba melewati pembatasan kuota dan keamanan sistem.",
+    "en": "You confirm you have permission or a legal basis for every recording uploaded to Salinin. Illegal use, unauthorized recording where prohibited, or attempting to bypass quota and security controls is forbidden."
   },
   "5. Penghapusan & Ketersediaan Layanan": {
     "id": "5. Penghapusan & Ketersediaan Layanan",
@@ -3435,9 +3435,9 @@
     "id": "Berkas saat ini hanya dibuka di pemutar browser untuk pengeditan manual.",
     "en": "This file is currently opened only in the browser player for manual editing."
   },
-  "Buka berkas audio untuk diputar, diedit manual, dan disiapkan di Studio Catetin.": {
-    "id": "Buka berkas audio untuk diputar, diedit manual, dan disiapkan di Studio Catetin.",
-    "en": "Open an audio file to play, edit manually, and prepare in Catetin Studio."
+  "Buka berkas audio untuk diputar, diedit manual, dan disiapkan di Studio Salinin.": {
+    "id": "Buka berkas audio untuk diputar, diedit manual, dan disiapkan di Studio Salinin.",
+    "en": "Open an audio file to play, edit manually, and prepare in Salinin Studio."
   },
   "Buka di Studio saja": {
     "id": "Buka di Studio saja",
@@ -4386,5 +4386,49 @@
   "Memuat tampilan...": {
     "id": "Memuat tampilan...",
     "en": "Loading view..."
+  },
+  "Salinin rekamanmu jadi teks.": {
+    "id": "Salinin rekamanmu jadi teks.",
+    "en": "Turn your recordings into text."
+  },
+  "Arsip .salinin": {
+    "id": "Arsip .salinin",
+    "en": ".salinin archive"
+  },
+  "Sistem Salinin dirancang dengan log dan analitik bebas konten: isi transkrip, judul rekaman, nama berkas, pembicara, dan kata kunci pencarian tidak pernah dicatat. Audio hanya disimpan sementara selama masa retensi (30 hari bawaan, 90 hari untuk Pro) agar kamu bisa memutar ulang dan mengedit naskah.": {
+    "id": "Sistem Salinin dirancang dengan log dan analitik bebas konten: isi transkrip, judul rekaman, nama berkas, pembicara, dan kata kunci pencarian tidak pernah dicatat. Audio hanya disimpan sementara selama masa retensi (30 hari bawaan, 90 hari untuk Pro) agar kamu bisa memutar ulang dan mengedit naskah.",
+    "en": "Salinin is designed with content-free logs and analytics: transcript text, recording titles, filenames, speakers, and search queries are never recorded. Audio is retained temporarily (30 days default, 90 days on Pro) so you can replay and edit your transcript."
+  },
+  "Jalur unggah dan transkripsi cloud dengan pemisahan pembicara otomatis sedang dalam tahap penyelesaian akhir. Hari ini kamu sudah bisa mencoba editor naskah, pengeditan pembicara, dan ekspor di Studio menggunakan contoh interaktif maupun rekaman yang kamu buka sendiri.": {
+    "id": "Jalur unggah dan transkripsi cloud dengan pemisahan pembicara otomatis sedang dalam tahap penyelesaian akhir. Hari ini kamu sudah bisa mencoba editor naskah, pengeditan pembicara, dan ekspor di Studio menggunakan contoh interaktif maupun rekaman yang kamu buka sendiri.",
+    "en": "The encrypted cloud upload and automatic speaker diarization pipeline is in final preparation. Today you can already try the transcript editor, speaker editing, and export tools in Studio using interactive samples or your own recording."
+  },
+  "Teks polos (.txt), subtitle bertimestamp (.srt), dokumen kompatibel Word (.doc), serta cadangan ruang kerja (.salinin; juga mendukung impor arsip lama .catetin). Format .doc ini bukan berkas .docx.": {
+    "id": "Teks polos (.txt), subtitle bertimestamp (.srt), dokumen kompatibel Word (.doc), serta cadangan ruang kerja (.salinin; juga mendukung impor arsip lama .catetin). Format .doc ini bukan berkas .docx.",
+    "en": "Plain text (.txt), timestamped subtitles (.srt), Word-compatible documents (.doc), and workspace backups (.salinin; legacy .catetin archive import is still supported). The .doc format is not a .docx file."
+  },
+  "Salin naskah atau unduh sebagai TXT, SRT bertimestamp, dokumen Word (.doc), atau arsip .salinin. Kamu memegang penuh kendali atas hasil akhirmu.": {
+    "id": "Salin naskah atau unduh sebagai TXT, SRT bertimestamp, dokumen Word (.doc), atau arsip .salinin. Kamu memegang penuh kendali atas hasil akhirmu.",
+    "en": "Copy the script or download it as TXT, timestamped SRT, Word (.doc), or a .salinin archive. You stay in full control of your final output."
+  },
+  "Audio cloud hanya disimpan sementara sesuai masa retensi (30 hari bawaan, 90 hari untuk Pro) agar kamu sempat mengedit, dan bisa kamu hapus permanen kapan saja dengan satu klik.": {
+    "id": "Audio cloud hanya disimpan sementara sesuai masa retensi (30 hari bawaan, 90 hari untuk Pro) agar kamu sempat mengedit, dan bisa kamu hapus permanen kapan saja dengan satu klik.",
+    "en": "Cloud audio is retained only during the retention window (30 days default, 90 days on Pro) so you have time to edit, and can be permanently deleted anytime with one click."
+  },
+  "Ekspor penuh ke TXT, SRT bertimestamp, Word (.doc), dan arsip cadangan .salinin": {
+    "id": "Ekspor penuh ke TXT, SRT bertimestamp, Word (.doc), dan arsip cadangan .salinin",
+    "en": "Full export to TXT, timestamped SRT, Word (.doc), and .salinin backup archives"
+  },
+  "Pratinjau transkrip Salinin yang sedang diedit": {
+    "id": "Pratinjau transkrip Salinin yang sedang diedit",
+    "en": "Preview of a Salinin transcript being edited"
+  },
+  "Salinin adalah ruang kerja transkripsi cloud privat untuk mengolah, mengedit, dan mengekspor naskah percakapan.": {
+    "id": "Salinin adalah ruang kerja transkripsi cloud privat untuk mengolah, mengedit, dan mengekspor naskah percakapan.",
+    "en": "Salinin is a private cloud transcription workspace for editing and exporting conversation transcripts."
+  },
+  "Naskah dapat diedit langsung di Studio dan diekspor kapan saja sebagai TXT, SRT, dokumen kompatibel Word (.doc), atau arsip .salinin (impor arsip lama .catetin tetap didukung).": {
+    "id": "Naskah dapat diedit langsung di Studio dan diekspor kapan saja sebagai TXT, SRT, dokumen kompatibel Word (.doc), atau arsip .salinin (impor arsip lama .catetin tetap didukung).",
+    "en": "Transcripts can be edited directly in Studio and exported anytime as TXT, SRT, Word-compatible documents (.doc), or .salinin archives (legacy .catetin archive import remains supported)."
   }
 }

@@ -31,7 +31,7 @@ export function PrivacyPolicyPage({ onBack, onOpenPricing }: LegalPageProps) {
             {t('PRIVASI & PERLINDUNGAN DATA')}
           </p>
           <h1 className="text-3xl sm:text-4xl font-serif text-stone-900 tracking-tight mb-3">
-            {t('Kebijakan Privasi Catetin')}
+            {t('Kebijakan Privasi Salinin')}
           </h1>
           <p className="text-sm text-stone-600">
             {t('Diperbarui: 28 Desember 2026. Mengacu pada prinsip transparansi dan Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP) di Indonesia.')}
@@ -42,10 +42,10 @@ export function PrivacyPolicyPage({ onBack, onOpenPricing }: LegalPageProps) {
           <section className="rounded-2xl border border-stone-200 bg-white p-6 space-y-3">
             <h2 className="text-lg font-serif text-stone-900 flex items-center gap-2">
               <ShieldCheck className="size-5 text-emerald-700 shrink-0" aria-hidden="true" />
-              <span>{t('1. Jaminan Privasi Catetin')}</span>
+              <span>{t('1. Jaminan Privasi Salinin')}</span>
             </h2>
             <p>
-              {t('Catetin dirancang agar rekaman suara dan transkrip Anda tetap menjadi milik Anda. Kami tidak membaca, menjual, membagikan untuk iklan, atau melatih model AI Catetin dari rekaman maupun naskah Anda.')}
+              {t('Salinin dirancang agar rekaman suara dan transkrip Anda tetap menjadi milik Anda. Kami tidak membaca, menjual, membagikan untuk iklan, atau melatih model AI Salinin dari rekaman maupun naskah Anda.')}
             </p>
             <p>
               {t('Audio dikirim melalui koneksi terenkripsi dan diproses secara otomatis di server pemrosesan audio terenkripsi khusus untuk menghasilkan transkrip beserta pemisahan pembicara.')}
@@ -78,7 +78,7 @@ export function PrivacyPolicyPage({ onBack, onOpenPricing }: LegalPageProps) {
               <span>{t('3. Log & Analitik Tanpa Isi Konten')}</span>
             </h2>
             <p>
-              {t('Log server dan analitik Catetin tidak mencatat teks transkrip, judul rekaman, nama berkas, nama pembicara, maupun kata kunci pencarian Anda. Kami hanya mencatat peristiwa operasional seperti pratinjau dimulai, selesai, gagal, ekspor dilakukan, atau pembayaran berhasil.')}
+              {t('Log server dan analitik Salinin tidak mencatat teks transkrip, judul rekaman, nama berkas, nama pembicara, maupun kata kunci pencarian Anda. Kami hanya mencatat peristiwa operasional seperti pratinjau dimulai, selesai, gagal, ekspor dilakukan, atau pembayaran berhasil.')}
             </p>
           </section>
 
@@ -132,7 +132,7 @@ export function PrivacyPolicyPage({ onBack, onOpenPricing }: LegalPageProps) {
               {t('Seluruh lalu lintas menggunakan HTTPS terenkripsi, penyimpanan objek bersifat privat dengan kunci acak tanpa nama berkas atau identitas pribadi, dan setiap permintaan hapus serta pembayaran diverifikasi menggunakan tanda tangan kriptografis.')}
             </p>
             <p className="text-xs text-stone-600">
-              {t('Catatan jujur: Catetin tidak mengklaim sertifikasi keamanan pihak ketiga yang belum kami peroleh secara resmi. Apabila di kemudian hari kebijakan ini berubah, tanggal pembaruan di atas akan disesuaikan.')}
+              {t('Catatan jujur: Salinin tidak mengklaim sertifikasi keamanan pihak ketiga yang belum kami peroleh secara resmi. Apabila di kemudian hari kebijakan ini berubah, tanggal pembaruan di atas akan disesuaikan.')}
             </p>
           </section>
 
@@ -183,10 +183,10 @@ export function TermsOfServicePage({ onBack, onOpenPricing }: LegalPageProps) {
             {t('KETENTUAN LAYANAN')}
           </p>
           <h1 className="text-3xl sm:text-4xl font-serif text-stone-900 tracking-tight mb-3">
-            {t('Syarat & Ketentuan Catetin')}
+            {t('Syarat & Ketentuan Salinin')}
           </h1>
           <p className="text-sm text-stone-600">
-            {t('Diperbarui: 28 Desember 2026. Berlaku bagi seluruh pengguna situs dan Studio Catetin.')}
+            {t('Diperbarui: 28 Desember 2026. Berlaku bagi seluruh pengguna situs dan Studio Salinin.')}
           </p>
         </header>
 
@@ -197,7 +197,7 @@ export function TermsOfServicePage({ onBack, onOpenPricing }: LegalPageProps) {
               <span>{t('1. Ruang Lingkup Layanan')}</span>
             </h2>
             <p>
-              {t('Catetin menyediakan editor naskah percakapan di peramban serta layanan transkripsi cloud privat dengan pemisahan pembicara otomatis saat jalur cloud diaktifkan.')}
+              {t('Salinin menyediakan editor naskah percakapan di peramban serta layanan transkripsi cloud privat dengan pemisahan pembicara otomatis saat jalur cloud diaktifkan.')}
             </p>
             <p>
               {t('Seluruh paket berbayar memiliki kuota menit terukur tanpa klaim kuota tak terbatas. Pemisahan pembicara sudah termasuk dalam seluruh hitungan menit.')}
@@ -243,7 +243,7 @@ export function TermsOfServicePage({ onBack, onOpenPricing }: LegalPageProps) {
               {t('4. Konten Pengguna & Penggunaan yang Dilarang')}
             </h2>
             <p>
-              {t('Anda menyatakan memiliki izin atau dasar hukum atas setiap rekaman suara yang diunggah ke Catetin. Dilarang menggunakan layanan untuk melanggar hukum, merekam tanpa izin di wilayah yang melarangnya, atau mencoba melewati pembatasan kuota dan keamanan sistem.')}
+              {t('Anda menyatakan memiliki izin atau dasar hukum atas setiap rekaman suara yang diunggah ke Salinin. Dilarang menggunakan layanan untuk melanggar hukum, merekam tanpa izin di wilayah yang melarangnya, atau mencoba melewati pembatasan kuota dan keamanan sistem.')}
             </p>
           </section>
 

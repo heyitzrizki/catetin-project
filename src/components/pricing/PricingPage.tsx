@@ -528,10 +528,10 @@ export function PricingPage({
                 {t('Jaminan Privasi & Retensi Data Cloud')}
               </h2>
               <p>
-                {t('Audio dikirim melalui koneksi terenkripsi dan diproses secara otomatis di server pemrosesan audio terenkripsi khusus untuk menghasilkan transkripmu. Catetin tidak membaca, menjual, membagikan untuk iklan, atau melatih AI Catetin dari rekamanmu.')}
+                {t('Audio dikirim melalui koneksi terenkripsi dan diproses secara otomatis di server pemrosesan audio terenkripsi khusus untuk menghasilkan transkripmu. Salinin tidak membaca, menjual, membagikan untuk iklan, atau melatih AI Salinin dari rekamanmu.')}
               </p>
               <p>
-                {t('Log server dan analitik Catetin tidak mencatat teks transkrip, judul rekaman, nama berkas, pembicara, maupun pencarianmu.')}
+                {t('Log server dan analitik Salinin tidak mencatat teks transkrip, judul rekaman, nama berkas, pembicara, maupun pencarianmu.')}
               </p>
               <p>
                 {t('Retensi audio cloud bawaan adalah {days} hari ({proDays} hari untuk Pro) dan dapat dihapus permanen kapan saja, dengan masa tenggang {grace} hari setelah paket berakhir.', {

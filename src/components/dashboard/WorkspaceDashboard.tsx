@@ -512,7 +512,7 @@ export function WorkspaceDashboard({
                       {t('Workspace')}
                     </h1>
                     <p className="text-sm sm:text-base text-[#526171] mt-1.5 leading-relaxed">
-                      {t('Kelola project, rekaman, dan draf transkrip Anda di Studio Catetin.')}
+                      {t('Kelola project, rekaman, dan draf transkrip Anda di Studio Salinin.')}
                     </p>
                   </div>
 
@@ -557,7 +557,7 @@ export function WorkspaceDashboard({
                     className="dashboard-empty-state w-full bg-white border border-[var(--border)] rounded-2xl p-6 sm:p-10 shadow-2xs"
                   >
                     <span className="eyebrow block text-xs tracking-wider uppercase text-[#172F49] font-semibold mb-2">
-                      {t('STUDIO CATETIN')}
+                      {t('STUDIO SALININ')}
                     </span>
                     <h2
                       className="text-2xl sm:text-3xl lg:text-[32px] font-normal text-[#152B41] tracking-tight leading-tight"

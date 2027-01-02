@@ -1,6 +1,8 @@
 # Current Status
 
-**Snapshot date:** 11 November 2026, Asia/Seoul.
+**Latest brand update (2 January 2027, Asia/Seoul):** Active product name renamed from historical working brand **Catetin** to **Salinin** (tagline: *"Salinin rekamanmu jadi teks."*). See [`SALININ_RENAME_UPDATE_BRIEF_2027-01-02.md`](SALININ_RENAME_UPDATE_BRIEF_2027-01-02.md) and [`../brand/salinin/README.md`](../brand/salinin/README.md). Legacy `.catetin` archive import compatibility and internal operational identifiers (`catetin-project`, `catetin-account`, `catetin-local`, `catetin_backup_completed`, `catetin_preview_device`) remain preserved. Phase 1 backend fixes remain the next engineering slice after review of the rename.
+
+**Historical snapshot date:** 11 November 2026, Asia/Seoul.
 
 ## Production Baseline
 
@@ -60,4 +62,4 @@ Continue from branch `travel/r3b-a-spike` on the travel laptop:
 - Do not create migration `0005` before the interoperability gate passes.
 - Cloud transcription provider decision updated 2026-12-26: ElevenLabs Scribe (paid primary) + AssemblyAI Universal-2 (trial/fallback); see `docs/product/cloud-transcription-provider-decision.md`. Do not start provider integration before the Indonesian recording validation gate in that document.
 - Do not implement Midtrans yet.
-- Do not claim Catetin is ready for public paid launch.
+- Do not claim Salinin (formerly Catetin) is ready for public paid launch.

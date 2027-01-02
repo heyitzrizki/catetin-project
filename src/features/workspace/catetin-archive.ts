@@ -14,6 +14,12 @@ import { formatBytes } from './storage-adapter';
 import { normalizeDialogSegment } from '../../lib/transcript';
 
 export const CATETIN_ARCHIVE_FORMAT = 'catetin-archive';
+export const SALININ_ARCHIVE_FORMAT = 'salinin-archive';
+export const SUPPORTED_ARCHIVE_FORMATS = [
+  SALININ_ARCHIVE_FORMAT,
+  CATETIN_ARCHIVE_FORMAT,
+] as const;
+export type SupportedArchiveFormat = (typeof SUPPORTED_ARCHIVE_FORMATS)[number];
 export const CURRENT_ARCHIVE_VERSION = 1;
 
 export interface ArchiveGuardrails {
@@ -42,7 +48,7 @@ export interface ArchiveCounts {
 }
 
 export interface CatetinManifest {
-  format: 'catetin-archive';
+  format: SupportedArchiveFormat;
   version: number;
   appVersion: string;
   exportedAt: number;
@@ -135,9 +141,9 @@ export function generateArchiveFilename(
 
   if (scope === 'project' && projectTitle) {
     const slug = sanitizeFilenameSlug(projectTitle);
-    return `catetin-proyek-${slug}-${dateStr}.catetin`;
+    return `salinin-proyek-${slug}-${dateStr}.salinin`;
   }
-  return `catetin-workspace-${dateStr}.catetin`;
+  return `salinin-workspace-${dateStr}.salinin`;
 }
 
 /**
@@ -223,7 +229,7 @@ function safeUnzipArchive(
       const isData = name === 'data.json';
       const isAudio = /^audio\/[a-zA-Z0-9_-]+\.bin$/.test(name);
       if (!isManifest && !isData && !isAudio) {
-        return abort(`Entry tidak dikenal atau tidak diizinkan dalam arsip Catetin: "${name}".`);
+        return abort(`Entry tidak dikenal atau tidak diizinkan dalam arsip Salinin: "${name}".`);
       }
 
       // 3. Duplicate entry check
@@ -460,7 +466,7 @@ export async function exportArchive(options: {
     const checksum = await computeSha256(dataJsonStr);
 
     const manifest: CatetinManifest = {
-      format: CATETIN_ARCHIVE_FORMAT,
+      format: SALININ_ARCHIVE_FORMAT,
       version: CURRENT_ARCHIVE_VERSION,
       appVersion: '1.0.0',
       exportedAt: Date.now(),
@@ -529,7 +535,7 @@ export async function validateArchive(
   } catch (err: any) {
     return {
       valid: false,
-      error: err?.message || 'Berkas tidak dapat dibuka. Pastikan berkas adalah arsip .catetin yang valid.',
+      error: err?.message || 'Berkas tidak dapat dibuka. Pastikan berkas adalah arsip .salinin atau .catetin yang valid.',
       warnings,
     };
   }
@@ -557,10 +563,10 @@ export async function validateArchive(
     };
   }
 
-  if (manifest.format !== CATETIN_ARCHIVE_FORMAT) {
+  if (!(SUPPORTED_ARCHIVE_FORMATS as readonly string[]).includes(manifest.format)) {
     return {
       valid: false,
-      error: 'Format berkas tidak dikenali sebagai arsip Catetin.',
+      error: 'Format berkas tidak dikenali sebagai arsip Salinin (.salinin atau arsip lama .catetin).',
       warnings,
     };
   }
@@ -576,7 +582,7 @@ export async function validateArchive(
   if (manifest.version > CURRENT_ARCHIVE_VERSION) {
     return {
       valid: false,
-      error: `Versi arsip (v${manifest.version}) lebih baru dari versi yang didukung aplikasi ini (v${CURRENT_ARCHIVE_VERSION}). Silakan perbarui aplikasi Catetin.`,
+      error: `Versi arsip (v${manifest.version}) lebih baru dari versi yang didukung aplikasi ini (v${CURRENT_ARCHIVE_VERSION}). Silakan perbarui aplikasi Salinin.`,
       warnings,
     };
   }

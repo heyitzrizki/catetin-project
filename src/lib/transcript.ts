@@ -285,7 +285,7 @@ export function downloadTranscript(format: 'txt' | 'srt' | 'doc', recording: Rec
   const url = URL.createObjectURL(new Blob(['\uFEFF', content], { type }));
   const link = document.createElement('a');
   link.href = url;
-  link.download = `${recording.filename.replace(/\.[^.]+$/, '')}_catetin.${format}`;
+  link.download = `${recording.filename.replace(/\.[^.]+$/, '')}_salinin.${format}`;
   link.click();
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }

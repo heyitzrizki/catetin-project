@@ -116,7 +116,7 @@ export const ImportDialog: React.FC<ImportDialogProps> = ({
           <div className="flex items-center gap-2">
             <UploadCloud className="w-5 h-5 text-zinc-700" />
             <h3 id="import-dialog-title" className="text-base font-semibold text-zinc-900">
-              Import Backup .catetin
+              Import Backup .salinin
             </h3>
           </div>
           <button
@@ -174,7 +174,7 @@ export const ImportDialog: React.FC<ImportDialogProps> = ({
             <input
               type="file"
               ref={fileInputRef}
-              accept=".catetin,application/octet-stream,application/zip"
+              accept=".salinin,.catetin,application/octet-stream,application/zip"
               onChange={handleFileChange}
               className="hidden"
             />
@@ -187,10 +187,10 @@ export const ImportDialog: React.FC<ImportDialogProps> = ({
                 <FileBox className="w-8 h-8 mx-auto text-zinc-400" />
                 <div className="space-y-1">
                   <p className="text-xs font-medium text-zinc-800">
-                    Klik untuk memilih berkas arsip .catetin
+                    Klik untuk memilih berkas arsip .salinin atau .catetin
                   </p>
                   <p className="text-[11px] text-zinc-400">
-                    Format resmi cadangan Catetin (.catetin)
+                    Mendukung arsip Salinin (.salinin) dan arsip lama (.catetin)
                   </p>
                 </div>
               </div>

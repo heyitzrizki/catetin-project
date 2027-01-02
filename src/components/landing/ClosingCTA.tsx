@@ -84,9 +84,9 @@ export function ClosingCTA({
       aria-labelledby="closing-title"
     >
       <div className="closing-copy scroll-reveal-child-copy">
-        <p className="eyebrow">{t('COBA EDITOR CATETIN')}</p>
+        <p className="eyebrow">{t('COBA EDITOR SALININ')}</p>
         <h2 id="closing-title">
-          {t('Lihat cara Catetin')}
+          {t('Lihat cara Salinin')}
           <br />
           {t('merapikan transkrip.')}
         </h2>
@@ -115,7 +115,7 @@ export function ClosingCTA({
       <figure className="closing-illustration scroll-reveal-child-illustration">
         <img
           src="/illustrations/closing-cta-editorial-transparent.png"
-          alt={t('Pratinjau transkrip Catetin yang sedang disunting')}
+          alt={t('Pratinjau transkrip Salinin yang sedang diedit')}
           width={1734}
           height={907}
           loading="lazy"

@@ -453,7 +453,7 @@ test('konkurensi: tiga loader paralel (summary, sessions, entitlement) semuanya 
     assert.ok(html.includes('Perangkat ini'), 'Sesi perangkat ini harus tampil');
 
     // Bukti entitlement sukses tampil
-    assert.ok(html.includes('Catetin Pro'), 'Paket Pro dari entitlement harus tampil');
+    assert.ok(html.includes('Salinin Pro'), 'Paket Pro dari entitlement harus tampil');
     assert.ok(html.includes('Aktif'), 'Status Pro aktif harus tampil');
   } finally {
     globalThis.fetch = originalFetch;
@@ -526,7 +526,7 @@ test('konkurensi: deferred-response integration test menyelesaikan summary, sess
 
     const html = container.innerHTML;
     // Ketiganya wajib berhasil tampil di DOM tanpa saling menimpa
-    assert.ok(html.includes('Catetin Pro'), 'Entitlement yang selesai pertama harus tetap tampil');
+    assert.ok(html.includes('Salinin Pro'), 'Entitlement yang selesai pertama harus tetap tampil');
     assert.ok(html.includes('Perangkat ini'), 'Sessions yang selesai kedua harus tampil');
     assert.ok(html.includes('42'), 'Summary yang selesai terakhir harus tampil');
   } finally {
@@ -609,7 +609,7 @@ test('konkurensi: logout atau user switch membuang ketiga response lama yang mas
     // Tidak boleh ada data User A yang bocor
     assert.equal(html.includes('User A Top Secret'), false, 'Nama rahasia User A dilarang tampil');
     assert.equal(html.includes('888'), false, 'Usage rahasia User A dilarang tampil');
-    assert.equal(html.includes('Catetin Pro'), false, 'Status Pro User A dilarang tampil');
+    assert.equal(html.includes('Salinin Pro'), false, 'Status Pro User A dilarang tampil');
   } finally {
     globalThis.fetch = originalFetch;
     root.unmount();
@@ -632,7 +632,7 @@ test('AccountCenterView: status pending merender label Segera aktif dan tanggal 
   });
 
   const html = renderToString(<AccountCenterView {...props} />);
-  assert.ok(html.includes('Catetin Free'), 'Plan efektif saat pending harus Free');
+  assert.ok(html.includes('Salinin Free'), 'Plan efektif saat pending harus Free');
   assert.ok(html.includes('Segera aktif'), 'Badge pending harus berbunyi Segera aktif');
   assert.ok(html.includes('Mulai aktif:'), 'Informasi tanggal mulai aktif harus tertera');
 });

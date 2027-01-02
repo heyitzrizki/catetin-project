@@ -952,7 +952,7 @@ test('11. Recoverable error mempertahankan draft dan menampilkan retry', { timeo
         pendingWrites: 0,
         error: {
           code: 'checkpoint-read-failed',
-          message: 'Catetin belum dapat membaca hasil sementara.',
+          message: 'Salinin belum dapat membaca hasil sementara.',
           retryable: true,
         },
       }}
@@ -962,7 +962,7 @@ test('11. Recoverable error mempertahankan draft dan menampilkan retry', { timeo
       isFinalizing={false}
       error={{
         code: 'checkpoint-read-failed',
-        message: 'Catetin belum dapat membaca hasil sementara.',
+        message: 'Salinin belum dapat membaca hasil sementara.',
         retryable: true,
       }}
       onPause={() => {}}
@@ -975,7 +975,7 @@ test('11. Recoverable error mempertahankan draft dan menampilkan retry', { timeo
   );
   await flushAsync();
 
-  assert.ok(win.document.body.textContent?.includes('Catetin belum dapat membaca hasil sementara'));
+  assert.ok(win.document.body.textContent?.includes('Salinin belum dapat membaca hasil sementara'));
   assert.ok(win.document.body.textContent?.includes('Audio rekaman dan draft Anda tetap aman'));
 
   const retryBtn = Array.from(win.document.querySelectorAll('button')).find(

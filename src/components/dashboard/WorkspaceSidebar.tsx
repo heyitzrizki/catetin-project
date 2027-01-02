@@ -318,7 +318,7 @@ export const WorkspaceSidebar: React.FC<WorkspaceSidebarProps> = ({
                     {t('Backup siap')}
                   </span>
                   <span className="block text-[12px] text-[#B7C9DC] truncate">
-                    {t('Arsip .catetin')}
+                    {t('Arsip .salinin')}
                   </span>
                 </div>
               )}

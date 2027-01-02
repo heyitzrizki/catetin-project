@@ -1,39 +1,39 @@
-# Roadmap Resmi Renovasi Catetin: Menuju Cloud-First Rename-Ready
+# Roadmap Resmi Renovasi Salinin: Menuju Cloud-First Rename-Ready
 
-Dokumen ini mendefinisikan keputusan arsitektur, arah produk, model ekonomi, serta peta jalan pelaksanaan (roadmap) renovasi Catetin dari aplikasi web *local-first* menjadi layanan transkripsi audio panjang berbasis cloud (*cloud-first*) yang *rename-ready*.
+Dokumen ini mendefinisikan keputusan arsitektur, arah produk, model ekonomi, serta peta jalan pelaksanaan (roadmap) renovasi **Salinin** (sebelumnya menggunakan working brand historis **Catetin**, diganti pada 2 Januari 2027) dari aplikasi web *local-first* menjadi layanan transkripsi audio panjang berbasis cloud (*cloud-first*) yang *rename-ready*.
 
 ---
 
 ## 1. Latar Belakang & Alasan Renovasi
 
-Catetin bermula sebagai pembuktian konsep (PoC) transkripsi *in-browser local-first* menggunakan Whisper via WebAssembly (WASM) dan WebGPU. Meskipun berhasil membuktikan bahwa inferensi lokal dapat berjalan di peramban, model *local-first murni* memiliki batasan fundamental bagi pengguna nyata:
+Proyek ini (historis: Catetin) bermula sebagai pembuktian konsep (PoC) transkripsi *in-browser local-first* menggunakan Whisper via WebAssembly (WASM) dan WebGPU. Meskipun berhasil membuktikan bahwa inferensi lokal dapat berjalan di peramban, model *local-first murni* memiliki batasan fundamental bagi pengguna nyata:
 
-1. **Keterbatasan Durasi & Sumber Daya:** Transkripsi audio panjang (>30–60 menit) memerlukan alokasi memori besar dan pemrosesan komputasi intensif yang kerap mengalami *out-of-memory* (OOM) atau crash pada perangkat laptop standar, tablet, dan ponsel.
+1. **Keterbatasan Durasi & Sumber Daya:** Transkripsi audio panjang (>30-60 menit) memerlukan alokasi memori besar dan pemrosesan komputasi intensif yang kerap mengalami *out-of-memory* (OOM) atau crash pada perangkat laptop standar, tablet, dan ponsel.
 2. **Keterikatan Layar & Daya Tahan Baterai:** Pemrosesan lokal mengharuskan peramban dan tab tetap aktif. Pengguna tidak dapat menutup laptop atau beralih aplikasi saat transkripsi rapat 2 jam sedang berlangsung.
 3. **Kebutuhan Kolaborasi:** Pengguna membutuhkan hasil transkripsi yang dapat diakses lintas perangkat dan dibagikan ke anggota tim tanpa memindahkan berkas database manual.
 
-Oleh karena itu, Catetin diputuskan berevolusi menjadi produk **Cloud-First** yang andal untuk audio panjang, pemisahan pembicara (*speaker diarization*), serta penyimpanan aman, dengan tetap mempertahankan mode *local-first* sebagai nilai tambah privasi bagi pengguna yang menginginkannya.
+Oleh karena itu, Salinin diputuskan berevolusi menjadi produk **Cloud-First** yang andal untuk audio panjang, pemisahan pembicara (*speaker diarization*), serta penyimpanan aman.
 
 ---
 
 ## 2. Prinsip Arsitektur "Rename-Ready"
 
-Nama **“Catetin”** saat ini digunakan sebagai *working brand* selama fase *private alpha/beta*. Nama produk, logo, serta domain produksi final dapat diperbarui sebelum rilis publik komersial.
+Nama **"Catetin"** merupakan *working brand* historis selama fase *private alpha/beta*. Pada **2 Januari 2027**, brand produk resmi diperbarui menjadi **Salinin** dengan tagline *"Salinin rekamanmu jadi teks."* (lihat `docs/handoff/SALININ_RENAME_UPDATE_BRIEF_2027-01-02.md`).
 
 Untuk menghindari pengerjaan ulang di masa mendatang, seluruh kode dan infrastruktur baru wajib menerapkan prinsip **Rename-Ready**:
 - **Satu Sumber Konfigurasi Identitas:** Nama brand, logo, domain, dan kontak didefinisikan secara terpusat pada file konfigurasi bertipe data ketat (`src/config/product-identity.ts`).
 - **Pemisahan Logika Bisnis & Identitas:** Modul transkripsi, kuota, billing, dan database tidak boleh bergantung pada string nama brand tertentu.
 - **Identifier Internal Netral:** Penamaan tabel baru, kunci API, bucket penyimpanan, dan skema menggunakan kata umum yang netral (seperti `workspace`, `transcripts`, `audio`, `billing_accounts`), bukan nama brand.
-- **Legacy Operational Identifier:** Komponen produksi yang sudah berjalan (seperti nama database D1 `catetin-account-db`, nama repositori, atau nama database IndexedDB `catetin-local`) dipertahankan apa adanya sebagai identitas operasional lama untuk mencegah risiko *downtime* atau kerusakan data migrasi.
+- **Legacy Operational Identifier:** Komponen produksi yang sudah berjalan (seperti nama database D1 `catetin-account`, Worker `catetin-project`, nama database IndexedDB `catetin-local`, cookie `catetin_preview_device`, dan impor arsip lama `.catetin`) dipertahankan apa adanya sebagai identitas operasional lama untuk mencegah risiko *downtime* atau kerusakan data migrasi.
 
 ---
 
-## 3. Prinsip Pelestarian Local-First
+## 3. Prinsip Pelestarian Data & Kompatibilitas Arsip
 
-Evolusi ke cloud **TIDAK BOLEH merusak atau menghapus** fitur *local-first* yang telah teruji:
-- Editor lokal, audio player, parser timestamp, serta format arsip `.catetin` tetap berfungsi penuh.
-- Inferensi Whisper lokal (WebGPU/WASM) tetap tersedia di perangkat pengguna sebagai opsi gratis tanpa akun.
-- Batasan privasi lokal dijaga ketat: berkas yang dibuka dalam mode lokal tidak boleh diunggah ke cloud tanpa persetujuan eksplisit dari pengguna.
+Evolusi ke cloud dan pergantian brand ke Salinin **TIDAK BOLEH merusak** portabilitas data pengguna:
+- Editor, audio player, parser timestamp, serta impor arsip lama `.catetin` tetap didukung penuh di samping ekspor baru `.salinin`.
+- Akses arsip dan draf lokal yang sudah ada di browser tetap terbaca tanpa migrasi yang merusak.
+- Batasan privasi tetap dijaga ketat: audio yang diunggah hanya diproses untuk menghasilkan transkrip pengguna, tidak dibaca, tidak dijual, dan tidak dipakai melatih AI.
 
 ---
 

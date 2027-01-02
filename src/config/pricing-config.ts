@@ -88,7 +88,7 @@ export const PLAN_CATALOG: readonly PlanPricingEntry[] = [
   },
   {
     id: 'plus',
-    name: 'Catetin Plus',
+    name: 'Salinin Plus',
     priceIdr: 59000,
     billingLabel: '/ bulan',
     quotaLabel: '10 jam / bulan (600 menit)',
@@ -107,7 +107,7 @@ export const PLAN_CATALOG: readonly PlanPricingEntry[] = [
   },
   {
     id: 'pro',
-    name: 'Catetin Pro',
+    name: 'Salinin Pro',
     priceIdr: 119000,
     billingLabel: '/ bulan',
     quotaLabel: '25 jam / bulan (1.500 menit)',
@@ -170,7 +170,7 @@ export const CLOUD_PRIVACY_POLICY = {
   noDataHarvesting: true,
   contentFreeLogsAndAnalytics: true,
   providerDeletionNote:
-    'Permintaan hapus menghapus audio dan transkrip dari server Catetin secara permanen serta meminta pembersihan artefak pada server pemrosesan audio terenkripsi tempat berkas diproses.',
+    'Permintaan hapus menghapus audio dan transkrip dari server Salinin secara permanen serta meminta pembersihan artefak pada server pemrosesan audio terenkripsi tempat berkas diproses.',
 } as const;
 
 export function getRetentionDaysForPlan(planTier: PlanTier): number {

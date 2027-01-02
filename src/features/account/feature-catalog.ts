@@ -39,7 +39,7 @@ export const FEATURE_CATALOG: Record<FeatureKey, FeatureDefinition> = {
   local_workspace: {
     id: 'local_workspace',
     name: 'Editor & Ruang Kerja Studio',
-    description: 'Sunting naskah, atur project, folder, tag, dan kelola draf percakapan di Studio Catetin.',
+    description: 'Edit naskah, atur project, folder, tag, dan kelola draf percakapan di Studio Salinin.',
     category: 'core',
     availability: 'available',
     tier: 'free',
@@ -62,7 +62,7 @@ export const FEATURE_CATALOG: Record<FeatureKey, FeatureDefinition> = {
   },
   local_backup: {
     id: 'local_backup',
-    name: 'Cadangan Arsip .catetin',
+    name: 'Cadangan Arsip .salinin',
     description: 'Ekspor dan impor cadangan arsip ruang kerja utuh kapan saja untuk keamanan data pribadi.',
     category: 'core',
     availability: 'available',

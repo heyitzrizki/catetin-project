@@ -1,12 +1,12 @@
-# Catetin Plan Amendment: Cloud Transcription Providers
+# Salinin Plan Amendment: Cloud Transcription Providers
 
-Date: 2026-12-26
+Date: 2026-12-26 (Originally authored under historical working brand Catetin; renamed to Salinin on 2027-01-02.)
 Status: Approved by Rizki
 Supersedes: the earlier Deepgram provider decision in `docs/handoff/DECISIONS_AND_CONSTRAINTS.md`
 
 ## Decision
 
-Catetin cloud transcription will use two providers behind one internal interface:
+Salinin cloud transcription will use two providers behind one internal interface:
 
 1. **ElevenLabs Scribe** as the primary provider for paid transcription.
 2. **AssemblyAI Universal-2** for the free preview and as automatic fallback when Scribe errors, times out, or rate-limits.

@@ -97,15 +97,15 @@ test('PricingPage: menampilkan Pratinjau Gratis Rp0, Coba Rp10.000, Plus Rp59.00
   assert.ok(html.includes('Coba Top-up'));
   assert.ok(html.includes('Rp10.000'));
   assert.ok(html.includes('Rp99/menit'));
-  assert.ok(html.includes('Catetin Plus'));
+  assert.ok(html.includes('Salinin Plus'));
   assert.ok(html.includes('Rp59.000'));
   assert.ok(html.includes('10 jam'));
-  assert.ok(html.includes('Catetin Pro'));
+  assert.ok(html.includes('Salinin Pro'));
   assert.ok(html.includes('Rp119.000'));
   assert.ok(html.includes('25 jam'));
   assert.ok(html.includes('90 hari'));
 
-  assert.ok(html.indexOf('Catetin Plus') < html.indexOf('Catetin Pro'), 'Plus harus berada di bawah Pro dalam urutan tampil');
+  assert.ok(html.indexOf('Salinin Plus') < html.indexOf('Salinin Pro'), 'Plus harus berada di bawah Pro dalam urutan tampil');
 });
 
 test('PricingPage: menjelaskan pratinjau 3 menit, jaminan privasi tanpa nama vendor, dan tanpa checkout palsu', () => {
@@ -121,13 +121,13 @@ test('PricingPage: menjelaskan pratinjau 3 menit, jaminan privasi tanpa nama ven
   // Jaminan privasi vendor-neutral
   assert.ok(html.includes('Jaminan Privasi &amp; Retensi Data Cloud'));
   assert.ok(html.includes('server pemrosesan audio terenkripsi'));
-  assert.ok(html.includes('Catetin tidak membaca, menjual, membagikan untuk iklan, atau melatih AI Catetin'));
+  assert.ok(html.includes('Salinin tidak membaca, menjual, membagikan untuk iklan, atau melatih AI Salinin'));
   assert.ok(html.includes('30 hari'));
   assert.ok(html.includes('90 hari'));
   assert.ok(html.includes('Arah pembayaran QRIS, e-wallet, dan transfer Virtual Account.'));
 
   // Bebas nama vendor dan klaim lokal gimmick
-  assert.doesNotMatch(html, /ElevenLabs|AssemblyAI|Scribe|Whisper|Gratis Lokal/i);
+  assert.doesNotMatch(html, /ElevenLabs|AssemblyAI|Scribe|Whisper|Gratis Lokal|Catetin/i);
 
   // Tidak ada checkout/midtrans palsu atau klaim pembayaran aktif
   assert.ok(html.includes('Pembayaran belum dibuka'));
@@ -155,12 +155,12 @@ test('AccountCenterView: menampilkan status Paket Akun Free, Coba, Plus, dan Pro
       }}
     />
   );
-  assert.ok(freeHtml.includes('Catetin Free'));
+  assert.ok(freeHtml.includes('Salinin Free'));
   assert.ok(freeHtml.includes('Akun gratis'));
   assert.ok(freeHtml.includes('Butuh kuota transkripsi cloud dan pemisahan pembicara penuh?'));
   assert.ok(freeHtml.includes('Lihat paket &amp; harga'));
   assert.equal(freeHtml.includes('Pelajari paket Pro'), false);
-  assert.doesNotMatch(freeHtml, /ElevenLabs|AssemblyAI|Scribe|Whisper/i);
+  assert.doesNotMatch(freeHtml, /ElevenLabs|AssemblyAI|Scribe|Whisper|Catetin/i);
 
   const cobaHtml = renderToString(
     <AccountCenterView
@@ -178,7 +178,7 @@ test('AccountCenterView: menampilkan status Paket Akun Free, Coba, Plus, dan Pro
   );
   assert.ok(cobaHtml.includes('Coba Top-up'));
   assert.ok(cobaHtml.includes('server pemrosesan audio terenkripsi'));
-  assert.doesNotMatch(cobaHtml, /ElevenLabs|AssemblyAI|Scribe|Whisper/i);
+  assert.doesNotMatch(cobaHtml, /ElevenLabs|AssemblyAI|Scribe|Whisper|Catetin/i);
 
   const plusHtml = renderToString(
     <AccountCenterView
@@ -194,7 +194,7 @@ test('AccountCenterView: menampilkan status Paket Akun Free, Coba, Plus, dan Pro
       }}
     />
   );
-  assert.ok(plusHtml.includes('Catetin Plus'));
+  assert.ok(plusHtml.includes('Salinin Plus'));
   assert.ok(plusHtml.includes('10 jam/bulan'));
 
   const proHtml = renderToString(
@@ -211,7 +211,7 @@ test('AccountCenterView: menampilkan status Paket Akun Free, Coba, Plus, dan Pro
       }}
     />
   );
-  assert.ok(proHtml.includes('Catetin Pro'));
+  assert.ok(proHtml.includes('Salinin Pro'));
   assert.ok(proHtml.includes('25 jam/bulan'));
   assert.ok(proHtml.includes('90 hari'));
   assert.ok(proHtml.includes('Berlaku hingga:'));

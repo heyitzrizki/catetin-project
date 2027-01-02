@@ -1,18 +1,21 @@
-# Catetin
+# Salinin
 
-Catetin adalah aplikasi transkripsi dan pengolah naskah percakapan *local-first*. Rekaman audio, transkrip, project, folder, dan tag disimpan secara lokal di browser menggunakan IndexedDB.
+**Salinin rekamanmu jadi teks.**
+
+Salinin (sebelumnya menggunakan nama repositori dan working brand historis **Catetin**, diganti pada 2 Januari 2027) adalah aplikasi transkripsi cloud privat dan pengeditan naskah percakapan. Draf transkrip, project, folder, tag, dan kutipan dapat diedit di Studio serta dicadangkan secara lokal menggunakan IndexedDB.
 
 ## Fitur Utama
 
-- **Local-First Audio & Transcription:** Whisper AI berjalan langsung di browser via Transformers.js (WebGPU/WASM). Berkas audio dan naskah tidak dikirim ke server.
-- **Continuous Transcript Editor:** Penyuntingan segmen real-time dengan pemutar audio sinkron dan stempel waktu.
-- **Portabilitas & Keamanan Data:** Ekspor dan impor arsip terenkapsulasi `.catetin` dengan verifikasi integritas SHA-256.
-- **Account Foundation (Stage 4A):** Autentikasi akun Google opsional via Cloudflare Worker, Better Auth, dan Cloudflare D1. Mode guest tetap berfungsi penuh tanpa kewajiban login.
+- **Studio Transkrip & Kutipan:** Pengeditan segmen dengan pemutar audio sinkron, bagi/gabung segmen, cari & ganti, undo/redo, serta ruang kerja kutipan terstruktur.
+- **Portabilitas & Keamanan Data:** Ekspor arsip `.salinin` dengan verifikasi integritas SHA-256, serta dukungan impor mundur untuk arsip lama `.catetin`.
+- **Account Foundation:** Autentikasi akun Google opsional via Cloudflare Worker, Better Auth, dan Cloudflare D1. Mode guest tetap berfungsi penuh untuk mencoba Studio.
+- **Jalur Cloud Privat (Dalam Persiapan Rilis):** Rencana transkripsi cloud dengan pemisahan pembicara otomatis masih di-gate nonaktif sampai penyelesaian perbaikan Phase 1.
 
 ## Panduan Operasional
 
-Untuk petunjuk konfigurasi Cloudflare D1, Worker secrets, dan Google OAuth, lihat:
-[Panduan Operasional Pondasi Akun](docs/account-foundation-operations.md)
+- Ringkasan status dan urutan baca handoff: [`docs/handoff/README.md`](docs/handoff/README.md)
+- Panduan konfigurasi Cloudflare D1, Worker secrets, dan Google OAuth: [`docs/account-foundation-operations.md`](docs/account-foundation-operations.md)
+- Identitas visual & master SVG: [`docs/brand/salinin/README.md`](docs/brand/salinin/README.md)
 
 ## Pengembangan Lokal
 
@@ -29,8 +32,9 @@ npm run dev
 # Jalankan pengujian unit
 npm test
 
-# Verifikasi tipe dan linting
+# Verifikasi tipe dan quality gates
 npm run lint
+npm run audit:gates
 
 # Buat berkas build produksi
 npm run build

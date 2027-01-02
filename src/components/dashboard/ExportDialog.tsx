@@ -139,7 +139,7 @@ export const ExportDialog: React.FC<ExportDialogProps> = ({
           <div className="space-y-4">
             <p className="text-xs text-zinc-600 leading-relaxed">
               Pilih mode cadangan yang ingin Anda buat dalam format arsip portabel{' '}
-              <code className="px-1 py-0.5 bg-zinc-100 rounded text-zinc-800 font-mono text-[11px]">.catetin</code>.
+              <code className="px-1 py-0.5 bg-zinc-100 rounded text-zinc-800 font-mono text-[11px]">.salinin</code>.
             </p>
 
             <div className="space-y-3">
@@ -228,12 +228,12 @@ export const ExportDialog: React.FC<ExportDialogProps> = ({
                 {loading ? (
                   <>
                     <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" />
-                    Membuat arsip .catetin...
+                    Membuat arsip .salinin...
                   </>
                 ) : (
                   <>
                     <Download className="w-3.5 h-3.5 mr-1.5" />
-                    Unduh arsip .catetin
+                    Unduh arsip .salinin
                   </>
                 )}
               </Button>

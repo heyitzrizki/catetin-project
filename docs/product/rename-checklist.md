@@ -1,6 +1,8 @@
 # Checklist Pergantian Brand & Domain (Rename-Ready)
 
-Dokumen ini memuat daftar periksa teknis lengkap saat nama produk final dan domain kustom telah ditentukan untuk menggantikan working brand "Catetin".
+> **Status (2 Januari 2027):** Identitas dalam repositori (nama produk **Salinin**, tagline *"Salinin rekamanmu jadi teks."*, SVG/PNG brand assets, metadata `index.html`, `manifest.webmanifest`, copy UI ID/EN, dan ekspor `.salinin` dengan kompatibilitas impor `.catetin`) sudah selesai diperbarui dari working brand historis "Catetin". Langkah eksternal seperti pembelian domain `salinin.id`, Google OAuth, custom domain Cloudflare, DNS email `halo@salinin.id`, dan URL produksi Midtrans masih menunggu eksekusi Rizki.
+
+Dokumen ini memuat daftar periksa teknis lengkap saat nama produk final dan domain kustom telah ditentukan untuk menggantikan working brand historis "Catetin".
 
 ---
 

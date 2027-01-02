@@ -27,7 +27,7 @@ export function useLanguage() {
  useEffect(() => {
   document.documentElement.lang = current;
   const description = document.querySelector('meta[name="description"]');
-  description?.setAttribute('content', current === 'en' ? 'Transcribe recordings privately in the cloud with automatic speaker diarization, edit transcripts, and export to TXT, SRT, or Word. Audio is never read, sold, or used to train Catetin AI.' : 'Transkripsikan rekaman secara privat di cloud dengan pemisahan pembicara otomatis, sunting naskah, lalu ekspor ke TXT, SRT, atau Word. Audio tidak dibaca, dijual, atau dipakai melatih AI Catetin.');
+  description?.setAttribute('content', current === 'en' ? 'Turn your recordings into text. Transcribe recordings privately in the cloud with automatic speaker diarization, edit transcripts, and export to TXT, SRT, or Word. Audio is never read, sold, or used to train Salinin AI.' : 'Salinin rekamanmu jadi teks. Transkripsikan rekaman secara privat di cloud dengan pemisahan pembicara otomatis, edit naskah, lalu ekspor ke TXT, SRT, atau Word. Audio tidak dibaca, dijual, atau dipakai melatih AI Salinin.');
  }, [current]);
  return current;
 }

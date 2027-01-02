@@ -49,8 +49,8 @@ test('1. Landing memakai reversed lockup dan navy header (#172f49)', async () =>
   const brandImg = header.querySelector('.brand-lockup-img') as HTMLImageElement | null;
   assert.ok(brandImg, 'Gambar brand lockup harus ada di landing header');
   assert.ok(
-    brandImg.src.includes('catetin-lockup-reversed.svg'),
-    'Landing header harus memakai catetin-lockup-reversed.svg untuk kontras di atas navy'
+    brandImg.src.includes('salinin-lockup-reversed.svg'),
+    'Landing header harus memakai salinin-lockup-reversed.svg untuk kontras di atas navy'
   );
 
   root.unmount();
@@ -80,8 +80,8 @@ test('2. Studio dan Account Center tidak memakai reversed landing treatment', as
   const studioBrandImg = studioHeader.querySelector('.brand-lockup-img') as HTMLImageElement | null;
   assert.ok(studioBrandImg);
   assert.ok(
-    studioBrandImg.src.includes('catetin-lockup.svg') && !studioBrandImg.src.includes('catetin-lockup-reversed.svg'),
-    'Studio header harus memakai lockup non-reversed (navy/gelap) di atas latar putih'
+    studioBrandImg.src.includes('salinin-lockup.svg') && !studioBrandImg.src.includes('salinin-lockup-reversed.svg'),
+    'Studio header harus memakai lockup non-reversed (ink/gelap) di atas latar putih'
   );
 
   // Test Account page
@@ -101,7 +101,7 @@ test('2. Studio dan Account Center tidak memakai reversed landing treatment', as
   const accountBrandImg = accountHeader.querySelector('.brand-lockup-img') as HTMLImageElement | null;
   assert.ok(accountBrandImg);
   assert.ok(
-    accountBrandImg.src.includes('catetin-lockup.svg') && !accountBrandImg.src.includes('catetin-lockup-reversed.svg'),
+    accountBrandImg.src.includes('salinin-lockup.svg') && !accountBrandImg.src.includes('salinin-lockup-reversed.svg'),
     'Account Center header harus memakai lockup non-reversed di atas latar putih'
   );
 
@@ -127,8 +127,8 @@ test('3. Mark-only reversed aktif di bawah 400px pada reversed treatment', async
   assert.ok(markImg, 'Mark image harus ada');
 
   // Both should use reversed asset versions
-  assert.ok(lockupImg.src.includes('catetin-lockup-reversed.svg'));
-  assert.ok(markImg.src.includes('catetin-mark-reversed.svg'));
+  assert.ok(lockupImg.src.includes('salinin-lockup-reversed.svg'));
+  assert.ok(markImg.src.includes('salinin-mark-reversed.svg'));
 
   // Responsive breakpoint classes: lockup hidden below 400px, mark visible below 400px
   assert.ok(lockupImg.className.includes('hidden min-[400px]:block'), 'Lockup tersembunyi di bawah 400px');

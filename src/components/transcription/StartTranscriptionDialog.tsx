@@ -115,7 +115,7 @@ export function StartTranscriptionDialog({
           <DialogDescription className="text-sm text-stone-600 leading-relaxed">
             {cloudEnabled
               ? t('Pilih berkas audio, tentukan mode transkripsi, lalu mulai saat kamu siap.')
-              : t('Buka berkas audio untuk diputar, diedit manual, dan disiapkan di Studio Catetin.')}
+              : t('Buka berkas audio untuk diputar, diedit manual, dan disiapkan di Studio Salinin.')}
           </DialogDescription>
         </DialogHeader>
 

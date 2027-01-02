@@ -4,18 +4,17 @@
  * This module is the single typed source of truth for the product identity,
  * brand assets, support contacts, and production domains.
  *
- * When changing the brand name or domain in the future, updating this file
- * automatically propagates throughout UI components, document titles, and runtime metadata.
+ * Updated 2027-01-02: Salinin replaces the historical working brand Catetin.
  */
 
 export interface ProductIdentityLogos {
-  /** Standard lockup SVG (navy / dark on light background) */
+  /** Standard lockup SVG (dark ink on light background) */
   readonly standardLockup: string;
-  /** Reversed lockup SVG (ivory / white on dark background) */
+  /** Reversed lockup SVG (white wordmark on dark background) */
   readonly reversedLockup: string;
-  /** Standalone mark SVG (for narrow screens and favicons) */
+  /** Standalone mark SVG (for narrow screens and dark-on-light contexts) */
   readonly standardMark: string;
-  /** Standalone mark SVG reversed */
+  /** Standalone mark SVG reversed (for dark/navy backgrounds) */
   readonly reversedMark: string;
   /** SVG Favicon */
   readonly faviconSvg: string;
@@ -36,12 +35,17 @@ export interface ProductIdentitySocialPreview {
 }
 
 export interface ProductIdentity {
-  /** The full product brand name (e.g. "Catetin") */
+  /** The full product brand name (e.g. "Salinin") */
   readonly productName: string;
   /** Short brand name used for badges, mobile labels, and PWA manifest */
   readonly shortName: string;
   /** Dedicated studio or app workspace sub-brand */
   readonly studioName: string;
+  /** Official product tagline in supported locales */
+  readonly tagline: {
+    readonly id: string;
+    readonly en: string;
+  };
   /** Localized concise product description */
   readonly productDescription: {
     readonly id: string;
@@ -49,7 +53,7 @@ export interface ProductIdentity {
   };
   /** Primary working production domain */
   readonly workingDomain: string;
-  /** Production origin URL */
+  /** Production origin URL (kept on current Workers host until custom domain is bound) */
   readonly productionOrigin: string;
   /** Official support and inquiries email */
   readonly supportEmail: string;
@@ -62,45 +66,49 @@ export interface ProductIdentity {
 }
 
 /**
- * Current product identity configuration.
- * "Catetin" remains the active working brand.
+ * Active product identity configuration.
+ * Historical working brand "Catetin" was replaced by "Salinin" on 2027-01-02.
  */
 export const PRODUCT_IDENTITY: ProductIdentity = {
-  productName: 'Catetin',
-  shortName: 'Catetin',
-  studioName: 'Catetin Studio',
-  productDescription: {
-    id: 'Transkripsikan rekaman secara privat di cloud, sunting naskah, lalu ekspor ke TXT, SRT, atau Word.',
-    en: 'Transcribe recordings privately in the cloud, edit transcripts, and export to TXT, SRT, or Word.',
+  productName: 'Salinin',
+  shortName: 'Salinin',
+  studioName: 'Salinin Studio',
+  tagline: {
+    id: 'Salinin rekamanmu jadi teks.',
+    en: 'Turn your recordings into text.',
   },
-  workingDomain: 'catetin.com',
+  productDescription: {
+    id: 'Salinin rekamanmu jadi teks. Transkripsikan rekaman secara privat di cloud, edit naskah, lalu ekspor ke TXT, SRT, atau Word.',
+    en: 'Turn your recordings into text. Transcribe recordings privately in the cloud, edit transcripts, and export to TXT, SRT, or Word.',
+  },
+  workingDomain: 'salinin.id',
   productionOrigin: 'https://catetin-project.anwars-rizki.workers.dev',
-  supportEmail: 'support@catetin.com',
-  legalName: 'Catetin Project',
+  supportEmail: 'halo@salinin.id',
+  legalName: 'Salinin',
   logos: {
-    standardLockup: '/brand/catetin-lockup.svg',
-    reversedLockup: '/brand/catetin-lockup-reversed.svg',
-    standardMark: '/brand/catetin-mark.svg',
-    reversedMark: '/brand/catetin-mark-reversed.svg',
-    faviconSvg: '/brand/catetin-mark.svg',
+    standardLockup: '/brand/salinin-lockup.svg',
+    reversedLockup: '/brand/salinin-lockup-reversed.svg',
+    standardMark: '/brand/salinin-mark.svg',
+    reversedMark: '/brand/salinin-mark-reversed.svg',
+    faviconSvg: '/brand/salinin-favicon.svg',
     faviconPng32: '/icons/favicon-32.png',
     faviconPng48: '/icons/favicon-48.png',
     appleTouchIcon: '/icons/apple-touch-icon.png',
   },
   socialPreview: {
-    ogImage: '/brand/catetin-og-1200x630.png',
+    ogImage: '/brand/salinin-og-1200x630.png',
     width: 1200,
     height: 630,
-    alt: 'Catetin logo dan transkripsi cloud privat',
+    alt: 'Salinin: Salinin rekamanmu jadi teks.',
   },
 };
 
 /**
  * Helper to format document title consistently across views.
  * Examples:
- *   formatDocumentTitle("Pusat Akun") -> "Pusat Akun · Catetin"
- *   formatDocumentTitle("Dashboard", { isStudio: true }) -> "Dashboard · Catetin Studio"
- *   formatDocumentTitle() -> "Catetin · Transkripsi cloud privat untuk rekaman Anda"
+ *   formatDocumentTitle("Pusat Akun") -> "Pusat Akun · Salinin"
+ *   formatDocumentTitle("Dashboard", { isStudio: true }) -> "Dashboard · Salinin Studio"
+ *   formatDocumentTitle() -> "Salinin · Salinin rekamanmu jadi teks."
  */
 export function formatDocumentTitle(
   subTitle?: string,
@@ -108,7 +116,7 @@ export function formatDocumentTitle(
 ): string {
   const brand = options?.isStudio ? PRODUCT_IDENTITY.studioName : PRODUCT_IDENTITY.productName;
   if (!subTitle || !subTitle.trim()) {
-    const tagline = options?.defaultTagline || 'Transkripsi cloud privat untuk rekaman Anda';
+    const tagline = options?.defaultTagline || PRODUCT_IDENTITY.tagline.id;
     return `${PRODUCT_IDENTITY.productName} · ${tagline}`;
   }
   return `${subTitle.trim()} · ${brand}`;

@@ -35,27 +35,27 @@
     "id": "Buka contoh di Studio",
     "en": "Open sample in Studio"
   },
-  "Buka contoh naskah di Studio Catetin": {
-    "id": "Buka contoh naskah di Studio Catetin",
-    "en": "Open a sample transcript in Catetin Studio"
+  "Buka contoh naskah di Studio Salinin": {
+    "id": "Buka contoh naskah di Studio Salinin",
+    "en": "Open a sample transcript in Salinin Studio"
   },
-  "Mockup ilustratif Catetin di laptop, menampilkan contoh naskah percakapan": {
-    "id": "Ilustrasi Catetin di laptop dengan contoh transkrip percakapan",
-    "en": "Illustration of Catetin on a laptop with a sample transcript"
+  "Mockup ilustratif Salinin di laptop, menampilkan contoh naskah percakapan": {
+    "id": "Ilustrasi Salinin di laptop dengan contoh transkrip percakapan",
+    "en": "Illustration of Salinin on a laptop with a sample transcript"
   },
-  "Pratinjau ilustratif editor Catetin. Coba fitur yang tersedia di Studio.": {
-    "id": "Ilustrasi editor Catetin. Buka Studio untuk mencoba fitur yang tersedia.",
-    "en": "Illustration of the Catetin editor. Open Studio to try its available features."
+  "Pratinjau ilustratif editor Salinin. Coba fitur yang tersedia di Studio.": {
+    "id": "Ilustrasi editor Salinin. Buka Studio untuk mencoba fitur yang tersedia.",
+    "en": "Illustration of the Salinin editor. Open Studio to try its available features."
   },
   "Rekaman tetap dibuka lokal. Demo editor, transkripsi otomatis belum tersedia.": {
     "id": "Berkas rekaman dibuka di perangkat Anda. Transkripsi otomatis belum tersedia.",
     "en": "Recordings are opened on your device. Automatic transcription is not yet available."
   },
-  "Apakah Catetin sudah bisa mentranskrip otomatis?": {
+  "Apakah Salinin sudah bisa mentranskrip otomatis?": {
     "id": "Apakah transkripsi otomatis sudah tersedia?",
     "en": "Is automatic transcription available?"
   },
-  "Belum. Saat ini Catetin adalah demo editor. Kamu bisa menyunting contoh naskah atau membuka rekaman sendiri untuk ditulis manual. Transkripsi otomatis lokal masih dikembangkan.": {
+  "Belum. Saat ini Salinin adalah demo editor. Kamu bisa menyunting contoh naskah atau membuka rekaman sendiri untuk ditulis manual. Transkripsi otomatis lokal masih dikembangkan.": {
     "id": "Belum. Saat ini Anda dapat menyunting contoh naskah atau membuka rekaman sendiri untuk ditranskrip secara manual. Transkripsi otomatis di perangkat masih dikembangkan.",
     "en": "Not yet. You can edit a sample transcript or open your own recording and transcribe it manually. On-device automatic transcription is still in development."
   },
@@ -187,9 +187,9 @@
     "id": "Ketahui bagaimana rekaman dan naskah Anda dikelola.",
     "en": "Understand how your recordings and transcripts are handled."
   },
-  "Ini cara editor Catetin bekerja saat ini.": {
-    "id": "Berikut cara kerja Catetin saat ini.",
-    "en": "Here is how Catetin works today."
+  "Ini cara editor Salinin bekerja saat ini.": {
+    "id": "Berikut cara kerja Salinin saat ini.",
+    "en": "Here is how Salinin works today."
   },
   "Ilustrasi konseptual audio dan naskah di dalam perangkat": {
     "id": "Ilustrasi audio dan naskah yang dikelola di perangkat",
@@ -372,7 +372,7 @@
     "en": "FREQUENTLY ASKED QUESTIONS"
   },
   "Sebelum mulai.": {
-    "id": "Sebelum menggunakan Catetin.",
+    "id": "Sebelum menggunakan Salinin.",
     "en": "Before you begin."
   },
   "Yang sudah bisa dicoba, dan yang masih kami kerjakan.": {
@@ -380,8 +380,8 @@
     "en": "What to know about features, files, and transcript storage."
   },
   "MULAI DARI CONTOH": {
-    "id": "COBA EDITOR CATETIN",
-    "en": "TRY THE CATETIN EDITOR"
+    "id": "COBA EDITOR SALININ",
+    "en": "TRY THE SALININ EDITOR"
   },
   "Setiap percakapan": {
     "id": "Dengarkan, sunting,",
@@ -403,9 +403,9 @@
     "id": "Langsung ke konten",
     "en": "Skip to content"
   },
-  "Catetin, beranda": {
-    "id": "Catetin, beranda",
-    "en": "Catetin home"
+  "Salinin, beranda": {
+    "id": "Salinin, beranda",
+    "en": "Salinin home"
   },
   "Navigasi utama": {
     "id": "Navigasi utama",
@@ -435,9 +435,9 @@
     "id": "Rekaman dalam sesi ini",
     "en": "Recordings in this session"
   },
-  "STUDIO CATETIN": {
-    "id": "STUDIO CATETIN",
-    "en": "CATETIN STUDIO"
+  "STUDIO SALININ": {
+    "id": "STUDIO SALININ",
+    "en": "SALININ STUDIO"
   },
   "Ruang rekamanmu.": {
     "id": "Rekaman dan naskah",
@@ -544,28 +544,28 @@
     "en": "Adjust the view, filter by speaker, and export your transcript."
   },
   "Setiap cerita layak dicatat.": {
-    "id": "Tentang Catetin",
-    "en": "About Catetin"
+    "id": "Tentang Salinin",
+    "en": "About Salinin"
   },
-  "Pertanyaan tentang Catetin": {
-    "id": "Pertanyaan tentang Catetin",
-    "en": "Questions about Catetin"
+  "Pertanyaan tentang Salinin": {
+    "id": "Pertanyaan tentang Salinin",
+    "en": "Questions about Salinin"
   },
-  "Catetin adalah ruang kerja untuk membaca, menyunting, dan menyiapkan naskah percakapan.": {
-    "id": "Catetin membantu Anda mendengarkan rekaman, menyunting transkrip, dan mengekspor naskah.",
-    "en": "Catetin helps you review recordings, edit transcripts, and export your work."
+  "Salinin adalah ruang kerja untuk membaca, menyunting, dan menyiapkan naskah percakapan.": {
+    "id": "Salinin membantu Anda mendengarkan rekaman, menyunting transkrip, dan mengekspor naskah.",
+    "en": "Salinin helps you review recordings, edit transcripts, and export your work."
   },
   "Demo editor ini dapat dicoba tanpa akun atau pembayaran.": {
     "id": "Demo editor dapat digunakan tanpa akun atau pembayaran.",
     "en": "The editor demo is available without an account or payment."
   },
   "Yang perlu diketahui sebelum mulai.": {
-    "id": "Informasi sebelum menggunakan Catetin.",
-    "en": "What to know before using Catetin."
+    "id": "Informasi sebelum menggunakan Salinin.",
+    "en": "What to know before using Salinin."
   },
   "Kami ingin membuat proses dari rekaman menuju naskah terasa lebih tenang. Mulai dari membaca percakapan, mengenali pembicara, hingga merapikan kalimat.": {
-    "id": "Catetin menyediakan pemutar audio dan editor naskah dalam satu tempat untuk membantu proses transkripsi manual.",
-    "en": "Catetin combines an audio player and transcript editor to support manual transcription."
+    "id": "Salinin menyediakan pemutar audio dan editor naskah dalam satu tempat untuk membantu proses transkripsi manual.",
+    "en": "Salinin combines an audio player and transcript editor to support manual transcription."
   },
   "Saat ini Anda bisa mencoba editor dengan contoh naskah, membuka audio sendiri untuk dicatat manual, dan mengekspor hasilnya. Transkripsi otomatis masih dikembangkan.": {
     "id": "Anda dapat menyunting contoh naskah, membuka rekaman sendiri, dan mengekspor hasilnya. Transkripsi otomatis masih dikembangkan.",
@@ -916,7 +916,11 @@
     "en": "Click to replace"
   },
   "Page title": {
-    "id": "Catetin · Transkripsi cloud privat untuk rekaman Anda",
-    "en": "Catetin · Private cloud transcription for your recordings"
+    "id": "Salinin · Salinin rekamanmu jadi teks.",
+    "en": "Salinin · Turn your recordings into text."
+  },
+  "Salinin rekamanmu jadi teks.": {
+    "id": "Salinin rekamanmu jadi teks.",
+    "en": "Turn your recordings into text."
   }
 }

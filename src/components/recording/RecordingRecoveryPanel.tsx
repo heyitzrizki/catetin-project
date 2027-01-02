@@ -35,7 +35,7 @@ export const RecordingRecoveryPanel: React.FC<RecordingRecoveryPanelProps> = ({
             {t('Rekaman lokal belum selesai')}
           </h2>
           <p className="text-xs text-[var(--muted-foreground)] leading-relaxed mt-1">
-            {t('Catetin akan memulihkan bagian audio yang sudah tersimpan di perangkat.')}
+            {t('Salinin akan memulihkan bagian audio yang sudah tersimpan di perangkat.')}
           </p>
 
           <div className="mt-3 space-y-2.5">

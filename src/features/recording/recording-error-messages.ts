@@ -14,7 +14,7 @@ export function getRecordingErrorMessage(code: RecordingErrorCode | string): str
     case 'microphone-unreadable':
       return t('Mikrofon tidak dapat dibaca oleh sistem. Periksa izin perangkat atau coba mikrofon lain.');
     case 'device-ended':
-      return t('Mikrofon berhenti terhubung. Catetin mempertahankan audio yang sudah tersimpan.');
+      return t('Mikrofon berhenti terhubung. Salinin mempertahankan audio yang sudah tersimpan.');
     case 'storage-quota':
       return t('Ruang penyimpanan browser tidak cukup. Bagian rekaman yang sudah tersimpan tetap dipertahankan.');
     case 'storage-write-failed':
@@ -22,7 +22,7 @@ export function getRecordingErrorMessage(code: RecordingErrorCode | string): str
     case 'archive-finalization-failed':
       return t('Gagal merakit arsip rekaman akhir. Data sementara tetap aman untuk dicoba kembali.');
     case 'checkpoint-read-failed':
-      return t('Catetin belum dapat membaca hasil sementara. Rekaman tetap aman dan dapat dicoba lagi.');
+      return t('Salinin belum dapat membaca hasil sementara. Rekaman tetap aman dan dapat dicoba lagi.');
     case 'workspace-save-failed':
       return t('Gagal menyimpan rekaman ke workspace. Data sementara tetap tersimpan aman.');
     case 'transcription-failed':

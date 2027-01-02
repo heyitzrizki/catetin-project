@@ -293,7 +293,7 @@ export function AccountCenterView({
           <div className="size-12 rounded-full bg-stone-100 flex items-center justify-center mx-auto mb-4 text-stone-600">
             <User className="size-6" aria-hidden="true" />
           </div>
-          <h2 className="text-xl font-serif text-stone-900 mb-2">{t('Pusat Akun Catetin')}</h2>
+          <h2 className="text-xl font-serif text-stone-900 mb-2">{t('Pusat Akun Salinin')}</h2>
           <p className="text-sm text-stone-600 mb-6 leading-relaxed">
             {t('Masuk dengan akun Google untuk mengelola sesi, melihat ringkasan aktivitas, dan menyiapkan akses transkripsi cloud privat saat dibuka. Draf sementara di browser ini tetap tersimpan aman di perangkatmu.')}
           </p>
@@ -368,7 +368,7 @@ export function AccountCenterView({
         <ShieldCheck className="size-5 text-emerald-600 shrink-0 mt-0.5" aria-hidden="true" />
         <p className="text-xs text-stone-600 leading-relaxed">
           {t(
-            'Akun dan sesi Anda tersimpan di cloud. Audio transkripsi cloud diproses secara privat di server pemrosesan audio terenkripsi, tidak dibaca atau dipakai melatih AI Catetin, dan draf sementara di browser ini tetap terpisah di perangkat Anda.'
+            'Akun dan sesi Anda tersimpan di cloud. Audio transkripsi cloud diproses secara privat di server pemrosesan audio terenkripsi, tidak dibaca atau dipakai melatih AI Salinin, dan draf sementara di browser ini tetap terpisah di perangkat Anda.'
           )}
         </p>
       </section>
@@ -479,8 +479,8 @@ export function AccountCenterView({
                     {entitlement.plan === 'coba'
                       ? t('Coba Top-up')
                       : entitlement.plan === 'plus'
-                        ? t('Catetin Plus')
-                        : t('Catetin Pro')}
+                        ? t('Salinin Plus')
+                        : t('Salinin Pro')}
                   </span>
                 </div>
                 <span className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${
@@ -515,7 +515,7 @@ export function AccountCenterView({
                   <span className="flex size-7 items-center justify-center rounded-lg bg-stone-200 text-stone-700">
                     <HardDrive className="size-4" aria-hidden="true" />
                   </span>
-                  <span className="text-sm font-semibold text-stone-900">{t('Catetin Free')}</span>
+                  <span className="text-sm font-semibold text-stone-900">{t('Salinin Free')}</span>
                 </div>
                 <span className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${
                   entitlement?.status === 'pending'
@@ -1045,7 +1045,7 @@ export function AccountCenterView({
             <DialogTitle>{t('Konfirmasi Hapus Akun Cloud')}</DialogTitle>
             <DialogDescription>
               {t(
-                'Tindakan ini akan menghapus data profil akun Google, riwayat hitungan, serta data transkripsi cloud Anda di server Catetin secara permanen.'
+                'Tindakan ini akan menghapus data profil akun Google, riwayat hitungan, serta data transkripsi cloud Anda di server Salinin secara permanen.'
               )}
             </DialogDescription>
           </DialogHeader>

@@ -247,8 +247,8 @@ test('PricingPage with billing enabled shows QRIS/E-wallet on Coba (no VA) and V
   );
 
   assert.ok(html.includes('Beli Coba Rp10.000'));
-  assert.ok(html.includes('Pilih Catetin Plus'));
-  assert.ok(html.includes('Pilih Catetin Pro'));
+  assert.ok(html.includes('Pilih Salinin Plus'));
+  assert.ok(html.includes('Pilih Salinin Pro'));
 
   // Coba fieldset must NOT contain Virtual Account
   const cobaFieldsetMatch = html.match(/aria-label="Pilih metode pembayaran Coba"[\s\S]*?<\/fieldset>/);
@@ -258,9 +258,9 @@ test('PricingPage with billing enabled shows QRIS/E-wallet on Coba (no VA) and V
   assert.equal(cobaFieldsetMatch[0].includes('Virtual Account'), false);
 
   // Plus fieldset includes Virtual Account
-  const plusFieldsetMatch = html.match(/aria-label="Pilih metode pembayaran Catetin Plus"[\s\S]*?<\/fieldset>/);
+  const plusFieldsetMatch = html.match(/aria-label="Pilih metode pembayaran Salinin Plus"[\s\S]*?<\/fieldset>/);
   assert.ok(plusFieldsetMatch);
   assert.ok(plusFieldsetMatch[0].includes('Virtual Account'));
-  assert.doesNotMatch(html, /ElevenLabs|AssemblyAI|Scribe|Whisper/i);
+  assert.doesNotMatch(html, /ElevenLabs|AssemblyAI|Scribe|Whisper|Catetin/i);
   assert.equal(html.includes('\u2014'), false);
 });

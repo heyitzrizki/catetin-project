@@ -72,7 +72,7 @@ export const RecordingConsentDialog: React.FC<RecordingConsentDialogProps> = ({
           </div>
           <DialogDescription className="text-sm text-[var(--muted-foreground)] leading-relaxed mt-2">
             {t(
-              'Catetin menggunakan mikrofon untuk merekam percakapan. Audio dan transkrip tetap tersimpan di perangkat ini dan tidak dikirim ke server.'
+              'Salinin menggunakan mikrofon untuk merekam percakapan. Audio dan transkrip tetap tersimpan di perangkat ini dan tidak dikirim ke server.'
             )}
           </DialogDescription>
         </DialogHeader>

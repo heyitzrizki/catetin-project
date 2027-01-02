@@ -200,10 +200,10 @@ test('Task 1: WorkspaceSidebar merender 6 navigasi lengkap, reversed brand locku
   assert.ok(sidebar, 'WorkspaceSidebar harus dirender');
 
   // Reversed brand assets check
-  const lockupImg = sidebar.querySelector('img[src*="catetin-lockup-reversed.svg"]');
-  const markImg = sidebar.querySelector('img[src*="catetin-mark-reversed.svg"]');
-  assert.ok(lockupImg, 'Sidebar harus memuat catetin-lockup-reversed.svg');
-  assert.ok(markImg, 'Sidebar harus memuat catetin-mark-reversed.svg untuk mode kompak/sempit');
+  const lockupImg = sidebar.querySelector('img[src*="salinin-lockup-reversed.svg"]');
+  const markImg = sidebar.querySelector('img[src*="salinin-mark-reversed.svg"]');
+  assert.ok(lockupImg, 'Sidebar harus memuat salinin-lockup-reversed.svg');
+  assert.ok(markImg, 'Sidebar harus memuat salinin-mark-reversed.svg untuk mode kompak/sempit');
 
   // All 5 primary navigation buttons MUST exist
   const navIds: WorkspaceSidebarSection[] = ['workspace', 'projects', 'recordings', 'folders-tags', 'storage'];

@@ -12,8 +12,8 @@ test('closing CTA uses the approved copy, secondary pricing link, and editorial 
   setLanguage('id');
   const recording = recordings[0];
   const html = renderToStaticMarkup(<ClosingCTA recording={recording} onOpenStudio={() => {}} />);
-  assert.match(html, /COBA EDITOR CATETIN/);
-  assert.match(html, /Lihat cara Catetin/);
+  assert.match(html, /COBA EDITOR SALININ/);
+  assert.match(html, /Lihat cara Salinin/);
   assert.match(html, /merapikan transkrip/);
   assert.match(html, /Mulai dari contoh, kenali alurnya/);
   assert.match(html, /Buka contoh di Studio/);
@@ -22,7 +22,7 @@ test('closing CTA uses the approved copy, secondary pricing link, and editorial 
   assert.match(html, /src="\/illustrations\/closing-cta-editorial-transparent\.png"/);
   assert.match(html, /width="1734"/);
   assert.match(html, /height="907"/);
-  assert.match(html, /alt="Pratinjau transkrip Catetin yang sedang disunting"/);
+  assert.match(html, /alt="Pratinjau transkrip Salinin yang sedang diedit"/);
   assert.equal((html.match(/data-primary-cta="true"/g) ?? []).length, 1);
   assert.doesNotMatch(html, /closing-product-bar|closing-segment-card|closing-export/);
 

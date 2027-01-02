@@ -16,6 +16,7 @@ import {
   importArchive,
   computeSha256,
   CATETIN_ARCHIVE_FORMAT,
+  SALININ_ARCHIVE_FORMAT,
   CURRENT_ARCHIVE_VERSION,
 } from '../../src/features/workspace/catetin-archive';
 
@@ -93,9 +94,10 @@ test('round-trip export dan import satu project tanpa audio', async () => {
   assert.equal(exported.manifest.counts.folders, 1);
   assert.equal(exported.manifest.counts.recordings, 1);
   assert.equal(exported.manifest.counts.audio, 0);
+  assert.equal(exported.manifest.format, SALININ_ARCHIVE_FORMAT);
   assert.ok(exported.manifest.checksum.length === 64);
-  assert.ok(exported.filename.startsWith('catetin-proyek-project-wawancara-'));
-  assert.ok(exported.filename.endsWith('.catetin'));
+  assert.ok(exported.filename.startsWith('salinin-proyek-project-wawancara-'));
+  assert.ok(exported.filename.endsWith('.salinin'));
 
   // Reset database to simulate clean recovery
   await deleteDatabase(WORKSPACE_DATABASE);
@@ -759,4 +761,134 @@ test('exporter menolak arsip yang melampaui guardrail sehingga tidak menghasilka
       return true;
     }
   );
+});
+
+test('impor mundur arsip .catetin lama (format catetin-archive) tetap berjalan dengan audio dan kutipan', async () => {
+  const audioBytes = new Uint8Array([10, 20, 30, 40, 50, 60]);
+  const audioChecksum = await computeSha256(audioBytes);
+  const legacyData = {
+    projects: [
+      {
+        id: 'legacy-proj-1',
+        title: 'Arsip Catetin Lama',
+        folderId: 'legacy-folder-1',
+        tags: ['Historis'],
+        createdAt: 1700000000000,
+        updatedAt: 1700000001000,
+      },
+    ],
+    folders: [
+      {
+        id: 'legacy-folder-1',
+        projectId: 'legacy-proj-1',
+        name: 'Rekaman 2026',
+        createdAt: 1700000000000,
+        updatedAt: 1700000000000,
+      },
+    ],
+    recordings: [
+      {
+        id: 'legacy-rec-1',
+        projectId: 'legacy-proj-1',
+        folderId: 'legacy-folder-1',
+        tags: ['Wawancara'],
+        title: 'Wawancara Lama',
+        category: 'audio' as const,
+        filename: 'lama.wav',
+        durationSec: 45,
+        segments: [
+          { id: 1, time: '00:00', seconds: 0, speaker: 'spk-1', text: 'Ini transkrip dari arsip lama.' },
+        ],
+      },
+    ],
+    transcripts: [
+      {
+        recordingId: 'legacy-rec-1',
+        segments: [
+          { id: 1, time: '00:00', seconds: 0, speaker: 'spk-1', text: 'Ini transkrip dari arsip lama.' },
+        ],
+        speakerNames: { 'spk-1': 'Narasumber Lama' },
+        updatedAt: 1700000001000,
+      },
+    ],
+    quotes: [
+      {
+        id: 'legacy-quote-1',
+        projectId: 'legacy-proj-1',
+        recordingId: 'legacy-rec-1',
+        recordingTitleSnapshot: 'Wawancara Lama',
+        segmentId: 1,
+        sourceSegmentIds: [1],
+        quoteText: 'Ini transkrip dari arsip lama.',
+        sourceSegmentTextSnapshot: 'Ini transkrip dari arsip lama.',
+        speakerId: 'spk-1',
+        speakerAliasSnapshot: 'Narasumber Lama',
+        startSeconds: 0,
+        endSeconds: 5,
+        timestampPrecision: 'segment' as const,
+        annotation: 'Kutipan penting dari arsip .catetin',
+        tags: ['bukti'],
+        createdAt: 1700000002000,
+        updatedAt: 1700000002000,
+      },
+    ],
+    audioMeta: [
+      {
+        recordingId: 'legacy-rec-1',
+        filename: 'lama.wav',
+        mimeType: 'audio/wav',
+        sizeBytes: audioBytes.byteLength,
+        checksum: audioChecksum,
+        pathInZip: 'audio/legacy-rec-1.bin',
+      },
+    ],
+  };
+
+  const dataStr = JSON.stringify(legacyData);
+  const checksum = await computeSha256(dataStr);
+  const legacyManifest = {
+    format: CATETIN_ARCHIVE_FORMAT,
+    version: CURRENT_ARCHIVE_VERSION,
+    appVersion: '0.9.0',
+    exportedAt: 1700000003000,
+    scope: 'project' as const,
+    projectId: 'legacy-proj-1',
+    projectTitle: 'Arsip Catetin Lama',
+    includeAudio: true,
+    counts: {
+      projects: 1,
+      folders: 1,
+      recordings: 1,
+      transcripts: 1,
+      audio: 1,
+      quotes: 1,
+    },
+    checksum,
+  };
+
+  const legacyZip = zipSync({
+    'manifest.json': strToU8(JSON.stringify(legacyManifest)),
+    'data.json': strToU8(dataStr),
+    'audio/legacy-rec-1.bin': audioBytes,
+  });
+
+  const validation = await validateArchive(legacyZip);
+  assert.equal(validation.valid, true, validation.error);
+  assert.equal(validation.manifest?.format, CATETIN_ARCHIVE_FORMAT);
+
+  const imported = await importArchive(legacyZip);
+  assert.equal(imported.success, true, imported.message);
+  assert.equal(imported.counts.projects, 1);
+  assert.equal(imported.counts.folders, 1);
+  assert.equal(imported.counts.recordings, 1);
+  assert.equal(imported.counts.transcripts, 1);
+  assert.equal(imported.counts.audio, 1);
+  assert.equal(imported.counts.quotes, 1);
+
+  const restored = await loadWorkspace();
+  assert.ok(restored);
+  assert.equal(restored.projects?.[0]?.title, 'Arsip Catetin Lama');
+  assert.equal(restored.recordings[0]?.title, 'Wawancara Lama');
+  assert.equal(restored.quotes?.[0]?.quoteText, 'Ini transkrip dari arsip lama.');
+  assert.equal(restored.speakerNames[restored.recordings[0].id]['spk-1'], 'Narasumber Lama');
 });

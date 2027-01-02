@@ -1,6 +1,6 @@
 {
-  "name": "catetin",
-  "description": "Alat transkripsi audio dan video otomatis 100% lokal di browser pengguna tanpa mengirim file ke server (Zero-Cloud Privacy).",
+  "name": "salinin",
+  "description": "Salinin rekamanmu jadi teks. Aplikasi transkripsi audio dan pengeditan naskah percakapan berbasis cloud privat.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

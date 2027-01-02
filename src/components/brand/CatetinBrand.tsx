@@ -90,3 +90,5 @@ export const CatetinBrand: React.FC<CatetinBrandProps> = ({
 
 export const BrandLockup = CatetinBrand;
 export type BrandLockupProps = CatetinBrandProps;
+export const SalininBrand = CatetinBrand;
+export type SalininBrandProps = CatetinBrandProps;

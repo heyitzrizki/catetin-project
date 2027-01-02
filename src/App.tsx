@@ -509,9 +509,9 @@ export default function App() {
       : page === 'pricing'
       ? formatDocumentTitle(t('Pilihan Paket & Harga'))
       : page === 'privacy'
-      ? formatDocumentTitle(t('Kebijakan Privasi Catetin'))
+      ? formatDocumentTitle(t('Kebijakan Privasi Salinin'))
       : page === 'terms'
-      ? formatDocumentTitle(t('Syarat & Ketentuan Catetin'))
+      ? formatDocumentTitle(t('Syarat & Ketentuan Salinin'))
       : page === 'studio'
       ? (studioView === 'dashboard'
           ? formatDocumentTitle('Dashboard', { isStudio: true })
@@ -529,9 +529,9 @@ export default function App() {
       : page === 'pricing'
       ? formatDocumentTitle(t('Pilihan Paket & Harga'))
       : page === 'privacy'
-      ? formatDocumentTitle(t('Kebijakan Privasi Catetin'))
+      ? formatDocumentTitle(t('Kebijakan Privasi Salinin'))
       : page === 'terms'
-      ? formatDocumentTitle(t('Syarat & Ketentuan Catetin'))
+      ? formatDocumentTitle(t('Syarat & Ketentuan Salinin'))
       : page === 'studio'
       ? (studioView === 'dashboard'
           ? formatDocumentTitle('Dashboard', { isStudio: true })
@@ -2149,7 +2149,7 @@ export default function App() {
 
   return <div className={`app-shell ${page === 'studio' ? 'studio-shell' : page === 'account' ? 'account-shell' : page === 'pricing' || page === 'privacy' || page === 'terms' ? 'pricing-shell' : 'landing-shell'}`}>
     <a className="skip-link" href="#main-content">{t("Langsung ke konten")}</a>
-    <header className={`site-header ${page === 'landing' ? 'site-header-landing' : ''}`}><div className="page-container header-inner"><button className="brand" aria-label={t("Catetin, beranda")} onClick={goHome}><CatetinBrand hasAccessibleParent reversed={page === 'landing'} /></button>
+    <header className={`site-header ${page === 'landing' ? 'site-header-landing' : ''}`}><div className="page-container header-inner"><button className="brand" aria-label={t("Salinin, beranda")} onClick={goHome}><CatetinBrand hasAccessibleParent reversed={page === 'landing'} /></button>
       {page === 'landing' ? (
         <nav aria-label={t("Navigasi utama")} className="site-nav">
           <a href="#cara-kerja" className="nav-how">{t("Cara kerja")}</a>
@@ -2702,7 +2702,7 @@ export default function App() {
       </main>
     )}
 
-    {page === 'landing' && <footer className="site-footer page-container"><div><span className="footer-brand inline-flex items-center"><CatetinBrand height={24} /></span><p>{t("Ruang untuk setiap cerita.")}</p></div><nav aria-label={t("Navigasi footer")}><button onClick={() => setInfoPage('about')}>{t("Tentang")}</button><a href="#pertanyaan">{t("Pertanyaan")}</a><a href="#pricing">{t("Harga & lisensi")}</a><a href="#privacy">{t("Kebijakan Privasi")}</a><a href="#terms">{t("Syarat & Ketentuan")}</a></nav><span>© {new Date().getFullYear()} Catetin</span></footer>}
+    {page === 'landing' && <footer className="site-footer page-container"><div><span className="footer-brand inline-flex items-center"><CatetinBrand height={24} /></span><p>{t("Salinin rekamanmu jadi teks.")}</p></div><nav aria-label={t("Navigasi footer")}><button onClick={() => setInfoPage('about')}>{t("Tentang")}</button><a href="#pertanyaan">{t("Pertanyaan")}</a><a href="#pricing">{t("Harga & lisensi")}</a><a href="#privacy">{t("Kebijakan Privasi")}</a><a href="#terms">{t("Syarat & Ketentuan")}</a></nav><span>© {new Date().getFullYear()} Salinin</span></footer>}
 
     <StartTranscriptionDialog
       open={uploadOpen}
@@ -2883,7 +2883,7 @@ export default function App() {
       onConfirm={handleConfirmSaveQuote}
     />
 
-    <Dialog open={infoPage !== null} onOpenChange={open => { if (!open) setInfoPage(null); }}><DialogContent><DialogHeader><DialogTitle>{infoPage === 'about' ? t("Setiap cerita layak dicatat.") : infoPage === 'pricing' ? t("Harga & lisensi") : t("Pertanyaan tentang Catetin")}</DialogTitle><DialogDescription>{infoPage === 'about' ? t("Catetin adalah ruang kerja transkripsi cloud privat untuk mengolah, menyunting, dan mengekspor naskah percakapan.") : infoPage === 'pricing' ? t("Mulai dari pratinjau gratis 3 menit, lanjut ke top-up Coba atau paket bulanan saat jalur cloud dibuka.") : t("Yang perlu diketahui sebelum mulai.")}</DialogDescription></DialogHeader>{infoPage === 'about' ? <div className="about-copy"><p>{t("Catetin dirancang untuk transkripsi cloud dengan pemisahan pembicara otomatis tanpa membaca, menjual, atau melatih AI Catetin dari rekaman Anda.")}</p><p>{t("Naskah dapat disunting langsung di Studio dan diekspor kapan saja sebagai TXT, SRT, dokumen kompatibel Word (.doc), atau arsip .catetin.")}</p><Button onClick={() => { setInfoPage(null); openStudio(); }}>{t("Coba Studio")} <ArrowRight aria-hidden="true" /></Button></div> : infoPage === 'pricing' ? <div className="about-copy"><p>{t("Arah harga cloud: Pratinjau Gratis 3 menit (1x/akun), Coba Rp10.000 (sekitar 100 menit, Rp99/menit), Plus Rp59.000/bulan (10 jam), dan Pro Rp119.000/bulan (25 jam). Pembelian belum dibuka pada tahap ini.")}</p><div className="flex flex-wrap gap-2"><Button onClick={() => { setInfoPage(null); location.hash = '#pricing'; }}>{t("Lihat halaman harga")}</Button><Button variant="outline" onClick={() => { setInfoPage(null); openStudio(); }}>{t("Buka Studio")} <ArrowRight aria-hidden="true" /></Button></div></div> : <Accordion type="single" collapsible>{questions.map(([question, answer], index) => <AccordionItem key={t(question)} value={String(index)}><AccordionTrigger>{t(question)}</AccordionTrigger><AccordionContent>{t(answer)}</AccordionContent></AccordionItem>)}</Accordion>}</DialogContent></Dialog>
+    <Dialog open={infoPage !== null} onOpenChange={open => { if (!open) setInfoPage(null); }}><DialogContent><DialogHeader><DialogTitle>{infoPage === 'about' ? t("Salinin rekamanmu jadi teks.") : infoPage === 'pricing' ? t("Harga & lisensi") : t("Pertanyaan tentang Salinin")}</DialogTitle><DialogDescription>{infoPage === 'about' ? t("Salinin adalah ruang kerja transkripsi cloud privat untuk mengolah, mengedit, dan mengekspor naskah percakapan.") : infoPage === 'pricing' ? t("Mulai dari pratinjau gratis 3 menit, lanjut ke top-up Coba atau paket bulanan saat jalur cloud dibuka.") : t("Yang perlu diketahui sebelum mulai.")}</DialogDescription></DialogHeader>{infoPage === 'about' ? <div className="about-copy"><p>{t("Salinin dirancang untuk transkripsi cloud dengan pemisahan pembicara otomatis tanpa membaca, menjual, atau melatih AI Salinin dari rekaman Anda.")}</p><p>{t("Naskah dapat diedit langsung di Studio dan diekspor kapan saja sebagai TXT, SRT, dokumen kompatibel Word (.doc), atau arsip .salinin (impor arsip lama .catetin tetap didukung).")}</p><Button onClick={() => { setInfoPage(null); openStudio(); }}>{t("Coba Studio")} <ArrowRight aria-hidden="true" /></Button></div> : infoPage === 'pricing' ? <div className="about-copy"><p>{t("Arah harga cloud: Pratinjau Gratis 3 menit (1x/akun), Coba Rp10.000 (sekitar 100 menit, Rp99/menit), Plus Rp59.000/bulan (10 jam), dan Pro Rp119.000/bulan (25 jam). Pembelian belum dibuka pada tahap ini.")}</p><div className="flex flex-wrap gap-2"><Button onClick={() => { setInfoPage(null); location.hash = '#pricing'; }}>{t("Lihat halaman harga")}</Button><Button variant="outline" onClick={() => { setInfoPage(null); openStudio(); }}>{t("Buka Studio")} <ArrowRight aria-hidden="true" /></Button></div></div> : <Accordion type="single" collapsible>{questions.map(([question, answer], index) => <AccordionItem key={t(question)} value={String(index)}><AccordionTrigger>{t(question)}</AccordionTrigger><AccordionContent>{t(answer)}</AccordionContent></AccordionItem>)}</Accordion>}</DialogContent></Dialog>
 
     <audio ref={audioRef} src={audioSrc} preload="metadata" onLoadedMetadata={event => { const duration = event.currentTarget.duration; if (Number.isFinite(duration)) setAvailableRecordings(previous => previous.map(item => item.id === effectiveId ? { ...item, durationSec: duration } : item)); const pendingJump = quoteJumpTargetRef.current; if (pendingJump && pendingJump.recordingId === effectiveId) { const clamped = Math.max(0, Math.min(pendingJump.seconds, Number.isFinite(duration) ? duration : pendingJump.seconds)); event.currentTarget.currentTime = clamped; setCurrentTime(clamped); quoteJumpTargetRef.current = null; if (pendingJump.autoplay) void event.currentTarget.play().catch(() => {}); } setAudioLoading(false); }} onCanPlay={() => setAudioLoading(false)} onTimeUpdate={event => { if (audioSrc) setCurrentTime(event.currentTarget.currentTime); }} onPlay={() => setIsPlaying(true)} onPause={() => setIsPlaying(false)} onEnded={() => setIsPlaying(false)} onError={() => { if (audioSrc) { setAudioLoading(false); setIsPlaying(false); setAudioError(t("Format rekaman ini tidak dapat dibaca oleh peramban.")); } }} />
     <div className="toast-region" role="status" aria-live="polite" aria-atomic="true">{toast && <div className="app-toast"><Check className="size-4" aria-hidden="true" /><p>{t(toast)}</p><button onClick={() => setToast('')} aria-label={t("Tutup pemberitahuan")}><X className="size-4" aria-hidden="true" /></button></div>}</div>

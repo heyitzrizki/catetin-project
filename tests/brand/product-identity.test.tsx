@@ -72,18 +72,21 @@ test('1. Konfigurasi identitas memiliki seluruh field wajib yang valid dan typed
   // Basic brand fields
   assert.equal(typeof id.productName, 'string');
   assert.ok(id.productName.length > 0, 'productName tidak boleh kosong');
-  assert.equal(id.productName, 'Catetin', 'Working brand saat ini harus Catetin');
+  assert.equal(id.productName, 'Salinin', 'Brand aktif saat ini harus Salinin');
 
   assert.equal(typeof id.shortName, 'string');
   assert.ok(id.shortName.length > 0, 'shortName tidak boleh kosong');
 
   assert.equal(typeof id.studioName, 'string');
-  assert.ok(id.studioName.length > 0, 'studioName tidak boleh kosong');
+  assert.equal(id.studioName, 'Salinin Studio', 'studioName harus Salinin Studio');
+
+  assert.equal(id.tagline.id, 'Salinin rekamanmu jadi teks.');
+  assert.ok(id.tagline.en.length > 5);
 
   // Localized description
   assert.equal(typeof id.productDescription.id, 'string');
   assert.equal(typeof id.productDescription.en, 'string');
-  assert.ok(id.productDescription.id.length > 10, 'Deskripsi ID harus informatif');
+  assert.ok(id.productDescription.id.includes(id.tagline.id));
   assert.ok(id.productDescription.en.length > 10, 'Deskripsi EN harus informatif');
 
   // Domain & contacts
@@ -161,7 +164,7 @@ test('2. CatetinBrand & BrandLockup merender nama dan aset dari konfigurasi terp
 test('3. formatDocumentTitle memformat title halaman dengan nama produk atau studio secara konsisten', () => {
   assert.equal(
     formatDocumentTitle(),
-    `${PRODUCT_IDENTITY.productName} · Transkripsi cloud privat untuk rekaman Anda`
+    `${PRODUCT_IDENTITY.productName} · ${PRODUCT_IDENTITY.tagline.id}`
   );
   assert.equal(
     formatDocumentTitle('Pusat Akun'),
