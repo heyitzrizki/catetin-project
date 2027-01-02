@@ -216,7 +216,7 @@ mark { color: var(--primary); background: #e5ecfa; padding: 1px 3px; border-radi
 .speaker-edit svg { color: #718096; opacity: 0; }
 .speaker-edit:hover svg, .speaker-edit:focus-visible svg { opacity: 1; }
 .segment-active .speaker-edit { color: var(--primary); }
-.segment-time { min-height: 44px; min-width: 60px; padding: 8px 4px; font-family: var(--font-mono); font-size: 11px; font-variant-numeric: tabular-nums; color: var(--muted-foreground); flex-shrink: 0; }
+.segment-time { position: relative; min-height: 44px; min-width: 60px; padding: 8px 4px; font-family: var(--font-mono); font-size: 11px; font-variant-numeric: tabular-nums; color: var(--muted-foreground); flex-shrink: 0; }
 .segment-time:hover { color: var(--primary); background: var(--accent); border-radius: 4px; }
 .segment-text { font-size: 15px; line-height: 1.95; overflow-wrap: anywhere; white-space: pre-wrap; min-height: 30px; padding: 4px; margin-left: -4px; border-radius: 3px; }
 .segment-text:focus-visible { outline: 2px solid #b2c1e3; outline-offset: 3px; }
@@ -263,6 +263,7 @@ mark { color: var(--primary); background: #e5ecfa; padding: 1px 3px; border-radi
 .transport-time { white-space: nowrap; font-family: var(--font-mono); font-size: 11px; font-variant-numeric: tabular-nums; }
 .transport-time > span:first-child { color: var(--primary); font-weight: 600; }
 .transport-time > span:last-child { color: var(--muted-foreground); }
+.transport-timeline { position: relative; }
 .transport-timeline input { display: block; width: 100%; min-height: 44px; cursor: pointer; appearance: none; background: transparent; }
 .transport-timeline input::-webkit-slider-runnable-track { height: 4px; background: linear-gradient(to right, var(--primary) var(--progress), #dfe5f0 var(--progress)); border-radius: 2px; }
 .transport-timeline input::-moz-range-track { height: 4px; background: #dfe5f0; }
@@ -272,6 +273,7 @@ mark { color: var(--primary); background: #e5ecfa; padding: 1px 3px; border-radi
 .transport-timeline input:disabled { opacity: .4; cursor: not-allowed; }
 .transport-options { display: flex; align-items: center; gap: 8px; }
 .transport-options > button { color: var(--muted-foreground); }
+.speed-select { position: relative; display: inline-flex; align-items: center; }
 .speed-select select { min-height: 44px; min-width: 64px; padding: 8px; font-size: 12px; background: transparent; color: var(--foreground); border-radius: 4px; }
 .transport-caption { display: flex; gap: 6px; align-items: center; margin-left: 8px; color: var(--muted-foreground); font-size: 10px; white-space: nowrap; }
 .studio-footnote { padding: 18px 16px 0; font-size: 10px; color: var(--muted-foreground); text-align: center; line-height: 1.8; }
@@ -1808,6 +1810,7 @@ mark { color: var(--primary); background: #e5ecfa; padding: 1px 3px; border-radi
   background: #f7f9fb;
 }
 .studio-shell .utility-panel {
+  min-width: 0;
   padding: 16px 18px;
   gap: 16px;
 }
@@ -1829,9 +1832,14 @@ mark { color: var(--primary); background: #e5ecfa; padding: 1px 3px; border-radi
   border: 1px solid #d8e1ea;
 }
 .studio-shell .view-switch > button {
+  flex: 1 1 auto;
+  min-width: 0;
   min-height: 36px;
-  font-size: 12px;
+  padding-inline: 8px;
+  gap: 5px;
+  font-size: 11.5px;
   font-weight: 600;
+  white-space: nowrap;
   border-radius: 6px;
   color: #4b5c6e;
 }
@@ -1930,7 +1938,14 @@ mark { color: var(--primary); background: #e5ecfa; padding: 1px 3px; border-radi
 
 /* Desktop viewport-locked application shell for Studio */
 @media (min-width: 1001px) {
+  html:has(.studio-shell),
+  body:has(.studio-shell) {
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
+  }
   .studio-shell {
+    position: relative;
     height: 100dvh;
     max-height: 100dvh;
     overflow: hidden;
@@ -1966,10 +1981,11 @@ mark { color: var(--primary); background: #e5ecfa; padding: 1px 3px; border-radi
     border-inline: 1px solid #dfe5ec;
   }
   .studio-shell .recording-sidebar {
-    position: static;
+    position: relative;
     height: 100%;
     min-height: 0;
     overflow-y: auto;
+    overflow-x: hidden;
     border-right: 1px solid #dfe5ec;
   }
   .studio-shell .studio-content {
@@ -1992,16 +2008,20 @@ mark { color: var(--primary); background: #e5ecfa; padding: 1px 3px; border-radi
     overflow: hidden;
   }
   .studio-shell .transcript-document {
+    position: relative;
     height: 100%;
     min-height: 0;
     overflow-y: auto;
+    overflow-x: hidden;
     overscroll-behavior: contain;
   }
   .studio-shell .desktop-utilities {
+    position: relative;
     display: block;
     height: 100%;
     min-height: 0;
     overflow-y: auto;
+    overflow-x: hidden;
     overscroll-behavior: contain;
   }
   .studio-shell .mobile-tools {
@@ -2009,7 +2029,7 @@ mark { color: var(--primary); background: #e5ecfa; padding: 1px 3px; border-radi
   }
   .studio-shell .audio-dock,
   .studio-shell .studio-footnote {
-    position: static;
+    position: relative;
     flex-shrink: 0;
   }
 }

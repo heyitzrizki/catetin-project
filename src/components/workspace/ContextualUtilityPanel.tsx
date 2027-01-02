@@ -125,7 +125,7 @@ export function ContextualUtilityPanel({
     <section><div className="utility-heading-row"><h2 className="utility-heading">{t("Pembicara")}</h2><span>{speakers.length}</span></div><div className="speaker-filters"><button aria-pressed={activeSpeakerFilter === null} onClick={() => onSelectSpeakerFilter(null)}><span>{t("Semua pembicara")}</span><span>{segments.length}</span></button>{speakers.map((speaker, index) => <button aria-pressed={activeSpeakerFilter === speaker} key={speaker} onClick={() => onSelectSpeakerFilter(activeSpeakerFilter === speaker ? null : speaker)}><span className="speaker-initial" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><span className="speaker-filter-name">{speakerNames[speaker] || speaker}</span><span>{segments.filter(s => s.speaker === speaker).length}</span></button>)}</div></section>
     <section><h2 className="utility-heading">{t("Bawa naskah Anda")}</h2>{exportLocked && <p className="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-2.5 mb-2" role="note">{t("Ekspor terkunci pada pratinjau gratis. Buka hasil pratinjau dengan top-up Coba Rp10.000.")}</p>}<div className="export-list grid grid-cols-2 gap-1.5"><button className="rounded-lg border border-[#E4E4E7] bg-white px-2.5" disabled={exportDisabled} onClick={onExportTxt}><Download aria-hidden="true" /><span>.txt</span></button><button className="rounded-lg border border-[#E4E4E7] bg-white px-2.5" disabled={exportDisabled} onClick={onExportWord}><Download aria-hidden="true" /><span>.doc</span></button><button className="rounded-lg border border-[#E4E4E7] bg-white px-2.5" disabled={exportDisabled} onClick={onExportSrt}><Download aria-hidden="true" /><span>.srt</span></button><button className="rounded-lg border border-[#E4E4E7] bg-white px-2.5" disabled={exportDisabled} onClick={onCopyAll}><Copy aria-hidden="true" /><span>{t("Salin")}</span></button></div></section>
     <section className="experimental-settings"><h2 className="utility-heading">{t("Transkripsi cloud")}</h2>{!cloudEnabled ? (
-      <div className="transcription-status mt-2 space-y-2.5" role="status"><div className="flex items-center justify-between gap-2"><span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#172f49]"><Cloud className="size-3.5" aria-hidden="true" />{t("Belum dibuka")}</span></div><p className="text-xs text-muted-foreground leading-relaxed">{t("Transkripsi otomatis di server pemrosesan audio terenkripsi dengan pemisahan pembicara sedang disiapkan. Saat ini Anda dapat memutar rekaman, menambah segmen, mengedit naskah, dan mengekspor hasilnya.")}</p>{onOpenPricing ? <Button size="sm" variant="outline" className="min-h-[44px] w-full" onClick={onOpenPricing}>{t("Lihat paket & privasi")}</Button> : <a href="#pricing" className="inline-flex items-center justify-center min-h-[44px] w-full rounded-md border border-[var(--border)] bg-white px-3 text-xs font-medium text-[#172f49] hover:bg-[var(--accent)] transition-colors">{t("Lihat paket & privasi")}</a>}</div>
+      <div className="transcription-status mt-2 space-y-2.5" role="status"><div className="flex items-center justify-between gap-2"><span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#172f49]"><Cloud className="size-3.5" aria-hidden="true" />{t("Belum dibuka")}</span></div><p className="text-xs text-muted-foreground leading-relaxed">{t("Transkripsi otomatis di server pemrosesan audio terenkripsi dengan pemisahan pembicara sedang disiapkan. Saat ini Anda dapat memutar rekaman, menambah segmen, mengedit naskah, dan mengekspor hasilnya.")}</p>{onOpenPricing ? <Button size="sm" variant="outline" className="min-h-[44px] h-auto py-2 w-full whitespace-normal text-center leading-snug" onClick={onOpenPricing}>{t("Lihat paket & privasi")}</Button> : <a href="#pricing" className="inline-flex items-center justify-center min-h-[44px] h-auto py-2 w-full whitespace-normal text-center leading-snug rounded-md border border-[var(--border)] bg-white px-3 text-xs font-medium text-[#172f49] hover:bg-[var(--accent)] transition-colors">{t("Lihat paket & privasi")}</a>}</div>
     ) : (
       <div className="transcription-status mt-2 space-y-3" role="region" aria-label={t("Transkripsi cloud")}>
         <div className="flex items-center justify-between gap-2">
@@ -149,7 +149,7 @@ export function ContextualUtilityPanel({
             <p className="text-xs text-muted-foreground leading-relaxed">
               {t("Masuk dengan Google untuk menjalankan pratinjau cloud gratis 3 menit atau memakai kuota paket Anda.")}
             </p>
-            <Button size="sm" className="min-h-[44px] w-full" onClick={onSignIn}>
+            <Button size="sm" className="min-h-[44px] h-auto py-2 w-full whitespace-normal text-center leading-snug" onClick={onSignIn}>
               {t("Masuk dengan Google")}
             </Button>
           </>
@@ -237,7 +237,7 @@ export function ContextualUtilityPanel({
                   type="button"
                   size="sm"
                   variant="outline"
-                  className="min-h-[44px] w-full bg-white border-amber-300 text-amber-900 hover:bg-amber-100"
+                  className="min-h-[44px] h-auto py-2 w-full whitespace-normal text-center leading-snug bg-white border-amber-300 text-amber-900 hover:bg-amber-100"
                   onClick={onOpenCloudCheckout ?? onOpenPricing}
                 >
                   {t("Beli kuota Coba Rp10.000")}
@@ -252,7 +252,7 @@ export function ContextualUtilityPanel({
             {hasAnyPaidBalance && preflight.sufficient ? (
               <Button
                 size="sm"
-                className="min-h-[44px] w-full bg-[#172f49] text-white hover:bg-[#102236]"
+                className="min-h-[44px] h-auto py-2 w-full whitespace-normal text-center leading-snug bg-[#0F1B2D] text-white hover:bg-[#1E293B]"
                 disabled={isBusy || !canStartCloud}
                 onClick={() => onStartCloudTranscription?.('paid')}
               >
@@ -263,7 +263,7 @@ export function ContextualUtilityPanel({
             ) : previewEligible ? (
               <Button
                 size="sm"
-                className="min-h-[44px] w-full bg-[#172f49] text-white hover:bg-[#102236]"
+                className="min-h-[44px] h-auto py-2 w-full whitespace-normal text-center leading-snug bg-[#0F1B2D] text-white hover:bg-[#1E293B]"
                 disabled={
                   isBusy ||
                   !canStartCloud ||
@@ -277,7 +277,7 @@ export function ContextualUtilityPanel({
               <Button
                 size="sm"
                 variant="outline"
-                className="min-h-[44px] w-full"
+                className="min-h-[44px] h-auto py-2 w-full whitespace-normal text-center leading-snug"
                 onClick={onOpenCloudCheckout ?? onOpenPricing}
               >
                 {t("Beli kuota Coba Rp10.000")}
@@ -324,7 +324,7 @@ export function ContextualUtilityPanel({
                 <Button
                   size="sm"
                   variant="outline"
-                  className="min-h-[44px] w-full text-rose-700 border-rose-200 hover:bg-rose-50"
+                  className="min-h-[44px] h-auto py-2 w-full whitespace-normal text-center leading-snug text-rose-700 border-rose-200 hover:bg-rose-50"
                   disabled={isBusy}
                   onClick={() => setConfirmDeleteJobId(effectiveJobId)}
                 >
