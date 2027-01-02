@@ -37,6 +37,11 @@ export interface R2ObjectHead {
   etag?: string;
 }
 
+export interface R2ObjectBodyLike {
+  size: number;
+  arrayBuffer(): Promise<ArrayBuffer>;
+}
+
 export interface R2BucketLike {
   createMultipartUpload(
     key: string,
@@ -44,6 +49,7 @@ export interface R2BucketLike {
   ): Promise<R2MultipartUpload>;
   resumeMultipartUpload(key: string, uploadId: string): R2MultipartUpload;
   head(key: string): Promise<R2ObjectHead | null>;
+  get?(key: string): Promise<R2ObjectBodyLike | null>;
   delete(keys: string | string[]): Promise<void>;
 }
 

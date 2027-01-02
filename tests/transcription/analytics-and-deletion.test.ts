@@ -39,6 +39,7 @@ function createDb() {
     '0003_account_entitlement.sql',
     '0004_cloud_workspace_data_model.sql',
     '0005_cloud_transcription_and_quota.sql',
+    '0006_billing_entitlement_and_r2_upload.sql',
   ]) {
     sqlite.exec(fs.readFileSync(path.resolve(process.cwd(), 'migrations', file), 'utf8'));
   }

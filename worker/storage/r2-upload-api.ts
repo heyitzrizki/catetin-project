@@ -6,6 +6,11 @@ import {
   PLAN_MEDIA_CAPS,
   type AcceptedCloudMimeType,
 } from '../../src/config/pricing-config.ts';
+import {
+  EntitlementAuthorizationError,
+  isPaidEntitlementAuthorized,
+  loadEffectiveEntitlement,
+} from '../entitlement.ts';
 import { ensureQuotaAccount } from '../transcription/quota-ledger.ts';
 import { enqueueR2Cleanup } from '../transcription/deletion-service.ts';
 import {
@@ -71,7 +76,6 @@ function normalizeMimeType(raw: unknown): AcceptedCloudMimeType | null {
   if (base === 'audio/mp3') return 'audio/mpeg';
   if (base === 'audio/x-m4a' || base === 'audio/m4a') return 'audio/mp4';
   if (base === 'audio/x-wav' || base === 'audio/wave') return 'audio/wav';
-  if (base === 'video/webm') return 'audio/webm';
   if ((ACCEPTED_CLOUD_MIME_TYPES as readonly string[]).includes(base)) {
     return base as AcceptedCloudMimeType;
   }
@@ -239,7 +243,13 @@ export async function handleUploadRequest(
         return apiJson({ error: 'ACCOUNT_SUSPENDED', message: 'Akun ditangguhkan sementara.' }, 403);
       }
 
-      const capKey = mode === 'preview' ? 'preview' : acct.plan_tier;
+      const entitlement = await loadEffectiveEntitlement(env.DB, userId, nowMs);
+      if (mode === 'paid' && !isPaidEntitlementAuthorized(entitlement)) {
+        const authErr = new EntitlementAuthorizationError();
+        return apiJson({ error: authErr.code, message: authErr.message }, authErr.httpStatus);
+      }
+
+      const capKey = mode === 'preview' ? 'preview' : entitlement.plan;
       const mediaCap = PLAN_MEDIA_CAPS[capKey];
       if (sizeBytes > mediaCap.maxFileBytes) {
         return apiJson(

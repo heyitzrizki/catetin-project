@@ -28,7 +28,7 @@ async function signCookieValue(value: string, secret: string): Promise<string> {
 }
 
 function createMockR2Bucket() {
-  const objects = new Map<string, { size: number }>();
+  const objects = new Map<string, { size: number; bytes?: Uint8Array }>();
   const abortedUploads: Array<{ key: string; uploadId: string }> = [];
   const deletedKeys: string[] = [];
   let failNextDelete = false;
@@ -70,6 +70,17 @@ function createMockR2Bucket() {
       const obj = objects.get(key);
       if (!obj) return null;
       return { key, size: obj.size, etag: '"mock-etag"' };
+    },
+    async get(key: string) {
+      const obj = objects.get(key);
+      if (!obj || !obj.bytes) return null;
+      const copy = obj.bytes.slice();
+      return {
+        size: copy.byteLength,
+        async arrayBuffer() {
+          return copy.buffer.slice(copy.byteOffset, copy.byteOffset + copy.byteLength) as ArrayBuffer;
+        },
+      };
     },
     async delete(keys: string | string[]) {
       if (failNextDelete) {
@@ -386,10 +397,19 @@ test('R2-backed async transcription job submits 202, polls to settle, lists meta
     assert.equal(cfg.r2UploadEnabled, true);
     assert.equal(cfgText.includes(TEST_SECRET), false);
 
-    // Seed a ready upload session directly
+    // Seed a ready upload session directly with valid 120s MP3 frames (32 kbps, 32 kHz -> 144 B/frame, 0.036 s/frame)
     const sessionId = 'upl_ready_1';
     const r2Key = 'aud/202612/ready-file.bin';
-    r2.objects.set(r2Key, { size: 4096 });
+    const frameCount = Math.floor(120 / (1152 / 32000)); // 3333 frames = 119.988s
+    const mp3Bytes = new Uint8Array(frameCount * 144);
+    for (let i = 0; i < frameCount; i++) {
+      const off = i * 144;
+      mp3Bytes[off] = 0xff;
+      mp3Bytes[off + 1] = 0xfb;
+      mp3Bytes[off + 2] = 0x18;
+      mp3Bytes[off + 3] = 0x00;
+    }
+    r2.objects.set(r2Key, { size: mp3Bytes.byteLength, bytes: mp3Bytes });
     sqlite
       .prepare(
         `INSERT INTO audio_upload_session (
@@ -397,9 +417,20 @@ test('R2-backed async transcription job submits 202, polls to settle, lists meta
           expected_size_bytes, declared_duration_seconds, part_size_bytes, total_parts,
           fingerprint_version, fingerprint_value, status,
           verified_size_bytes, expires_at, created_at, updated_at, completed_at
-        ) VALUES (?, ?, ?, 'u1', 'audio/mpeg', 4096, 120, 8388608, 1, 'v1', ?, 'ready', 4096, ?, ?, ?, ?)`
+        ) VALUES (?, ?, ?, 'u1', 'audio/mpeg', ?, 120, 8388608, 1, 'v1', ?, 'ready', ?, ?, ?, ?, ?)`
       )
-      .run(sessionId, 'u_async', r2Key, 'b'.repeat(64), nowMs + 86400_000, nowMs, nowMs, nowMs);
+      .run(
+        sessionId,
+        'u_async',
+        r2Key,
+        mp3Bytes.byteLength,
+        'b'.repeat(64),
+        mp3Bytes.byteLength,
+        nowMs + 86400_000,
+        nowMs,
+        nowMs,
+        nowMs
+      );
 
     let pollCount = 0;
     let receivedAudioUrl = '';

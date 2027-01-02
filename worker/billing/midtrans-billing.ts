@@ -9,6 +9,7 @@ import {
   PaymentMethodNotAllowedError,
   type PaymentMethod,
 } from '../transcription/payment-boundary.ts';
+import { getDefaultEntitlementDurationMs } from '../entitlement.ts';
 import { getQuotaSummary, grantPaidCredits } from '../transcription/quota-ledger.ts';
 
 export const MIDTRANS_ENABLED_PAYMENTS_BY_METHOD: Record<PaymentMethod, readonly string[]> = {
@@ -17,7 +18,6 @@ export const MIDTRANS_ENABLED_PAYMENTS_BY_METHOD: Record<PaymentMethod, readonly
   virtual_account: ['bca_va', 'bni_va', 'bri_va', 'echannel', 'permata_va'],
 };
 
-const SUBSCRIPTION_DURATION_MS = 30 * 24 * 60 * 60 * 1000;
 const ALLOWED_PAID_TIERS: readonly Exclude<PlanTier, 'free'>[] = ['coba', 'plus', 'pro'];
 const ALLOWED_METHODS: readonly PaymentMethod[] = ['qris', 'ewallet', 'virtual_account'];
 
@@ -225,6 +225,8 @@ export async function handleBillingRequest(
         .all<{ cnt: number }>();
       const priorPaidCount = Number(priorRes.results[0]?.cnt ?? 0);
 
+      const endsAtMs = nowMs + getDefaultEntitlementDurationMs(order.plan_tier);
+
       // Grant credits and upsert entitlement BEFORE marking order paid so a mid-flight failure
       // can always be safely reconciled on webhook retry without leaving paid-without-credit.
       await grantPaidCredits(env.DB, {
@@ -232,14 +234,13 @@ export async function handleBillingRequest(
         planTier: order.plan_tier,
         addSeconds: order.minutes_granted * 60,
         idempotencyKey: creditIdempotencyKey,
+        source: 'midtrans',
+        endsAtMs,
         nowMs,
       });
 
       const isoNow = new Date(nowMs).toISOString();
-      const isoEndsAt =
-        order.plan_tier === 'coba'
-          ? null
-          : new Date(nowMs + SUBSCRIPTION_DURATION_MS).toISOString();
+      const isoEndsAt = new Date(endsAtMs).toISOString();
 
       await env.DB.prepare(
         `INSERT INTO "account_entitlement" (
@@ -295,6 +296,44 @@ export async function handleBillingRequest(
       }
 
       return apiJson({ ok: true, idempotent: true, reconciled: true, status: 'paid' });
+    }
+
+    if (
+      transactionStatus === 'chargeback' ||
+      transactionStatus === 'partial_chargeback' ||
+      transactionStatus === 'refund' ||
+      transactionStatus === 'partial_refund'
+    ) {
+      if (order.status === 'paid') {
+        const isoNow = new Date(nowMs).toISOString();
+        await env.DB.batch([
+          env.DB.prepare(
+            `UPDATE "account_entitlement"
+             SET "status" = 'revoked', "updatedAt" = ?
+             WHERE "userId" = ?`
+          ).bind(isoNow, order.user_id),
+          env.DB.prepare(
+            `UPDATE payment_order
+             SET status = 'cancelled',
+                 midtrans_transaction_id = COALESCE(?, midtrans_transaction_id),
+                 midtrans_payment_type = COALESCE(?, midtrans_payment_type),
+                 updated_at = ?
+             WHERE order_id = ?`
+          ).bind(transactionId, paymentType, nowMs, order.order_id),
+        ]);
+        return apiJson({ ok: true, status: 'revoked' });
+      }
+      await env.DB.prepare(
+        `UPDATE payment_order
+         SET status = 'cancelled',
+             midtrans_transaction_id = COALESCE(?, midtrans_transaction_id),
+             midtrans_payment_type = COALESCE(?, midtrans_payment_type),
+             updated_at = ?
+         WHERE order_id = ? AND status != 'paid'`
+      )
+        .bind(transactionId, paymentType, nowMs, order.order_id)
+        .run();
+      return apiJson({ ok: true, status: 'cancelled' });
     }
 
     if (

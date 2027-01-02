@@ -73,6 +73,7 @@ function setupEnv() {
     '0003_account_entitlement.sql',
     '0004_cloud_workspace_data_model.sql',
     '0005_cloud_transcription_and_quota.sql',
+    '0006_billing_entitlement_and_r2_upload.sql',
   ]) {
     sqlite.exec(fs.readFileSync(path.resolve(process.cwd(), 'migrations', file), 'utf8'));
   }
@@ -115,13 +116,13 @@ function makeMockProviders(): Record<'elevenlabs-scribe' | 'assemblyai-universal
         transcript: {
           provider: 'elevenlabs-scribe',
           language: 'id',
-          durationSeconds: 180,
+          durationSeconds: 2,
           segments: [
             { speaker: 'Pembicara 1', startSeconds: 5, endSeconds: 20, text: 'Teks berbayar Scribe.' },
           ],
         },
         externalJobId: null,
-        metrics: { provider: 'elevenlabs-scribe', latencyMs: 10, durationSeconds: 180, estimatedCostUsd: 0.011 },
+        metrics: { provider: 'elevenlabs-scribe', latencyMs: 10, durationSeconds: 2, estimatedCostUsd: 0.011 },
       }),
       deleteExternalArtifact: async () => ({ supported: false, deleted: false, limitationNote: 'transient only' }),
     },

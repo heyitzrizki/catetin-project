@@ -1,11 +1,18 @@
 import type { D1Database } from '../env.ts';
-import type { CloudTranscriptionProviderId } from '../../src/lib/cloud-transcript.ts';
+import type { CloudTranscript, CloudTranscriptionProviderId } from '../../src/lib/cloud-transcript.ts';
 import {
   CLOUD_PRIVACY_POLICY,
   getRetentionDaysForPlan,
   PREVIEW_POLICY,
   type PlanTier,
 } from '../../src/config/pricing-config.ts';
+import {
+  getDefaultEntitlementDurationMs,
+  isPaidEntitlementAuthorized,
+  loadEffectiveEntitlement,
+  type EntitlementSource,
+} from '../entitlement.ts';
+import { truncatePreviewTranscript } from './preview-redactor.ts';
 import {
   PREVIEW_DEVICE_WINDOW_MS,
   PREVIEW_IP_WINDOW_MS,
@@ -85,12 +92,15 @@ export interface TranscriptionJobRow {
 export class TranscriptionQuotaError extends Error {
   readonly code:
     | 'ACCOUNT_SUSPENDED'
+    | 'ENTITLEMENT_REQUIRED'
     | 'PREVIEW_ALREADY_USED'
     | 'PREVIEW_CONCURRENCY_LIMIT'
     | 'PREVIEW_BUDGET_PAUSED'
     | 'PREVIEW_IP_LIMIT'
     | 'PREVIEW_DEVICE_LIMIT'
     | 'INSUFFICIENT_QUOTA'
+    | 'SETTLEMENT_DURATION_MISMATCH'
+    | 'SETTLEMENT_INSUFFICIENT_QUOTA'
     | 'IDEMPOTENCY_CONFLICT'
     | 'JOB_NOT_FOUND'
     | 'INVALID_JOB_TRANSITION'
@@ -109,6 +119,18 @@ export class TranscriptionQuotaError extends Error {
 export const DEFAULT_PREVIEW_DAILY_BUDGET_IDR = 157_000; // ~1,000 previews/day cap unless configured
 export const DEFAULT_RETENTION_MS = CLOUD_PRIVACY_POLICY.defaultRetentionDays * 24 * 60 * 60 * 1000;
 export const PRO_RETENTION_MS = CLOUD_PRIVACY_POLICY.proRetentionDays * 24 * 60 * 60 * 1000;
+
+export const SETTLEMENT_TOLERANCE_MIN_SECONDS = 5;
+export const SETTLEMENT_TOLERANCE_MAX_SECONDS = 15;
+export const SETTLEMENT_TOLERANCE_RATIO = 0.02;
+
+export function computeSettlementToleranceSeconds(reservedSeconds: number): number {
+  const safeReserved = Math.max(0, Math.floor(Number.isFinite(reservedSeconds) ? reservedSeconds : 0));
+  return Math.min(
+    SETTLEMENT_TOLERANCE_MAX_SECONDS,
+    Math.max(SETTLEMENT_TOLERANCE_MIN_SECONDS, Math.ceil(safeReserved * SETTLEMENT_TOLERANCE_RATIO))
+  );
+}
 
 export function getRetentionMsForPlan(planTier: PlanTier): number {
   return getRetentionDaysForPlan(planTier) * 24 * 60 * 60 * 1000;
@@ -201,6 +223,8 @@ export async function grantPaidCredits(
     planTier: Exclude<PlanTier, 'free'>;
     addSeconds: number;
     idempotencyKey: string;
+    source?: EntitlementSource;
+    endsAtMs?: number | null;
     nowMs?: number;
   }
 ): Promise<QuotaAccountRow> {
@@ -221,6 +245,13 @@ export async function grantPaidCredits(
 
   const guardId = `g_grant_${crypto.randomUUID()}`;
   const ledgerId = `led_${crypto.randomUUID()}`;
+  const source: EntitlementSource = input.source ?? 'admin';
+  const resolvedEndsAtMs =
+    input.endsAtMs === undefined
+      ? nowMs + getDefaultEntitlementDurationMs(input.planTier)
+      : input.endsAtMs;
+  const isoNow = new Date(nowMs).toISOString();
+  const isoEndsAt = resolvedEndsAtMs === null ? null : new Date(resolvedEndsAtMs).toISOString();
 
   await db.batch([
     db
@@ -239,6 +270,20 @@ export async function grantPaidCredits(
          VALUES (?, CASE WHEN changes() = 1 THEN 1 ELSE NULL END)`
       )
       .bind(guardId),
+    db
+      .prepare(
+        `INSERT INTO "account_entitlement" (
+          "userId", "plan", "status", "source", "startsAt", "endsAt", "createdAt", "updatedAt"
+        ) VALUES (?, ?, 'active', ?, ?, ?, ?, ?)
+        ON CONFLICT("userId") DO UPDATE SET
+          "plan" = excluded."plan",
+          "status" = 'active',
+          "source" = excluded."source",
+          "startsAt" = excluded."startsAt",
+          "endsAt" = excluded."endsAt",
+          "updatedAt" = excluded."updatedAt"`
+      )
+      .bind(input.userId, input.planTier, source, isoNow, isoEndsAt, isoNow, isoNow),
     db
       .prepare(
         `INSERT INTO transcription_quota_ledger (
@@ -317,6 +362,18 @@ export async function reserveJobQuotaAtomically(
   const deviceWindowMs = input.deviceWindowMs ?? PREVIEW_DEVICE_WINDOW_MS;
   const ipHash = input.ipHash?.trim() || null;
   const deviceHash = input.deviceHash?.trim() || null;
+
+  // 0. Fail-closed entitlement authorization for paid jobs before dedup/reservation.
+  if (input.mode === 'paid') {
+    const entitlement = await loadEffectiveEntitlement(db, input.userId, nowMs);
+    if (!isPaidEntitlementAuthorized(entitlement)) {
+      throw new TranscriptionQuotaError(
+        'ENTITLEMENT_REQUIRED',
+        'Paket berbayar tidak aktif atau telah berakhir. Aktifkan atau perpanjang paket untuk melanjutkan.',
+        403
+      );
+    }
+  }
 
   // 1. Idempotency check before reserving anything.
   const idemRes = await db
@@ -728,15 +785,35 @@ export async function settleJobQuotaAtomically(
   if (!['queued', 'uploading', 'transcribing'].includes(job.status)) {
     throw new TranscriptionQuotaError('JOB_ALREADY_SETTLED', 'Tugas sudah berakhir dan tidak dapat diselesaikan ulang.', 409);
   }
+  if (!Number.isFinite(input.actualDurationSeconds) || input.actualDurationSeconds <= 0) {
+    throw new TranscriptionQuotaError('INVALID_AMOUNT', 'Durasi aktual transkripsi tidak valid.', 400);
+  }
 
   let retentionExpiresAt = nowMs + DEFAULT_RETENTION_MS;
   if (job.mode === 'paid') {
-    const account = await ensureQuotaAccount(db, job.user_id, nowMs);
-    retentionExpiresAt = nowMs + getRetentionMsForPlan(account.plan_tier);
+    const entitlement = await loadEffectiveEntitlement(db, job.user_id, nowMs);
+    retentionExpiresAt = nowMs + getRetentionMsForPlan(entitlement.plan);
   }
   const guardId = `g_set_${crypto.randomUUID()}`;
 
   if (job.mode === 'preview') {
+    let truncatedTranscriptJson: string;
+    try {
+      const parsed = JSON.parse(input.transcriptJson) as CloudTranscript;
+      if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.segments)) {
+        throw new Error('invalid transcript shape');
+      }
+      truncatedTranscriptJson = JSON.stringify(
+        truncatePreviewTranscript(parsed, PREVIEW_POLICY.transcribeSeconds)
+      );
+    } catch {
+      throw new TranscriptionQuotaError(
+        'INVALID_AMOUNT',
+        'Data transkrip pratinjau tidak valid.',
+        400
+      );
+    }
+
     try {
       await db.batch([
         db
@@ -757,7 +834,7 @@ export async function settleJobQuotaAtomically(
             input.provider,
             input.fallbackUsed ? 1 : 0,
             input.externalJobId,
-            input.transcriptJson,
+            truncatedTranscriptJson,
             retentionExpiresAt,
             nowMs,
             nowMs,
@@ -783,16 +860,30 @@ export async function settleJobQuotaAtomically(
           .prepare(`DELETE FROM transcription_tx_guard WHERE guard_id = ?`)
           .bind(guardId),
       ]);
-    } catch {
+    } catch (err) {
       const refetch = await db
         .prepare(`SELECT * FROM transcription_job WHERE id = ?`)
         .bind(job.id)
         .all<TranscriptionJobRow>();
-      return { job: refetch.results[0], alreadySettled: true };
+      if (refetch.results[0]?.status === 'ready') {
+        return { job: refetch.results[0], alreadySettled: true };
+      }
+      throw err;
     }
   } else {
     const requestedSettled = Math.max(1, Math.ceil(input.actualDurationSeconds));
-    const settledSeconds = Math.min(requestedSettled, job.reserved_seconds);
+    const overageSeconds = Math.max(0, requestedSettled - job.reserved_seconds);
+    const toleranceSeconds = computeSettlementToleranceSeconds(job.reserved_seconds);
+    if (overageSeconds > toleranceSeconds) {
+      throw new TranscriptionQuotaError(
+        'SETTLEMENT_DURATION_MISMATCH',
+        `Durasi aktual (${requestedSettled}s) melebihi reservasi (${job.reserved_seconds}s) di luar batas toleransi (${toleranceSeconds}s).`,
+        409
+      );
+    }
+
+    const settledSeconds = requestedSettled;
+    const guardAcctId = `g_seta_${crypto.randomUUID()}`;
     const ledgerId = `led_${crypto.randomUUID()}`;
 
     try {
@@ -832,15 +923,31 @@ export async function settleJobQuotaAtomically(
         db
           .prepare(
             `UPDATE transcription_quota_account
-             SET available_seconds = MAX(0, available_seconds - ?),
+             SET available_seconds = available_seconds - ?,
                  reserved_seconds = MAX(0, reserved_seconds - ?),
                  lifetime_used_seconds = lifetime_used_seconds + ?,
                  active_paid_jobs = MAX(0, active_paid_jobs - 1),
                  version = version + 1,
                  updated_at = ?
-             WHERE user_id = ?`
+             WHERE user_id = ?
+               AND available_seconds >= ?
+               AND (available_seconds - reserved_seconds) >= ?`
           )
-          .bind(settledSeconds, job.reserved_seconds, settledSeconds, nowMs, job.user_id),
+          .bind(
+            settledSeconds,
+            job.reserved_seconds,
+            settledSeconds,
+            nowMs,
+            job.user_id,
+            settledSeconds,
+            overageSeconds
+          ),
+        db
+          .prepare(
+            `INSERT INTO transcription_tx_guard (guard_id, assert_value)
+             VALUES (?, CASE WHEN changes() = 1 THEN 1 ELSE NULL END)`
+          )
+          .bind(guardAcctId),
         db
           .prepare(
             `INSERT INTO transcription_quota_ledger (
@@ -859,15 +966,31 @@ export async function settleJobQuotaAtomically(
             job.user_id
           ),
         db
-          .prepare(`DELETE FROM transcription_tx_guard WHERE guard_id = ?`)
-          .bind(guardId),
+          .prepare(`DELETE FROM transcription_tx_guard WHERE guard_id IN (?, ?)`)
+          .bind(guardId, guardAcctId),
       ]);
-    } catch {
+    } catch (err) {
       const refetch = await db
         .prepare(`SELECT * FROM transcription_job WHERE id = ?`)
         .bind(job.id)
         .all<TranscriptionJobRow>();
-      return { job: refetch.results[0], alreadySettled: true };
+      if (refetch.results[0]?.status === 'ready') {
+        return { job: refetch.results[0], alreadySettled: true };
+      }
+      if (overageSeconds > 0) {
+        const acctCheck = await ensureQuotaAccount(db, job.user_id, nowMs);
+        if (
+          acctCheck.available_seconds < settledSeconds ||
+          acctCheck.available_seconds - acctCheck.reserved_seconds < overageSeconds
+        ) {
+          throw new TranscriptionQuotaError(
+            'SETTLEMENT_INSUFFICIENT_QUOTA',
+            `Sisa kuota tidak mencukupi untuk menyelesaikan selisih durasi (${overageSeconds}s).`,
+            402
+          );
+        }
+      }
+      throw err;
     }
   }
 
@@ -1015,17 +1138,23 @@ export async function getQuotaSummary(
   nowMs: number = Date.now()
 ) {
   const account = await ensureQuotaAccount(db, userId, nowMs);
+  const entitlement = await loadEffectiveEntitlement(db, userId, nowMs);
+  const authorized = isPaidEntitlementAuthorized(entitlement);
   return {
-    planTier: account.plan_tier,
+    planTier: entitlement.plan,
     availableSeconds: account.available_seconds,
     reservedSeconds: account.reserved_seconds,
-    remainingSpendableSeconds: Math.max(0, account.available_seconds - account.reserved_seconds),
+    remainingSpendableSeconds: authorized
+      ? Math.max(0, account.available_seconds - account.reserved_seconds)
+      : 0,
     lifetimeUsedSeconds: account.lifetime_used_seconds,
     previewUsed: account.preview_used_count >= 1,
     activePreviewJobs: account.active_preview_jobs,
     activePaidJobs: account.active_paid_jobs,
     isSuspended: account.is_suspended === 1,
     retentionGraceUntil: account.retention_grace_until,
+    entitlementStatus: entitlement.status,
+    entitlementEndsAt: entitlement.endsAt,
   };
 }
 

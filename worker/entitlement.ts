@@ -1,3 +1,5 @@
+import type { D1Database } from './env.ts';
+
 // Server-side entitlement resolver for Cloudflare Worker & D1
 // Catetin Stage 4C1: Free/Pro Entitlement Resolver
 // Note: Catetin follows the local-first zero-cloud rule.
@@ -233,6 +235,53 @@ export function resolveEffectiveEntitlement(
     };
   }
 
-  // Default fail-safe
+// Default fail-safe
   return createFailSafeFree(serverNow);
+}
+
+export const COBA_ENTITLEMENT_DURATION_MS = 90 * 24 * 60 * 60 * 1000; // 90 days
+export const SUBSCRIPTION_ENTITLEMENT_DURATION_MS = 30 * 24 * 60 * 60 * 1000; // 30 days
+
+export function getDefaultEntitlementDurationMs(plan: Exclude<PlanTier, 'free'>): number {
+  return plan === 'coba' ? COBA_ENTITLEMENT_DURATION_MS : SUBSCRIPTION_ENTITLEMENT_DURATION_MS;
+}
+
+export class EntitlementAuthorizationError extends Error {
+  readonly code = 'ENTITLEMENT_REQUIRED' as const;
+  readonly httpStatus = 403;
+
+  constructor(
+    message = 'Paket berbayar tidak aktif atau telah berakhir. Aktifkan atau perpanjang paket untuk melanjutkan.'
+  ) {
+    super(message);
+    this.name = 'EntitlementAuthorizationError';
+  }
+}
+
+export function isPaidEntitlementAuthorized(resolution: EntitlementResolution): boolean {
+  return (
+    resolution.plan !== 'free' &&
+    (resolution.status === 'active' || resolution.status === 'grace')
+  );
+}
+
+export async function loadEffectiveEntitlement(
+  db: D1Database,
+  userId: string,
+  nowMs: number = Date.now()
+): Promise<EntitlementResolution> {
+  const now = new Date(nowMs);
+  try {
+    const queryResult = await db
+      .prepare(
+        'SELECT "userId", "plan", "status", "source", "startsAt", "endsAt", "createdAt", "updatedAt" FROM "account_entitlement" WHERE "userId" = ?'
+      )
+      .bind(userId)
+      .all<RawEntitlementRow>();
+    const row = (queryResult.results?.[0] as RawEntitlementRow | undefined) ?? null;
+    return resolveEffectiveEntitlement(row, now);
+  } catch {
+    // Fail closed if entitlement table/query fails.
+    return resolveEffectiveEntitlement(null, now);
+  }
 }
