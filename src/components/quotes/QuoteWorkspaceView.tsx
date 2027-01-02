@@ -129,16 +129,16 @@ function QuoteClipPlayer({
   };
 
   return (
-    <div className="mt-2.5 flex items-center gap-2.5 rounded-lg border border-[var(--border)] bg-[#F8FAFC] px-3 py-2">
+    <div className="mt-2.5 flex items-center gap-2.5 rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] px-3 py-2">
       <button
         type="button"
         onClick={() => { void toggleClip(); }}
         aria-label={playing ? t('Jeda cuplikan') : t('Putar cuplikan')}
-        className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-[#172F49] text-white hover:bg-[#102236] focus-visible:outline-2 focus-visible:outline-[#172F49]"
+        className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-[#0F1B2D] text-white hover:bg-[#16283F] focus-visible:outline-2 focus-visible:outline-[#0D9488]"
       >
         {playing ? <Pause className="size-4" aria-hidden="true" /> : <Play className="size-4" aria-hidden="true" />}
       </button>
-      <span className="w-10 text-right text-[11px] font-medium tabular-nums text-[#526171]">
+      <span className="w-10 text-right text-[11px] font-medium tabular-nums text-[#64748B]">
         {formatSeconds(position)}
       </span>
       <input
@@ -159,9 +159,9 @@ function QuoteClipPlayer({
             }
           }
         }}
-        className="min-w-0 flex-1 accent-[#172F49]"
+        className="min-w-0 flex-1 accent-[#0D9488]"
       />
-      <span className="w-10 text-[11px] font-medium tabular-nums text-[#526171]">
+      <span className="w-10 text-[11px] font-medium tabular-nums text-[#64748B]">
         {formatSeconds(clipEnd)}
       </span>
       <audio
@@ -388,26 +388,23 @@ export function QuoteWorkspaceView({
 
   return (
     <section className="quote-workspace space-y-6" aria-label={t('Kutipan tersimpan')}>
-      <header className="flex flex-col gap-3 border-b border-[var(--border)] pb-4 sm:flex-row sm:items-end sm:justify-between">
+      <header className="flex flex-col gap-3 border-b border-[#E4E4E7] pb-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1
-            className="text-2xl font-normal leading-tight tracking-tight text-[#152B41] sm:text-3xl lg:text-[34px]"
-            style={{ fontFamily: 'var(--lp-serif)' }}
-          >
+          <h1 className="text-2xl font-bold leading-tight tracking-tight text-[#0F1B2D] sm:text-3xl">
             {t('Kutipan tersimpan')}
           </h1>
-          <p className="mt-1.5 text-sm leading-relaxed text-[#526171] sm:text-base">
+          <p className="mt-1 text-sm leading-relaxed text-[#475569] sm:text-base">
             {t('Temukan kembali bukti dari seluruh rekaman dalam project ini.')}
           </p>
         </div>
         {projects.length > 1 && resolvedProjectId && (
-          <label className="flex items-center gap-2 text-xs font-medium text-[#526171] shrink-0">
+          <label className="flex items-center gap-2 text-xs font-medium text-[#475569] shrink-0">
             <span>{t('Project')}</span>
             <select
               value={resolvedProjectId}
               onChange={e => handleChangeProject(e.target.value)}
               aria-label={t('Pilih project untuk kutipan')}
-              className="min-h-[44px] rounded-lg border border-[var(--border)] bg-white px-3 text-sm font-medium text-[#152B41] focus-visible:outline-2 focus-visible:outline-[#172F49]"
+              className="min-h-[44px] rounded-full border border-[#E4E4E7] bg-white px-3.5 text-sm font-medium text-[#0F172A] focus-visible:outline-2 focus-visible:outline-[#0D9488]"
             >
               {projects.map(p => (
                 <option key={p.id} value={p.id}>
@@ -420,43 +417,43 @@ export function QuoteWorkspaceView({
       </header>
 
       {showNoProjectEmpty ? (
-        <div className="mx-auto flex max-w-lg flex-col items-center rounded-2xl border border-[var(--border)] bg-white p-8 text-center sm:p-10">
-          <div className="mb-4 flex size-14 items-center justify-center rounded-2xl bg-[#E8F1F8] text-[#172F49]">
-            <Quote className="size-7" aria-hidden="true" />
+        <div className="mx-auto flex max-w-lg flex-col items-center rounded-2xl border border-[#E4E4E7] bg-[#FAFAFA] p-8 text-center sm:p-10">
+          <div className="mb-4 flex size-12 items-center justify-center rounded-2xl bg-white border border-[#E4E4E7] text-[#0F766E]">
+            <Quote className="size-6" aria-hidden="true" />
           </div>
-          <h2 className="text-lg font-semibold text-[#152B41]">
+          <h2 className="text-lg font-bold text-[#0F1B2D]">
             {t('Belum ada project untuk menyimpan kutipan.')}
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-[#526171]">
+          <p className="mt-2 text-sm leading-relaxed text-[#475569]">
             {t('Buat project terlebih dahulu, lalu buka rekaman di Studio untuk memilih segmen atau kalimat penting sebagai kutipan.')}
           </p>
           {onCreateProjectClick && (
             <Button
               type="button"
               onClick={onCreateProjectClick}
-              className="mt-5 min-h-[44px] bg-[#172F49] text-white hover:bg-[#102236]"
+              className="mt-5 min-h-[44px] px-5 rounded-full bg-[#0F1B2D] text-white hover:bg-[#16283F]"
             >
-              <Plus className="size-4" aria-hidden="true" />
+              <Plus className="size-4 text-[#14B8A6]" aria-hidden="true" />
               {t('Buat project')}
             </Button>
           )}
         </div>
       ) : projectQuotes.length === 0 ? (
-        <div className="mx-auto flex max-w-lg flex-col items-center rounded-2xl border border-[var(--border)] bg-white p-8 text-center sm:p-10">
-          <div className="mb-4 flex size-14 items-center justify-center rounded-2xl bg-[#E8F1F8] text-[#172F49]">
-            <Quote className="size-7" aria-hidden="true" />
+        <div className="mx-auto flex max-w-lg flex-col items-center rounded-2xl border border-[#E4E4E7] bg-[#FAFAFA] p-8 text-center sm:p-10">
+          <div className="mb-4 flex size-12 items-center justify-center rounded-2xl bg-white border border-[#E4E4E7] text-[#0F766E]">
+            <Quote className="size-6" aria-hidden="true" />
           </div>
-          <h2 className="text-lg font-semibold text-[#152B41]">
+          <h2 className="text-lg font-bold text-[#0F1B2D]">
             {t('Belum ada kutipan tersimpan di project ini.')}
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-[#526171]">
+          <p className="mt-2 text-sm leading-relaxed text-[#475569]">
             {t('Buka rekaman di Studio, pilih segmen atau blok teks yang ingin disimpan, lalu klik Simpan kutipan. Catatan dan tagmu akan terkumpul rapi di sini.')}
           </p>
           {onOpenStudioRecording && (
             <Button
               type="button"
               onClick={() => onOpenStudioRecording(resolvedProjectId ?? undefined)}
-              className="mt-5 min-h-[44px] bg-[#172F49] text-white hover:bg-[#102236]"
+              className="mt-5 min-h-[44px] px-5 rounded-full bg-[#0F1B2D] text-white hover:bg-[#16283F]"
             >
               {t('Buka rekaman di Studio')}
             </Button>
@@ -468,7 +465,7 @@ export function QuoteWorkspaceView({
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="relative flex-1 max-w-xl">
               <Search
-                className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[#526171]"
+                className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[#64748B]"
                 aria-hidden="true"
               />
               <Input
@@ -477,7 +474,7 @@ export function QuoteWorkspaceView({
                 onChange={e => setSearchQuery(e.target.value)}
                 placeholder={t('Cari kutipan, pembicara, atau tag')}
                 aria-label={t('Cari kutipan, pembicara, atau tag')}
-                className="min-h-[44px] bg-white pl-9"
+                className="min-h-[44px] rounded-full border-[#E4E4E7] bg-[#FAFAFA] focus:bg-white focus:border-[#0D9488] pl-10"
               />
             </div>
             <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -486,7 +483,7 @@ export function QuoteWorkspaceView({
                 variant="outline"
                 onClick={() => handleExport('tsv')}
                 disabled={exportTargets.length === 0}
-                className="min-h-[44px] bg-white"
+                className="min-h-[44px] rounded-full border-[#D4D4D8] bg-white hover:bg-[#F4F4F5] text-[#0F172A]"
               >
                 <Download className="size-4" aria-hidden="true" />
                 <span>{t('Ekspor TSV')}</span>
@@ -495,28 +492,28 @@ export function QuoteWorkspaceView({
                 type="button"
                 onClick={() => handleExport('csv')}
                 disabled={exportTargets.length === 0}
-                className="min-h-[44px] bg-[#172F49] text-white hover:bg-[#102236]"
+                className="min-h-[44px] rounded-full bg-[#0F1B2D] text-white hover:bg-[#16283F]"
               >
-                <Download className="size-4" aria-hidden="true" />
+                <Download className="size-4 text-[#14B8A6]" aria-hidden="true" />
                 <span>{t('Ekspor CSV')}</span>
               </Button>
             </div>
           </div>
 
           {exportNotice && (
-            <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-900" role="status">
+            <div className="rounded-xl border border-[#99F6E4] bg-[#F0FDFA] px-3.5 py-2.5 text-xs font-medium text-[#0F766E]" role="status">
               {exportNotice}
             </div>
           )}
 
           {/* Minimal Filter Row */}
           <div className="flex flex-wrap items-center gap-3 text-xs">
-            <label className="inline-flex items-center gap-2 text-[#526171]">
+            <label className="inline-flex items-center gap-2 text-[#475569]">
               <span className="font-medium">{t('Rekaman')}</span>
               <select
                 value={recordingFilter}
                 onChange={e => setRecordingFilter(e.target.value)}
-                className="min-h-[40px] rounded-lg border border-[var(--border)] bg-white px-2.5 text-xs font-medium text-[#152B41]"
+                className="min-h-[40px] rounded-full border border-[#E4E4E7] bg-white px-3 text-xs font-medium text-[#0F172A]"
               >
                 <option value="all">{t('Semua rekaman')}</option>
                 {filterOptions.recordings.map(rec => (
@@ -526,12 +523,12 @@ export function QuoteWorkspaceView({
                 ))}
               </select>
             </label>
-            <label className="inline-flex items-center gap-2 text-[#526171]">
+            <label className="inline-flex items-center gap-2 text-[#475569]">
               <span className="font-medium">{t('Pembicara')}</span>
               <select
                 value={speakerFilter}
                 onChange={e => setSpeakerFilter(e.target.value)}
-                className="min-h-[40px] rounded-lg border border-[var(--border)] bg-white px-2.5 text-xs font-medium text-[#152B41]"
+                className="min-h-[40px] rounded-full border border-[#E4E4E7] bg-white px-3 text-xs font-medium text-[#0F172A]"
               >
                 <option value="all">{t('Semua pembicara')}</option>
                 {filterOptions.speakers.map(speaker => (
@@ -541,12 +538,12 @@ export function QuoteWorkspaceView({
                 ))}
               </select>
             </label>
-            <label className="inline-flex items-center gap-2 text-[#526171]">
+            <label className="inline-flex items-center gap-2 text-[#475569]">
               <span className="font-medium">{t('Tag')}</span>
               <select
                 value={tagFilter}
                 onChange={e => setTagFilter(e.target.value)}
-                className="min-h-[40px] rounded-lg border border-[var(--border)] bg-white px-2.5 text-xs font-medium text-[#152B41]"
+                className="min-h-[40px] rounded-full border border-[#E4E4E7] bg-white px-3 text-xs font-medium text-[#0F172A]"
               >
                 <option value="all">{t('Semua tag')}</option>
                 {filterOptions.tags.map(tag => (
@@ -557,14 +554,14 @@ export function QuoteWorkspaceView({
               </select>
             </label>
             {hasActiveFilter && (
-              <Button type="button" variant="ghost" size="sm" onClick={clearFilters} className="min-h-[40px] text-[#172F49]">
+              <Button type="button" variant="ghost" size="sm" onClick={clearFilters} className="min-h-[40px] rounded-full text-[#0F766E] hover:bg-[#F0FDFA]">
                 <RotateCcw className="size-3.5" aria-hidden="true" />
                 {t('Hapus filter')}
               </Button>
             )}
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#526171]">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#64748B]">
             <span className="tabular-nums font-medium">
               {t('{count} kutipan', { count: filteredQuotes.length })}
               {validCheckedIds.length > 0 && ` (${t('{count} dipilih', { count: validCheckedIds.length })})`}
@@ -573,7 +570,7 @@ export function QuoteWorkspaceView({
               <button
                 type="button"
                 onClick={toggleAllVisible}
-                className="min-h-[36px] font-medium text-[#172F49] hover:underline"
+                className="min-h-[36px] font-medium text-[#0F766E] hover:underline"
               >
                 {validCheckedIds.length === filteredQuotes.length ? t('Batal pilih') : t('Pilih semua')}
               </button>
@@ -581,12 +578,12 @@ export function QuoteWorkspaceView({
           </div>
 
           {filteredQuotes.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-[var(--border)] bg-white p-8 text-center">
-              <Search className="mx-auto size-6 text-[#526171]" aria-hidden="true" />
-              <p className="mt-2 text-sm font-medium text-[#152B41]">
+            <div className="rounded-2xl border border-dashed border-[#D4D4D8] bg-[#FAFAFA] p-8 text-center">
+              <Search className="mx-auto size-6 text-[#64748B]" aria-hidden="true" />
+              <p className="mt-2 text-sm font-semibold text-[#0F1B2D]">
                 {t('Tidak ada kutipan yang cocok dengan filter ini.')}
               </p>
-              <Button type="button" variant="outline" onClick={clearFilters} className="mt-4 min-h-[44px]">
+              <Button type="button" variant="outline" onClick={clearFilters} className="mt-4 min-h-[44px] rounded-full border-[#D4D4D8]">
                 <RotateCcw className="size-4" aria-hidden="true" />
                 {t('Hapus filter')}
               </Button>
@@ -597,11 +594,11 @@ export function QuoteWorkspaceView({
               <div className="space-y-6">
                 {groupedQuotes.map(group => (
                   <div key={group.recordingId} className="space-y-1">
-                    <h2 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[#526171] pb-1 border-b border-[var(--border)]">
-                      <Mic className="size-3.5 shrink-0" aria-hidden="true" />
+                    <h2 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[#64748B] pb-1.5 border-b border-[#E4E4E7]">
+                      <Mic className="size-3.5 shrink-0 text-[#0D9488]" aria-hidden="true" />
                       <span className="truncate">{group.recordingTitle}</span>
                     </h2>
-                    <ul className="divide-y divide-[var(--border)]">
+                    <ul className="divide-y divide-[#E4E4E7]">
                       {group.quotes.map(quote => {
                         const info = reconciliationsById[quote.id];
                         const isSelected = activeQuote?.id === quote.id;
@@ -612,8 +609,8 @@ export function QuoteWorkspaceView({
                         return (
                           <li
                             key={quote.id}
-                            className={`rounded-lg transition-colors ${
-                              isSelected ? 'bg-[#E8F1F8]/80' : 'hover:bg-white'
+                            className={`rounded-xl transition-colors ${
+                              isSelected ? 'bg-[#F0FDFA]/70 border-l-2 border-[#0D9488]' : 'hover:bg-[#FAFAFA] border-l-2 border-transparent'
                             }`}
                           >
                             <div className="flex items-start gap-3 px-3 py-4">
@@ -622,19 +619,19 @@ export function QuoteWorkspaceView({
                                 checked={isChecked}
                                 onChange={() => toggleChecked(quote.id)}
                                 aria-label={t('Pilih kutipan untuk ekspor')}
-                                className="mt-1 size-4 shrink-0 accent-[#172F49]"
+                                className="mt-1 size-4 shrink-0 accent-[#0F1B2D]"
                               />
                               <div className="min-w-0 flex-1 space-y-2">
                                 <button
                                   type="button"
                                   onClick={() => setSelectedQuoteId(quote.id)}
-                                  className="w-full text-left focus-visible:outline-2 focus-visible:outline-[#172F49] rounded"
+                                  className="w-full text-left focus-visible:outline-2 focus-visible:outline-[#0D9488] rounded"
                                 >
-                                  <p className="text-[15px] font-semibold leading-snug text-[#152B41]">
+                                  <p className="text-[15px] font-semibold leading-snug text-[#0F1B2D]">
                                     {`\u201C${quote.quoteText}\u201D`}
                                   </p>
                                 </button>
-                                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#526171]">
+                                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#64748B]">
                                   <span className="inline-flex items-center gap-1">
                                     <Mic className="size-3.5 shrink-0" aria-hidden="true" />
                                     <span>{info?.resolvedRecordingTitle ?? quote.recordingTitleSnapshot}</span>
@@ -653,15 +650,15 @@ export function QuoteWorkspaceView({
                                           segmentId: info.anchorSegmentId,
                                         })
                                       }
-                                      className="font-medium tabular-nums text-[#172F49] underline underline-offset-2 hover:text-[#102236]"
+                                      className="font-medium tabular-nums text-[#0F766E] underline underline-offset-2 hover:text-[#0F1B2D]"
                                     >
                                       {rangeText}
                                     </button>
                                   ) : (
-                                    <span className="text-stone-500">{t('Sumber tidak tersedia')}</span>
+                                    <span className="text-[#64748B]">{t('Sumber tidak tersedia')}</span>
                                   )}
                                   {badge && info?.status !== 'source_unavailable' && (
-                                    <span className="inline-flex items-center gap-1 rounded border border-amber-300 bg-amber-50 px-1.5 py-0.5 text-[11px] font-medium text-amber-900">
+                                    <span className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-900">
                                       <AlertTriangle className="size-3" aria-hidden="true" />
                                       <span>{badge}</span>
                                     </span>
@@ -672,7 +669,7 @@ export function QuoteWorkspaceView({
                                     {quote.tags.map(tag => (
                                       <span
                                         key={tag}
-                                        className="rounded-md bg-[#E8EEF4] px-2 py-0.5 text-[11px] font-medium text-[#172F49]"
+                                        className="rounded-full bg-[#F4F4F5] px-2.5 py-0.5 text-[11px] font-medium text-[#475569]"
                                       >
                                         {tag}
                                       </span>
@@ -693,14 +690,14 @@ export function QuoteWorkspaceView({
               {activeQuote && activeReconciliation && (
                 <aside
                   aria-label={t('Detail kutipan terpilih')}
-                  className="h-fit space-y-5 rounded-xl border border-[var(--border)] bg-white p-5 lg:sticky lg:top-20"
+                  className="h-fit space-y-5 rounded-2xl border border-[#E4E4E7] bg-white p-5 lg:sticky lg:top-20"
                 >
-                  <div className="space-y-2 border-b border-[var(--border)] pb-4">
-                    <h2 className="text-sm font-semibold text-[#152B41]">{t('Sumber kutipan')}</h2>
-                    <div className="space-y-1.5 text-xs text-[#526171]">
+                  <div className="space-y-2 border-b border-[#E4E4E7] pb-4">
+                    <h2 className="text-sm font-semibold text-[#0F1B2D]">{t('Sumber kutipan')}</h2>
+                    <div className="space-y-1.5 text-xs text-[#475569]">
                       <div className="flex items-start gap-2">
-                        <Mic className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
-                        <span className="font-medium text-[#152B41]">{activeReconciliation.resolvedRecordingTitle}</span>
+                        <Mic className="mt-0.5 size-3.5 shrink-0 text-[#0D9488]" aria-hidden="true" />
+                        <span className="font-medium text-[#0F172A]">{activeReconciliation.resolvedRecordingTitle}</span>
                       </div>
                       <div className="flex items-center gap-2">
                         <UserRound className="size-3.5 shrink-0" aria-hidden="true" />
@@ -711,7 +708,7 @@ export function QuoteWorkspaceView({
                         <span className="tabular-nums">
                           {formatQuoteRange(activeQuote.startSeconds, activeQuote.endSeconds)}
                         </span>
-                        <span className="rounded border border-[var(--border)] bg-[#F8FAFC] px-1.5 py-0.5 text-[10px] font-medium text-[#526171]">
+                        <span className="rounded-full border border-[#E4E4E7] bg-[#FAFAFA] px-2 py-0.5 text-[11px] font-medium text-[#64748B]">
                           {precisionLabel(activeQuote.timestampPrecision)}
                         </span>
                       </div>
@@ -719,14 +716,14 @@ export function QuoteWorkspaceView({
                   </div>
 
                   <div className="space-y-2.5">
-                    <h3 className="text-sm font-semibold text-[#152B41]">{t('Kutipan verbatim')}</h3>
-                    <blockquote className="rounded-r-lg border-l-[3px] border-[#172F49] bg-[#F8FAFC] px-3.5 py-3 text-sm leading-relaxed text-[#152B41]">
+                    <h3 className="text-sm font-semibold text-[#0F1B2D]">{t('Kutipan verbatim')}</h3>
+                    <blockquote className="rounded-r-xl border-l-2 border-[#0D9488] bg-[#FAFAFA] px-3.5 py-3 text-sm leading-relaxed text-[#0F1B2D]">
                       {`\u201C${activeQuote.quoteText}\u201D`}
                     </blockquote>
 
                     {(activeReconciliation.status === 'stale' ||
                       activeReconciliation.status === 'split_or_merged') && (
-                      <div className="space-y-2 rounded-lg border border-amber-300 bg-amber-50 p-3 text-xs text-amber-950" role="note">
+                      <div className="space-y-2 rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs text-amber-950" role="note">
                         <p className="font-semibold flex items-center gap-1.5">
                           <AlertTriangle className="size-3.5 shrink-0" aria-hidden="true" />
                           <span>
@@ -740,7 +737,7 @@ export function QuoteWorkspaceView({
                             <span className="block text-[11px] font-medium text-amber-900">
                               {t('Teks sumber saat ini:')}
                             </span>
-                            <p className="rounded border border-amber-200 bg-white px-2.5 py-2 text-[#152B41] leading-relaxed">
+                            <p className="rounded-lg border border-amber-200 bg-white px-2.5 py-2 text-[#0F172A] leading-relaxed">
                               {activeReconciliation.latestSegmentText}
                             </p>
                           </div>
@@ -758,7 +755,7 @@ export function QuoteWorkspaceView({
                                 );
                                 void onUpdateQuote(activeQuote.id, patch);
                               }}
-                              className="min-h-[38px] bg-[#172F49] text-white hover:bg-[#102236]"
+                              className="min-h-[38px] rounded-full bg-[#0F1B2D] text-white hover:bg-[#16283F]"
                             >
                               {t('Perbarui dari sumber')}
                             </Button>
@@ -775,7 +772,7 @@ export function QuoteWorkspaceView({
                               );
                               void onUpdateQuote(activeQuote.id, patch);
                             }}
-                            className="min-h-[38px] bg-white border-amber-300"
+                            className="min-h-[38px] rounded-full bg-white border-amber-300"
                           >
                             {t('Pertahankan kutipan asli')}
                           </Button>
@@ -784,14 +781,14 @@ export function QuoteWorkspaceView({
                     )}
                   </div>
 
-                  <div className="space-y-2 border-t border-[var(--border)] pt-4">
+                  <div className="space-y-2 border-t border-[#E4E4E7] pt-4">
                     <div className="flex items-center justify-between gap-2">
-                      <h3 className="text-sm font-semibold text-[#152B41]">{t('Catatan saya')}</h3>
+                      <h3 className="text-sm font-semibold text-[#0F1B2D]">{t('Catatan saya')}</h3>
                       {!editingNote && (
                         <button
                           type="button"
                           onClick={() => setEditingNote(true)}
-                          className="inline-flex min-h-[36px] items-center gap-1 rounded px-2 text-xs font-medium text-[#172F49] hover:bg-[#EFF4F9]"
+                          className="inline-flex min-h-[36px] items-center gap-1 rounded-full px-2.5 text-xs font-medium text-[#0F766E] hover:bg-[#F0FDFA]"
                         >
                           <Pencil className="size-3.5" aria-hidden="true" />
                           <span>{t('Edit catatan & tag')}</span>
@@ -807,7 +804,7 @@ export function QuoteWorkspaceView({
                           onChange={e => setNoteDraft(e.target.value)}
                           aria-label={t('Catatan saya')}
                           placeholder={t('Tulis catatan pribadimu…')}
-                          className="w-full rounded-lg border border-[var(--border)] bg-white px-3 py-2 text-sm text-[#152B41] focus-visible:outline-2 focus-visible:outline-[#172F49]"
+                          className="w-full rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] focus:bg-white focus:border-[#0D9488] px-3 py-2 text-sm text-[#0F172A] outline-none"
                         />
                         <div className="flex items-center gap-2">
                           <Input
@@ -822,7 +819,7 @@ export function QuoteWorkspaceView({
                             }}
                             placeholder={t('Tambah tag…')}
                             aria-label={t('Tambah tag')}
-                            className="min-h-[40px] text-xs"
+                            className="min-h-[40px] rounded-full text-xs"
                           />
                           <Button
                             type="button"
@@ -830,7 +827,7 @@ export function QuoteWorkspaceView({
                             size="sm"
                             onClick={() => addDraftTag(tagDraftInput)}
                             disabled={!tagDraftInput.trim()}
-                            className="min-h-[40px]"
+                            className="min-h-[40px] rounded-full"
                           >
                             {t('Tambah')}
                           </Button>
@@ -840,7 +837,7 @@ export function QuoteWorkspaceView({
                             {tagsDraft.map(tag => (
                               <span
                                 key={tag}
-                                className="inline-flex items-center gap-1 rounded-md bg-[#E8EEF4] px-2 py-0.5 text-[11px] font-medium text-[#172F49]"
+                                className="inline-flex items-center gap-1 rounded-full bg-[#F0FDFA] border border-[#99F6E4] px-2.5 py-0.5 text-[11px] font-medium text-[#0F766E]"
                               >
                                 <span>{tag}</span>
                                 <button
@@ -859,7 +856,7 @@ export function QuoteWorkspaceView({
                             type="button"
                             size="sm"
                             onClick={() => { void saveNoteAndTags(); }}
-                            className="min-h-[40px] bg-[#172F49] text-white"
+                            className="min-h-[40px] px-4 rounded-full bg-[#0F1B2D] text-white"
                           >
                             {t('Simpan')}
                           </Button>
@@ -873,7 +870,7 @@ export function QuoteWorkspaceView({
                               setTagsDraft(activeQuote.tags);
                               setTagDraftInput('');
                             }}
-                            className="min-h-[40px]"
+                            className="min-h-[40px] rounded-full"
                           >
                             {t('Batal')}
                           </Button>
@@ -881,7 +878,7 @@ export function QuoteWorkspaceView({
                       </div>
                     ) : (
                       <div className="space-y-2">
-                        <p className="text-sm leading-relaxed text-[#526171]">
+                        <p className="text-sm leading-relaxed text-[#475569]">
                           {activeQuote.annotation || t('Belum ada catatan.')}
                         </p>
                         {activeQuote.tags.length > 0 && (
@@ -889,7 +886,7 @@ export function QuoteWorkspaceView({
                             {activeQuote.tags.map(tag => (
                               <span
                                 key={tag}
-                                className="rounded-md bg-[#E8EEF4] px-2 py-0.5 text-[11px] font-medium text-[#172F49]"
+                                className="rounded-full bg-[#F4F4F5] px-2.5 py-0.5 text-[11px] font-medium text-[#475569]"
                               >
                                 {tag}
                               </span>
@@ -900,8 +897,8 @@ export function QuoteWorkspaceView({
                     )}
                   </div>
 
-                  <div className="space-y-2 border-t border-[var(--border)] pt-4">
-                    <h3 className="text-sm font-semibold text-[#152B41]">{t('Akses sumber')}</h3>
+                  <div className="space-y-2 border-t border-[#E4E4E7] pt-4">
+                    <h3 className="text-sm font-semibold text-[#0F1B2D]">{t('Akses sumber')}</h3>
                     {activeReconciliation.canJumpToSource ? (
                       <>
                         <Button
@@ -916,9 +913,9 @@ export function QuoteWorkspaceView({
                               autoplay: activeReconciliation.hasAudioPlayback,
                             })
                           }
-                          className="min-h-[44px] w-full justify-start gap-2 border-[#C8D8E8] bg-white text-[#172F49] hover:bg-[#EFF4F9]"
+                          className="min-h-[44px] w-full justify-start gap-2 rounded-full border-[#D4D4D8] bg-white text-[#0F172A] hover:bg-[#F4F4F5]"
                         >
-                          <ExternalLink className="size-4 shrink-0" aria-hidden="true" />
+                          <ExternalLink className="size-4 shrink-0 text-[#0F766E]" aria-hidden="true" />
                           <span>{t('Buka pada {time}', { time: formatSeconds(activeReconciliation.anchorSeconds) })}</span>
                         </Button>
                         {activeReconciliation.hasAudioPlayback && audioSources[activeQuote.recordingId] ? (
@@ -928,14 +925,14 @@ export function QuoteWorkspaceView({
                             endSeconds={activeReconciliation.anchorEndSeconds}
                           />
                         ) : (
-                          <p className="text-xs text-[#526171]">
+                          <p className="text-xs text-[#64748B]">
                             {t('Audio lokal tidak tersedia di sesi ini.')}
                           </p>
                         )}
                       </>
                     ) : (
-                      <div className="rounded-lg border border-stone-200 bg-stone-50 p-3 text-xs text-stone-700" role="note">
-                        <p className="font-semibold text-stone-900">{t('Sumber tidak tersedia')}</p>
+                      <div className="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-3 text-xs text-[#475569]" role="note">
+                        <p className="font-semibold text-[#0F172A]">{t('Sumber tidak tersedia')}</p>
                         <p className="mt-1 leading-relaxed">
                           {t('Rekaman sumber telah dihapus, kedaluwarsa, atau belum dibuka kembali di perangkat ini.')}
                         </p>
@@ -943,9 +940,9 @@ export function QuoteWorkspaceView({
                     )}
                   </div>
 
-                  <div className="border-t border-[var(--border)] pt-4">
+                  <div className="border-t border-[#E4E4E7] pt-4">
                     {confirmDeleteId === activeQuote.id ? (
-                      <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-rose-200 bg-rose-50 p-2.5 text-xs text-rose-900">
+                      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-200 bg-rose-50 p-2.5 text-xs text-rose-900">
                         <span>{t('Hapus kutipan ini secara permanen?')}</span>
                         <div className="flex items-center gap-1.5">
                           <Button
@@ -955,7 +952,7 @@ export function QuoteWorkspaceView({
                               setConfirmDeleteId(null);
                               void onDeleteQuote(activeQuote.id);
                             }}
-                            className="min-h-[36px] bg-rose-700 text-white hover:bg-rose-800"
+                            className="min-h-[36px] rounded-full bg-rose-700 text-white hover:bg-rose-800"
                           >
                             {t('Ya, hapus')}
                           </Button>
@@ -964,7 +961,7 @@ export function QuoteWorkspaceView({
                             size="sm"
                             variant="ghost"
                             onClick={() => setConfirmDeleteId(null)}
-                            className="min-h-[36px]"
+                            className="min-h-[36px] rounded-full"
                           >
                             {t('Batal')}
                           </Button>
@@ -975,7 +972,7 @@ export function QuoteWorkspaceView({
                         type="button"
                         variant="ghost"
                         onClick={() => setConfirmDeleteId(activeQuote.id)}
-                        className="min-h-[44px] w-full justify-start gap-2 text-rose-700 hover:bg-rose-50 hover:text-rose-800"
+                        className="min-h-[44px] w-full justify-start gap-2 rounded-full text-rose-700 hover:bg-rose-50 hover:text-rose-800"
                       >
                         <Trash2 className="size-4" aria-hidden="true" />
                         <span>{t('Hapus kutipan')}</span>

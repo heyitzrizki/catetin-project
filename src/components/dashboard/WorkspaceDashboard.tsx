@@ -385,7 +385,7 @@ export function WorkspaceDashboard({
   };
 
   return (
-    <div className="workspace-dashboard-shell flex min-h-[calc(100dvh-62px)] w-full bg-[#F8FAFC] text-[#152B41]">
+    <div className="workspace-dashboard-shell flex min-h-[calc(100dvh-65px)] w-full bg-white text-[#0F172A]">
       {/* Left Navigation Sidebar Rail & Mobile Drawer */}
       <WorkspaceSidebar
         activeSection={activeSection}
@@ -403,19 +403,19 @@ export function WorkspaceDashboard({
       />
 
       {/* Main Workspace Canvas with Fluid Layout & Ultrawide Centering */}
-      <main className="workspace-dashboard-main flex-1 min-w-0 w-full px-4 sm:px-8 lg:px-12 py-6 md:py-10">
+      <main className="workspace-dashboard-main flex-1 min-w-0 w-full px-4 sm:px-8 lg:px-10 py-6 md:py-9 bg-white">
         <div className="workspace-content-container w-full max-w-[1600px] mx-auto">
           {/* Mobile Navigation Header Trigger */}
-        <div className="md:hidden flex items-center justify-between pb-4 border-b border-[var(--border)] mb-6">
+        <div className="md:hidden flex items-center justify-between pb-4 border-b border-[#E4E4E7] mb-6">
           <button
             type="button"
             onClick={() => setMobileDrawerOpen(true)}
             aria-label={t('Buka navigasi')}
-            className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-xl border border-[var(--border)] bg-white text-[#172F49] shadow-2xs"
+            className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-full border border-[#E4E4E7] bg-white text-[#0F172A] hover:bg-[#F4F4F5]"
           >
             <Menu className="size-5" aria-hidden="true" />
           </button>
-          <span className="text-sm font-bold text-[#172F49] capitalize">
+          <span className="text-sm font-semibold text-[#0F1B2D] capitalize">
             {t(activeSection === 'folders-tags' ? 'Folder & tag' : activeSection === 'storage' ? 'Penyimpanan' : activeSection === 'quotes' ? 'Kutipan' : activeSection)}
           </span>
         </div>
@@ -424,26 +424,26 @@ export function WorkspaceDashboard({
         {debouncedQuery ? (
           <section aria-label={t('Hasil pencarian')} className="my-4">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-lg font-bold text-[#152B41]">
+              <h2 className="text-lg font-bold text-[#0F1B2D]">
                 {t('Hasil pencarian untuk')} "{debouncedQuery}" ({searchResults.length})
               </h2>
-              <Button variant="ghost" size="sm" onClick={() => setSearchQuery('')} className="min-h-[44px]">
+              <Button variant="ghost" size="sm" onClick={() => setSearchQuery('')} className="min-h-[44px] rounded-full text-[#0F766E] hover:bg-[#F0FDFA]">
                 {t('Hapus semua filter')}
               </Button>
             </div>
 
             {searchResults.length === 0 ? (
-              <div className="w-full bg-white border border-[var(--border)] rounded-2xl p-8 sm:p-12 text-center shadow-2xs my-6 flex flex-col items-center">
-                <div className="w-14 h-14 rounded-2xl bg-[#E8F1F8] text-[#172F49] flex items-center justify-center mb-4 shrink-0 shadow-2xs">
-                  <Search className="size-7 text-[#526171]" aria-hidden="true" />
+              <div className="w-full bg-[#FAFAFA] border border-[#E4E4E7] rounded-2xl p-8 sm:p-12 text-center my-6 flex flex-col items-center">
+                <div className="w-12 h-12 rounded-2xl bg-white border border-[#E4E4E7] text-[#64748B] flex items-center justify-center mb-4 shrink-0">
+                  <Search className="size-6" aria-hidden="true" />
                 </div>
-                <h3 className="font-bold text-lg text-[#152B41]">
+                <h3 className="font-bold text-lg text-[#0F1B2D]">
                   {t('Tidak ada rekaman yang cocok')}
                 </h3>
-                <p className="text-sm sm:text-base text-[#526171] mt-2 mb-6 max-w-md leading-relaxed">
+                <p className="text-sm sm:text-base text-[#475569] mt-2 mb-6 max-w-md leading-relaxed">
                   {t('Tidak ada hasil yang sesuai dengan kata kunci atau filter saat ini.')}
                 </p>
-                <Button onClick={clearAllFilters} className="min-h-[44px] px-5 rounded-xl font-semibold">
+                <Button onClick={clearAllFilters} className="min-h-[44px] px-5 rounded-full bg-[#0F1B2D] hover:bg-[#16283F] text-white font-medium">
                   {t('Hapus semua filter')}
                 </Button>
               </div>
@@ -454,24 +454,24 @@ export function WorkspaceDashboard({
                     key={result.recordingId}
                     type="button"
                     onClick={() => onOpenRecording(result.recordingId, result.projectId)}
-                    className="search-result-card text-left bg-white hover:bg-[var(--accent)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 transition-colors group flex flex-col gap-2 min-h-[64px] shadow-2xs"
+                    className="search-result-card text-left bg-white hover:bg-[#FAFAFA] border border-[#E4E4E7] rounded-2xl p-4 sm:p-5 transition-colors group flex flex-col gap-2 min-h-[64px]"
                   >
                     <div className="flex items-center justify-between gap-3">
                       <div className="flex items-center gap-3 min-w-0">
-                        <FileAudio className="size-5 text-[#172F49] shrink-0" aria-hidden="true" />
-                        <strong className="text-sm sm:text-base font-semibold text-[#152B41] truncate group-hover:text-[var(--primary)]">
+                        <FileAudio className="size-5 text-[#0D9488] shrink-0" aria-hidden="true" />
+                        <strong className="text-sm sm:text-base font-semibold text-[#0F172A] truncate group-hover:text-[#0F766E]">
                           {result.recordingTitle}
                         </strong>
                       </div>
-                      <span className="text-xs sm:text-sm text-[#526171] shrink-0">
+                      <span className="text-xs sm:text-sm text-[#64748B] shrink-0 tabular-nums">
                         {formatDurationHuman(result.durationSec, language)}
                       </span>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#526171]">
-                      <span className="font-medium text-[#152B41]">{result.projectTitle}</span>
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#64748B]">
+                      <span className="font-medium text-[#0F172A]">{result.projectTitle}</span>
                       {result.folderName && (
-                        <span className="inline-flex items-center gap-1 bg-[#EEF2F6] px-2 py-0.5 rounded text-[11px]">
+                        <span className="inline-flex items-center gap-1 bg-[#F4F4F5] px-2 py-0.5 rounded-full text-[12px]">
                           <Folder className="size-3" aria-hidden="true" />
                           {result.folderName}
                         </span>
@@ -479,7 +479,7 @@ export function WorkspaceDashboard({
                       {result.tags.map(tag => (
                         <span
                           key={tag}
-                          className="bg-[#E8F1F8] text-[#172F49] px-2 py-0.5 rounded-full text-[11px] font-medium"
+                          className="bg-[#F0FDFA] text-[#0F766E] px-2 py-0.5 rounded-full text-[12px] font-medium"
                         >
                           #{tag}
                         </span>
@@ -491,39 +491,36 @@ export function WorkspaceDashboard({
             )}
           </section>
         ) : loading ? (
-          <div className="text-center py-20 text-base text-[var(--muted-foreground)]">
+          <div className="text-center py-20 text-base text-[#64748B]">
             {t('Memuat workspace...')}
           </div>
         ) : (
           /* MUTUALLY EXCLUSIVE VIEWS */
           <>
             {/* ========================================================================= */}
-            {/* VIEW 1: WORKSPACE (Overview matching .design visual target)               */}
+            {/* VIEW 1: WORKSPACE (Salinin v4 Overview)                                   */}
             {/* ========================================================================= */}
             {activeSection === 'workspace' && (
-              <div className="workspace-overview-view space-y-8">
+              <div className="workspace-overview-view max-w-5xl space-y-7">
                 {/* Header: Title + Primary & Secondary Actions */}
-                <header className="dashboard-header flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2">
+                <header className="dashboard-header flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
                   <div>
-                    <h1
-                      className="text-2xl sm:text-3xl lg:text-[36px] font-normal tracking-tight text-[#152B41] leading-tight"
-                      style={{ fontFamily: 'var(--lp-serif)' }}
-                    >
+                    <h1 className="text-2xl sm:text-3xl lg:text-[32px] font-bold tracking-tight text-[#0F1B2D] leading-tight">
                       {t('Workspace')}
                     </h1>
-                    <p className="text-sm sm:text-base text-[#526171] mt-1.5 leading-relaxed">
+                    <p className="text-sm sm:text-base text-[#475569] mt-1 leading-relaxed">
                       {t('Kelola project, rekaman, dan draf transkrip Anda di Studio Salinin.')}
                     </p>
                   </div>
 
                   {!isWorkspaceCompletelyEmpty && (
-                    <div className="dashboard-actions flex items-center flex-wrap gap-3 shrink-0">
+                    <div className="dashboard-actions flex items-center flex-wrap gap-2.5 shrink-0">
                       {onStartRecordingClick && (
                         <Button
                           onClick={onStartRecordingClick}
-                          className="min-h-[44px] px-5 rounded-xl bg-[#172F49] hover:bg-[#1E3B5B] text-white text-sm font-semibold gap-2.5 shadow-xs"
+                          className="min-h-[44px] px-5 rounded-full bg-[#0F1B2D] hover:bg-[#16283F] text-white text-sm font-medium gap-2"
                         >
-                          <Mic className="size-4 text-[#CFE2F1] shrink-0" aria-hidden="true" />
+                          <Mic className="size-4 text-[#14B8A6] shrink-0" aria-hidden="true" />
                           <span>{t('Rekam pertemuan')}</span>
                           <span className="sr-only">({t('Lokal di perangkat')})</span>
                         </Button>
@@ -531,9 +528,9 @@ export function WorkspaceDashboard({
                       <Button
                         variant="outline"
                         onClick={() => onOpenRecordingClick()}
-                        className="min-h-[44px] px-4 rounded-xl bg-white hover:bg-[var(--accent)] border-[var(--border)] text-[#152B41] text-sm font-semibold gap-2 shadow-2xs"
+                        className="min-h-[44px] px-4 rounded-full bg-white hover:bg-[#F4F4F5] border-[#D4D4D8] text-[#0F172A] text-sm font-medium gap-2"
                       >
-                        <Upload className="size-4 text-[#172F49] shrink-0" aria-hidden="true" />
+                        <Upload className="size-4 text-[#475569] shrink-0" aria-hidden="true" />
                         <span>{t('Buka rekaman')}</span>
                       </Button>
                     </div>
@@ -551,75 +548,91 @@ export function WorkspaceDashboard({
                 )}
 
                 {isWorkspaceCompletelyEmpty ? (
-                  /* EMPTY WORKSPACE ONBOARDING: Horizontal Balanced Card */
-                  <section
-                    aria-label={t('Mulai workspace pertama Anda')}
-                    className="dashboard-empty-state w-full bg-white border border-[var(--border)] rounded-2xl p-6 sm:p-10 shadow-2xs"
-                  >
-                    <span className="eyebrow block text-xs tracking-wider uppercase text-[#172F49] font-semibold mb-2">
-                      {t('STUDIO SALININ')}
-                    </span>
-                    <h2
-                      className="text-2xl sm:text-3xl lg:text-[32px] font-normal text-[#152B41] tracking-tight leading-tight"
-                      style={{ fontFamily: 'var(--lp-serif)' }}
+                  <div className="space-y-5">
+                    {/* EMPTY WORKSPACE ONBOARDING: Clean Salinin v4 Card */}
+                    <section
+                      aria-label={t('Mulai workspace pertama Anda')}
+                      className="dashboard-empty-state w-full bg-white border border-[#E4E4E7] rounded-2xl p-6 sm:p-8"
+                      style={{ boxShadow: '0 12px 32px -24px rgba(15, 27, 45, 0.14)' }}
                     >
-                      {t('Mulai workspace pertama Anda')}
-                    </h2>
-                    <p className="text-sm sm:text-base text-[#526171] mt-2 max-w-2xl leading-relaxed">
-                      {t(
-                        'Buat project, buka rekaman, atau coba contoh naskah. Draf kerja saat ini disimpan sementara di browser ini sebelum sinkronisasi cloud aktif.'
-                      )}
-                    </p>
+                      <span className="eyebrow block text-xs tracking-[0.14em] uppercase text-[#0F766E] font-semibold mb-2">
+                        {t('STUDIO SALININ')}
+                      </span>
+                      <h2 className="text-xl sm:text-2xl font-bold text-[#0F1B2D] tracking-tight leading-tight">
+                        {t('Mulai workspace pertama Anda')}
+                      </h2>
+                      <p className="text-sm sm:text-base text-[#475569] mt-2 max-w-2xl leading-relaxed">
+                        {t(
+                          'Buat project, buka rekaman, atau coba contoh naskah. Draf kerja saat ini disimpan sementara di browser ini sebelum sinkronisasi cloud aktif.'
+                        )}
+                      </p>
 
-                    <div className="empty-actions flex flex-wrap items-center gap-3 pt-6 mt-6 border-t border-[var(--border)]/70">
-                      {onStartRecordingClick && (
+                      <div className="empty-actions flex flex-wrap items-center gap-2.5 pt-5 mt-6 border-t border-[#E4E4E7]">
+                        {onStartRecordingClick && (
+                          <Button
+                            onClick={onStartRecordingClick}
+                            className="min-h-[44px] px-5 rounded-full bg-[#0F1B2D] hover:bg-[#16283F] text-white text-sm font-medium gap-2"
+                          >
+                            <Mic className="size-4 text-[#14B8A6] shrink-0" aria-hidden="true" />
+                            <span>{t('Rekam pertemuan')}</span>
+                            <span className="sr-only">({t('Lokal di perangkat')})</span>
+                          </Button>
+                        )}
                         <Button
-                          onClick={onStartRecordingClick}
-                          className="min-h-[44px] px-5 rounded-xl bg-[#172F49] hover:bg-[#1E3B5B] text-white text-sm font-semibold gap-2.5 shadow-xs"
+                          variant="outline"
+                          onClick={() => onOpenRecordingClick()}
+                          className="min-h-[44px] px-4 rounded-full bg-white hover:bg-[#F4F4F5] border-[#D4D4D8] text-[#0F172A] text-sm font-medium gap-2"
                         >
-                          <Mic className="size-4 text-[#CFE2F1] shrink-0" aria-hidden="true" />
-                          <span>{t('Rekam pertemuan')}</span>
-                          <span className="sr-only">({t('Lokal di perangkat')})</span>
+                          <Upload className="size-4 text-[#475569] shrink-0" aria-hidden="true" />
+                          <span>{t('Buka rekaman')}</span>
                         </Button>
-                      )}
-                      <Button
-                        variant="outline"
-                        onClick={() => onOpenRecordingClick()}
-                        className="min-h-[44px] px-4 rounded-xl bg-white hover:bg-[var(--accent)] border-[var(--border)] text-[#152B41] text-sm font-semibold gap-2 shadow-2xs"
-                      >
-                        <Upload className="size-4 text-[#172F49] shrink-0" aria-hidden="true" />
-                        <span>{t('Buka rekaman')}</span>
-                      </Button>
-                      <Button
-                        variant="outline"
-                        onClick={onCreateProjectClick}
-                        className="min-h-[44px] px-4 rounded-xl bg-white hover:bg-[var(--accent)] border-[var(--border)] text-[#152B41] text-sm font-semibold gap-2 shadow-2xs"
-                      >
-                        <FolderPlus className="size-4 text-[#172F49] shrink-0" aria-hidden="true" />
-                        <span>{t('Buat project')}</span>
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        onClick={onTryDemo}
-                        className="min-h-[44px] px-3.5 text-sm font-semibold text-[#172F49] hover:bg-[var(--accent)] gap-1.5"
-                      >
-                        <span>{t('Coba contoh')}</span>
-                        <ArrowRight className="size-4" aria-hidden="true" />
-                      </Button>
-                    </div>
-                  </section>
+                        <Button
+                          variant="outline"
+                          onClick={onCreateProjectClick}
+                          className="min-h-[44px] px-4 rounded-full bg-white hover:bg-[#F4F4F5] border-[#D4D4D8] text-[#0F172A] text-sm font-medium gap-2"
+                        >
+                          <FolderPlus className="size-4 text-[#475569] shrink-0" aria-hidden="true" />
+                          <span>{t('Buat project')}</span>
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          onClick={onTryDemo}
+                          className="min-h-[44px] px-3.5 rounded-full text-sm font-semibold text-[#0F766E] hover:bg-[#F0FDFA] gap-1.5"
+                        >
+                          <span>{t('Coba contoh')}</span>
+                          <ArrowRight className="size-4" aria-hidden="true" />
+                        </Button>
+                      </div>
+                    </section>
+
+                    {/* Calm 3-Step Quick Guide */}
+                    <section aria-label={t('Langkah cepat')} className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                      <div className="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-4 space-y-1.5">
+                        <p className="text-xs font-mono font-semibold text-[#0F766E]">01</p>
+                        <p className="text-sm font-semibold text-[#0F172A]">{t('Unggah atau rekam')}</p>
+                        <p className="text-xs leading-relaxed text-[#475569]">{t('MP3, WAV, M4A, atau WebM siap diolah di satu tempat.')}</p>
+                      </div>
+                      <div className="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-4 space-y-1.5">
+                        <p className="text-xs font-mono font-semibold text-[#0F766E]">02</p>
+                        <p className="text-sm font-semibold text-[#0F172A]">{t('Rapikan pembicara')}</p>
+                        <p className="text-xs leading-relaxed text-[#475569]">{t('Klik kalimat untuk memutar audio tepat di detiknya dan ubah nama massal.')}</p>
+                      </div>
+                      <div className="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-4 space-y-1.5">
+                        <p className="text-xs font-mono font-semibold text-[#0F766E]">03</p>
+                        <p className="text-sm font-semibold text-[#0F172A]">{t('Simpan & ekspor')}</p>
+                        <p className="text-xs leading-relaxed text-[#475569]">{t('Unduh sebagai TXT, SRT, dokumen Word (.doc), atau arsip .salinin.')}</p>
+                      </div>
+                    </section>
+                  </div>
                 ) : (
                   <>
                     {/* SECTION 1: Lanjutkan pekerjaan */}
                     <section aria-label={t('Lanjutkan pekerjaan')} className="space-y-3">
                       <div>
-                        <h2
-                          className="text-xl sm:text-2xl font-normal tracking-tight text-[#152B41]"
-                          style={{ fontFamily: 'var(--lp-serif)' }}
-                        >
+                        <h2 className="text-lg sm:text-xl font-bold tracking-tight text-[#0F1B2D]">
                           {t('Lanjutkan pekerjaan')}
                         </h2>
-                        <p className="text-xs sm:text-sm text-[#526171] mt-0.5">
+                        <p className="text-xs sm:text-sm text-[#475569] mt-0.5">
                           {t('Lanjutkan dari pekerjaan terakhir yang belum selesai.')}
                         </p>
                       </div>
@@ -627,18 +640,18 @@ export function WorkspaceDashboard({
                       {latestRecording ? (
                         <div
                           data-testid="workspace-continue-card"
-                          className="bg-white border border-[var(--border)] rounded-2xl p-5 sm:p-6 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                          className="bg-[#FAFAFA] border border-[#E4E4E7] rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                         >
                           <div className="flex items-center gap-4 min-w-0">
-                            <div className="w-12 h-12 rounded-xl bg-[#E8F1F8] text-[#172F49] grid place-items-center shrink-0">
+                            <div className="w-12 h-12 rounded-xl bg-white border border-[#E4E4E7] text-[#0D9488] grid place-items-center shrink-0">
                               <AudioLines className="size-6" aria-hidden="true" />
                             </div>
                             <div className="min-w-0">
-                              <strong className="block text-base sm:text-lg font-semibold text-[#152B41] truncate">
+                              <strong className="block text-base sm:text-lg font-bold text-[#0F1B2D] truncate">
                                 {latestRecording.title}
                               </strong>
-                              <span className="block text-xs sm:text-sm text-[#526171] truncate mt-1">
-                                {t('Transkrip')} • {formatItemDate(latestRecording.updatedAt, language)} • {formatDurationHuman(latestRecording.durationSec, language)}
+                              <span className="block text-xs sm:text-sm text-[#475569] truncate mt-1 tabular-nums">
+                                {t('Transkrip')} · {formatItemDate(latestRecording.updatedAt, language)} · {formatDurationHuman(latestRecording.durationSec, language)}
                               </span>
                             </div>
                           </div>
@@ -651,49 +664,48 @@ export function WorkspaceDashboard({
                                 : false;
                               if (cloudStatus === 'uploading' || cloudStatus === 'preparing') {
                                 return (
-                                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#E8F1FB] text-[#1D4E89] border border-[#C9DDF5]">
+                                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[#F0FDFA] text-[#0F766E] border border-[#99F6E4]">
                                     {t('Mengunggah')}
                                   </span>
                                 );
                               }
                               if (cloudStatus === 'queued' || cloudStatus === 'transcribing') {
                                 return (
-                                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#E8F1FB] text-[#1D4E89] border border-[#C9DDF5]">
+                                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[#F0FDFA] text-[#0F766E] border border-[#99F6E4]">
                                     {t('Diproses')}
                                   </span>
                                 );
                               }
                               if (cloudStatus === 'failed') {
                                 return (
-                                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-800 border border-rose-200">
+                                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-rose-50 text-rose-800 border border-rose-200">
                                     {t('Gagal')}
                                   </span>
                                 );
                               }
                               if (isPreviewLocked) {
                                 return (
-                                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-200">
+                                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-900 border border-amber-200">
                                     {t('Pratinjau terkunci')}
                                   </span>
                                 );
                               }
                               if (hasTranscriptSegments) {
                                 return (
-                                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#E6F5EC] text-[#17663A] border border-[#C6E9D3]">
+                                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[#F0FDFA] text-[#0F766E] border border-[#99F6E4]">
                                     {t('Selesai')}
                                   </span>
                                 );
                               }
                               return (
-                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#E8F1FB] text-[#1D4E89] border border-[#C9DDF5]">
+                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[#F4F4F5] text-[#475569] border border-[#E4E4E7]">
                                   {t('Transkrip belum selesai')}
                                 </span>
                               );
                             })()}
                             <Button
-                              variant="outline"
                               onClick={() => onOpenRecording(latestRecording.id, latestRecording.projectId)}
-                              className="min-h-[44px] px-4 rounded-xl border-[var(--border)] text-sm font-semibold text-[#152B41] hover:bg-[var(--accent)] gap-1.5 shadow-2xs"
+                              className="min-h-[44px] px-4 rounded-full bg-[#0F1B2D] hover:bg-[#16283F] text-sm font-medium text-white gap-1.5"
                             >
                               <span>{t('Lanjutkan transkrip')}</span>
                               <ChevronRight className="size-4" aria-hidden="true" />
@@ -703,14 +715,14 @@ export function WorkspaceDashboard({
                       ) : (
                         <div
                           data-testid="workspace-continue-card"
-                          className="rounded-2xl border border-dashed border-[var(--border)] bg-white p-6 text-center"
+                          className="rounded-2xl border border-dashed border-[#D4D4D8] bg-[#FAFAFA] p-6 text-center"
                         >
-                          <p className="text-sm text-[#526171]">{t('Belum ada transkrip terakhir')}</p>
+                          <p className="text-sm text-[#475569]">{t('Belum ada transkrip terakhir')}</p>
                           <Button
                             variant="outline"
                             size="sm"
                             onClick={() => onOpenRecordingClick()}
-                            className="mt-3 text-xs min-h-[44px]"
+                            className="mt-3 text-xs min-h-[44px] rounded-full border-[#D4D4D8]"
                           >
                             {t('Buka rekaman')}
                           </Button>
@@ -722,17 +734,14 @@ export function WorkspaceDashboard({
                     <section
                       aria-label={t('Terbaru di workspace')}
                       data-testid="workspace-recent-section"
-                      className="space-y-3 pt-2"
+                      className="space-y-3 pt-1"
                     >
                       <div className="flex items-center justify-between gap-3">
                         <div>
-                          <h2
-                            className="text-xl sm:text-2xl font-normal tracking-tight text-[#152B41]"
-                            style={{ fontFamily: 'var(--lp-serif)' }}
-                          >
+                          <h2 className="text-lg sm:text-xl font-bold tracking-tight text-[#0F1B2D]">
                             {t('Terbaru di workspace')}
                           </h2>
-                          <p className="text-xs sm:text-sm text-[#526171] mt-0.5">
+                          <p className="text-xs sm:text-sm text-[#475569] mt-0.5">
                             {recentCombinedItems.length} {t('pekerjaan terakhir di workspace Anda.')}
                           </p>
                         </div>
@@ -740,14 +749,14 @@ export function WorkspaceDashboard({
                           type="button"
                           data-testid="workspace-view-all-recordings"
                           onClick={() => handleSelectSidebarSection('recordings')}
-                          className="inline-flex items-center gap-1 text-sm font-semibold text-[#172F49] hover:underline min-h-[44px] px-2"
+                          className="inline-flex items-center gap-1 text-sm font-semibold text-[#0F766E] hover:bg-[#F0FDFA] rounded-full min-h-[44px] px-3"
                         >
                           <span>{t('Lihat semua')}</span>
                           <ArrowRight className="size-4" aria-hidden="true" />
                         </button>
                       </div>
 
-                      <div className="bg-white border border-[var(--border)] rounded-2xl divide-y divide-[var(--border)]/70 shadow-2xs overflow-hidden">
+                      <div className="bg-white border border-[#E4E4E7] rounded-2xl divide-y divide-[#E4E4E7] overflow-hidden">
                         {recentCombinedItems.map(item => {
                           const isRec = item.type === 'recording';
                           const isMenuOpen = openMenuId === `overview-${item.id}`;
@@ -755,7 +764,7 @@ export function WorkspaceDashboard({
                             <div
                               key={`${item.type}-${item.id}`}
                               data-recent-item-id={`${item.type}-${item.id}`}
-                              className="group flex items-center justify-between gap-3 p-4 sm:p-5 hover:bg-[#F8FAFC] transition-colors"
+                              className="group flex items-center justify-between gap-3 p-4 sm:p-5 hover:bg-[#FAFAFA] transition-colors"
                             >
                               <button
                                 type="button"
@@ -766,9 +775,9 @@ export function WorkspaceDashboard({
                                     onOpenProject(item.id);
                                   }
                                 }}
-                                className="flex items-center gap-4 min-w-0 text-left min-h-[44px] flex-1 focus-visible:outline-2 focus-visible:outline-[var(--primary)] rounded-lg"
+                                className="flex items-center gap-4 min-w-0 text-left min-h-[44px] flex-1 focus-visible:outline-2 focus-visible:outline-[#0D9488] rounded-lg"
                               >
-                                <div className="w-11 h-11 rounded-xl bg-[#E8F1F8] text-[#172F49] grid place-items-center shrink-0">
+                                <div className="w-10 h-10 rounded-xl bg-[#F4F4F5] text-[#0F1B2D] group-hover:text-[#0F766E] group-hover:bg-[#F0FDFA] grid place-items-center shrink-0 transition-colors">
                                   {isRec ? (
                                     <AudioLines className="size-5" aria-hidden="true" />
                                   ) : (
@@ -776,13 +785,13 @@ export function WorkspaceDashboard({
                                   )}
                                 </div>
                                 <div className="min-w-0 flex-1">
-                                  <strong className="block text-sm sm:text-base font-semibold text-[#152B41] truncate group-hover:text-[var(--primary)]">
+                                  <strong className="block text-sm sm:text-base font-semibold text-[#0F172A] truncate group-hover:text-[#0F766E]">
                                     {item.title}
                                   </strong>
-                                  <span className="block text-xs sm:text-sm text-[#526171] truncate mt-1">
+                                  <span className="block text-xs sm:text-sm text-[#64748B] truncate mt-0.5 tabular-nums">
                                     {isRec
-                                      ? `${t('Transkrip')} • ${formatItemDate(item.timestamp, language)} • ${formatDurationHuman(item.durationSec, language)}`
-                                      : `${t('Project')} • ${formatItemDate(item.timestamp, language)} • ${item.recordingCount} ${t('rekaman')}`}
+                                      ? `${t('Transkrip')} · ${formatItemDate(item.timestamp, language)} · ${formatDurationHuman(item.durationSec, language)}`
+                                      : `${t('Project')} · ${formatItemDate(item.timestamp, language)} · ${item.recordingCount} ${t('rekaman')}`}
                                   </span>
                                 </div>
                               </button>
@@ -798,7 +807,7 @@ export function WorkspaceDashboard({
                                   }
                                   aria-expanded={isMenuOpen}
                                   aria-label={`${t('Aksi')} ${item.title}`}
-                                  className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg text-[#526171] hover:bg-[var(--accent)] hover:text-[#152B41]"
+                                  className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-full text-[#64748B] hover:bg-[#F4F4F5] hover:text-[#0F172A]"
                                 >
                                   <Ellipsis className="size-4" aria-hidden="true" />
                                 </button>
@@ -806,7 +815,7 @@ export function WorkspaceDashboard({
                                 {isMenuOpen && (
                                   <div
                                     role="menu"
-                                    className="absolute right-0 top-12 z-20 w-44 rounded-xl bg-white border border-[var(--border)] shadow-lg p-1.5 space-y-1"
+                                    className="absolute right-0 top-12 z-20 w-44 rounded-xl bg-white border border-[#E4E4E7] shadow-lg p-1.5 space-y-1"
                                   >
                                     <button
                                       type="button"
@@ -819,7 +828,7 @@ export function WorkspaceDashboard({
                                           onOpenProject(item.id);
                                         }
                                       }}
-                                      className="w-full min-h-[40px] px-3 py-2 rounded-lg text-left text-xs sm:text-sm font-medium text-[#152B41] hover:bg-[var(--accent)] flex items-center gap-2"
+                                      className="w-full min-h-[40px] px-3 py-2 rounded-lg text-left text-xs sm:text-sm font-medium text-[#0F172A] hover:bg-[#F4F4F5] flex items-center gap-2"
                                     >
                                       <span>{t('Buka')}</span>
                                     </button>
@@ -831,7 +840,7 @@ export function WorkspaceDashboard({
                                           setOpenMenuId(null);
                                           onExportClick('project', item.id);
                                         }}
-                                        className="w-full min-h-[40px] px-3 py-2 rounded-lg text-left text-xs sm:text-sm font-medium text-[#152B41] hover:bg-[var(--accent)] flex items-center gap-2"
+                                        className="w-full min-h-[40px] px-3 py-2 rounded-lg text-left text-xs sm:text-sm font-medium text-[#0F172A] hover:bg-[#F4F4F5] flex items-center gap-2"
                                       >
                                         <span>{t('Export')}</span>
                                       </button>
@@ -853,63 +862,60 @@ export function WorkspaceDashboard({
             {/* VIEW 2: PROJECTS (Dedicated Project Management View)                      */}
             {/* ========================================================================= */}
             {activeSection === 'projects' && (
-              <div className="workspace-projects-view space-y-6">
-                <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-[var(--border)]">
+              <div className="workspace-projects-view max-w-5xl space-y-6">
+                <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-[#E4E4E7]">
                   <div>
-                    <h1
-                      className="text-2xl sm:text-3xl lg:text-[36px] font-normal tracking-tight text-[#152B41] leading-tight"
-                      style={{ fontFamily: 'var(--lp-serif)' }}
-                    >
+                    <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F1B2D] leading-tight">
                       {t('Projects')}
                     </h1>
-                    <p className="text-sm sm:text-base text-[#526171] mt-1.5 leading-relaxed">
+                    <p className="text-sm sm:text-base text-[#475569] mt-1 leading-relaxed">
                       {t('Kelola seluruh project Anda.')}
                     </p>
                   </div>
                   <Button
                     onClick={onCreateProjectClick}
-                    className="min-h-[44px] px-5 rounded-xl bg-[#172F49] hover:bg-[#1E3B5B] text-white text-sm font-semibold gap-2 shadow-xs shrink-0 self-start sm:self-auto"
+                    className="min-h-[44px] px-5 rounded-full bg-[#0F1B2D] hover:bg-[#16283F] text-white text-sm font-medium gap-2 shrink-0 self-start sm:self-auto"
                   >
-                    <FolderPlus className="size-4 text-[#CFE2F1]" aria-hidden="true" />
+                    <FolderPlus className="size-4 text-[#14B8A6]" aria-hidden="true" />
                     <span>{t('Buat project')}</span>
                   </Button>
                 </header>
 
                 {/* Project Search Bar */}
                 <div className="relative max-w-md">
-                  <Search className="size-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#526171]" aria-hidden="true" />
+                  <Search className="size-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#64748B]" aria-hidden="true" />
                   <input
                     type="search"
                     value={projectSearchQuery}
                     onChange={e => setProjectSearchQuery(e.target.value)}
                     placeholder={t('Cari project...')}
-                    className="w-full min-h-[44px] pl-10 pr-4 rounded-xl border border-[var(--border)] bg-white text-sm text-[#152B41] placeholder:text-[#526171] shadow-2xs"
+                    className="w-full min-h-[44px] pl-10 pr-4 rounded-full border border-[#E4E4E7] bg-[#FAFAFA] focus:bg-white focus:border-[#0D9488] text-sm text-[#0F172A] placeholder:text-[#64748B] outline-none"
                   />
                 </div>
 
                 {filteredProjects.length === 0 ? (
-                  <div className="w-full bg-white border border-[var(--border)] rounded-2xl p-8 sm:p-12 text-center shadow-2xs my-4 flex flex-col items-center">
-                    <div className="w-14 h-14 rounded-2xl bg-[#E8F1F8] text-[#172F49] flex items-center justify-center mb-4 shrink-0 shadow-2xs">
-                      <Folder className="size-7" aria-hidden="true" />
+                  <div className="w-full bg-[#FAFAFA] border border-[#E4E4E7] rounded-2xl p-8 sm:p-12 text-center my-4 flex flex-col items-center">
+                    <div className="w-12 h-12 rounded-2xl bg-white border border-[#E4E4E7] text-[#0F766E] flex items-center justify-center mb-4 shrink-0">
+                      <Folder className="size-6" aria-hidden="true" />
                     </div>
-                    <h3 className="font-bold text-lg sm:text-xl text-[#152B41]">
+                    <h3 className="font-bold text-lg text-[#0F1B2D]">
                       {t('Belum ada project')}
                     </h3>
-                    <p className="text-sm sm:text-base text-[#526171] mt-2 mb-6 max-w-md leading-relaxed">
+                    <p className="text-sm sm:text-base text-[#475569] mt-2 mb-6 max-w-md leading-relaxed">
                       {t('Mulai dengan membuat project baru atau mencoba contoh naskah.')}
                     </p>
-                    <div className="flex flex-wrap items-center justify-center gap-3">
+                    <div className="flex flex-wrap items-center justify-center gap-2.5">
                       <Button
                         onClick={onCreateProjectClick}
-                        className="min-h-[44px] px-5 rounded-xl bg-[#172F49] hover:bg-[#1E3B5B] text-white text-sm font-semibold gap-2 shadow-xs"
+                        className="min-h-[44px] px-5 rounded-full bg-[#0F1B2D] hover:bg-[#16283F] text-white text-sm font-medium gap-2"
                       >
-                        <FolderPlus className="size-4 text-[#CFE2F1]" aria-hidden="true" />
+                        <FolderPlus className="size-4 text-[#14B8A6]" aria-hidden="true" />
                         <span>{t('Buat project pertama')}</span>
                       </Button>
                       <Button
                         variant="ghost"
                         onClick={onTryDemo}
-                        className="min-h-[44px] px-4 text-sm font-semibold text-[#172F49] hover:bg-[var(--accent)] gap-1.5"
+                        className="min-h-[44px] px-4 rounded-full text-sm font-semibold text-[#0F766E] hover:bg-[#F0FDFA] gap-1.5"
                       >
                         <span>{t('Coba contoh')}</span>
                         <ArrowRight className="size-4" aria-hidden="true" />
@@ -917,46 +923,46 @@ export function WorkspaceDashboard({
                     </div>
                   </div>
                 ) : (
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                     {filteredProjects.map(proj => (
                       <div
                         key={proj.id}
-                        className="bg-white border border-[var(--border)] rounded-2xl p-5 sm:p-6 shadow-2xs hover:shadow-sm transition-shadow flex flex-col justify-between gap-5 group"
+                        className="bg-white border border-[#E4E4E7] rounded-2xl p-5 hover:border-[#D4D4D8] transition-colors flex flex-col justify-between gap-5 group"
                       >
                         <div>
-                          <div className="w-12 h-12 rounded-xl bg-[#E8F1F8] text-[#172F49] grid place-items-center mb-3.5">
-                            <Folder className="size-6" aria-hidden="true" />
+                          <div className="w-10 h-10 rounded-xl bg-[#F4F4F5] text-[#0F1B2D] group-hover:bg-[#F0FDFA] group-hover:text-[#0F766E] grid place-items-center mb-3.5 transition-colors">
+                            <Folder className="size-5" aria-hidden="true" />
                           </div>
-                          <h3 className="font-bold text-base sm:text-lg text-[#152B41] truncate group-hover:text-[var(--primary)]">
+                          <h3 className="font-bold text-base text-[#0F1B2D] truncate">
                             {proj.title}
                           </h3>
-                          <div className="text-xs sm:text-sm text-[#526171] mt-1 space-y-1">
+                          <div className="text-xs sm:text-sm text-[#475569] mt-1 space-y-1 tabular-nums">
                             <div>
-                              {proj.recordingCount} {t('rekaman')} • {formatDurationHuman(proj.totalDurationSec, language)}
+                              {proj.recordingCount} {t('rekaman')} · {formatDurationHuman(proj.totalDurationSec, language)}
                             </div>
                             {proj.updatedAt > 0 && (
-                              <div className="text-[12px] text-[var(--muted-foreground)]">
+                              <div className="text-[12px] text-[#64748B]">
                                 {t('Terakhir diperbarui')}: {formatItemDate(proj.updatedAt, language)}
                               </div>
                             )}
                           </div>
                         </div>
 
-                        <div className="flex items-center justify-between gap-2 pt-4 border-t border-[var(--border)]/70">
+                        <div className="flex items-center justify-between gap-2 pt-3 border-t border-[#F4F4F5]">
                           <button
                             type="button"
                             onClick={() => onCreateFolderClick(proj.id)}
-                            className="min-h-[44px] px-3 rounded-xl text-xs sm:text-sm font-medium text-[#526171] hover:text-[#152B41] hover:bg-[var(--accent)] inline-flex items-center gap-1.5 transition-colors"
+                            className="min-h-[40px] px-2.5 rounded-full text-xs font-medium text-[#475569] hover:text-[#0F172A] hover:bg-[#F4F4F5] inline-flex items-center gap-1 transition-colors"
                           >
-                            <Plus className="size-4" aria-hidden="true" />
+                            <Plus className="size-3.5" aria-hidden="true" />
                             <span>{t('Folder baru')}</span>
                           </button>
-                          <div className="flex items-center gap-2">
+                          <div className="flex items-center gap-1.5">
                             {onExportClick && (
                               <button
                                 type="button"
                                 onClick={() => onExportClick('project', proj.id)}
-                                className="min-h-[44px] px-3 rounded-xl text-xs sm:text-sm font-medium text-[#526171] hover:text-[#152B41] hover:bg-[var(--accent)] transition-colors"
+                                className="min-h-[40px] px-2.5 rounded-full text-xs font-medium text-[#475569] hover:text-[#0F172A] hover:bg-[#F4F4F5] transition-colors"
                               >
                                 {t('Export')}
                               </button>
@@ -964,7 +970,7 @@ export function WorkspaceDashboard({
                             <Button
                               size="sm"
                               onClick={() => onOpenProject(proj.id)}
-                              className="min-h-[44px] px-4 rounded-xl text-xs sm:text-sm font-semibold"
+                              className="min-h-[40px] px-4 rounded-full bg-[#0F1B2D] hover:bg-[#16283F] text-white text-xs font-medium"
                             >
                               {t('Buka')}
                             </Button>
@@ -981,53 +987,50 @@ export function WorkspaceDashboard({
             {/* VIEW 3: REKAMAN (Dedicated Cross-Project Recordings View)                 */}
             {/* ========================================================================= */}
             {activeSection === 'recordings' && (
-              <div className="workspace-recordings-view space-y-6">
-                <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-[var(--border)]">
+              <div className="workspace-recordings-view max-w-5xl space-y-6">
+                <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-[#E4E4E7]">
                   <div>
-                    <h1
-                      className="text-2xl sm:text-3xl lg:text-[36px] font-normal tracking-tight text-[#152B41] leading-tight"
-                      style={{ fontFamily: 'var(--lp-serif)' }}
-                    >
+                    <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F1B2D] leading-tight">
                       {t('Rekaman')}
                     </h1>
-                    <p className="text-sm sm:text-base text-[#526171] mt-1.5 leading-relaxed">
+                    <p className="text-sm sm:text-base text-[#475569] mt-1 leading-relaxed">
                       {t('Semua rekaman dan naskah percakapan di workspace Anda.')}
                     </p>
                   </div>
 
-                  <div className="flex items-center flex-wrap gap-3 shrink-0 self-start sm:self-auto">
+                  <div className="flex items-center flex-wrap gap-2.5 shrink-0 self-start sm:self-auto">
                     {onStartRecordingClick && (
                       <Button
                         onClick={onStartRecordingClick}
-                        className="min-h-[44px] px-5 rounded-xl bg-[#172F49] hover:bg-[#1E3B5B] text-white text-sm font-semibold gap-2 shadow-xs"
+                        className="min-h-[44px] px-5 rounded-full bg-[#0F1B2D] hover:bg-[#16283F] text-white text-sm font-medium gap-2"
                       >
-                        <Mic className="size-4 text-[#CFE2F1]" aria-hidden="true" />
+                        <Mic className="size-4 text-[#14B8A6]" aria-hidden="true" />
                         <span>{t('Rekam pertemuan')}</span>
                       </Button>
                     )}
                     <Button
                       variant="outline"
                       onClick={() => onOpenRecordingClick()}
-                      className="min-h-[44px] px-4 rounded-xl bg-white hover:bg-[var(--accent)] border-[var(--border)] text-[#152B41] text-sm font-semibold gap-2 shadow-2xs"
+                      className="min-h-[44px] px-4 rounded-full bg-white hover:bg-[#F4F4F5] border-[#D4D4D8] text-[#0F172A] text-sm font-medium gap-2"
                     >
-                      <Upload className="size-4 text-[#172F49]" aria-hidden="true" />
+                      <Upload className="size-4 text-[#475569]" aria-hidden="true" />
                       <span>{t('Buka rekaman')}</span>
                     </Button>
                   </div>
                 </header>
 
                 {/* Filter & Search Toolbar */}
-                <div className="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-[var(--border)] shadow-2xs">
-                  <div className="flex flex-wrap items-center gap-3 flex-1 min-w-[240px]">
+                <div className="flex flex-wrap items-center justify-between gap-3 bg-[#FAFAFA] p-3.5 rounded-2xl border border-[#E4E4E7]">
+                  <div className="flex flex-wrap items-center gap-2.5 flex-1 min-w-[240px]">
                     {/* Search */}
                     <div className="relative min-w-[200px] flex-1 max-w-sm">
-                      <Search className="size-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#526171]" aria-hidden="true" />
+                      <Search className="size-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#64748B]" aria-hidden="true" />
                       <input
                         type="search"
                         value={searchQuery}
                         onChange={e => setSearchQuery(e.target.value)}
                         placeholder={t('Cari workspace')}
-                        className="w-full min-h-[44px] pl-10 pr-3 rounded-xl border border-[var(--border)] text-sm text-[#152B41] placeholder:text-[#526171]"
+                        className="w-full min-h-[44px] pl-10 pr-3 rounded-full border border-[#E4E4E7] bg-white focus:border-[#0D9488] text-sm text-[#0F172A] placeholder:text-[#64748B] outline-none"
                       />
                     </div>
 
@@ -1039,7 +1042,7 @@ export function WorkspaceDashboard({
                         setSelectedFolderId('all');
                       }}
                       aria-label={t('Project')}
-                      className="min-h-[44px] text-sm px-3 py-2 rounded-xl border border-[var(--border)] bg-white text-[#152B41]"
+                      className="min-h-[44px] text-sm px-3.5 py-2 rounded-full border border-[#E4E4E7] bg-white text-[#0F172A]"
                     >
                       <option value="all">{t('Semua project')}</option>
                       {projects.map(p => (
@@ -1054,7 +1057,7 @@ export function WorkspaceDashboard({
                       value={selectedFolderId}
                       onChange={e => setSelectedFolderId(e.target.value as any)}
                       aria-label={t('Folder')}
-                      className="min-h-[44px] text-sm px-3 py-2 rounded-xl border border-[var(--border)] bg-white text-[#152B41]"
+                      className="min-h-[44px] text-sm px-3.5 py-2 rounded-full border border-[#E4E4E7] bg-white text-[#0F172A]"
                     >
                       <option value="all">{t('Semua folder')}</option>
                       <option value="none">{t('Tanpa folder')}</option>
@@ -1073,7 +1076,7 @@ export function WorkspaceDashboard({
                         value={selectedTag ?? ''}
                         onChange={e => setSelectedTag(e.target.value ? e.target.value : null)}
                         aria-label={t('Tag')}
-                        className="min-h-[44px] text-sm px-3 py-2 rounded-xl border border-[var(--border)] bg-white text-[#152B41]"
+                        className="min-h-[44px] text-sm px-3.5 py-2 rounded-full border border-[#E4E4E7] bg-white text-[#0F172A]"
                       >
                         <option value="">{t('Semua tag')}</option>
                         {allWorkspaceTags.map(tag => (
@@ -1087,12 +1090,12 @@ export function WorkspaceDashboard({
 
                   {/* Sort */}
                   <div className="flex items-center gap-2">
-                    <span className="text-xs sm:text-sm font-medium text-[#526171]">{t('Urutkan')}:</span>
+                    <span className="text-xs sm:text-sm font-medium text-[#475569]">{t('Urutkan')}:</span>
                     <select
                       value={sortBy}
                       onChange={e => setSortBy(e.target.value as any)}
                       aria-label={t('Urutkan')}
-                      className="min-h-[44px] text-sm px-3 py-2 rounded-xl border border-[var(--border)] bg-white text-[#152B41]"
+                      className="min-h-[44px] text-sm px-3.5 py-2 rounded-full border border-[#E4E4E7] bg-white text-[#0F172A]"
                     >
                       <option value="recent">{t('Terakhir dibuka')}</option>
                       <option value="title">{t('Judul A-Z')}</option>
@@ -1102,38 +1105,38 @@ export function WorkspaceDashboard({
                 </div>
 
                 {filteredRecordings.length === 0 ? (
-                  <div className="w-full bg-white border border-[var(--border)] rounded-2xl p-8 sm:p-12 text-center shadow-2xs my-4 flex flex-col items-center">
-                    <div className="w-14 h-14 rounded-2xl bg-[#E8F1F8] text-[#172F49] flex items-center justify-center mb-4 shrink-0 shadow-2xs">
-                      <AudioLines className="size-7" aria-hidden="true" />
+                  <div className="w-full bg-[#FAFAFA] border border-[#E4E4E7] rounded-2xl p-8 sm:p-12 text-center my-4 flex flex-col items-center">
+                    <div className="w-12 h-12 rounded-2xl bg-white border border-[#E4E4E7] text-[#0F766E] flex items-center justify-center mb-4 shrink-0">
+                      <AudioLines className="size-6" aria-hidden="true" />
                     </div>
-                    <h3 className="font-bold text-lg sm:text-xl text-[#152B41]">
+                    <h3 className="font-bold text-lg text-[#0F1B2D]">
                       {t('Belum ada rekaman di workspace.')}
                     </h3>
-                    <p className="text-sm sm:text-base text-[#526171] mt-2 mb-6 max-w-md leading-relaxed">
+                    <p className="text-sm sm:text-base text-[#475569] mt-2 mb-6 max-w-md leading-relaxed">
                       {t('Rekam langsung atau buka audio yang sudah ada untuk mulai membuat naskah.')}
                     </p>
-                    <div className="flex flex-wrap items-center justify-center gap-3">
+                    <div className="flex flex-wrap items-center justify-center gap-2.5">
                       {onStartRecordingClick && (
                         <Button
                           onClick={onStartRecordingClick}
-                          className="min-h-[44px] px-5 rounded-xl bg-[#172F49] hover:bg-[#1E3B5B] text-white text-sm font-semibold gap-2 shadow-xs"
+                          className="min-h-[44px] px-5 rounded-full bg-[#0F1B2D] hover:bg-[#16283F] text-white text-sm font-medium gap-2"
                         >
-                          <Mic className="size-4 text-[#CFE2F1]" aria-hidden="true" />
+                          <Mic className="size-4 text-[#14B8A6]" aria-hidden="true" />
                           <span>{t('Rekam pertemuan')}</span>
                         </Button>
                       )}
                       <Button
                         variant="outline"
                         onClick={() => onOpenRecordingClick()}
-                        className="min-h-[44px] px-4 rounded-xl bg-white hover:bg-[var(--accent)] border-[var(--border)] text-[#152B41] text-sm font-semibold gap-2 shadow-2xs"
+                        className="min-h-[44px] px-4 rounded-full bg-white hover:bg-[#F4F4F5] border-[#D4D4D8] text-[#0F172A] text-sm font-medium gap-2"
                       >
-                        <Upload className="size-4 text-[#172F49]" aria-hidden="true" />
+                        <Upload className="size-4 text-[#475569]" aria-hidden="true" />
                         <span>{t('Buka rekaman')}</span>
                       </Button>
                       <Button
                         variant="ghost"
                         onClick={onTryDemo}
-                        className="min-h-[44px] px-4 text-sm font-semibold text-[#172F49] hover:bg-[var(--accent)] gap-1.5"
+                        className="min-h-[44px] px-4 rounded-full text-sm font-semibold text-[#0F766E] hover:bg-[#F0FDFA] gap-1.5"
                       >
                         <span>{t('Coba contoh')}</span>
                         <ArrowRight className="size-4" aria-hidden="true" />
@@ -1141,7 +1144,7 @@ export function WorkspaceDashboard({
                     </div>
                   </div>
                 ) : (
-                  <div className="bg-white border border-[var(--border)] rounded-2xl shadow-2xs overflow-hidden">
+                  <div className="bg-white border border-[#E4E4E7] rounded-2xl overflow-hidden">
                     <WorkspaceLibrary
                       viewMode="recordings"
                       projects={projects}
@@ -1164,16 +1167,13 @@ export function WorkspaceDashboard({
             {/* VIEW 4: FOLDER & TAG (Workspace Organization View)                        */}
             {/* ========================================================================= */}
             {activeSection === 'folders-tags' && (
-              <div className="workspace-folders-tags-view space-y-8">
-                <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-[var(--border)]">
+              <div className="workspace-folders-tags-view max-w-5xl space-y-8">
+                <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-[#E4E4E7]">
                   <div>
-                    <h1
-                      className="text-2xl sm:text-3xl lg:text-[36px] font-normal tracking-tight text-[#152B41] leading-tight"
-                      style={{ fontFamily: 'var(--lp-serif)' }}
-                    >
+                    <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F1B2D] leading-tight">
                       {t('Folder & tag')}
                     </h1>
-                    <p className="text-sm sm:text-base text-[#526171] mt-1.5 leading-relaxed">
+                    <p className="text-sm sm:text-base text-[#475569] mt-1 leading-relaxed">
                       {t('Atur struktur dan pengelompokan rekaman dengan folder per project dan tag.')}
                     </p>
                   </div>
@@ -1185,61 +1185,58 @@ export function WorkspaceDashboard({
                         onCreateFolderClick();
                       }
                     }}
-                    className="min-h-[44px] px-5 rounded-xl bg-[#172F49] hover:bg-[#1E3B5B] text-white text-sm font-semibold gap-2 shadow-xs shrink-0 self-start sm:self-auto"
+                    className="min-h-[44px] px-5 rounded-full bg-[#0F1B2D] hover:bg-[#16283F] text-white text-sm font-medium gap-2 shrink-0 self-start sm:self-auto"
                   >
-                    <Plus className="size-4 text-[#CFE2F1]" aria-hidden="true" />
+                    <Plus className="size-4 text-[#14B8A6]" aria-hidden="true" />
                     <span>{t('Folder baru')}</span>
                   </Button>
                 </header>
 
                 {/* Section A: Folders per Project */}
                 <section aria-label={t('Folder per project')} className="space-y-4">
-                  <h2
-                    className="text-xl sm:text-2xl font-normal tracking-tight text-[#152B41]"
-                    style={{ fontFamily: 'var(--lp-serif)' }}
-                  >
+                  <h2 className="text-lg sm:text-xl font-bold tracking-tight text-[#0F1B2D]">
                     {t('Folder per project')}
                   </h2>
 
                   {projects.length === 0 ? (
-                    <div className="w-full bg-white border border-[var(--border)] rounded-2xl p-8 sm:p-10 text-center shadow-2xs flex flex-col items-center">
-                      <div className="w-14 h-14 rounded-2xl bg-[#E8F1F8] text-[#172F49] flex items-center justify-center mb-4 shrink-0 shadow-2xs">
-                        <Folder className="size-7" aria-hidden="true" />
+                    <div className="w-full bg-[#FAFAFA] border border-[#E4E4E7] rounded-2xl p-8 sm:p-10 text-center flex flex-col items-center">
+                      <div className="w-12 h-12 rounded-2xl bg-white border border-[#E4E4E7] text-[#0F766E] flex items-center justify-center mb-4 shrink-0">
+                        <Folder className="size-6" aria-hidden="true" />
                       </div>
-                      <h3 className="font-bold text-base sm:text-lg text-[#152B41]">
+                      <h3 className="font-bold text-base sm:text-lg text-[#0F1B2D]">
                         {t('Belum ada project untuk membuat folder')}
                       </h3>
-                      <p className="text-sm sm:text-base text-[#526171] mt-2 mb-6 max-w-md leading-relaxed">
+                      <p className="text-sm sm:text-base text-[#475569] mt-2 mb-6 max-w-md leading-relaxed">
                         {t('Folder dibuat di dalam project. Buat project pertama Anda untuk mulai mengelompokkan rekaman.')}
                       </p>
                       <Button
                         onClick={onCreateProjectClick}
-                        className="min-h-[44px] px-5 rounded-xl bg-[#172F49] hover:bg-[#1E3B5B] text-white text-sm font-semibold gap-2 shadow-xs"
+                        className="min-h-[44px] px-5 rounded-full bg-[#0F1B2D] hover:bg-[#16283F] text-white text-sm font-medium gap-2"
                       >
-                        <FolderPlus className="size-4 text-[#CFE2F1]" aria-hidden="true" />
+                        <FolderPlus className="size-4 text-[#14B8A6]" aria-hidden="true" />
                         <span>{t('Buat project dahulu')}</span>
                       </Button>
                     </div>
                   ) : (
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       {projects.map(proj => {
                         const projectFolders = folders.filter(f => f.projectId === proj.id);
                         return (
                           <div
                             key={proj.id}
-                            className="bg-white border border-[var(--border)] rounded-2xl p-5 sm:p-6 shadow-2xs space-y-4"
+                            className="bg-white border border-[#E4E4E7] rounded-2xl p-5 space-y-4"
                           >
-                            <div className="flex items-center justify-between gap-2 pb-3 border-b border-[var(--border)]/70">
+                            <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#F4F4F5]">
                               <div className="flex items-center gap-2.5 min-w-0">
-                                <Folder className="size-5 text-[#172F49] shrink-0" aria-hidden="true" />
-                                <strong className="text-base font-bold text-[#152B41] truncate">
+                                <Folder className="size-5 text-[#0D9488] shrink-0" aria-hidden="true" />
+                                <strong className="text-base font-bold text-[#0F1B2D] truncate">
                                   {proj.title}
                                 </strong>
                               </div>
                               <button
                                 type="button"
                                 onClick={() => onCreateFolderClick(proj.id)}
-                                className="text-xs sm:text-sm font-semibold text-[#172F49] hover:underline inline-flex items-center gap-1 min-h-[44px] px-2.5"
+                                className="text-xs sm:text-sm font-semibold text-[#0F766E] hover:bg-[#F0FDFA] rounded-full inline-flex items-center gap-1 min-h-[40px] px-3"
                               >
                                 <Plus className="size-3.5" aria-hidden="true" />
                                 <span>{t('Folder baru')}</span>
@@ -1247,34 +1244,34 @@ export function WorkspaceDashboard({
                             </div>
 
                             {projectFolders.length === 0 ? (
-                              <p className="text-sm text-[var(--muted-foreground)] italic py-3">
+                              <p className="text-sm text-[#64748B] italic py-3">
                                 {t('Belum ada folder di project ini.')}
                               </p>
                             ) : (
-                              <div className="space-y-2.5">
+                              <div className="space-y-2">
                                 {projectFolders.map(folder => {
                                   const count = allRecordings.filter(r => r.folderId === folder.id).length;
                                   return (
                                     <div
                                       key={folder.id}
-                                      className="flex items-center justify-between gap-2 p-3 rounded-xl bg-[#F8FAFC] border border-[var(--border)]"
+                                      className="flex items-center justify-between gap-2 p-3 rounded-xl bg-[#FAFAFA] border border-[#E4E4E7]"
                                     >
                                       <div className="flex items-center gap-2.5 min-w-0">
-                                        <Folder className="size-4 text-[#526171] shrink-0" aria-hidden="true" />
-                                        <span className="text-sm font-semibold text-[#152B41] truncate">
+                                        <Folder className="size-4 text-[#64748B] shrink-0" aria-hidden="true" />
+                                        <span className="text-sm font-semibold text-[#0F172A] truncate">
                                           {folder.name}
                                         </span>
-                                        <span className="text-xs text-[#526171] shrink-0">
+                                        <span className="text-xs text-[#64748B] shrink-0">
                                           ({count} {t('rekaman')})
                                         </span>
                                       </div>
 
-                                      <div className="flex items-center gap-1.5 shrink-0">
+                                      <div className="flex items-center gap-1 shrink-0">
                                         <button
                                           type="button"
                                           onClick={() => onRenameFolderClick(folder)}
                                           aria-label={`${t('Ganti nama folder')} ${folder.name}`}
-                                          className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl text-[#526171] hover:text-[#152B41] hover:bg-white"
+                                          className="min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-full text-[#64748B] hover:text-[#0F172A] hover:bg-white"
                                         >
                                           <Pencil className="size-4" aria-hidden="true" />
                                         </button>
@@ -1282,7 +1279,7 @@ export function WorkspaceDashboard({
                                           type="button"
                                           onClick={() => onDeleteFolderClick(folder.id)}
                                           aria-label={`${t('Hapus folder')} ${folder.name}`}
-                                          className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl text-rose-600 hover:text-rose-700 hover:bg-white"
+                                          className="min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-full text-rose-600 hover:text-rose-700 hover:bg-white"
                                         >
                                           <Trash2 className="size-4" aria-hidden="true" />
                                         </button>
@@ -1301,37 +1298,34 @@ export function WorkspaceDashboard({
 
                 {/* Section B: Workspace Tags */}
                 <section aria-label={t('Tag workspace')} className="space-y-4 pt-2">
-                  <h2
-                    className="text-xl sm:text-2xl font-normal tracking-tight text-[#152B41]"
-                    style={{ fontFamily: 'var(--lp-serif)' }}
-                  >
+                  <h2 className="text-lg sm:text-xl font-bold tracking-tight text-[#0F1B2D]">
                     {t('Tag workspace')}
                   </h2>
 
                   {allWorkspaceTags.length === 0 ? (
-                    <div className="w-full bg-white border border-[var(--border)] rounded-2xl p-8 sm:p-10 text-center shadow-2xs flex flex-col items-center">
-                      <div className="w-14 h-14 rounded-2xl bg-[#E8F1F8] text-[#172F49] flex items-center justify-center mb-4 shrink-0 shadow-2xs">
-                        <Tag className="size-7" aria-hidden="true" />
+                    <div className="w-full bg-[#FAFAFA] border border-[#E4E4E7] rounded-2xl p-8 sm:p-10 text-center flex flex-col items-center">
+                      <div className="w-12 h-12 rounded-2xl bg-white border border-[#E4E4E7] text-[#0F766E] flex items-center justify-center mb-4 shrink-0">
+                        <Tag className="size-6" aria-hidden="true" />
                       </div>
-                      <h3 className="font-bold text-base sm:text-lg text-[#152B41]">
+                      <h3 className="font-bold text-base sm:text-lg text-[#0F1B2D]">
                         {t('Belum ada tag di workspace')}
                       </h3>
-                      <p className="text-sm sm:text-base text-[#526171] mt-2 max-w-md leading-relaxed">
+                      <p className="text-sm sm:text-base text-[#475569] mt-2 max-w-md leading-relaxed">
                         {t('Tag ditambahkan langsung saat mengelola rekaman untuk memudahkan pencarian lintas topik.')}
                       </p>
                     </div>
                   ) : (
-                    <div className="bg-white border border-[var(--border)] rounded-2xl p-6 shadow-2xs flex flex-wrap items-center gap-3">
+                    <div className="bg-white border border-[#E4E4E7] rounded-2xl p-5 flex flex-wrap items-center gap-2.5">
                       {allWorkspaceTags.map(tag => {
                         const count = allRecordings.filter(r => (r.tags ?? []).includes(tag)).length;
                         return (
                           <div
                             key={tag}
-                            className="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#EFF4F9] text-[#172F49] border border-[#D5E3F0] text-sm font-semibold"
+                            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F0FDFA] text-[#0F766E] border border-[#99F6E4] text-sm font-medium"
                           >
                             <Tag className="size-3.5" aria-hidden="true" />
                             <span>#{tag}</span>
-                            <span className="text-xs text-[#526171] font-normal">({count})</span>
+                            <span className="text-xs text-[#475569] font-normal">({count})</span>
                             {onRenameTagClick && (
                               <button
                                 type="button"
@@ -1342,7 +1336,7 @@ export function WorkspaceDashboard({
                                   }
                                 }}
                                 aria-label={`${t('Ganti nama tag')} #${tag}`}
-                                className="text-[#526171] hover:text-[#172F49] ml-1 p-1"
+                                className="text-[#475569] hover:text-[#0F172A] ml-0.5 p-1"
                               >
                                 <Pencil className="size-3.5" aria-hidden="true" />
                               </button>
@@ -1352,7 +1346,7 @@ export function WorkspaceDashboard({
                                 type="button"
                                 onClick={() => onDeleteTagClick(tag)}
                                 aria-label={`${t('Hapus tag')} #${tag}`}
-                                className="text-rose-500 hover:text-rose-700 ml-0.5 p-1"
+                                className="text-rose-500 hover:text-rose-700 p-1"
                               >
                                 <Trash2 className="size-3.5" aria-hidden="true" />
                               </button>
@@ -1370,7 +1364,7 @@ export function WorkspaceDashboard({
             {/* VIEW 4B: KUTIPAN (P2 Evidence & Quote Workspace)                          */}
             {/* ========================================================================= */}
             {activeSection === 'quotes' && (
-              <div className="workspace-quotes-view">
+              <div className="workspace-quotes-view max-w-5xl">
                 <QuoteWorkspaceView
                   projects={projects}
                   activeProjectId={activeProjectId}
@@ -1406,20 +1400,17 @@ export function WorkspaceDashboard({
             {/* VIEW 5: PENYIMPANAN (Dedicated Full Storage & Backup View)                 */}
             {/* ========================================================================= */}
             {activeSection === 'storage' && (
-              <div className="workspace-storage-view space-y-6">
-                <header className="pb-4 border-b border-[var(--border)]">
-                  <h1
-                    className="text-2xl sm:text-3xl lg:text-[36px] font-normal tracking-tight text-[#152B41] leading-tight"
-                    style={{ fontFamily: 'var(--lp-serif)' }}
-                  >
+              <div className="workspace-storage-view max-w-4xl space-y-6">
+                <header className="pb-4 border-b border-[#E4E4E7]">
+                  <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F1B2D] leading-tight">
                     {t('Penyimpanan')}
                   </h1>
-                  <p className="text-sm sm:text-base text-[#526171] mt-1.5 leading-relaxed">
+                  <p className="text-sm sm:text-base text-[#475569] mt-1 leading-relaxed">
                     {t('Kelola penyimpanan browser dan buat cadangan data workspace Anda.')}
                   </p>
                 </header>
 
-                <div className="bg-white border border-[var(--border)] rounded-2xl p-6 sm:p-8 shadow-2xs">
+                <div className="bg-white border border-[#E4E4E7] rounded-2xl p-6 sm:p-7">
                   <StorageSection
                     onExportWorkspace={() => onExportClick?.('workspace')}
                     onImportBackup={() => onImportClick?.()}

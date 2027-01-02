@@ -2520,6 +2520,7 @@ export default function App() {
           onImportClick={() => {
             setImportDialogOpen(true);
           }}
+          onOpenAccount={openAccount}
           onStartRecordingClick={recording.openConsent}
           recoverableSessions={recording.recoverableSessions}
           onRecoverSession={recording.recoverDraftSession}
@@ -2561,8 +2562,8 @@ export default function App() {
                   aria-current={studioView === 'editor' ? 'page' : undefined}
                   className={`inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-md px-2 text-xs font-semibold transition-colors ${
                     studioView === 'editor'
-                      ? 'bg-[#172F49] text-white'
-                      : 'text-[#152B41] hover:bg-[var(--accent)]'
+                      ? 'bg-[#0F1B2D] text-white'
+                      : 'text-[#0F172A] hover:bg-[#F4F4F5]'
                   }`}
                 >
                   <FileAudio className="size-3.5 shrink-0" aria-hidden="true" />
@@ -2574,8 +2575,8 @@ export default function App() {
                   aria-current={studioView === 'quotes' ? 'page' : undefined}
                   className={`inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-md px-2 text-xs font-semibold transition-colors ${
                     studioView === 'quotes'
-                      ? 'bg-[#172F49] text-white'
-                      : 'text-[#152B41] hover:bg-[var(--accent)]'
+                      ? 'bg-[#0F1B2D] text-white'
+                      : 'text-[#0F172A] hover:bg-[#F4F4F5]'
                   }`}
                 >
                   <Quote className="size-3.5 shrink-0" aria-hidden="true" />

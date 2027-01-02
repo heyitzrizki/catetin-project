@@ -4986,5 +4986,33 @@
   "Akses penuh editor naskah dan contoh interaktif di Studio setelah daftar gratis": {
     "id": "Akses penuh editor naskah dan contoh interaktif di Studio setelah daftar gratis",
     "en": "Full access to the transcript editor and interactive sample in Studio after free sign-up"
+  },
+  "Langkah cepat": {
+    "id": "Langkah cepat",
+    "en": "Quick steps"
+  },
+  "Unggah atau rekam": {
+    "id": "Unggah atau rekam",
+    "en": "Upload or record"
+  },
+  "MP3, WAV, M4A, atau WebM siap diolah di satu tempat.": {
+    "id": "MP3, WAV, M4A, atau WebM siap diolah di satu tempat.",
+    "en": "MP3, WAV, M4A, or WebM ready to process in one place."
+  },
+  "Rapikan pembicara": {
+    "id": "Rapikan pembicara",
+    "en": "Organize speakers"
+  },
+  "Klik kalimat untuk memutar audio tepat di detiknya dan ubah nama massal.": {
+    "id": "Klik kalimat untuk memutar audio tepat di detiknya dan ubah nama massal.",
+    "en": "Click any sentence to play audio at that exact second and rename speakers in bulk."
+  },
+  "Simpan & ekspor": {
+    "id": "Simpan & ekspor",
+    "en": "Save & export"
+  },
+  "Unduh sebagai TXT, SRT, dokumen Word (.doc), atau arsip .salinin.": {
+    "id": "Unduh sebagai TXT, SRT, dokumen Word (.doc), atau arsip .salinin.",
+    "en": "Download as TXT, SRT, Word document (.doc), or .salinin archive."
   }
 }

@@ -172,7 +172,7 @@ const sampleStats: WorkspaceStats = {
   lastUpdatedAt: 1700000900000,
 };
 
-test('Task 1: WorkspaceSidebar merender 6 navigasi lengkap, reversed brand lockup, active state, status storage & backup, serta mobile drawer', async () => {
+test('Task 1: WorkspaceSidebar merender 6 navigasi lengkap, brand lockup terang, active state, status storage & backup, serta mobile drawer', async () => {
   let selectedSection: WorkspaceSidebarSection = 'workspace';
   let mobileClosed = false;
   let accountOpened = false;
@@ -199,11 +199,11 @@ test('Task 1: WorkspaceSidebar merender 6 navigasi lengkap, reversed brand locku
   const sidebar = win.document.querySelector('[data-testid="workspace-sidebar"]') as HTMLElement | null;
   assert.ok(sidebar, 'WorkspaceSidebar harus dirender');
 
-  // Reversed brand assets check
-  const lockupImg = sidebar.querySelector('img[src*="salinin-lockup-reversed.svg"]');
-  const markImg = sidebar.querySelector('img[src*="salinin-mark-reversed.svg"]');
-  assert.ok(lockupImg, 'Sidebar harus memuat salinin-lockup-reversed.svg');
-  assert.ok(markImg, 'Sidebar harus memuat salinin-mark-reversed.svg untuk mode kompak/sempit');
+  // Standard (light-surface) brand assets check
+  const lockupImg = sidebar.querySelector('img[src*="salinin-lockup.svg"]');
+  const markImg = sidebar.querySelector('img[src*="salinin-mark.svg"]');
+  assert.ok(lockupImg, 'Sidebar harus memuat salinin-lockup.svg');
+  assert.ok(markImg, 'Sidebar harus memuat salinin-mark.svg untuk mode kompak/sempit');
 
   // All 5 primary navigation buttons MUST exist
   const navIds: WorkspaceSidebarSection[] = ['workspace', 'projects', 'recordings', 'folders-tags', 'storage'];
@@ -606,7 +606,7 @@ test('Task 4: Empty workspace onboarding (4 tindakan), sinkronisasi window.locat
   const demoBtnIndex = recEmptyBtns.findIndex(b => b.textContent?.includes('Coba contoh'));
   assert.ok(recBtnIndex !== -1 && openBtnIndex !== -1 && demoBtnIndex !== -1, 'Semua 3 tombol empty state Rekaman harus ada');
   assert.ok(recBtnIndex < openBtnIndex, 'Rekam pertemuan harus mendahului Buka rekaman sebagai primary action');
-  assert.ok(recEmptyBtns[recBtnIndex].className.includes('bg-[#172F49]'), 'Rekam pertemuan harus memakai background primary navy');
+  assert.ok(recEmptyBtns[recBtnIndex].className.includes('bg-[#0F1B2D]'), 'Rekam pertemuan harus memakai background primary ink #0F1B2D');
 
   // Setting hash to #studio/folders-tags should show empty states for folders and tags cleanly
   await act(async () => {

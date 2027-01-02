@@ -159,31 +159,40 @@ export const WorkspaceSidebar: React.FC<WorkspaceSidebarProps> = ({
   const renderSidebarContent = (isDrawer = false) => {
     const isCompact = !isDrawer && collapsed;
     return (
-      <div className="workspace-sidebar-inner flex flex-col justify-between h-full max-h-[100dvh] overflow-y-auto bg-[#172F49] text-[#F5F2EA] select-none scrollbar-thin">
+      <div className="workspace-sidebar-inner flex flex-col justify-between h-full max-h-[100dvh] overflow-y-auto bg-[#FAFAFA] text-[#0F172A] select-none">
         <div>
-          {/* Brand Header */}
-          <div className="workspace-sidebar-brand flex items-center justify-between px-4 pt-5 pb-4">
-            <div className="flex items-center min-w-0">
+          {/* Brand Header (aligned to 65px top .site-header hairline) */}
+          <div
+            className={`workspace-sidebar-brand h-[65px] shrink-0 px-4 border-b border-[#E4E4E7] flex items-center ${
+              isCompact ? 'justify-center px-2' : 'justify-between'
+            } gap-2`}
+          >
+            <button
+              type="button"
+              onClick={() => handleSelect('workspace')}
+              aria-label={PRODUCT_IDENTITY.productName}
+              className="flex items-center min-w-0 rounded-lg py-1 focus-visible:outline-2 focus-visible:outline-[#0D9488]"
+            >
               <img
-                src={PRODUCT_IDENTITY.logos.reversedLockup}
+                src={PRODUCT_IDENTITY.logos.standardLockup}
                 alt=""
                 aria-hidden="true"
-                width={120}
-                height={38}
-                className={`h-[34px] w-auto select-none ${isCompact ? 'hidden' : 'block'}`}
+                width={108}
+                height={34}
+                className={`h-[30px] w-auto select-none ${isCompact ? 'hidden' : 'block'}`}
                 draggable={false}
               />
               <img
-                src={PRODUCT_IDENTITY.logos.reversedMark}
+                src={PRODUCT_IDENTITY.logos.standardMark}
                 alt=""
                 aria-hidden="true"
-                width={30}
-                height={30}
+                width={28}
+                height={28}
                 className={`h-7 w-7 select-none ${isCompact ? 'block' : 'hidden'}`}
                 draggable={false}
               />
               <span className="sr-only">{PRODUCT_IDENTITY.productName}</span>
-            </div>
+            </button>
 
             {isDrawer && onMobileClose ? (
               <button
@@ -191,31 +200,42 @@ export const WorkspaceSidebar: React.FC<WorkspaceSidebarProps> = ({
                 type="button"
                 data-testid="workspace-drawer-close"
                 onClick={onMobileClose}
-                className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-lg text-[#CFE2F1] hover:bg-[#223E5E] hover:text-white focus-visible:outline-2 focus-visible:outline-[#CFE2F1]"
+                className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-full text-[#475569] hover:bg-[#F4F4F5] hover:text-[#0F172A] focus-visible:outline-2 focus-visible:outline-[#0D9488]"
                 aria-label={t('Tutup navigasi')}
               >
                 <X className="size-5" aria-hidden="true" />
               </button>
-            ) : onToggleCollapse ? (
+            ) : !isCompact && onToggleCollapse ? (
               <button
                 type="button"
                 data-testid="workspace-sidebar-collapse-toggle"
                 onClick={onToggleCollapse}
-                className="hidden md:inline-flex lg:hidden items-center justify-center min-h-[44px] min-w-[44px] rounded-lg text-[#CFE2F1] hover:bg-[#223E5E] hover:text-white focus-visible:outline-2 focus-visible:outline-[#CFE2F1]"
-                aria-label={isCompact ? t('Perluas navigasi') : t('Padatkan navigasi')}
-                title={isCompact ? t('Perluas navigasi') : t('Padatkan navigasi')}
+                className="hidden md:inline-flex items-center justify-center min-h-[36px] min-w-[36px] rounded-lg text-[#64748B] hover:bg-[#F4F4F5] hover:text-[#0F172A] focus-visible:outline-2 focus-visible:outline-[#0D9488]"
+                aria-label={t('Padatkan navigasi')}
+                title={t('Padatkan navigasi')}
               >
-                {isCompact ? (
-                  <PanelLeftOpen className="size-4" aria-hidden="true" />
-                ) : (
-                  <PanelLeftClose className="size-4" aria-hidden="true" />
-                )}
+                <PanelLeftClose className="size-4" aria-hidden="true" />
               </button>
             ) : null}
           </div>
 
-          {/* Primary Navigation: Workspace, Projects, Rekaman, Folder & tag, Penyimpanan */}
-          <nav aria-label={t('Navigasi workspace')} className="px-2.5 space-y-1">
+          {isCompact && onToggleCollapse && (
+            <div className="px-2 pt-2.5 flex justify-center">
+              <button
+                type="button"
+                data-testid="workspace-sidebar-collapse-toggle"
+                onClick={onToggleCollapse}
+                className="hidden md:inline-flex items-center justify-center min-h-[40px] min-w-[40px] rounded-lg text-[#64748B] hover:bg-[#F4F4F5] hover:text-[#0F172A] focus-visible:outline-2 focus-visible:outline-[#0D9488]"
+                aria-label={t('Perluas navigasi')}
+                title={t('Perluas navigasi')}
+              >
+                <PanelLeftOpen className="size-4" aria-hidden="true" />
+              </button>
+            </div>
+          )}
+
+          {/* Primary Navigation: Workspace, Projects, Rekaman, Kutipan, Folder & tag, Penyimpanan */}
+          <nav aria-label={t('Navigasi workspace')} className="p-3 space-y-1">
             {navItems.map(item => {
               const Icon = item.icon;
               const isActive = activeSection === item.id;
@@ -228,102 +248,118 @@ export const WorkspaceSidebar: React.FC<WorkspaceSidebarProps> = ({
                   onClick={() => handleSelect(item.id)}
                   title={isCompact ? item.label : undefined}
                   className={`w-full min-h-[44px] flex items-center ${
-                    isCompact ? 'justify-center px-2' : 'justify-start px-3.5 gap-3.5'
-                  } rounded-xl text-[14px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-[#CFE2F1] ${
+                    isCompact ? 'justify-center px-2' : 'justify-start px-3 gap-3'
+                  } rounded-xl text-[14px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-[#0D9488] ${
                     isActive
-                      ? 'bg-[#D7E6F5] text-[#172F49] font-semibold shadow-xs'
-                      : 'text-[#E3ECF5] hover:bg-[#213D5B] hover:text-white'
+                      ? 'bg-white text-[#0F1B2D] border border-[#E4E4E7] font-semibold shadow-2xs'
+                      : 'text-[#475569] border border-transparent hover:bg-[#F4F4F5] hover:text-[#0F172A]'
                   }`}
                 >
                   <Icon
-                    className={`size-[18px] shrink-0 ${isActive ? 'text-[#172F49]' : 'text-[#CFE2F1]'}`}
+                    className={`size-[18px] shrink-0 ${isActive ? 'text-[#0D9488]' : 'text-[#64748B]'}`}
                     aria-hidden="true"
                   />
                   {!isCompact && <span className="truncate">{item.label}</span>}
+                  {isActive && !isCompact && (
+                    <span className="ml-auto size-1.5 rounded-full bg-[#0D9488] shrink-0" aria-hidden="true" />
+                  )}
                 </button>
               );
             })}
           </nav>
         </div>
 
-        {/* Bottom Utility: Account, Local Storage Status, Backup */}
-        <div className="px-2.5 pb-4 pt-3 space-y-2 border-t border-[#264566]">
+        {/* Bottom Utility: Account, Storage Status, Backup */}
+        <div className="p-3 border-t border-[#E4E4E7] bg-[#FAFAFA] space-y-2.5">
           <button
             type="button"
             data-nav-id="account"
             onClick={handleAccountClick}
             title={isCompact ? t('Account') : undefined}
             className={`w-full min-h-[44px] flex items-center ${
-              isCompact ? 'justify-center px-2' : 'justify-start px-3.5 gap-3.5'
-            } rounded-xl text-[14px] font-medium text-[#E3ECF5] hover:bg-[#213D5B] hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-[#CFE2F1]`}
+              isCompact ? 'justify-center px-2' : 'justify-start px-3 gap-3'
+            } rounded-xl text-[14px] font-medium text-[#475569] border border-transparent hover:bg-[#F4F4F5] hover:text-[#0F172A] transition-colors focus-visible:outline-2 focus-visible:outline-[#0D9488]`}
           >
-            <UserRound className="size-[18px] shrink-0 text-[#CFE2F1]" aria-hidden="true" />
+            <UserRound className="size-[18px] shrink-0 text-[#64748B]" aria-hidden="true" />
             {!isCompact && <span className="truncate">{t('Account')}</span>}
           </button>
 
-          {/* Local Storage Utility Card (Click opens Storage view) */}
-          <button
-            type="button"
-            data-testid="sidebar-storage-status"
-            onClick={handleStorageClick}
-            className={`w-full text-left rounded-xl p-3 bg-[#12263C] hover:bg-[#1D3652] border border-[#274666] transition-colors min-h-[44px] focus-visible:outline-2 focus-visible:outline-[#CFE2F1] ${
-              isCompact ? 'flex items-center justify-center' : 'block'
-            }`}
-            title={t('Penyimpanan browser')}
-          >
-            {isCompact ? (
-              <HardDrive className="size-[18px] text-[#CFE2F1]" aria-hidden="true" />
-            ) : (
-              <div className="space-y-2">
-                <div className="flex items-start gap-2.5">
-                  <HardDrive className="size-[18px] text-[#CFE2F1] shrink-0 mt-0.5" aria-hidden="true" />
-                  <div className="min-w-0 flex-1">
-                    <span className="block text-[13px] font-semibold text-[#F5F2EA] truncate">
-                      {t('Penyimpanan browser')}
-                    </span>
-                    <span className="block text-[12px] text-[#B7C9DC] truncate mt-0.5">
-                      {usageSubtext}
-                    </span>
-                  </div>
-                </div>
-                {usagePercent !== null && (
-                  <div className="w-full h-1.5 rounded-full bg-[#24415E] overflow-hidden">
-                    <div
-                      className="h-full rounded-full bg-[#5D9CE6]"
-                      style={{ width: `${usagePercent}%` }}
-                    />
-                  </div>
-                )}
-              </div>
-            )}
-          </button>
-
-          {/* Backup Status Card (Click opens Storage view) */}
-          <button
-            type="button"
-            data-testid="sidebar-backup-status"
-            onClick={handleStorageClick}
-            className={`w-full text-left rounded-xl p-3 bg-[#12263C] hover:bg-[#1D3652] border border-[#274666] transition-colors min-h-[44px] focus-visible:outline-2 focus-visible:outline-[#CFE2F1] ${
-              isCompact ? 'flex items-center justify-center' : 'block'
-            }`}
-            title={t('Backup siap')}
-          >
-            <div className="flex items-center gap-2.5">
-              <span className="w-5 h-5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 inline-flex items-center justify-center shrink-0">
-                <Check className="size-3" aria-hidden="true" />
-              </span>
-              {!isCompact && (
-                <div className="min-w-0 flex-1">
-                  <span className="block text-[13px] font-semibold text-[#F5F2EA] truncate">
-                    {t('Backup siap')}
-                  </span>
-                  <span className="block text-[12px] text-[#B7C9DC] truncate">
-                    {t('Arsip .salinin')}
-                  </span>
-                </div>
-              )}
+          {isCompact ? (
+            <div className="space-y-1.5">
+              <button
+                type="button"
+                data-testid="sidebar-storage-status"
+                onClick={handleStorageClick}
+                className="w-full min-h-[44px] rounded-xl bg-white border border-[#E4E4E7] hover:bg-[#F4F4F5] flex items-center justify-center text-[#0F766E] transition-colors focus-visible:outline-2 focus-visible:outline-[#0D9488]"
+                title={t('Penyimpanan browser')}
+              >
+                <HardDrive className="size-[18px]" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                data-testid="sidebar-backup-status"
+                onClick={handleStorageClick}
+                className="w-full min-h-[44px] rounded-xl bg-white border border-[#E4E4E7] hover:bg-[#F4F4F5] flex items-center justify-center text-[#0F766E] transition-colors focus-visible:outline-2 focus-visible:outline-[#0D9488]"
+                title={t('Backup siap')}
+              >
+                <Check className="size-4" aria-hidden="true" />
+              </button>
             </div>
-          </button>
+          ) : (
+            <div className="rounded-xl bg-white border border-[#E4E4E7] overflow-hidden divide-y divide-[#F4F4F5]">
+              <button
+                type="button"
+                data-testid="sidebar-storage-status"
+                onClick={handleStorageClick}
+                className="w-full text-left p-3 hover:bg-[#FAFAFA] transition-colors min-h-[44px] focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#0D9488]"
+                title={t('Penyimpanan browser')}
+              >
+                <div className="space-y-2">
+                  <div className="flex items-start gap-2.5">
+                    <HardDrive className="size-4 text-[#0F766E] shrink-0 mt-0.5" aria-hidden="true" />
+                    <div className="min-w-0 flex-1">
+                      <span className="block text-[12px] font-semibold text-[#0F172A] leading-snug">
+                        {t('Penyimpanan browser')}
+                      </span>
+                      <span className="block text-[12px] text-[#64748B] tabular-nums mt-0.5">
+                        {usageSubtext}
+                      </span>
+                    </div>
+                  </div>
+                  {usagePercent !== null && (
+                    <div className="w-full h-1.5 rounded-full bg-[#F4F4F5] overflow-hidden">
+                      <div
+                        className="h-full rounded-full bg-[#0D9488]"
+                        style={{ width: `${usagePercent}%` }}
+                      />
+                    </div>
+                  )}
+                </div>
+              </button>
+
+              <button
+                type="button"
+                data-testid="sidebar-backup-status"
+                onClick={handleStorageClick}
+                className="w-full text-left px-3 py-2.5 hover:bg-[#FAFAFA] transition-colors min-h-[44px] focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#0D9488]"
+                title={t('Backup siap')}
+              >
+                <div className="flex items-center gap-2">
+                  <span className="w-5 h-5 rounded-full bg-[#F0FDFA] text-[#0F766E] inline-flex items-center justify-center shrink-0">
+                    <Check className="size-3" aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <span className="block text-[12px] font-semibold text-[#0F766E] leading-tight">
+                      {t('Backup siap')}
+                    </span>
+                    <span className="block text-[12px] text-[#64748B] leading-tight">
+                      {t('Arsip .salinin')}
+                    </span>
+                  </div>
+                </div>
+              </button>
+            </div>
+          )}
         </div>
       </div>
     );
@@ -331,13 +367,13 @@ export const WorkspaceSidebar: React.FC<WorkspaceSidebarProps> = ({
 
   return (
     <>
-      {/* Desktop / Tablet Persistent Rail: 216px desktop, 72px collapsed */}
+      {/* Desktop / Tablet Persistent Rail: 240px desktop, 72px collapsed */}
       <aside
         data-testid="workspace-sidebar"
         data-sidebar-collapsed={collapsed ? 'true' : 'false'}
         aria-label={t('Sidebar workspace')}
-        className={`workspace-sidebar-rail hidden md:block shrink-0 bg-[#172F49] border-r border-[#12263C] transition-[width] duration-200 ${
-          collapsed ? 'w-[72px]' : 'w-[216px]'
+        className={`workspace-sidebar-rail hidden md:block shrink-0 bg-[#FAFAFA] border-r border-[#E4E4E7] transition-[width] duration-200 ${
+          collapsed ? 'w-[72px]' : 'w-[240px]'
         }`}
       >
         {renderSidebarContent(false)}
@@ -352,11 +388,11 @@ export const WorkspaceSidebar: React.FC<WorkspaceSidebarProps> = ({
           aria-label={t('Navigasi workspace')}
         >
           <div
-            className="fixed inset-0 bg-black/50 backdrop-blur-xs"
+            className="fixed inset-0 bg-[#0F172A]/35 backdrop-blur-xs"
             onClick={onMobileClose}
             aria-hidden="true"
           />
-          <div ref={drawerRef} className="relative z-10 w-[260px] max-w-[85vw] h-full bg-[#172F49] shadow-xl">
+          <div ref={drawerRef} className="relative z-10 w-[264px] max-w-[85vw] h-full bg-[#FAFAFA] border-r border-[#E4E4E7] shadow-xl">
             {renderSidebarContent(true)}
           </div>
         </div>

@@ -92,15 +92,15 @@ export const StorageSection: React.FC<StorageSectionProps> = ({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2.5 flex-wrap">
-            <div className="size-8 rounded-lg bg-[#E8F1F8] text-[#172F49] grid place-items-center shrink-0">
+            <div className="size-8 rounded-lg bg-[#F0FDFA] text-[#0F766E] grid place-items-center shrink-0">
               <Database className="size-4" aria-hidden="true" />
             </div>
-            <h2 className="text-base sm:text-lg font-semibold text-[#152B41]">
+            <h2 className="text-base sm:text-lg font-semibold text-[#0F1B2D]">
               {t('Data dan penyimpanan')}
             </h2>
             {getPersistenceBadge()}
           </div>
-          <p className="text-xs sm:text-sm text-[#526171] leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
             {t('Sebelum sinkronisasi cloud aktif, draf rekaman dan naskah Studio disimpan sementara di browser perangkat ini.')}
           </p>
         </div>
@@ -109,32 +109,31 @@ export const StorageSection: React.FC<StorageSectionProps> = ({
           <Button
             variant="outline"
             onClick={onImportBackup}
-            className="min-h-[44px] h-[44px] px-4 text-xs sm:text-sm font-semibold text-[#152B41] bg-white border-[var(--border)] hover:bg-[var(--accent)] gap-2 shadow-2xs"
+            className="min-h-[44px] h-[44px] px-4 rounded-full text-xs sm:text-sm font-medium text-[#0F172A] bg-white border-[#D4D4D8] hover:bg-[#F4F4F5] gap-2"
           >
-            <UploadCloud className="size-4 text-[#172F49]" aria-hidden="true" />
+            <UploadCloud className="size-4 text-[#475569]" aria-hidden="true" />
             <span>{t('Import backup')}</span>
           </Button>
           <Button
-            variant="outline"
             onClick={onExportWorkspace}
-            className="min-h-[44px] h-[44px] px-4 text-xs sm:text-sm font-semibold text-[#152B41] bg-white border-[var(--border)] hover:bg-[var(--accent)] gap-2 shadow-2xs"
+            className="min-h-[44px] h-[44px] px-4 rounded-full text-xs sm:text-sm font-medium text-white bg-[#0F1B2D] hover:bg-[#16283F] gap-2"
           >
-            <Download className="size-4 text-[#172F49]" aria-hidden="true" />
+            <Download className="size-4 text-[#14B8A6]" aria-hidden="true" />
             <span>{t('Export seluruh workspace')}</span>
           </Button>
         </div>
       </div>
 
       {/* Internal Columns: Storage Quota & Protection without nested card clutter */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-5 border-t border-[var(--border)]/70">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-5 border-t border-[#E4E4E7]">
         {/* Left Column: Browser Quota */}
         <div className="space-y-3">
           <div className="flex items-center justify-between text-xs sm:text-sm">
-            <span className="text-[#152B41] font-semibold flex items-center gap-2">
-              <HardDrive className="size-4 text-[#526171]" aria-hidden="true" />
+            <span className="text-[#0F172A] font-semibold flex items-center gap-2">
+              <HardDrive className="size-4 text-[#0F766E]" aria-hidden="true" />
               {t('Kapasitas browser')}
             </span>
-            <span className="font-mono text-xs sm:text-sm font-medium text-[#152B41]">
+            <span className="font-mono text-xs sm:text-sm font-medium text-[#0F172A] tabular-nums">
               {estimate.supported
                 ? `${estimate.usageFormatted} / ${estimate.quotaFormatted}`
                 : t('Estimasi tidak tersedia')}
@@ -143,13 +142,13 @@ export const StorageSection: React.FC<StorageSectionProps> = ({
 
           {estimate.supported && estimate.usagePercent !== null && (
             <div className="space-y-1.5">
-              <div className="w-full bg-[#E2E8F0] rounded-full h-2 overflow-hidden">
+              <div className="w-full bg-[#F4F4F5] rounded-full h-2 overflow-hidden">
                 <div
-                  className="bg-[#172F49] h-2 rounded-full transition-all duration-300"
+                  className="bg-[#0D9488] h-2 rounded-full transition-all duration-300"
                   style={{ width: `${Math.max(2, estimate.usagePercent)}%` }}
                 />
               </div>
-              <p className="text-[11px] sm:text-xs text-[#526171] text-right">
+              <p className="text-[12px] text-[#64748B] text-right tabular-nums">
                 {estimate.usagePercent}% {t('dari batas alokasi browser')}
               </p>
             </div>
@@ -159,10 +158,10 @@ export const StorageSection: React.FC<StorageSectionProps> = ({
         {/* Right Column: Storage Persistence */}
         <div className="flex flex-col justify-between gap-3">
           <div className="space-y-1">
-            <h3 className="text-xs sm:text-sm font-semibold text-[#152B41]">
+            <h3 className="text-xs sm:text-sm font-semibold text-[#0F172A]">
               {t('Perlindungan penyimpanan')}
             </h3>
-            <p className="text-xs sm:text-sm text-[#526171] leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
               {t('Penyimpanan persisten mengurangi kemungkinan browser menghapus data saat ruang disk perangkat menipis.')}
             </p>
           </div>
@@ -173,16 +172,16 @@ export const StorageSection: React.FC<StorageSectionProps> = ({
                 variant="outline"
                 onClick={handleProtectStorage}
                 disabled={requesting}
-                className="min-h-[44px] h-[44px] px-4 text-xs sm:text-sm font-semibold bg-white text-[#152B41] border-[var(--border)] hover:bg-[var(--accent)] gap-2"
+                className="min-h-[44px] h-[44px] px-4 rounded-full text-xs sm:text-sm font-medium bg-white text-[#0F172A] border-[#D4D4D8] hover:bg-[#F4F4F5] gap-2"
               >
                 {requesting ? (
                   <>
-                    <RefreshCw className="size-3.5 animate-spin text-[#172F49]" aria-hidden="true" />
+                    <RefreshCw className="size-3.5 animate-spin text-[#0F766E]" aria-hidden="true" />
                     <span>{t('Menghubungi browser...')}</span>
                   </>
                 ) : (
                   <>
-                    <ShieldCheck className="size-4 text-emerald-600" aria-hidden="true" />
+                    <ShieldCheck className="size-4 text-[#0D9488]" aria-hidden="true" />
                     <span>{t('Lindungi penyimpanan browser')}</span>
                   </>
                 )}
